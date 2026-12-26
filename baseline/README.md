@@ -11,8 +11,21 @@ The initial Python command used the existing CI selection. The full manual run b
 
 ## Startup diagnosis
 
-- `.venv/pyvenv.cfg` points to Python 3.14.2 under `%USERPROFILE%\AppData\Local\Programs\Python\Python314`. The sandbox denied both access to `python.exe` and a direct file lookup. This is a runtime filesystem permission failure before pytest or v1 code loads.
-- On Node 25.6.1, calling `os.userInfo()` in Node alone reproduces the `uv_os_get_passwd` error with errno `-4057`. The installed `tsx` dependency calls that function during Hardhat startup, before Hardhat loads v1 tests. This isolates the failure to the Node/Windows account lookup in this environment. The logs do not establish whether Windows account configuration or the sandbox causes the underlying lookup failure.
+- The logs above capture the original sandbox failures. A manual PowerShell session subsequently verified Python 3.14.2, pytest 9.1.1, Node.js 25.6.1, and Windows account lookup.
+- In that manual session, Hardhat 3.18.0 returned HHE200 while loading the built-in `node` task. A direct import of the installed Windows EDR native binary returned `ERR_DLOPEN_FAILED` with `An Application Control policy has blocked this file.` Hardhat's plugin error wraps this native-load failure. The full baseline has yet to run, so test counts and coverage remain unavailable.
+
+## Administrator review
+
+| Item | Recorded value |
+| --- | --- |
+| Installed package | `@nomicfoundation/edr-win32-x64-msvc@0.22.0` for Windows x64, matching Hardhat 3.18.0's locked EDR version |
+| Blocked file | `node_modules/@nomicfoundation/edr-win32-x64-msvc/edr.win32-x64-msvc.node` (28,185,088 bytes) |
+| Installed file SHA-256 | `e30794aeec5d4d8be687f48b21e0fc30fa16e2e0ee93868a5d7b4a2bbf10fec4` |
+| Authenticode status | `NotSigned` |
+| Locked npm archive | [Registry tarball recorded in `package-lock.json`](https://registry.npmjs.org/@nomicfoundation/edr-win32-x64-msvc/-/edr-win32-x64-msvc-0.22.0.tgz) |
+| Lockfile archive integrity | `sha512-fKqT26zGwnISIYvJcY/yINfyaKMZKLxg2eNpLij752Hl75552ysOo8+SkADd/q5J9DXdFryNJ+CFOXCDKWJ/Ig==` |
+
+The SHA-512 value covers the compressed npm archive. The SHA-256 value covers the installed `.node` file. The sandbox denied access to the npm cache, so a byte-for-byte comparison with the archive member remains pending. For independent verification, compare the trusted archive's SHA-512 digest in Base64 with the lockfile value, then compare the SHA-256 of `package/edr.win32-x64-msvc.node` inside that archive with the installed-file digest above. Resume the baseline after the administrator resolves the policy block.
 
 ## Full manual baseline
 

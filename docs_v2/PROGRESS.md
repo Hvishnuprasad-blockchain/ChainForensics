@@ -2,7 +2,7 @@
 
 | Sprint | Status |
 | --- | --- |
-| V0 | Slice 1 awaits manual baseline results. Slices 2–3 pending. |
+| V0 | Slice 1 blocked by Windows Application Control. Slices 2–3 pending. |
 | V1 | Pending |
 | V2 | Pending |
 | V3 | Pending |
@@ -21,6 +21,6 @@
 
 ## V0 Slice 1
 
-- **Done.** Reverified `v1-frozen` at `2e98ef9`, all 107 SHA-256 entries, and an empty protected Git diff. Recorded both startup failures and the commands for a full manual baseline.
-- **Next.** Record actual counts and Python coverage from the manual run. Slice 2 awaits a separate instruction.
-- **Blockers.** The sandbox denied access to the Python executable configured by `.venv`. Node alone reproduced the Windows account lookup error that stops Hardhat. No tests were collected and coverage is unavailable. See [the baseline record](../baseline/README.md).
+- **Done.** Reverified `v1-frozen` at `2e98ef9`, all 107 SHA-256 entries, and an empty protected Git diff. Recorded the confirmed manual blocker, installed binary digest, and lockfile provenance in [the baseline record](../baseline/README.md).
+- **Next.** Await administrator resolution, run the full baseline, and record actual test counts and Python coverage. Slice 2 remains pending.
+- **Blockers.** Windows Application Control blocked the installed EDR `0.22.0` native binary with `ERR_DLOPEN_FAILED`. Test counts and coverage remain unavailable.

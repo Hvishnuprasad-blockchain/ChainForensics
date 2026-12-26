@@ -2,6 +2,22 @@
 
 The `v1-frozen` tag resolves to `2e98ef9269c0ff17b063709c7c46073649060eb7`.
 
+## Verified Ubuntu WSL 2 baseline
+
+| Suite | Passed / collected | Exit code | Result |
+| --- | --- | --- | --- |
+| Hardhat Mocha | 7 / 7 | 0 | [Test log](hardhat-linux.log) |
+| Full pytest suite | 141 / 141 | 0 | 35.88 seconds. [Test log](pytest-linux.log) |
+| Python statement coverage | 1,426 / 1,721 | 0 | 82.86%, meeting the 80% threshold. [Coverage JSON](python-coverage.json) |
+
+Pytest counted one `StarletteDeprecationWarning` from `fastapi.testclient` for using `httpx` with Starlette's test client. The same log contains eight `ResourceWarning` messages for unclosed SQLite connections outside the pytest warning summary. The log contains no allocation traceback to identify where those connections were opened. Both suites exited successfully.
+
+The [pip install report](linux-pip-install.json) records Linux and Python 3.14.4. Its 72 package versions match the [pip freeze](linux-pip-freeze.txt), and each download entry records a SHA-256 digest. The pytest log reports pytest 9.2.0 for this Linux run.
+
+All 107 protected SHA-256 entries were reverified against the Windows working copy. The protected Git diff against `v1-frozen` was empty.
+
+## Historical Windows startup attempts
+
 | Suite | Scope | Recorded outcome |
 | --- | --- | --- |
 | Python with coverage | Existing v1 CI pytest selection and 80% line-coverage threshold | Exit 103. The `.venv` launcher was denied access to its Python 3.14 executable. Collection, test counts, and coverage are unavailable. [Log](pytest.log) |
@@ -12,7 +28,7 @@ The initial Python command used the existing CI selection. The full manual run b
 ## Startup diagnosis
 
 - The logs above capture the original sandbox failures. A manual PowerShell session subsequently verified Python 3.14.2, pytest 9.1.1, Node.js 25.6.1, and Windows account lookup.
-- In that manual session, Hardhat 3.18.0 returned HHE200 while loading the built-in `node` task. A direct import of the installed Windows EDR native binary returned `ERR_DLOPEN_FAILED` with `An Application Control policy has blocked this file.` Hardhat's plugin error wraps this native-load failure. The full baseline has yet to run, so test counts and coverage remain unavailable.
+- In that manual session, Hardhat 3.18.0 returned HHE200 while loading the built-in `node` task. A direct import of the installed Windows EDR native binary returned `ERR_DLOPEN_FAILED` with `An Application Control policy has blocked this file.` Hardhat's plugin error wraps this native-load failure.
 
 ## Administrator review
 
@@ -25,7 +41,7 @@ The initial Python command used the existing CI selection. The full manual run b
 | Locked npm archive | [Registry tarball recorded in `package-lock.json`](https://registry.npmjs.org/@nomicfoundation/edr-win32-x64-msvc/-/edr-win32-x64-msvc-0.22.0.tgz) |
 | Lockfile archive integrity | `sha512-fKqT26zGwnISIYvJcY/yINfyaKMZKLxg2eNpLij752Hl75552ysOo8+SkADd/q5J9DXdFryNJ+CFOXCDKWJ/Ig==` |
 
-The SHA-512 value covers the compressed npm archive. The SHA-256 value covers the installed `.node` file. The sandbox denied access to the npm cache, so a byte-for-byte comparison with the archive member remains pending. For independent verification, compare the trusted archive's SHA-512 digest in Base64 with the lockfile value, then compare the SHA-256 of `package/edr.win32-x64-msvc.node` inside that archive with the installed-file digest above. Resume the baseline after the administrator resolves the policy block.
+The SHA-512 value covers the compressed npm archive. The SHA-256 value covers the installed `.node` file. The sandbox denied access to the npm cache, so a byte-for-byte comparison with the archive member remains pending. For independent verification, compare the trusted archive's SHA-512 digest in Base64 with the lockfile value, then compare the SHA-256 of `package/edr.win32-x64-msvc.node` inside that archive with the installed-file digest above.
 
 ## Full manual baseline
 

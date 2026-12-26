@@ -2,7 +2,7 @@
 
 | Sprint | Status |
 | --- | --- |
-| V0 | Slice 1 baseline BLOCKED pending manual Linux results. Slices 2–3 pending. |
+| V0 | Slice 1 complete. Slices 2–3 and the V0 gate are pending. |
 | V1 | Pending |
 | V2 | Pending |
 | V3 | Pending |
@@ -21,6 +21,6 @@
 
 ## V0 Slice 1
 
-- **Done.** Added the [manual WSL procedure](../baseline/README.md#full-baseline-on-ubuntu-wsl-2) for a verified isolated copy and the locked Linux EDR package.
-- **Next.** Run both full suites in the Ubuntu workspace and record actual counts, exit codes, and Python coverage. Slice 2 remains pending.
-- **Blockers.** The Codex sandbox returned `E_ACCESSDENIED` when accessing WSL. Dependency and compiler downloads require manual execution. Test counts and coverage remain unavailable.
+- **Done.** Verified the [WSL baseline evidence](../baseline/README.md#verified-ubuntu-wsl-2-baseline). Hardhat passed 7/7 and pytest passed 141/141 in 35.88 seconds. Both exited 0. Python coverage was 82.86% against an 80% threshold. All 107 protected checksums passed and the v1 diff was empty.
+- **Next.** Begin Slice 2 in a separate session when instructed.
+- **Blockers.** The WSL baseline passed. The evidence records one pytest-counted Starlette deprecation warning and eight SQLite resource warnings outside the summary.

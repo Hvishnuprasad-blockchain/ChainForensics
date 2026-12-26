@@ -22,5 +22,10 @@
 | `baseline/manifest.sha256` | SHA-256 file-integrity checksums |
 | `baseline/pytest.log` | Python suite and coverage startup output |
 | `baseline/hardhat.log` | Hardhat suite startup output |
+| `baseline/hardhat-linux.log` | Full contract baseline output and exit code from Ubuntu WSL 2 |
+| `baseline/pytest-linux.log` | Full Python baseline output, warnings, and exit code from Ubuntu WSL 2 |
+| `baseline/python-coverage.json` | Machine-readable Python statement coverage from the Linux run |
+| `baseline/linux-pip-freeze.txt` | Resolved Python dependency versions for the Linux run |
+| `baseline/linux-pip-install.json` | Python package download provenance and digests for the Linux run |
 | `coverage_matrix.json` | Empty requirements coverage matrix |
 | `docs_v2/PROGRESS.md` | Sprint status and Slice 1 handoff |

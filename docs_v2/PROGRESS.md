@@ -2,7 +2,7 @@
 
 | Sprint | Status |
 | --- | --- |
-| V0 | Slice 1 blocked by Windows Application Control. Slices 2–3 pending. |
+| V0 | Slice 1 baseline BLOCKED pending manual Linux results. Slices 2–3 pending. |
 | V1 | Pending |
 | V2 | Pending |
 | V3 | Pending |
@@ -21,6 +21,6 @@
 
 ## V0 Slice 1
 
-- **Done.** Reverified `v1-frozen` at `2e98ef9`, all 107 SHA-256 entries, and an empty protected Git diff. Recorded the confirmed manual blocker, installed binary digest, and lockfile provenance in [the baseline record](../baseline/README.md).
-- **Next.** Await administrator resolution, run the full baseline, and record actual test counts and Python coverage. Slice 2 remains pending.
-- **Blockers.** Windows Application Control blocked the installed EDR `0.22.0` native binary with `ERR_DLOPEN_FAILED`. Test counts and coverage remain unavailable.
+- **Done.** Added the [manual WSL procedure](../baseline/README.md#full-baseline-on-ubuntu-wsl-2) for a verified isolated copy and the locked Linux EDR package.
+- **Next.** Run both full suites in the Ubuntu workspace and record actual counts, exit codes, and Python coverage. Slice 2 remains pending.
+- **Blockers.** The Codex sandbox returned `E_ACCESSDENIED` when accessing WSL. Dependency and compiler downloads require manual execution. Test counts and coverage remain unavailable.

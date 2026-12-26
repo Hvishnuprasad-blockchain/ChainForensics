@@ -46,3 +46,22 @@
 | `tests_v2/test_regression.py` | Golden, import, integrity, and mutation checks |
 | `docs_v2/HASHING_RULE.md` | Hashing rule and activation notes |
 | `docs_v2/V0_SLICE2_CHECKS.md` | Manual Slice 2 verification on the existing WSL runner |
+| `.github/workflows/v0.yml` | Additive Linux regression and security workflow |
+| `baseline/ci-editor/launch.json` | Verified local editor launch fixture for isolated CI replay |
+| `baseline/ci-editor/tasks.json` | Verified local editor task fixture for isolated CI replay |
+| `baseline/gitleaks-frozen-review.json` | Exact frozen digest, rules, and spans for nine reviewed findings |
+| `baseline/v0-gate/` | Gate-start table and suite receipts, initial security results, and dependency audit |
+| `baseline/v0-gate/diagnostics/` | Location-only history and tree reports for the nine original matches |
+| `baseline/v0-gate/recheck/` | Gate-end table and suite receipts, reviewed security reports, and final exit codes |
+| `demo_profile.env` | Inactive V14 demo flag profile |
+| `docs_v2/V0_PREFLIGHT.md` | Sandbox results and manual network, admin, and gate commands |
+| `docs_v2/V0_SECRET_REVIEW.md` | Finding-by-finding classification and review scope |
+| `docs_v2/V2_PLAN.md` | Sprint order, flag values, and rollback |
+| `scripts_v2/gate_wsl.sh` | Manual gate using the verified WSL environment |
+| `scripts_v2/install_gitleaks.sh` | Checksum-verified installation of the pinned secret scanner |
+| `scripts_v2/local_ledger.cjs` | Loopback deployment using an ephemeral test account |
+| `scripts_v2/prepare_ci.cjs` | Checksum-verified reconstruction of frozen bytes in isolated CI |
+| `scripts_v2/review_secret_findings.cjs` | Verify exact finding identity and emit dispositions without values |
+| `scripts_v2/run_all.py` | Cumulative V0 regression runner and summary table |
+| `scripts_v2/scan_secrets.sh` | Redacted secret scans with location-only finding reports |
+| `scripts_v2/stage_linux_npm.cjs` | Linux install metadata derived from the frozen npm lock |

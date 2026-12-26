@@ -16,6 +16,14 @@ The [pip install report](linux-pip-install.json) records Linux and Python 3.14.4
 
 All 107 protected SHA-256 entries were reverified against the Windows working copy. The protected Git diff against `v1-frozen` was empty.
 
+## Sprint V0 cumulative gate
+
+Both the [gate-start table](v0-gate/gate-start.md) and the [gate-end table](v0-gate/recheck/gate-end.md) show exit 0 for all seven checks. Each run passed 7 Hardhat tests, 141 v1 pytest tests, the golden API comparison, and 54 v2 pytest tests. The V2 hashing-rule stub accounted for the one intentional skip. All three v2 mutation demonstrations passed at Slice 2 and were included in both cumulative runs.
+
+Gate-end Python coverage was 82.86% for v1 and 98.65% for v2, meeting the 80% and 85% thresholds. V2 flag coverage was 100%. The v1 pytest run counted one Starlette deprecation warning. The earlier baseline log also recorded eight SQLite `ResourceWarning` messages outside the pytest warning summary.
+
+The [initial security scan](v0-gate/exit-codes.txt) blocked gate end. The [recheck](v0-gate/recheck/exit-codes.txt) passed with nine reviewed matches and zero unresolved in each Gitleaks scope. The [dependency audit](v0-gate/pip-audit.log) exited 0 and reported no known vulnerabilities. The [secret review](../docs_v2/V0_SECRET_REVIEW.md) documents the five placeholders and four public Hardhat fixtures. The hosted CI workflow was syntax-checked locally. The recorded runtime and security results came from Ubuntu WSL 2.
+
 ## Historical Windows startup attempts
 
 | Suite | Scope | Recorded outcome |

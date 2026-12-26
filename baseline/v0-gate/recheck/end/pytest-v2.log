@@ -1,0 +1,28 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/vishnu_prasad/chainforensics-v1-baseline
+configfile: pytest.ini
+plugins: cov-7.1.0, anyio-4.16.0
+collected 55 items
+
+tests_v2/test_flags.py ...............................................   [ 85%]
+tests_v2/test_hashing_rule.py s                                          [ 87%]
+tests_v2/test_regression.py .......                                      [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.4-final-0 ________________
+
+Name                Stmts   Miss  Cover
+---------------------------------------
+cf_v2/__init__.py       0      0   100%
+cf_v2/__main__.py      10      1    90%
+cf_v2/flags.py         64      0   100%
+---------------------------------------
+TOTAL                  74      1    99%
+Coverage JSON written to file /home/vishnu_prasad/chainforensics-v0-gate.D7H5CG/end/python-v2-coverage.json
+Required test coverage of 85% reached. Total coverage: 98.65%
+=========================== short test summary info ============================
+SKIPPED [1] tests_v2/test_hashing_rule.py:8: V2 sprint activates HashProvider rule enforcement
+======================== 54 passed, 1 skipped in 2.59s =========================
+
+Exit code = 0

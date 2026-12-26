@@ -2,7 +2,7 @@
 
 | Sprint | Status |
 | --- | --- |
-| V0 | Slices 1 and 2 complete. Slice 3 and the V0 gate are pending. |
+| V0 | Slices 1–3 complete. Gate READY. Awaiting explicit V0 approval. |
 | V1 | Pending |
 | V2 | Pending |
 | V3 | Pending |
@@ -30,3 +30,9 @@
 - **Done.** Verified the ten-case golden snapshot, all three mutation demonstrations, and the [WSL Slice 2 evidence](../baseline/v0-slice2.log). Pytest passed 54 tests with one intentional V2 stub skip in 3.10 seconds and exit 0. V2 coverage was 99% and flag coverage was 100% as reported by pytest.
 - **Next.** Execute Slice 3 and the V0 gate.
 - **Blockers.** No Slice 2 blocker remains. All 107 frozen checksums match and the protected Git diff is empty.
+
+## V0 Slice 3
+
+- **Done.** Verified gate start and end, each with seven successful checks. Hardhat passed 7/7, pytest v1 passed 141/141 at 82.86% coverage, golden API passed 1/1, and pytest v2 passed 54 with one intentional skip at 98.65% coverage. All three mutation tripwires passed. All 107 hashes matched and the protected Git diff was empty. Both Gitleaks rechecks and pip-audit passed.
+- **Next.** Stop at the V0 approval checkpoint. Record approval and create the approval tag only after explicit user approval.
+- **Blockers.** None for the V0 gate. The [gate receipts](../baseline/v0-gate/recheck/exit-codes.txt) came from Ubuntu WSL 2. Hosted CI was syntax-checked locally. The V0 coverage matrix remains a stub.

@@ -27,5 +27,22 @@
 | `baseline/python-coverage.json` | Machine-readable Python statement coverage from the Linux run |
 | `baseline/linux-pip-freeze.txt` | Resolved Python dependency versions for the Linux run |
 | `baseline/linux-pip-install.json` | Python package download provenance and digests for the Linux run |
+| `baseline/v1-api-golden.json` | Ten captured v1 API success and error cases with v2 features off |
+| `baseline/v0-slice2.log` | Slice 2 tests, mutation demonstrations, coverage, and exit code |
 | `coverage_matrix.json` | Empty requirements coverage matrix |
 | `docs_v2/PROGRESS.md` | Sprint status and Slice 1 handoff |
+| `cf_v2/__init__.py` | Additive v2 Python package |
+| `cf_v2/__main__.py` | Flag-validating local API entry point |
+| `cf_v2/flags.py` | Typed feature flags and strict environment parsing |
+| `contracts_v2/.gitkeep` | Reserved directory for additive contracts |
+| `scripts_v2/launch.ps1` | Windows v2 launcher |
+| `scripts_v2/launch.sh` | Linux v2 launcher |
+| `tests_v2/__init__.py` | V2 regression test package |
+| `tests_v2/golden.py` | Frozen v1 API capture and snapshot comparison |
+| `tests_v2/import_boundary.py` | Frozen source import guard |
+| `tests_v2/integrity.py` | Protected file SHA-256 verifier |
+| `tests_v2/test_flags.py` | Flag defaults, supported values, rejection, and launch tests |
+| `tests_v2/test_hashing_rule.py` | HashProvider enforcement activation stub |
+| `tests_v2/test_regression.py` | Golden, import, integrity, and mutation checks |
+| `docs_v2/HASHING_RULE.md` | Hashing rule and activation notes |
+| `docs_v2/V0_SLICE2_CHECKS.md` | Manual Slice 2 verification on the existing WSL runner |

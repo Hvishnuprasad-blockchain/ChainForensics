@@ -65,6 +65,8 @@ The [npm audit JSON](../baseline/v1-audit/recheck.8SyqTp/npm-audit.json) and [ex
 
 **Compatible releases.** The installed Zod `3.25.76` is the latest 3.x in the inspected npm metadata. The patched releases found are `4.6.6` and `4.6.7`. Every inspected stable same-major update for a direct Zod consumer still declares `^3.23.8`, including Hardhat `3.25.0`, hardhat-zod-utils `3.0.9`, and the ethers, keystore, mocha, typechain, and verify plugins. Toolbox `4.0.0` is the latest cached version in its major. No compatible patch was found in the inspected metadata.
 
+**Live registry confirmation, December 28, 2026.** The operator reported that Hardhat `3.25.0` and the latest relevant plugins still require Zod `^3.23.8` and that `3.25.76` remains the latest Zod 3 release. This is the operator's summary of the live check. The raw registry transcript was not supplied. The [audit JSON](../baseline/v1-audit/recheck.8SyqTp/npm-audit.json) remains the receipt for the installed lock.
+
 **Exposure.** The advisory concerns process memory exhaustion when an affected constrained-collection validator receives oversized input. The installed Hardhat code imports Zod for Solidity configuration and network-manager type validation. The audited stack is used for development and regression. The verified setup uses local fixtures and loopback Hardhat RPC. The V2 Python service has no direct Zod dependency. Review of these paths did not establish that an untrusted input reaches an affected validator, so exploitability in the current setup remains unverified. Hardhat runs with the privileges of the operator or CI job.
 
 | Option | Decision and compatibility risk |

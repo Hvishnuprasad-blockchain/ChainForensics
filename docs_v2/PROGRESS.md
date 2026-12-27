@@ -3,7 +3,7 @@
 | Sprint | Status |
 | --- | --- |
 | V0 | APPROVED. Slices 1–3 complete and gate READY. |
-| V1 | Inventory and regression verified. Python audit passed. npm audit remains blocked by the Zod advisory. |
+| V1 | Inventory and regression verified. Python audit passed. npm audit remains blocked by the Zod advisory after live registry confirmation. |
 | V2 | Pending |
 | V3 | Pending |
 | V4 | Pending |
@@ -66,3 +66,9 @@
 - **Done.** Verified the recheck JSON and receipts against the checked-in V2 npm manifest and lock. npm installation exited 0, transport passed 1/1, and Hardhat passed 7/7. npm audit exited 1 with 13 high findings, all attributable to GHSA-mrhx-c7xc-m3w5, plus 8 low and 4 moderate findings. Reused the valid Python audit and cumulative regression evidence.
 - **Next.** Retest when a supported fix is available or obtain an explicit repository-owner release decision under the documented exception process. [Dependency decision record](V1_EVENTS_AND_DEPENDENCIES.md#npm-recheck-and-decision).
 - **Blockers.** No compatible Zod patch was found in the inspected registry metadata. The npm audit remains failing, and the V1 gate remains open.
+
+## V1 live registry confirmation
+
+- **Done.** Recorded the operator's December 28 live npm registry check. Hardhat 3.25.0 and the latest relevant plugins still require Zod `^3.23.8`, and Zod 3.25.76 remains the latest Zod 3 release. The audited lock, receipts, and passing implementation and regression results were retained. [Dependency evidence](V1_EVENTS_AND_DEPENDENCIES.md#npm-recheck-and-decision).
+- **Next.** Hold later sprint work under the sequential approval rule. When a supported fix is available, update only the V2 lock, run the npm audit and affected regression checks, and re-gate before requesting explicit V1 approval.
+- **Blockers.** GHSA-mrhx-c7xc-m3w5 still fails the npm gate. No additional independent implementation task remains in the authorized V1 scope. Any separate parallel deliverable requires explicit owner scope. January 10, 2027 remains the remediation deadline.

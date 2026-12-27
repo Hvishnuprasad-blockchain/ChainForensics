@@ -29,7 +29,7 @@
 | `baseline/linux-pip-install.json` | Python package download provenance and digests for the Linux run |
 | `baseline/v1-api-golden.json` | Ten captured v1 API success and error cases with v2 features off |
 | `baseline/v0-slice2.log` | Slice 2 tests, mutation demonstrations, coverage, and exit code |
-| `coverage_matrix.json` | Empty requirements coverage matrix |
+| `coverage_matrix.json` | Generated attack-surface coverage matrix |
 | `docs_v2/PROGRESS.md` | Sprint status and Slice 1 handoff |
 | `cf_v2/__init__.py` | Additive v2 Python package |
 | `cf_v2/__main__.py` | Flag-validating local API entry point |
@@ -65,3 +65,11 @@
 | `scripts_v2/run_all.py` | Cumulative V0 regression runner and summary table |
 | `scripts_v2/scan_secrets.sh` | Redacted secret scans with location-only finding reports |
 | `scripts_v2/stage_linux_npm.cjs` | Linux install metadata derived from the frozen npm lock |
+
+## Sprint V1 additions
+
+| Path | Purpose |
+| --- | --- |
+| `docs_v2/ATTACK_SURFACE.md` | Confirmed deployment inventory, planned interfaces, and STRIDE analysis |
+| `scripts_v2/generate_coverage_matrix.py` | Inventory validation and deterministic coverage matrix generation |
+| `tests_v2/test_coverage_matrix.py` | Matrix consistency and incomplete-row rejection |

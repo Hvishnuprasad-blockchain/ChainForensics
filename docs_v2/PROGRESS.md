@@ -3,7 +3,7 @@
 | Sprint | Status |
 | --- | --- |
 | V0 | APPROVED. Slices 1–3 complete and gate READY. |
-| V1 | Pending |
+| V1 | In progress. Slice 1 inventory confirmed. |
 | V2 | Pending |
 | V3 | Pending |
 | V4 | Pending |
@@ -42,3 +42,9 @@
 - **Done.** Recorded explicit V0 approval against gate commit `816a15a` and the existing gate evidence. The approval tag identifies this approval record.
 - **Next.** Stop before Sprint V1.
 - **Blockers.** None. Windows Git found no tracked content changes and verified all 107 frozen checksums. Repository-local `core.autocrlf=true` keeps Git's comparison consistent across Windows and WSL on the shared checkout.
+
+## V1 Slice 1
+
+- **Done.** Recorded operator confirmation of 14 entry points and their STRIDE analysis. Windows and Ubuntu WSL2 both showed the Hardhat RPC on loopback. Recorded the Windows Solidity editor listeners and loopback Ollama. The matrix tests passed 5/5 in the verified WSL environment, including four blank-field failures and successful regeneration after each restoration.
+- **Next.** Implement the typed event and v1 adapter, pin dependencies, and run the V1 gate.
+- **Blockers.** Windows Firewall reachability was unverified. Future control sprint assignments are proposed.

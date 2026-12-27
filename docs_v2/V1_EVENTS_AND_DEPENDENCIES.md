@@ -59,9 +59,21 @@ The initial receipts report no Python findings and 28 npm findings, including 16
 
 The Zod chain reaches Hardhat and its ethers, ethers-chai-matchers, ignition, ignition-ethers, keystore, mocha, network-helpers, typechain, verify, and toolbox packages. Any exception request under the policy above must identify the Zod advisory, the reachable validation inputs and affected workflows, the protections for those workflows, and a named owner for reviewing an upstream fix. The high-severity CI threshold stays in effect. The original Python audit remains valid because the Python lock is unchanged.
 
-### Pending npm recheck and regression
+### npm recheck and decision
 
-The offline lock update succeeded. The offline install stopped because the cache lacked the new `ws@8.23.1` tarball. Run the following in Ubuntu WSL2 to obtain real npm audit and regression receipts. The script audits the remediated lock and installs it into a temporary Linux directory for a loopback transport test and the existing Hardhat suite with the changed dependencies. It uses the verified V0 artifacts and saves the full JSON report, exact tested lock, and exit codes in a new sibling directory under `baseline/v1-audit/`.
+The [npm audit JSON](../baseline/v1-audit/recheck.8SyqTp/npm-audit.json) and [exit codes](../baseline/v1-audit/recheck.8SyqTp/exit-codes.txt) cover the checked-in V2 npm lock. Installation passed, the loopback transport test passed 1/1, and Hardhat passed 7/7. The audit exited 1 with 8 low, 4 moderate, 13 high, and 0 critical findings. Following the JSON `via` links traces all 13 high findings to **GHSA-mrhx-c7xc-m3w5**, the direct advisory on Zod. The other 12 high entries reflect the Hardhat packages listed above. Undici and ws no longer have high findings in this report.
+
+**Compatible releases.** The installed Zod `3.25.76` is the latest 3.x in the inspected npm metadata. The patched releases found are `4.6.6` and `4.6.7`. Every inspected stable same-major update for a direct Zod consumer still declares `^3.23.8`, including Hardhat `3.25.0`, hardhat-zod-utils `3.0.9`, and the ethers, keystore, mocha, typechain, and verify plugins. Toolbox `4.0.0` is the latest cached version in its major. No compatible patch was found in the inspected metadata.
+
+**Exposure.** The advisory concerns process memory exhaustion when an affected constrained-collection validator receives oversized input. The installed Hardhat code imports Zod for Solidity configuration and network-manager type validation. The audited stack is used for development and regression. The verified setup uses local fixtures and loopback Hardhat RPC. The V2 Python service has no direct Zod dependency. Review of these paths did not establish that an untrusted input reaches an affected validator, so exploitability in the current setup remains unverified. Hardhat runs with the privileges of the operator or CI job.
+
+| Option | Decision and compatibility risk |
+| --- | --- |
+| Supported upstream fix | Keep the gate open and adopt a supported Hardhat/plugin release that accepts patched Zod, or a vendor Zod 3 backport covered by an updated advisory. Re-audit and rerun the targeted regression after updating the V2 lock. |
+| Toolchain migration | Seek explicit approval before migrating to a supported patched toolchain. A Zod 4 override violates the installed consumers' declared ranges. The audit's Hardhat 2.30.0 proposal is a major downgrade and risks breaking the Hardhat 3 ESM configuration and toolbox integration. |
+| Temporary release exception | Submit the exact lock and Zod version, GHSA ID and aliases, severity, reachability assessment, compensating controls, fix owner, and UTC expiry. The repository owner must explicitly approve the exception before a release decision. CI keeps reporting the finding and failing at the high threshold. |
+
+For a future lock change, run this block in Ubuntu WSL2. The script captures a fresh npm audit and runs the targeted regression against the changed lock in an isolated environment.
 
 ```bash
 cd '/mnt/d/project copy/ChainForensics' && bash scripts_v2/recheck_npm_wsl.sh

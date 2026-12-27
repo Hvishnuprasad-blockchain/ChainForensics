@@ -3,7 +3,7 @@
 | Sprint | Status |
 | --- | --- |
 | V0 | APPROVED. Slices 1–3 complete and gate READY. |
-| V1 | Inventory and prior regression verified. Python audit passed. npm remediation and recheck pending. |
+| V1 | Inventory and regression verified. Python audit passed. npm audit remains blocked by the Zod advisory. |
 | V2 | Pending |
 | V3 | Pending |
 | V4 | Pending |
@@ -60,3 +60,9 @@
 - **Done.** Reviewed both operator receipts. Python audit exited 0 with no findings. npm audit exited 1 with 16 high, four moderate, and eight low findings. Updated the V2 lock offline to ethers 6.18.0, Undici 7.30.5, and ws 8.23.1. The Hardhat and toolbox direct versions and the Python lock are unchanged. Verified the new test harness with the existing baseline packages. All 107 protected checksums matched and the frozen v1 Git diff was empty.
 - **Next.** Run the [npm-only recheck and changed-dependency regression](V1_EVENTS_AND_DEPENDENCIES.md#pending-npm-recheck-and-regression) in Ubuntu WSL2. Retain the prior cumulative results for their frozen dependency set. Evaluate the new receipts and remaining advisory before finalizing the V1 gate.
 - **Blockers.** Offline installation could not retrieve the new ws tarball. The npm recheck and changed-dependency runtime tests require manual execution. No compatible Zod remediation was verified, and any exception requires explicit owner approval under the recorded policy.
+
+## V1 npm recheck decision
+
+- **Done.** Verified the recheck JSON and receipts against the checked-in V2 npm manifest and lock. npm installation exited 0, transport passed 1/1, and Hardhat passed 7/7. npm audit exited 1 with 13 high findings, all attributable to GHSA-mrhx-c7xc-m3w5, plus 8 low and 4 moderate findings. Reused the valid Python audit and cumulative regression evidence.
+- **Next.** Retest when a supported fix is available or obtain an explicit repository-owner release decision under the documented exception process. [Dependency decision record](V1_EVENTS_AND_DEPENDENCIES.md#npm-recheck-and-decision).
+- **Blockers.** No compatible Zod patch was found in the inspected registry metadata. The npm audit remains failing, and the V1 gate remains open.

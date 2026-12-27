@@ -3,7 +3,7 @@
 | Sprint | Status |
 | --- | --- |
 | V0 | APPROVED. Slices 1–3 complete and gate READY. |
-| V1 | Gate NOT READY. Inventory confirmed and regression passed. Dependency audits require manual execution. |
+| V1 | Inventory and prior regression verified. Python audit passed. npm remediation and recheck pending. |
 | V2 | Pending |
 | V3 | Pending |
 | V4 | Pending |
@@ -54,3 +54,9 @@
 - **Done.** Added the typed SecurityEvent, read-only v1 adapter, Linux Python and npm locks, and CI audit configuration. Slice 2 passed 45 tests at 100% statement coverage for the schema and adapter. Both WSL2 gate runs passed all seven checks. Gate end recorded Hardhat 7/7, v1 pytest 141/141 at 82.86%, golden API 1/1, and v2 pytest 104 passes with one existing skip. All 107 protected checksums matched and the frozen v1 Git diff was empty. The gate receipts are in `baseline/v1-gate-start` and `baseline/v1-gate-end` inside the verified WSL workspace.
 - **Next.** Stop at the V1 gate. Review real audit receipts before clearing the gate. [Manual WSL2 audit commands](V1_EVENTS_AND_DEPENDENCIES.md#manual-audit-commands).
 - **Blockers.** The network-dependent `pip-audit` and `npm audit` require manual execution. Windows Firewall reachability for the identified editor listeners remains unverified.
+
+## V1 dependency audit follow-up
+
+- **Done.** Reviewed both operator receipts. Python audit exited 0 with no findings. npm audit exited 1 with 16 high, four moderate, and eight low findings. Updated the V2 lock offline to ethers 6.18.0, Undici 7.30.5, and ws 8.23.1. The Hardhat and toolbox direct versions and the Python lock are unchanged. Verified the new test harness with the existing baseline packages. All 107 protected checksums matched and the frozen v1 Git diff was empty.
+- **Next.** Run the [npm-only recheck and changed-dependency regression](V1_EVENTS_AND_DEPENDENCIES.md#pending-npm-recheck-and-regression) in Ubuntu WSL2. Retain the prior cumulative results for their frozen dependency set. Evaluate the new receipts and remaining advisory before finalizing the V1 gate.
+- **Blockers.** Offline installation could not retrieve the new ws tarball. The npm recheck and changed-dependency runtime tests require manual execution. No compatible Zod remediation was verified, and any exception requires explicit owner approval under the recorded policy.

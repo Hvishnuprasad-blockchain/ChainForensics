@@ -81,3 +81,5 @@
 | `dependencies_v2/npm/package-lock.json` | Resolved Node toolchain for WSL2 and CI audits |
 | `.github/workflows/v1.yml` | Coverage matrix check and Python and npm audits |
 | `docs_v2/V1_EVENTS_AND_DEPENDENCIES.md` | Schema mapping, lock provenance, and audit exception policy |
+| `scripts_v2/check_npm_transport.cjs` | Loopback regression for the locked Undici, ws, and ethers packages |
+| `scripts_v2/recheck_npm_wsl.sh` | Isolated npm audit recheck and targeted WSL2 regression receipts |

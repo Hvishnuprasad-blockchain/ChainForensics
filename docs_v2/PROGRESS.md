@@ -72,3 +72,9 @@
 - **Done.** Recorded the operator's December 28 live npm registry check. Hardhat 3.25.0 and the latest relevant plugins still require Zod `^3.23.8`, and Zod 3.25.76 remains the latest Zod 3 release. The audited lock, receipts, and passing implementation and regression results were retained. [Dependency evidence](V1_EVENTS_AND_DEPENDENCIES.md#npm-recheck-and-decision).
 - **Next.** Hold later sprint work under the sequential approval rule. When a supported fix is available, update only the V2 lock, run the npm audit and affected regression checks, and re-gate before requesting explicit V1 approval.
 - **Blockers.** GHSA-mrhx-c7xc-m3w5 still fails the npm gate. No additional independent implementation task remains in the authorized V1 scope. Any separate parallel deliverable requires explicit owner scope. January 10, 2027 remains the remediation deadline.
+
+## V1 isolated toolchain experiment
+
+- **Done.** Resolved two candidate locks offline in a temporary WSL2 workspace without installing packages. The 130-package minimal Hardhat lock still included Hardhat 3.18.0 and affected Zod 3.25.76. The 10-package standalone ethers, Undici, and ws lock excluded Zod and Hardhat. The existing audit and regression receipts were retained.
+- **Next.** Keep the current gate open. Qualify a supported Hardhat fix against the frozen regression when available. An alternate execution path requires explicit owner approval for a parity-verified replacement of the Hardhat-specific regression runner, with all runnable dependencies audited and the frozen sources retained.
+- **Blockers.** The standalone lock cannot execute the frozen regression because the test imports Hardhat and the cumulative runner invokes its CLI. Moving the existing Hardhat runner outside audit coverage would leave GHSA-mrhx-c7xc-m3w5 in a required execution path.

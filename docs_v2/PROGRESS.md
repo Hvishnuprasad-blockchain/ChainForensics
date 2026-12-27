@@ -2,7 +2,7 @@
 
 | Sprint | Status |
 | --- | --- |
-| V0 | Slices 1–3 complete. Gate READY. Awaiting explicit V0 approval. |
+| V0 | APPROVED. Slices 1–3 complete and gate READY. |
 | V1 | Pending |
 | V2 | Pending |
 | V3 | Pending |
@@ -36,3 +36,9 @@
 - **Done.** Verified gate start and end, each with seven successful checks. Hardhat passed 7/7, pytest v1 passed 141/141 at 82.86% coverage, golden API passed 1/1, and pytest v2 passed 54 with one intentional skip at 98.65% coverage. All three mutation tripwires passed. All 107 hashes matched and the protected Git diff was empty. Both Gitleaks rechecks and pip-audit passed.
 - **Next.** Stop at the V0 approval checkpoint. Record approval and create the approval tag only after explicit user approval.
 - **Blockers.** None for the V0 gate. The [gate receipts](../baseline/v0-gate/recheck/exit-codes.txt) came from Ubuntu WSL 2. Hosted CI was syntax-checked locally. The V0 coverage matrix remains a stub.
+
+## V0 approval
+
+- **Done.** Recorded explicit V0 approval against gate commit `816a15a` and the existing gate evidence. The approval tag identifies this approval record.
+- **Next.** Stop before Sprint V1.
+- **Blockers.** None. Windows Git found no tracked content changes and verified all 107 frozen checksums. Repository-local `core.autocrlf=true` keeps Git's comparison consistent across Windows and WSL on the shared checkout.

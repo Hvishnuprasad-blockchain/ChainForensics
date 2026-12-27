@@ -1,0 +1,13 @@
+{
+  "name": "chainforensics-v2-toolchain",
+  "version": "1.0.0",
+  "dependencies": {
+    "dotenv": "18.0.4"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox-mocha-ethers": "4.0.0",
+    "hardhat": "3.18.0"
+  },
+  "private": true,
+  "type": "module"
+}

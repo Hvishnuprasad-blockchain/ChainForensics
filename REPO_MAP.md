@@ -73,3 +73,11 @@
 | `docs_v2/ATTACK_SURFACE.md` | Confirmed deployment inventory, planned interfaces, and STRIDE analysis |
 | `scripts_v2/generate_coverage_matrix.py` | Inventory validation and deterministic coverage matrix generation |
 | `tests_v2/test_coverage_matrix.py` | Matrix consistency and incomplete-row rejection |
+| `cf_v2/security_event.py` | Strict immutable SecurityEvent and allowlisted details |
+| `cf_v2/v1_event_adapter.py` | Read-only mapping from frozen v1 forensic events |
+| `tests_v2/test_security_event.py` | Event validation, serialization, and adapter tests |
+| `dependencies_v2/requirements-linux.lock` | Hash-pinned Linux Python runtime dependencies for v2 |
+| `dependencies_v2/npm/package.json` | Exact direct Node toolchain dependencies for v2 |
+| `dependencies_v2/npm/package-lock.json` | Resolved Node toolchain for WSL2 and CI audits |
+| `.github/workflows/v1.yml` | Coverage matrix check and Python and npm audits |
+| `docs_v2/V1_EVENTS_AND_DEPENDENCIES.md` | Schema mapping, lock provenance, and audit exception policy |

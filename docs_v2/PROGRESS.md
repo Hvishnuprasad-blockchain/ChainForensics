@@ -3,7 +3,7 @@
 | Sprint | Status |
 | --- | --- |
 | V0 | APPROVED. Slices 1–3 complete and gate READY. |
-| V1 | In progress. Slice 1 inventory confirmed. |
+| V1 | Gate NOT READY. Inventory confirmed and regression passed. Dependency audits require manual execution. |
 | V2 | Pending |
 | V3 | Pending |
 | V4 | Pending |
@@ -48,3 +48,9 @@
 - **Done.** Recorded operator confirmation of 14 entry points and their STRIDE analysis. Windows and Ubuntu WSL2 both showed the Hardhat RPC on loopback. Recorded the Windows Solidity editor listeners and loopback Ollama. The matrix tests passed 5/5 in the verified WSL environment, including four blank-field failures and successful regeneration after each restoration.
 - **Next.** Implement the typed event and v1 adapter, pin dependencies, and run the V1 gate.
 - **Blockers.** Windows Firewall reachability was unverified. Future control sprint assignments are proposed.
+
+## V1 Slice 2
+
+- **Done.** Added the typed SecurityEvent, read-only v1 adapter, Linux Python and npm locks, and CI audit configuration. Slice 2 passed 45 tests at 100% statement coverage for the schema and adapter. Both WSL2 gate runs passed all seven checks. Gate end recorded Hardhat 7/7, v1 pytest 141/141 at 82.86%, golden API 1/1, and v2 pytest 104 passes with one existing skip. All 107 protected checksums matched and the frozen v1 Git diff was empty. The gate receipts are in `baseline/v1-gate-start` and `baseline/v1-gate-end` inside the verified WSL workspace.
+- **Next.** Stop at the V1 gate. Review real audit receipts before clearing the gate. [Manual WSL2 audit commands](V1_EVENTS_AND_DEPENDENCIES.md#manual-audit-commands).
+- **Blockers.** The network-dependent `pip-audit` and `npm audit` require manual execution. Windows Firewall reachability for the identified editor listeners remains unverified.

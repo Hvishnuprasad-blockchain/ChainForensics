@@ -26,7 +26,9 @@ def test_pareto_ties_and_strict_dominance():
     assert [point["dominated"] for point in pareto(values)] == [False, False, False, True, True]
 
 
-def test_resumable_sweep_csv_schema_and_svg(tmp_path):
+def test_resumable_sweep_csv_schema_and_svg(tmp_path, monkeypatch):
+    # The cumulative gate runs tests from a committed archive without Git metadata.
+    monkeypatch.setattr("scripts_v2.v3_sweep.source_commit", lambda: "test-source-revision")
     args = ["--output", str(tmp_path), "--seed-count", "1", "--first-seed", "17", "--execution", "simulation",
             "--events", "4", "--payload-bytes", "32", "--faults", "8", "--batch-sizes", "2",
             "--flush-intervals-ms", "10", "--gas-price-gwei", "20"]

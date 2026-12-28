@@ -76,7 +76,7 @@ def test_local_ledger_queue_reconciliation_and_public_verification(local_node, t
     guardian = web3.eth.accounts[1]
     assert reader.snapshot().head == GENESIS
     with pytest.raises(ValueError, match="RPC chain"):
-        LedgerReader(web3, ledger.address, artifact, chain_id=1, deployment_block=deployment["blockNumber"])
+        LedgerReader(web3, ledger.address, artifact, chain_id=1, deployment_block=reader.deployment_block)
     provider = HashProvider()
     path = tmp_path / "v2.db"
     migrate_up(path, provider)
@@ -108,7 +108,7 @@ def test_local_ledger_queue_reconciliation_and_public_verification(local_node, t
     response = TestClient(app).post("/v2/verify", json=request)
     assert response.json() == {"valid": True, "algorithm": "sha512", "reason": "verified", "reference": "ledger"}
     deeper = LedgerReader(
-        web3, ledger.address, artifact, chain_id=31337, deployment_block=deployment["blockNumber"], confirmations=2,
+        web3, ledger.address, artifact, chain_id=31337, deployment_block=reader.deployment_block, confirmations=2,
     )
     assert deeper.snapshot().batch_head == (None, 0, 0)
     web3.eth.wait_for_transaction_receipt(ledger.functions.pause().transact({"from": guardian}))

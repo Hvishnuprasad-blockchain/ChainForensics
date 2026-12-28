@@ -139,6 +139,9 @@
 | `tests_v2/test_logging_strategy.py` | Evidence equivalence, flush boundaries, idempotency and crash recovery tests |
 | `docs_v2/V3_LOGGING_OPERATIONS.md` | Logging configuration, ledger mapping, WAL durability and recovery model |
 | `baseline/v3-slice1/qualification.md` | WSL2 strategy unit, coverage and live integration qualification receipt |
+| `scripts_v2/v3_experiment.py` | Seeded logging runs, receipt metrics and disposable replica checks |
+| `tests_v2/test_v3_experiment.py` | Workload determinism, integrity detection and metric denominator checks |
+| `docs_v2/V3_RESEARCH_METHOD.md` | Workload, timing, cost and synthetic integrity-fault assumptions |
 | `baseline/v2-gate.3iWbzO/` | Final cumulative regression, baseline and redacted scan receipts |
 | `baseline/v2-hosted.Da66FL/` | Commit-bound Python and npm audits, remote tag check and submission receipt |
 | `baseline/v2-hosted-recheck.qLv1AX/` | Completed commit-bound hosted rollup for PR #2 |

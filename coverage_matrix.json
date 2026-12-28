@@ -164,6 +164,15 @@
       "status": "Python unit, crash recovery and local ledger integration tests"
     },
     {
+      "entry_point": "V3 isolated evidence research",
+      "example_attacks": "Corrupted or missing verification replica records and biased experiment denominators",
+      "prevent_control": "Use seeded synthetic workloads, disposable copies and isolated ledger deployments",
+      "detect_control": "Compare records with trusted confirmation history and report pre-commit, post-commit and ineligible injections",
+      "owning_sprint": "V3",
+      "test_id": "V3-FAULTS",
+      "status": "Deterministic integrity-fault and denominator tests"
+    },
+    {
       "entry_point": "Local ingestion, CLI, and training inputs",
       "example_attacks": "Malformed or oversized input, mislabeled training data, unintended path access",
       "prevent_control": "Limit input paths and size, validate the data schema, and track approved dataset provenance",

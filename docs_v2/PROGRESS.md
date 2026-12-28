@@ -166,3 +166,9 @@
 - **Done.** Implemented four logging strategies, an additive SQLite WAL and batch membership, and restart recovery through the qualified writer. The affected regression passed 151 tests. The focused qualification passed 10 tests with 95.86% logging-module coverage, including all strategies on the approved local ledger. [Receipt](../baseline/v3-slice1/qualification.md).
 - **Next.** Build the reproducible workload and measurement harness.
 - **Blockers.** None for Slice 1. Merkle roots under the approved ledger require the member event anchors first, which adds one root transaction per batch.
+
+## V3 Slice 2
+
+- **Done.** Added seeded workloads, a logical-clock simulation, measurement against isolated Hardhat receipts, timing and cost metrics, and replica-only fault checks through the existing reconciler. The three focused tests passed in Ubuntu WSL2 in 2.79 seconds.
+- **Next.** Add the resumable sweep, statistics, visualizations and bounded smoke qualification.
+- **Blockers.** Full parameter-sweep observations and confidence intervals require the owner run.

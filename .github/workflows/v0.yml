@@ -15,6 +15,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
+          fetch-tags: true
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -25,6 +26,7 @@ jobs:
       - name: Prepare checksum-verified isolated workspace
         shell: bash
         run: |
+          git show-ref --verify refs/tags/v1-frozen
           work="$RUNNER_TEMP/chainforensics-v0"
           mkdir "$work"
           git archive HEAD | tar -x -C "$work"

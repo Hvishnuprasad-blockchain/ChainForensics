@@ -3,7 +3,7 @@
 | Sprint | Status |
 | --- | --- |
 | V0 | APPROVED. Slices 1–3 complete and gate READY. |
-| V1 | Qualified Zod compatibility candidate adopted with owner authorization. Local re-gate and audits passed. Required hosted CI and explicit sprint approval are pending. |
+| V1 | Local re-gate and audits passed. Hosted security and V1 audits passed on PR #1. The additive regression recheck and frozen legacy CI decision are pending. |
 | V2 | Pending |
 | V3 | Pending |
 | V4 | Pending |
@@ -90,3 +90,9 @@
 - **Done.** Applied the owner-authorized candidate byte-for-byte. npm audit passed with 9 low, 6 moderate, 0 high, and 0 critical findings. Python audit passed. Both Hardhat compatibility suites passed 3/3, including invalid-input rejection and the custom field error. The [local re-gate](../baseline/v1-audit/v1-final-regate.fKbgsb/gate-end.log) passed all seven checks, including Hardhat 7/7, v1 pytest 141/141, the golden API check, and v2 pytest 104 passes with one existing skip at 99.21% coverage. All 14 matrix rows and 107 protected checksums verified, and the frozen Git diff was empty after adoption.
 - **Next.** Verify all required hosted CI checks against the exact adoption commit, including the frozen legacy workflow if branch protection requires it. After the hosted checks pass, stop for explicit V1 approval.
 - **Blockers.** The adopted commit needs hosted CI evidence. The frozen legacy workflow still uses its original dependency lock. The original V1 gate and high/critical thresholds remain in force.
+
+## V1 hosted CI follow-up
+
+- **Done.** PR #1 reported passing V0 security and V1 coverage and dependency audits. The additive regression job now requests tags explicitly and checks for `refs/tags/v1-frozen` before workspace preparation. Local preparation verified the pinned commit and restored all 107 protected files. In WSL2, Node 22.22.1 loaded GNU/Linux EDR 0.22.0. The verified staging helper and audited V2 lock both retain Linux EDR and make Windows EDR optional. [Targeted preflight](../baseline/v1-audit/hosted-ci-preflight.RkGUQO/).
+- **Next.** Update PR #1 and record all required hosted checks on the new commit. For legacy CI repairs, obtain one explicit owner authorization covering the frozen workflow's Node and npm setup and the frozen Python lint fixes. Preserve the existing lint rules, tests, and security thresholds.
+- **Blockers.** The frozen legacy workflow uses Node 20 and runs `npm ci` against a lock with a mandatory Windows EDR package. Its Python test job depends on lint. The legacy flake8 arguments produced 41 diagnostics across 22 files on the checksum-verified frozen WSL2 tree with flake8 7.5.0, including F821 at `chainforensics/simulator/service.py:74:63`. The logger uses `exc` after the exception handler. [Frozen lint output](../baseline/v1-audit/hosted-ci-preflight.RkGUQO/legacy-flake8.log).

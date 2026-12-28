@@ -5,7 +5,7 @@
 | V0 | APPROVED. Slices 1–3 complete and gate READY. |
 | V1 | APPROVED. Final gate READY. All six hosted checks passed for `e185f9e` on PR #1. |
 | V2 | APPROVED. Slices 1–4 and the final gate passed. Approval recorded at `731253e`. |
-| V3 | READY. Full owner sweep and exact-submission qualification complete. Explicit V3 approval pending. |
+| V3 | APPROVED. Full owner sweep and exact-submission qualification complete. Approval recorded at `v2-V3-approved`. |
 | V4 | Pending |
 | V5 | Pending |
 | V6 | Pending |
@@ -196,3 +196,9 @@
 - **Done.** Validated all 660 planned receipts for seeds 1001–1010 at `4f3f76c`. Completed final CSVs, ten-seed confidence intervals, the Pareto frontier and figures. Updated the SHA-512 ADR with the measured results. [Full-run status](../baseline/v3-full-run/sweep-status.json) · [ADR](ADR-V2-004-LOGGING-AND-SHA512.md).
 - **Next.** Stop at the approval checkpoint. All seven hosted checks passed for PR #3 at `55c19f1`. The four exact-submission audits passed, and both secret scans found zero unresolved findings. [Gate report](V3_GATE_REPORT.md).
 - **Blockers.** None for qualification. Explicit Sprint V3 owner approval is pending. SHA-512 is the default.
+
+## V3 approval
+
+- **Done.** Recorded the owner’s explicit `APPROVED V3` against Gate Report commit `2b1a8da` and qualified submission `55c19f1e30b63b952f4bd234d83cb280faa0bb2f` on PR #3. The `v2-V3-approved` tag identifies this approval record.
+- **Next.** Stop at Sprint V3 approval.
+- **Blockers.** None for Sprint V3 approval.

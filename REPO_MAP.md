@@ -152,6 +152,9 @@
 | `baseline/v3-hash/` | Hash and actual-gas benchmark, runtime metadata, storage observations and regenerated tables |
 | `docs_v2/ADR-V2-004-LOGGING-AND-SHA512.md` | SHA-512 policy, measured trade-offs and provisional record-class recommendations |
 | `scripts_v2/qualify_v3_local.sh` | Candidate-bound local cumulative, protected-path and offline secret-scan receipts |
+| `baseline/v3-gate/` | Initial cumulative and secret-scan evidence on the first candidate |
+| `baseline/v3-gate-recheck/` | Passing cumulative and secret-scan evidence on the corrected candidate |
+| `docs_v2/V3_GATE_REPORT.md` | Sprint V3 local qualification, research results and outstanding final gate items |
 | `baseline/v2-gate.3iWbzO/` | Final cumulative regression, baseline and redacted scan receipts |
 | `baseline/v2-hosted.Da66FL/` | Commit-bound Python and npm audits, remote tag check and submission receipt |
 | `baseline/v2-hosted-recheck.qLv1AX/` | Completed commit-bound hosted rollup for PR #2 |

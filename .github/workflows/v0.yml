@@ -48,6 +48,7 @@ jobs:
           .venv/bin/python -m pip check
           DOTENV_CONFIG_PATH=/dev/null HARDHAT_DISABLE_TELEMETRY=true \
             ./node_modules/.bin/hardhat --no-typechain compile
+          HARDHAT_DISABLE_TELEMETRY=true ./node_modules/.bin/hardhat --config hardhat.v2.config.js --no-typechain compile
           ln -s "$CF_WORKSPACE/node_modules" "$CF_CORRECTED_WORKSPACE/node_modules"
           ln -s "$CF_WORKSPACE/artifacts" "$CF_CORRECTED_WORKSPACE/artifacts"
       - name: Qualify audited Hardhat and transport dependencies
@@ -61,9 +62,9 @@ jobs:
         shell: bash
         run: |
           cd "$CF_WORKSPACE"
-          .venv/bin/python scripts_v2/run_all.py --baseline original --logs "$RUNNER_TEMP/v0-results/original"
+          .venv/bin/python scripts_v2/run_all.py --baseline original --v2-contract-workspace "$CF_WORKSPACE" --logs "$RUNNER_TEMP/v0-results/original"
           cd "$CF_CORRECTED_WORKSPACE"
-          "$CF_WORKSPACE/.venv/bin/python" scripts_v2/run_all.py --baseline corrected --logs "$RUNNER_TEMP/v0-results/corrected"
+          "$CF_WORKSPACE/.venv/bin/python" scripts_v2/run_all.py --baseline corrected --v2-contract-workspace "$CF_WORKSPACE" --logs "$RUNNER_TEMP/v0-results/corrected"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

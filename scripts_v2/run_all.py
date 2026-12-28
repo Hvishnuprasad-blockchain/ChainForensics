@@ -131,6 +131,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--logs", type=Path, default=ROOT / "baseline/v0-gate")
     parser.add_argument("--baseline", choices=("original", "corrected"), default="original")
+    parser.add_argument("--v2-contract-workspace", type=Path,
+                        help="include live V2 integration using this compiled Hardhat workspace")
     args = parser.parse_args()
     logs = args.logs.resolve()
     logs.mkdir(parents=True, exist_ok=True)
@@ -151,6 +153,9 @@ def main() -> int:
         with TemporaryDirectory() as temporary:
             v2_env = dict(env, COVERAGE_FILE=str(Path(temporary) / ".coverage"))
             suites = ("tests_v2", "tests_v1_revision") if args.baseline == "corrected" else ("tests_v2",)
+            if args.v2_contract_workspace is not None:
+                v2_env["CF_V2_CONTRACT_WORKSPACE"] = str(args.v2_contract_workspace.resolve())
+                suites += ("integration_v2",)
             run(v2, (*PYTHON, "pytest", *suites, "-ra", "--cov=cf_v2", "--cov-fail-under=85",
                      f"--cov-report=json:{logs / 'python-v2-coverage.json'}", "--cov-report=term"),
                 logs / "pytest-v2.log", v2_env)

@@ -4,7 +4,7 @@
 | --- | --- |
 | V0 | APPROVED. Slices 1–3 complete and gate READY. |
 | V1 | APPROVED. Final gate READY. All six hosted checks passed for `e185f9e` on PR #1. |
-| V2 | Slices 1–3 qualified. Integration and final gate pending. |
+| V2 | Slices 1–4 implemented and locally qualified. Final gate in progress. |
 | V3 | Pending |
 | V4 | Pending |
 | V5 | Pending |
@@ -142,3 +142,9 @@
 - **Done.** Eight Hardhat cases passed, covering every custom error, role and pause changes, both widths, full head ordering, and state-change events. Generated 56 native inclusion proofs directly from Python for 12 batch trees and checked each valid proof and wrong leaf in Solidity. The oversized-leaf test used a gas limit within the local EDR cap. [Hardhat receipt](../baseline/v2-slice3.PzRt61/hardhat.log), [gas snapshot](../baseline/v2-slice3.PzRt61/gas.json).
 - **Next.** Build and qualify the Python queue, public verification, reconciler and migration.
 - **Blockers.** The remaining gate requires Slice 4, cumulative regression and hosted CI.
+
+## V2 Slice 4
+
+- **Done.** Added a durable FIFO writer with Web3 receipt validation, a read-only reconciler, a flag-gated verification API and CLI, and transactional SQLite migration and rollback. Twenty-five focused tests passed at 88.55% coverage for seven Slice 4 modules, including the live loopback ledger. Fixed Web3 event tuple decoding and verified stored V1 data survives migration and rollback. [Integration and coverage](../baseline/v2-slice4.uLJQND/pytest.log).
+- **Next.** Run cumulative checks against both baselines, final security audits and mandatory hosted CI.
+- **Blockers.** Final gate evidence and explicit Sprint V2 approval are pending.

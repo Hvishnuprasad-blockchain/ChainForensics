@@ -44,6 +44,7 @@ class Flags:
     dual_hash: Switch = Switch.OFF
     hash_chain: Switch = Switch.OFF
     merkle: Switch = Switch.OFF
+    verify: Switch = Switch.OFF
     logging_mode: Switch = Switch.OFF
     gateway: MonitorMode = MonitorMode.OFF
     live_monitor: Switch = Switch.OFF

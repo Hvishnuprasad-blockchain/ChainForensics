@@ -76,6 +76,17 @@ def _event_payload(
     )
 
 
+def record_matches(record: ChainRecord, provider: HashProvider) -> bool:
+    try:
+        evidence = parse_json(record.evidence)
+        if canonical_bytes(evidence) != record.evidence:
+            return False
+        payload = _event_payload(record.position, evidence, record.prev_hash, provider.dual_hash)
+    except ValueError:
+        return False
+    return provider.matches(payload, PayloadType.CHAIN_EVENT, record.digest, record.secondary_digest)
+
+
 def verify_chain(
     records: Iterable[ChainRecord], trusted_head: ChainHead, provider: HashProvider
 ) -> bool:
@@ -89,14 +100,7 @@ def verify_chain(
             or record.prev_hash != head.digest
         ):
             return False
-        try:
-            evidence = parse_json(record.evidence)
-            if canonical_bytes(evidence) != record.evidence:
-                return False
-            payload = _event_payload(record.position, evidence, head.digest, provider.dual_hash)
-        except ValueError:
-            return False
-        if not provider.matches(payload, PayloadType.CHAIN_EVENT, record.digest, record.secondary_digest):
+        if not record_matches(record, provider):
             return False
         head = ChainHead(record.position, record.digest)
     return head == trusted_head
@@ -112,20 +116,23 @@ class SQLiteHashChain:
     def initialize(self) -> None:
         with closing(sqlite3.connect(self._path)) as db, db:
             db.execute("BEGIN IMMEDIATE")
-            schema_count = db.execute(
-                "SELECT count(*) FROM sqlite_schema WHERE type = 'table' "
-                "AND name IN ('v2_chain_head', 'v2_chain_events')"
-            ).fetchone()[0]
-            if schema_count == 1:
-                raise ChainConflict("Chain database schema is incomplete")
-            if schema_count == 0:
-                db.execute(_CREATE_HEAD)
-                db.execute(_CREATE_EVENTS)
-                db.execute(
-                    "INSERT INTO v2_chain_head VALUES (1, ?, ?, 0, NULL)",
-                    (self._provider.algorithm.value, self._provider.dual_hash),
-                )
-            self._read_head(db)
+            self._initialize(db)
+
+    def _initialize(self, db: sqlite3.Connection) -> None:
+        schema_count = db.execute(
+            "SELECT count(*) FROM sqlite_schema WHERE type = 'table' "
+            "AND name IN ('v2_chain_head', 'v2_chain_events')"
+        ).fetchone()[0]
+        if schema_count == 1:
+            raise ChainConflict("Chain database schema is incomplete")
+        if schema_count == 0:
+            db.execute(_CREATE_HEAD)
+            db.execute(_CREATE_EVENTS)
+            db.execute(
+                "INSERT INTO v2_chain_head VALUES (1, ?, ?, 0, NULL)",
+                (self._provider.algorithm.value, self._provider.dual_hash),
+            )
+        self._read_head(db)
 
     def _connect(self) -> sqlite3.Connection:
         uri = Path(self._path).resolve().as_uri() + "?mode=rw"

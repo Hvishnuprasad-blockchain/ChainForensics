@@ -128,6 +128,33 @@
       "status": "SQLite component"
     },
     {
+      "entry_point": "V2 public verification API and CLI",
+      "example_attacks": "Oversized requests, malformed proof paths and substituted references",
+      "prevent_control": "Bound raw JSON and proofs, pin expected algorithms and distinguish caller-supplied references from ledger anchors",
+      "detect_control": "Return structured outcomes using the shared verifier",
+      "owning_sprint": "V2",
+      "test_id": "V2-VERIFY",
+      "status": "Flagged API and CLI"
+    },
+    {
+      "entry_point": "V2 forensic ledger and anchoring queue",
+      "example_attacks": "Stale or duplicate writes, nonce races and ambiguous submission failures",
+      "prevent_control": "Enforce contract compare-and-set and role separation, and persist signed transactions before submission",
+      "detect_control": "Check confirmed receipts and replay the exact signed transaction in FIFO order",
+      "owning_sprint": "V2",
+      "test_id": "V2-ANCHOR",
+      "status": "Contract and Python adapter"
+    },
+    {
+      "entry_point": "V2 ledger reconciliation",
+      "example_attacks": "Missing, altered, inserted or reordered evidence and inconsistent batch windows",
+      "prevent_control": "Read from a network- and ledger-pinned confirmation source and open the database read-only",
+      "detect_control": "Compare event sequences, heads and reconstructed roots and report provisional records",
+      "owning_sprint": "V2",
+      "test_id": "V2-RECONCILE",
+      "status": "Python library and CLI"
+    },
+    {
       "entry_point": "Local ingestion, CLI, and training inputs",
       "example_attacks": "Malformed or oversized input, mislabeled training data, unintended path access",
       "prevent_control": "Limit input paths and size, validate the data schema, and track approved dataset provenance",

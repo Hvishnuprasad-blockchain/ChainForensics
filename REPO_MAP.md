@@ -121,3 +121,16 @@
 | `scripts_v2/merkle_vectors.py` | Generates native parity vectors directly from the Python Merkle implementation |
 | `scripts_v2/qualify_v2_contract.sh` | Isolated V2 Solidity compilation and Hardhat receipts |
 | `baseline/v2-slice3.PzRt61/` | Qualified compile, toolchain, Hardhat and gas receipts |
+| `cf_v2/anchor_queue.py` | Durable SQLite FIFO, nonce sequencing and signed transaction replay |
+| `cf_v2/ledger_client.py` | Web3 transport and confirmation-pinned ledger snapshots |
+| `cf_v2/migration.py` | Additive V2 SQLite migration and rollback |
+| `cf_v2/reconcile.py` | Read-only ledger and database reconciliation |
+| `cf_v2/verification_request.py` | Shared strict API and CLI verification request schema |
+| `cf_v2/verify_api.py` | Flag-gated public verification route |
+| `cf_v2/cli.py` | Public verification and reconciliation CLI and explicit migration commands |
+| `tests_v2/test_v2_integration.py` | Queue, public verification, reconciliation and migration tests |
+| `integration_v2/test_local_ledger.py` | Live loopback signing, receipt, confirmation and verification integration |
+| `docs_v2/V2_INTEGRITY_OPERATIONS.md` | Verification, migration, queue and ledger trust configuration |
+| `scripts_v2/qualify_v2_gate.sh` | Isolated final cumulative regression against both baseline lanes |
+| `scripts_v2/verify_v2_hosted_gate.sh` | Owner-run audits, exact-commit submission and hosted check verification |
+| `baseline/v2-slice4.uLJQND/` | Slice 4 integration and coverage receipts |

@@ -13,3 +13,36 @@ The experiment modifies only isolated synthetic verification replicas. The adver
 Each fault has an offset sampled uniformly from first occurrence through 250 ms after the final scheduled occurrence, a randomly chosen target, and a preassigned alteration or deletion type. If the record has yet to be durably acknowledged at the injection time, that injection is ineligible. Otherwise the verifier checks immediately against the then-visible evidence prefix and trusted confirmation history. It checks the persistent fault again against the final evidence and trusted history by the observation deadline, defined as the later of the final scheduled injection and the end of the clean run. The experiment reconstructs those historical verification views from recorded times. It uses the existing read-only reconciler, local record validation, and Merkle reconstruction.
 
 A detected fault yields a reconciliation violation at either observation. Baseline replicas reconcile cleanly. A modification changes the target's canonical bytes, and a deletion removes exactly one row. Undetected means that neither observation reported a violation. Report the fraction of eligible injections missed within each type and phase, plus the immediate missed fraction. An empty eligible set yields a missing rate and an explicit zero denominator. Classify eligibility and pre/post status separately from detection. A case can be before its Merkle commitment and already have its member event anchor, so retain that indicator. The scenario tests whether off-chain divergence from the trusted capture is detected. A ledger commits to the bytes submitted by its authorized writer. The study provides no evidence about source truth before that capture.
+
+## Replication and reporting
+
+Use independent seed-level runs as replicates for each matched configuration. Calculate event p95 by linear interpolation at zero-based rank `0.95 × (n − 1)`. A single event returns its value, and empty samples give missing metrics. Compute the arithmetic mean, sample standard deviation and two-sided 95% Student t interval across available seed-level values. A single seed has no interval. Rate intervals describe variability across seed-level eligible fractions and can cross the physical 0–1 bounds. Runs with no eligible faults for a rate are omitted from that rate's interval and retained with zero denominator. Results identify unsuccessful and missing runs, and retain each unsuccessful attempt separately. Smoke output uses one seed and yields no confidence intervals.
+
+The frontier minimizes mean total estimated cost and mean event tamper window within matched execution mode, workload, event count, payload size, fault count, algorithm and gas price. A configuration is dominated when another has equal or better values for both objectives and strictly improves at least one. Exact ties are both non-dominated. CSV rows show the classification and number of seeds used. Simulated and measured frontiers remain distinct. The simulated gas model and receipt timings describe the specified workload, not network costs or finality on a public chain.
+
+## Owner full sweep
+
+Run this in Ubuntu WSL2 at the submitted source revision. The command uses the existing Python environment and the qualified local contract workspace. Change only `CF_V2_CONTRACT_WORKSPACE` if the same compiled workspace is stored elsewhere. The 20 gwei figure is an explicit cost scenario. Progress prints each configuration and its status. Repeat the same block at the same source revision to reuse completed receipts. Keep the output directory and use `v3_report` directly to regenerate figures after a sweep finishes.
+
+```bash
+cd '/mnt/d/project copy/ChainForensics' || exit $?
+export CF_V2_PYTHON="$HOME/chainforensics-v1-baseline/.venv/bin/python"
+export CF_V2_CONTRACT_WORKSPACE=/tmp/cf-v2-ledger.SsVvqu
+out="$PWD/baseline/v3-full-run"
+mkdir -p -- "$out" || exit $?
+set -o pipefail
+test "$(node --version)" = v22.22.1 || exit $?
+npm_workspace="$(dirname -- "$(realpath -- "$CF_V2_CONTRACT_WORKSPACE/node_modules")")" || exit $?
+node scripts_v2/zod_compat/apply.cjs "$npm_workspace" --check || exit $?
+rc=0
+"$CF_V2_PYTHON" -m scripts_v2.v3_sweep \
+  --output "$out" --workspace "$CF_V2_CONTRACT_WORKSPACE" --execution both \
+  --first-seed 1001 --seed-count 10 --events 120 --payload-bytes 512 --faults 24 \
+  --batch-sizes 1 5 10 25 50 100 --flush-intervals-ms 10 50 250 --gas-price-gwei 20 \
+  | tee -a "$out/sweep.log" || rc=$?
+"$CF_V2_PYTHON" -m scripts_v2.v3_report --sweep "$out" --output "$out/report" || exit $?
+printf 'Sweep exit %s. Receipts %s\n' "$rc" "$out"
+exit "$rc"
+```
+
+The sweep writes `plan.json`, `sweep-status.json`, `runs/` and `failure-attempts/`. `report/` contains per-run, per-event, transaction and fault CSVs, seed-level statistics, Pareto membership and figures.

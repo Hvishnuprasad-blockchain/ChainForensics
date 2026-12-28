@@ -142,6 +142,10 @@
 | `scripts_v2/v3_experiment.py` | Seeded logging runs, receipt metrics and disposable replica checks |
 | `tests_v2/test_v3_experiment.py` | Workload determinism, integrity detection and metric denominator checks |
 | `docs_v2/V3_RESEARCH_METHOD.md` | Workload, timing, cost and synthetic integrity-fault assumptions |
+| `scripts_v2/v3_sweep.py` | Resumable seeded sweep with one atomic receipt per run |
+| `scripts_v2/v3_report.py` | Regeneration of statistics, tables and figures from V3 receipts |
+| `scripts_v2/v3_smoke.sh` | Bounded simulation and actual local-ledger smoke qualification |
+| `tests_v2/test_v3_report.py` | Known-answer statistics, Pareto, resume and reproducibility checks |
 | `baseline/v2-gate.3iWbzO/` | Final cumulative regression, baseline and redacted scan receipts |
 | `baseline/v2-hosted.Da66FL/` | Commit-bound Python and npm audits, remote tag check and submission receipt |
 | `baseline/v2-hosted-recheck.qLv1AX/` | Completed commit-bound hosted rollup for PR #2 |

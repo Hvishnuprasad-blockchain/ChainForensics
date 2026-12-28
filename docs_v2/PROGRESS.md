@@ -172,3 +172,9 @@
 - **Done.** Added seeded workloads, a logical-clock simulation, measurement against isolated Hardhat receipts, timing and cost metrics, and replica-only fault checks through the existing reconciler. The three focused tests passed in Ubuntu WSL2 in 2.79 seconds.
 - **Next.** Add the resumable sweep, statistics, visualizations and bounded smoke qualification.
 - **Blockers.** Full parameter-sweep observations and confidence intervals require the owner run.
+
+## V3 Slice 3
+
+- **Done.** Added a resumable full sweep with the six batch sizes, three time intervals, independent seeds, an explicitly simulated asynchronous reference, CSV and SVG regeneration, and cost/window Pareto classification. The three focused WSL2 statistics and research-output tests passed.
+- **Next.** Run the bounded measured and simulated smoke and capture its receipts, then run the independent hash cost study.
+- **Blockers.** Full sweeps are owner-run. The command and receipt paths are in the [research method](V3_RESEARCH_METHOD.md#owner-full-sweep).

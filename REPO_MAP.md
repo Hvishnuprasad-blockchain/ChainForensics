@@ -91,3 +91,4 @@
 | `docs_v2/V1_BASELINE_REVISION.md` | Scope, justification, and original and revised checksums |
 | `scripts_v2/install_audited_node.sh` | Shared audited Linux Node installation and verified patch replay |
 | `tests_v1_revision/test_corrections.py` | Corrected-baseline RPC fallback and database startup checks |
+| `baseline/v1-hosted-ci.json` | PR #1 head SHA and the six successful hosted check receipts |

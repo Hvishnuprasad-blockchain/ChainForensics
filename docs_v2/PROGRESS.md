@@ -3,7 +3,7 @@
 | Sprint | Status |
 | --- | --- |
 | V0 | APPROVED. Slices 1–3 complete and gate READY. |
-| V1 | Owner-authorized legacy corrections complete. Original and corrected local gates passed. Hosted CI on PR #1 and explicit sprint approval are pending. |
+| V1 | APPROVED. Final gate READY. All six hosted checks passed for `e185f9e` on PR #1. |
 | V2 | Pending |
 | V3 | Pending |
 | V4 | Pending |
@@ -102,3 +102,19 @@
 - **Done.** Applied the authorized 23-file revision and recorded original and corrected checksums without moving `v1-frozen` or changing its manifest. The other 84 protected files matched exactly. Legacy flake8 and compile passed with the audited Linux setup and Node 22.22.1. Both isolated lanes passed the seven cumulative checks. The corrected Python lane also passed the four targeted correction tests, with 108 passes, one existing skip, and 99.21% V2 coverage. [Checksum and scope record](V1_BASELINE_REVISION.md) and [WSL receipts](../baseline/v1-audit/authorized-corrections.5zpNdN/).
 - **Next.** Update PR #1 and verify required hosted checks on the exact correction commit. Keep both baseline lanes in the required cumulative regression.
 - **Blockers.** Hosted CI for the correction commit remains pending. The exact audited locks, security thresholds, and explicit V1 approval checkpoint remain in force.
+
+## V1 final Gate Report — READY and APPROVED
+
+- **Scope.** Confirmed attack surface and STRIDE inventory, validated SecurityEvent and read-only adapter, audited dependency locks, Zod compatibility patch, and authorized legacy CI corrections.
+- **Tests.** V1 passed 1 unit, 5 integration, and 44 negative checks. Four corrected-baseline regression tests, six Zod compatibility tests, and one transport test passed. No property tests ran.
+- **Cumulative regression.** Both baseline lanes passed all seven checks, including Hardhat 7/7, v1 pytest 141/141, and golden API 1/1. The original and corrected V2 Python suites passed 104 and 108 tests respectively, each with the existing HashProvider skip.
+- **Integrity and coverage.** Both 107-file manifests verified. The original tag and original manifest were preserved. Only 23 authorized protected paths differ from the freeze, leaving 84 original entries unchanged. V2 Python coverage was 99.21% against an 85% target. All 14 coverage matrix rows verified.
+- **Defects and audits.** Corrected Linux Node/EDR setup, legacy lint and startup defects, and Zod field-level validation. Python audit passed. npm reported 0 high and 0 critical findings, with 9 low and 6 moderate findings.
+- **Hosted CI.** PR #1 reported all six checks completed successfully for `e185f9e86dddae92002d664c8ab7494122f390a7`. The [commit-bound GitHub receipt](../baseline/v1-hosted-ci.json) records the head SHA and individual job URLs.
+- **Verdict.** READY and APPROVED by explicit owner approval. No mandatory gate items remain.
+
+## V1 approval
+
+- **Done.** Recorded the explicit V1 approval against the hosted-verified correction commit and the retained local gate and audit evidence. The `v2-V1-approved` tag identifies this approval record.
+- **Next.** Stop before Sprint V2.
+- **Blockers.** None for Sprint V1.

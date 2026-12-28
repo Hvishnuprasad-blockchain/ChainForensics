@@ -1,6 +1,6 @@
 # ADR V2-004 — SHA-512 policy and logging strategy
 
-Status. SHA-512 remains the default. Recommendations are provisional pending the owner-run sweep and Sprint V3 approval.
+Status. SHA-512 is the default. The owner-run sweep is complete. The record-class recommendations await Sprint V3 approval.
 
 ## Policy and hash measurements
 
@@ -52,9 +52,24 @@ The table separates digest width from security estimates. These estimates depend
 | Keccak-256 | 256 bits | TODO-VERIFY | TODO-VERIFY | TODO-VERIFY | TODO-VERIFY |
 | SHA-512/256 | 256 bits | TODO-VERIFY | TODO-VERIFY | TODO-VERIFY | TODO-VERIFY |
 
+## Full-sweep results
+
+The owner sweep completed 320 measured runs and 340 simulations across ten independent seeds and both workloads. Each run offered 120 records. The table shows seed-level means with two-sided 95% confidence intervals. The p95 and maximum columns average the corresponding within-run statistics. Gas and cost use the actual local receipts and the 20 gwei scenario. [All configurations and intervals](../baseline/v3-full-run/report-final/statistics.csv) · [Per-run metrics](../baseline/v3-full-run/report-final/runs.csv) · [Measured ADR tables](../baseline/v3-full-run/report-final/adr-measured-results.md).
+
+| Workload | Strategy | Mean window (ms) | p95 window (ms) | Max window (ms) | Gas per event | Transactions | Cost per run (ETH) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Steady | Synchronous | 3,060 [2,648, 3,473] | 5,588 [4,957, 6,218] | 5,854 [5,210, 6,497] | 73,485 | 120 | 0.17636 |
+| Steady | MerkleBatched, size 5 | 3,798 [3,667, 3,929] | 6,809 [6,527, 7,091] | 7,105 [6,817, 7,392] | 89,125 | 144 | 0.21390 |
+| Bursty | Synchronous | 3,350 [3,031, 3,668] | 6,190 [5,630, 6,750] | 6,567 [5,995, 7,140] | 73,485 | 120 | 0.17636 |
+| Bursty | MerkleBatched, size 5 | 4,206 [3,880, 4,532] | 7,541 [7,073, 8,009] | 7,823 [7,353, 8,293] | 89,125 | 144 | 0.21390 |
+
+At size five MerkleBatched raised mean window by about 24% for steady and 26% for bursty input and gas per event by about 21%. Mean acceptance-to-commit latency rose from 59.63 to 377.55 ms in steady and from 58.78 to 376.80 ms in bursty input. Throughput changed from 14.72 to 12.78 events/s in steady and from 14.91 to 12.88 events/s in bursty input. The offered arrivals could queue faster than a single writer confirmed them, so the tamper window includes substantial intake delay. At size 100 the two covering roots reduced the overhead to 122 transactions and 75,043 gas/event, while the mean window reached 7,117 ms steady and 7,558 ms bursty. The highest recorded measured window was 14,989 ms in a bursty MerkleBatched size-one run. On the measured mean-cost/mean-window frontier the 50 ms TimeBatched setting led steady input and the 10 ms setting led bursty input. The frontier describes these measured means. [Pareto data](../baseline/v3-full-run/report-final/pareto.csv) · [Frontier figure](../baseline/v3-full-run/report-final/figures/cost-window-pareto.svg).
+
+Measured runs recorded zero undetected modifications out of 803 eligible injections and zero undetected deletions out of 762. Simulation recorded zero out of 2,299 and zero out of 2,039 respectively. The measured injection set excluded 6,115 ineligible attempts and the simulation excluded 3,822. Eligible injections exercise the isolated replica threat model and the recorded observation deadlines. An observed zero rate with a zero-width seed-level interval describes these trials and their eligible observations. It supplies no bound on undetected alterations outside the trial design. [Fault results](../baseline/v3-full-run/report-final/faults.csv) · [Research method](V3_RESEARCH_METHOD.md).
+
 ## Anchoring by record class
 
-- **Incident-critical evidence — Synchronous.** Confirm each record as soon as the writer and configured chain policy allow. In the measured smoke, the mean window was 319.66 ms for steady and 306.04 ms for bursty input, with 79,371.5 gas per event.
-- **High-volume decision logs — MerkleBatched where ordered inclusion proofs are required.** The approved ledger provides root proofs at added cost and delay. With size five, the measured smoke averaged 509.14 ms for steady and 459.35 ms for bursty input at 102,744.5 gas per event. Synchronous used fewer transactions and had a shorter mean window for both smoke workloads. The smoke therefore conflicts with a cost or latency justification for choosing MerkleBatched. It supports evaluating the proof trade-off in the full sweep. [Smoke receipt](../baseline/v3-smoke/summary.md).
+- **Incident-critical evidence — Synchronous.** Confirm each record as soon as the writer and chain policy allow. The measured acceptance-to-commit latency and transaction count support this policy for the tested stream.
+- **High-volume decision logs — MerkleBatched where ordered inclusion proofs are required.** Choose the batch size using the measured window and gas together. The results show a cost and latency premium for the approved ledger’s batch proofs. TimeBatched and SizeBatched used one event transaction each in the tested stream, and the measured Pareto frontier favored TimeBatched when cost and window were the objectives.
 
-Retain SHA-512 and record the full sweep before accepting either a changing cost target or a system-wide performance conclusion. If results breach an owner-defined budget, stop at an explicit policy decision.
+Keep SHA-512 under the approved policy. If future results breach an owner-defined budget, stop at an explicit policy decision.

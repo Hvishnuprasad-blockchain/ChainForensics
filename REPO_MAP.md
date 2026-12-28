@@ -155,6 +155,9 @@
 | `baseline/v3-gate/` | Initial cumulative and secret-scan evidence on the first candidate |
 | `baseline/v3-gate-recheck/` | Passing cumulative and secret-scan evidence on the corrected candidate |
 | `docs_v2/V3_GATE_REPORT.md` | Sprint V3 local qualification, research results and outstanding final gate items |
+| `scripts_v2/v3_finalize.py` | Full-sweep receipt validation, final report generation and ADR tables |
+| `docs_v2/V3_FINAL_QUALIFICATION.md` | Research, dependency audit and exact-commit hosted qualification procedure |
+| `baseline/v3-full-run/` | Owner sweep plan, 660 receipts, final tables and research figures |
 | `baseline/v2-gate.3iWbzO/` | Final cumulative regression, baseline and redacted scan receipts |
 | `baseline/v2-hosted.Da66FL/` | Commit-bound Python and npm audits, remote tag check and submission receipt |
 | `baseline/v2-hosted-recheck.qLv1AX/` | Completed commit-bound hosted rollup for PR #2 |

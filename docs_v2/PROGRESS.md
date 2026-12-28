@@ -5,7 +5,7 @@
 | V0 | APPROVED. Slices 1–3 complete and gate READY. |
 | V1 | APPROVED. Final gate READY. All six hosted checks passed for `e185f9e` on PR #1. |
 | V2 | APPROVED. Slices 1–4 and the final gate passed. Approval recorded at `731253e`. |
-| V3 | NOT READY. Implementation and local qualification complete. Full owner sweep, dependency audits and hosted qualification pending. |
+| V3 | NOT READY. Implementation, local qualification and full owner sweep complete. Dependency audits and hosted qualification pending. |
 | V4 | Pending |
 | V5 | Pending |
 | V6 | Pending |
@@ -190,3 +190,9 @@
 - **Done.** Passed both cumulative baseline lanes and both offline secret scans at `d71ab6a`. Recorded smoke and benchmark receipts and verified regenerated outputs byte-for-byte. [Gate report](V3_GATE_REPORT.md).
 - **Next.** Review the owner's ten-seed full sweep, bind fresh audit and hosted results to the exact submission, and re-gate.
 - **Blockers.** The owner full-run receipts, fresh dependency audit and hosted check results are pending. Sprint V3 approval follows a READY gate.
+
+## V3 full research results
+
+- **Done.** Validated all 660 planned receipts for seeds 1001–1010 at `4f3f76c`. Completed final CSVs, ten-seed confidence intervals, the Pareto frontier and figures. Updated the SHA-512 ADR with the measured results. [Full-run status](../baseline/v3-full-run/sweep-status.json) · [ADR](ADR-V2-004-LOGGING-AND-SHA512.md).
+- **Next.** Record dependency audits and seven hosted checks for the exact research submission.
+- **Blockers.** Fresh audit and hosted receipts remain pending. SHA-512 is the default.

@@ -1,6 +1,6 @@
 # ADR V2-003 — On-chain and off-chain verification
 
-Status: Proposed for explicit owner approval with the Slice 2 ledger design.
+Status: Approved by the owner with Slice 2 proposal commit `9e8714a`.
 
 The contract records full digests and roots for all five V2 algorithms. `verifyProof` supports only SHA-256 and Keccak-256 and uses their EVM-native operations. Known algorithms 1, 3 and 5 revert with `UnsupportedProofAlgorithm(algoId)`. The public Python library verifies evidence for those algorithms against independently obtained anchors. The public API and CLI will call that library.
 

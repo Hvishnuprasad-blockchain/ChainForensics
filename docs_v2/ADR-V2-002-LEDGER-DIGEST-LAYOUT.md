@@ -1,6 +1,6 @@
 # ADR V2-002 — ForensicLedgerV2 digest layout and state transitions
 
-Status: Proposed for explicit owner approval.
+Status: Approved by the owner for proposal commit `9e8714a`.
 
 ## Digest representation and ABI
 

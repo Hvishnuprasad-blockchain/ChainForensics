@@ -115,3 +115,5 @@
 | `baseline/v2-slice1.vghjMm/` | Offline Slice 1 baseline, pytest and coverage receipts |
 | `baseline/v2-slice1.dUQykn/` | Owner-run dependency install, audit and initial property-test receipts |
 | `baseline/v2-slice1.s37qIo/` | Corrected Hypothesis replay and generated case counts |
+| `contracts_v2/ForensicLedgerV2.sol` | Approved additive forensic anchoring and native Merkle verification contract |
+| `hardhat.v2.config.js` | Separate qualified Hardhat compile, artifact and test paths for the V2 contract |

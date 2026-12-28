@@ -1,0 +1,23 @@
+{
+  "purpose": "Disposable Hardhat Zod 4 compatibility experiment",
+  "inputSource": "Installed helper compared byte-for-byte to cached npm tarball by lock integrity",
+  "package": "@nomicfoundation/hardhat-zod-utils",
+  "packageVersion": "3.0.6",
+  "resolved": "https://registry.npmjs.org/@nomicfoundation/hardhat-zod-utils/-/hardhat-zod-utils-3.0.6.tgz",
+  "packageIntegrity": "sha512-DraBttTle+tRi24wkEfTYUrsX/Cdp74ySXcc4MUzMQPBQNUTFx5YyTH7qFhXQdz3V171iqLAQpOAhNcEqwmq9Q==",
+  "lockSha256": "1ddba8673d092a152d273fceab61844717e9c974c0429f527cd51e972183f305",
+  "helper": "node_modules/@nomicfoundation/hardhat-zod-utils/dist/src/index.js",
+  "beforeSha256": "ed7daa506d8a6283b4071036f866168dddf831b5bb39f1735d12138eb3bbbb48",
+  "afterSha256": "8124969f1401d6f80611ce52aacbaf02a75e788ab98ec52d65347ad8f144700a",
+  "firstPatchSha256": "e14bdcd61fcb023a720e57dbbd2dd2f78e2c26c49cd1cb51a4be6ca18b71be9b",
+  "edits": [
+    {
+      "from": "result.error.errors.map(",
+      "to": "result.error.issues.map("
+    },
+    {
+      "from": ".never({\n    errorMap: () => ({\n        message: errorMessage,\n    }),\n})",
+      "to": ".never({ message: errorMessage })"
+    }
+  ]
+}

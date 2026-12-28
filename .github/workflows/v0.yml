@@ -34,14 +34,21 @@ jobs:
         shell: bash
         run: |
           cd "$CF_WORKSPACE"
-          node scripts_v2/stage_linux_npm.cjs
-          npm --prefix .npm-linux ci --ignore-scripts --no-audit --no-fund
-          mv .npm-linux/node_modules ./node_modules
+          npm --prefix dependencies_v2/npm ci --ignore-scripts --no-audit --no-fund
+          node scripts_v2/zod_compat/apply.cjs dependencies_v2/npm
+          mv dependencies_v2/npm/node_modules ./node_modules
           python -m venv .venv
           .venv/bin/python -m pip install -r baseline/linux-pip-freeze.txt
           .venv/bin/python -m pip check
           DOTENV_CONFIG_PATH=/dev/null HARDHAT_DISABLE_TELEMETRY=true \
             ./node_modules/.bin/hardhat --no-typechain compile
+      - name: Qualify audited Hardhat and transport dependencies
+        shell: bash
+        run: |
+          cd "$CF_WORKSPACE"
+          cp scripts_v2/zod_compat/check-zod-runtime.mjs scripts_v2/zod_compat/check-zod-extended.mjs scripts_v2/check_npm_transport.cjs ./
+          DOTENV_CONFIG_PATH=/dev/null HARDHAT_DISABLE_TELEMETRY=true ZOD_COMPAT_LOCK_DIR="$PWD/dependencies_v2/npm" \
+            node --test check-zod-runtime.mjs check-zod-extended.mjs check_npm_transport.cjs
       - name: Run cumulative V0 checks
         shell: bash
         run: |

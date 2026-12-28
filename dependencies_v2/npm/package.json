@@ -10,5 +10,8 @@
     "hardhat": "3.18.0"
   },
   "private": true,
-  "type": "module"
+  "type": "module",
+  "overrides": {
+    "zod": "4.6.6"
+  }
 }

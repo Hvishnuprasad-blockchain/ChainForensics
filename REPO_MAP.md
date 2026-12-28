@@ -83,3 +83,7 @@
 | `docs_v2/V1_EVENTS_AND_DEPENDENCIES.md` | Schema mapping, lock provenance, and audit exception policy |
 | `scripts_v2/check_npm_transport.cjs` | Loopback regression for the locked Undici, ws, and ethers packages |
 | `scripts_v2/recheck_npm_wsl.sh` | Isolated npm audit recheck and targeted WSL2 regression receipts |
+| `scripts_v2/zod_compat/apply.cjs` | Fail-closed replay of the reviewed Hardhat Zod compatibility patch |
+| `scripts_v2/zod_compat/provenance.json` | Registry origin, lock digest, and exact pre- and post-patch digests |
+| `scripts_v2/zod_compat/check-zod-runtime.mjs` | Locked Zod version and Hardhat invalid-input compatibility |
+| `scripts_v2/zod_compat/check-zod-extended.mjs` | Network, Mocha, and forbidden-field validation cases |

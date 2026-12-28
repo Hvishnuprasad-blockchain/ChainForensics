@@ -3,7 +3,7 @@
 | Sprint | Status |
 | --- | --- |
 | V0 | APPROVED. Slices 1–3 complete and gate READY. |
-| V1 | Inventory and regression verified. Python audit passed. npm audit remains blocked by the Zod advisory after live registry confirmation. |
+| V1 | Qualified Zod compatibility candidate adopted with owner authorization. Local re-gate and audits passed. Required hosted CI and explicit sprint approval are pending. |
 | V2 | Pending |
 | V3 | Pending |
 | V4 | Pending |
@@ -84,3 +84,9 @@
 - **Done.** Reviewed the isolated override receipts. The unchanged Hardhat configuration compiled with solc 0.8.19, the frozen contract tests passed 7/7, transport passed 1/1, and all 107 protected checksums matched before and after. The operator reported experimental npm audit exit 0 with no high or critical findings. [Receipts](../baseline/v1-audit/zod-compat.J49UIh/exit-codes.txt).
 - **Next.** Keep the V1 gate open. A future candidate must preserve Hardhat's field-level validation for invalid inputs and pass the required audit and final gate.
 - **Blockers.** The Zod runtime probe passed 2/3. Hardhat's validation helper raised a TypeError for invalid input under the Zod 4.6.6 override. Approval patch generation was skipped and the checked-in lock is unchanged.
+
+## V1 qualified Zod compatibility adoption
+
+- **Done.** Applied the owner-authorized candidate byte-for-byte. npm audit passed with 9 low, 6 moderate, 0 high, and 0 critical findings. Python audit passed. Both Hardhat compatibility suites passed 3/3, including invalid-input rejection and the custom field error. The [local re-gate](../baseline/v1-audit/v1-final-regate.fKbgsb/gate-end.log) passed all seven checks, including Hardhat 7/7, v1 pytest 141/141, the golden API check, and v2 pytest 104 passes with one existing skip at 99.21% coverage. All 14 matrix rows and 107 protected checksums verified, and the frozen Git diff was empty after adoption.
+- **Next.** Verify all required hosted CI checks against the exact adoption commit, including the frozen legacy workflow if branch protection requires it. After the hosted checks pass, stop for explicit V1 approval.
+- **Blockers.** The adopted commit needs hosted CI evidence. The frozen legacy workflow still uses its original dependency lock. The original V1 gate and high/critical thresholds remain in force.

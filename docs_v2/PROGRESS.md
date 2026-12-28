@@ -4,7 +4,7 @@
 | --- | --- |
 | V0 | APPROVED. Slices 1–3 complete and gate READY. |
 | V1 | APPROVED. Final gate READY. All six hosted checks passed for `e185f9e` on PR #1. |
-| V2 | Slice 1 qualified. Slice 2 design approved and ledger compiled. |
+| V2 | Slices 1–3 qualified. Integration and final gate pending. |
 | V3 | Pending |
 | V4 | Pending |
 | V5 | Pending |
@@ -136,3 +136,9 @@
 - **Done.** Recorded explicit owner approval of `9e8714a` and implemented the additive ledger under the approved ADRs. The existing audited Hardhat 3.18.0 installation with Node 22.22.1 and the verified Zod patch compiled the contract with solc 0.8.19.
 - **Next.** Qualify the contract's state transitions, revert paths, Merkle parity and gas measurements in Slice 3.
 - **Blockers.** Contract behavioral qualification is pending Slice 3.
+
+## V2 Slice 3
+
+- **Done.** Eight Hardhat cases passed, covering every custom error, role and pause changes, both widths, full head ordering, and state-change events. Generated 56 native inclusion proofs directly from Python for 12 batch trees and checked each valid proof and wrong leaf in Solidity. The oversized-leaf test used a gas limit within the local EDR cap. [Hardhat receipt](../baseline/v2-slice3.PzRt61/hardhat.log), [gas snapshot](../baseline/v2-slice3.PzRt61/gas.json).
+- **Next.** Build and qualify the Python queue, public verification, reconciler and migration.
+- **Blockers.** The remaining gate requires Slice 4, cumulative regression and hosted CI.

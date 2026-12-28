@@ -117,3 +117,7 @@
 | `baseline/v2-slice1.s37qIo/` | Corrected Hypothesis replay and generated case counts |
 | `contracts_v2/ForensicLedgerV2.sol` | Approved additive forensic anchoring and native Merkle verification contract |
 | `hardhat.v2.config.js` | Separate qualified Hardhat compile, artifact and test paths for the V2 contract |
+| `test_v2/ForensicLedgerV2.test.js` | Contract transitions, revert coverage, proof parity and gas tests |
+| `scripts_v2/merkle_vectors.py` | Generates native parity vectors directly from the Python Merkle implementation |
+| `scripts_v2/qualify_v2_contract.sh` | Isolated V2 Solidity compilation and Hardhat receipts |
+| `baseline/v2-slice3.PzRt61/` | Qualified compile, toolchain, Hardhat and gas receipts |

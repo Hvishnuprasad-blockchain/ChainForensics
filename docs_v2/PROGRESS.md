@@ -4,7 +4,7 @@
 | --- | --- |
 | V0 | APPROVED. Slices 1–3 complete and gate READY. |
 | V1 | APPROVED. Final gate READY. All six hosted checks passed for `e185f9e` on PR #1. |
-| V2 | Pending |
+| V2 | Slice 1 qualified. Slice 2 design checkpoint next. |
 | V3 | Pending |
 | V4 | Pending |
 | V5 | Pending |
@@ -118,3 +118,9 @@
 - **Done.** Recorded the explicit V1 approval against the hosted-verified correction commit and the retained local gate and audit evidence. The `v2-V1-approved` tag identifies this approval record.
 - **Next.** Stop before Sprint V2.
 - **Blockers.** None for Sprint V1.
+
+## V2 Slice 1
+
+- **Done.** Qualified canonical evidence bytes, framed SHA-512, dual hashing, SQLite chain storage, Merkle proofs, read-only legacy verification, the Python verifier, and the hashing rule. The 72 focused tests passed with 93.97% coverage across the six new modules. The 16 corrected Hypothesis tests passed with 1,600 passing examples, 122 invalid generation attempts, and zero capability skips. All five algorithms ran. Both 107-file baselines verified, the test dependency audit exited 0 with no known vulnerabilities, and both affected workflows passed local YAML and Bash syntax checks. Verified Node 22.22.1, Hardhat 3.18.0 and the exact installed Zod compatibility patch. [Focused tests and coverage](../baseline/v2-slice1.vghjMm/pytest.log), [property statistics](../baseline/v2-slice1.s37qIo/pytest.log), [audit](../baseline/v2-slice1.dUQykn/pip-audit.log).
+- **Next.** Present the Slice 2 design for explicit owner approval before contract implementation. The property replay reused the owner-run, hash-pinned dependency overlay. A fresh run uses `bash '/mnt/d/project copy/ChainForensics/scripts_v2/qualify_v2_slice1.sh' --online` and prints its receipt directory under `baseline/v2-slice1.*`.
+- **Blockers.** Slice 1 qualification is complete. The first online run reached the dependency audit but 15 properties stopped at Hypothesis's fixture-scope health check. The corrected run used a module-scoped immutable provider and kept all health checks enabled. [Initial exit codes](../baseline/v2-slice1.dUQykn/exit-codes.txt), [corrected exit codes](../baseline/v2-slice1.s37qIo/exit-codes.txt).

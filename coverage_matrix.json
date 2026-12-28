@@ -101,6 +101,33 @@
       "status": "Present"
     },
     {
+      "entry_point": "V2 evidence digests and legacy verifier",
+      "example_attacks": "Ambiguous serialization, digest substitution, and algorithm downgrade",
+      "prevent_control": "Enforce canonical JSON, bind payload type and algorithm and require the configured digest policy",
+      "detect_control": "Compare to trusted V2 digests or the captured V1 digest under the legacy verifier",
+      "owning_sprint": "V2",
+      "test_id": "V2-DIGEST",
+      "status": "Library"
+    },
+    {
+      "entry_point": "V2 Merkle inclusion proofs",
+      "example_attacks": "Wrong leaf, out-of-range index, malformed siblings and substituted tree shape",
+      "prevent_control": "Bind expected position and size and separate leaf, node and root frames",
+      "detect_control": "Recompute the trusted root and reject proof mismatches",
+      "owning_sprint": "V2",
+      "test_id": "V2-MERKLE",
+      "status": "Library"
+    },
+    {
+      "entry_point": "V2 persistent forensic event chain",
+      "example_attacks": "Modified, deleted, added or reordered events and concurrent head updates",
+      "prevent_control": "Use a transactional compare-and-set head and bind each previous digest and position",
+      "detect_control": "Compare recomputed order and head to an independently trusted checkpoint",
+      "owning_sprint": "V2",
+      "test_id": "V2-CHAIN",
+      "status": "SQLite component"
+    },
+    {
       "entry_point": "Local ingestion, CLI, and training inputs",
       "example_attacks": "Malformed or oversized input, mislabeled training data, unintended path access",
       "prevent_control": "Limit input paths and size, validate the data schema, and track approved dataset provenance",

@@ -1,0 +1,5 @@
+preflight=0
+hypothesis=unavailable
+pytest=0
+pip-audit=requires-network
+qualification=2

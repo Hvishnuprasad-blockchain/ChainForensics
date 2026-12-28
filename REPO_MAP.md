@@ -42,7 +42,7 @@
 | `tests_v2/import_boundary.py` | Frozen source import guard |
 | `tests_v2/integrity.py` | Protected file SHA-256 verifier |
 | `tests_v2/test_flags.py` | Flag defaults, supported values, rejection, and launch tests |
-| `tests_v2/test_hashing_rule.py` | HashProvider enforcement activation stub |
+| `tests_v2/test_hashing_rule.py` | AST enforcement of the V2 HashProvider boundary |
 | `tests_v2/test_regression.py` | Golden, import, integrity, and mutation checks |
 | `docs_v2/HASHING_RULE.md` | Hashing rule and activation notes |
 | `docs_v2/V0_SLICE2_CHECKS.md` | Manual Slice 2 verification on the existing WSL runner |
@@ -92,3 +92,24 @@
 | `scripts_v2/install_audited_node.sh` | Shared audited Linux Node installation and verified patch replay |
 | `tests_v1_revision/test_corrections.py` | Corrected-baseline RPC fallback and database startup checks |
 | `baseline/v1-hosted-ci.json` | PR #1 head SHA and the six successful hosted check receipts |
+
+## Sprint V2 additions
+
+| Path | Purpose |
+| --- | --- |
+| `cf_v2/canonical.py` | Versioned canonical UTF-8 JSON encoder and strict parser |
+| `cf_v2/hash_provider.py` | Hash policy, typed digests, payload framing and dual hashing |
+| `cf_v2/hash_chain.py` | SQLite persistence and externally checkpointed chain verification |
+| `cf_v2/merkle.py` | Ordered Merkle trees, typed proofs and inclusion verification |
+| `cf_v2/legacy_sha256.py` | Read-only verification through the imported V1 event hash |
+| `cf_v2/verification.py` | Public Python evidence verifier with structured outcomes |
+| `docs_v2/ADR-V2-001-CANONICALIZATION.md` | Canonical evidence serialization decision |
+| `docs_v2/v2-cryptographic-vectors.json` | Canonical payload and known-answer vectors |
+| `tests_v2/test_v2_integrity.py` | Vector, canonicalization, legacy, Merkle and SQLite tests |
+| `tests_v2/test_v2_integrity_properties.py` | Deterministic Hypothesis corpus and tamper-detection properties |
+| `dependencies_v2/requirements-test-linux.lock` | Hash-pinned property-test tools for Ubuntu and CI |
+| `scripts_v2/qualify_v2_slice1.sh` | Ubuntu environment and baseline verification, test and audit receipts |
+| `.github/workflows/v2.yml` | Focused integrity tests, test-lock audit and receipt uploads |
+| `baseline/v2-slice1.vghjMm/` | Offline Slice 1 baseline, pytest and coverage receipts |
+| `baseline/v2-slice1.dUQykn/` | Owner-run dependency install, audit and initial property-test receipts |
+| `baseline/v2-slice1.s37qIo/` | Corrected Hypothesis replay and generated case counts |

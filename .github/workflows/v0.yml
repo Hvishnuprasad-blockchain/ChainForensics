@@ -44,6 +44,7 @@ jobs:
           bash scripts_v2/install_audited_node.sh
           python -m venv .venv
           .venv/bin/python -m pip install -r baseline/linux-pip-freeze.txt
+          .venv/bin/python -m pip install --only-binary=:all: --require-hashes -r dependencies_v2/requirements-test-linux.lock
           .venv/bin/python -m pip check
           DOTENV_CONFIG_PATH=/dev/null HARDHAT_DISABLE_TELEMETRY=true \
             ./node_modules/.bin/hardhat --no-typechain compile

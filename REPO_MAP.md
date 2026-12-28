@@ -135,6 +135,10 @@
 | `scripts_v2/verify_v2_hosted_gate.sh` | Owner-run audits, exact-commit submission and hosted check verification |
 | `baseline/v2-slice4.uLJQND/` | Slice 4 integration and coverage receipts |
 | `docs_v2/V2_GATE_REPORT.md` | Sprint V2 verdict and exact qualification receipts |
+| `cf_v2/logging_strategy.py` | Logging flush policies, durable evidence ingestion and ledger queue recovery |
+| `tests_v2/test_logging_strategy.py` | Evidence equivalence, flush boundaries, idempotency and crash recovery tests |
+| `docs_v2/V3_LOGGING_OPERATIONS.md` | Logging configuration, ledger mapping, WAL durability and recovery model |
+| `baseline/v3-slice1/qualification.md` | WSL2 strategy unit, coverage and live integration qualification receipt |
 | `baseline/v2-gate.3iWbzO/` | Final cumulative regression, baseline and redacted scan receipts |
 | `baseline/v2-hosted.Da66FL/` | Commit-bound Python and npm audits, remote tag check and submission receipt |
 | `baseline/v2-hosted-recheck.qLv1AX/` | Completed commit-bound hosted rollup for PR #2 |

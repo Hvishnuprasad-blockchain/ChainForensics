@@ -19,6 +19,15 @@ class HashAlgorithm(StrEnum):
     SHA512_256 = "sha512_256"
 
 
+class LoggingMode(StrEnum):
+    OFF = "off"
+    ON = "on"
+    SYNCHRONOUS = "synchronous"
+    TIME_BATCHED = "time_batched"
+    SIZE_BATCHED = "size_batched"
+    MERKLE_BATCHED = "merkle_batched"
+
+
 class MonitorMode(StrEnum):
     OFF = "off"
     MONITOR = "monitor"
@@ -45,7 +54,7 @@ class Flags:
     hash_chain: Switch = Switch.OFF
     merkle: Switch = Switch.OFF
     verify: Switch = Switch.OFF
-    logging_mode: Switch = Switch.OFF
+    logging_mode: LoggingMode = LoggingMode.OFF
     gateway: MonitorMode = MonitorMode.OFF
     live_monitor: Switch = Switch.OFF
     rpc_monitor: Switch = Switch.OFF

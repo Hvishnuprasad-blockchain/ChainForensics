@@ -42,7 +42,7 @@ jobs:
             --cov-report="json:$RUNNER_TEMP/v2-results/coverage.json" \
             | tee "$RUNNER_TEMP/v2-results/pytest.log"
           CF_V2_CONTRACT_WORKSPACE="$(cat "$RUNNER_TEMP/v2-results/contract/workspace.txt")" \
-            python -m pytest tests_v2/test_v2_integration.py integration_v2 -ra \
+            python -m pytest tests_v2/test_v2_integration.py tests_v2/test_logging_strategy.py integration_v2 -ra \
             | tee "$RUNNER_TEMP/v2-results/integration.log"
         shell: bash
       - name: Audit locked V2 test dependencies

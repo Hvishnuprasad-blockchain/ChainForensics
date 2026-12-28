@@ -3,16 +3,17 @@ from dataclasses import asdict
 
 import pytest
 
-from cf_v2.flags import EgressMode, Flags, HashAlgorithm, MonitorMode, OSFirewallMode, Switch, load_flags
+from cf_v2.flags import EgressMode, Flags, HashAlgorithm, LoggingMode, MonitorMode, OSFirewallMode, Switch, load_flags
 
 SWITCHES = (
-    "dual_hash", "hash_chain", "merkle", "verify", "logging_mode", "live_monitor", "rpc_monitor",
+    "dual_hash", "hash_chain", "merkle", "verify", "live_monitor", "rpc_monitor",
     "alerts", "wallet_watch", "correlation", "health", "threat_score", "multicheck_verify",
     "guardian", "host_integrity", "assistant",
 )
 TYPES = {
     **dict.fromkeys(SWITCHES, Switch),
     "hash_algo": HashAlgorithm,
+    "logging_mode": LoggingMode,
     "gateway": MonitorMode,
     "tx_firewall": MonitorMode,
     "os_firewall": OSFirewallMode,
@@ -21,6 +22,7 @@ TYPES = {
 ALLOWED = {
     Switch: ("off", "on"),
     HashAlgorithm: ("sha512", "sha256", "sha3_256", "keccak256", "sha512_256"),
+    LoggingMode: ("off", "on", "synchronous", "time_batched", "size_batched", "merkle_batched"),
     MonitorMode: ("off", "monitor", "enforce"),
     OSFirewallMode: ("off", "dry_run", "enforce"),
     EgressMode: ("off", "monitor", "dry_run", "enforce"),

@@ -155,6 +155,15 @@
       "status": "Python library and CLI"
     },
     {
+      "entry_point": "V2 logging WAL and batch scheduler",
+      "example_attacks": "Stale restart state, interrupted flushing, duplicate evidence IDs and uncertain transaction outcomes",
+      "prevent_control": "Atomically persist canonical evidence, stable IDs, batch membership and FIFO operations with a dedicated writer",
+      "detect_control": "Recover the original signed transaction by hash and reconcile evidence against confirmed ledger history",
+      "owning_sprint": "V3",
+      "test_id": "V3-LOGGING",
+      "status": "Python unit, crash recovery and local ledger integration tests"
+    },
+    {
       "entry_point": "Local ingestion, CLI, and training inputs",
       "example_attacks": "Malformed or oversized input, mislabeled training data, unintended path access",
       "prevent_control": "Limit input paths and size, validate the data schema, and track approved dataset provenance",

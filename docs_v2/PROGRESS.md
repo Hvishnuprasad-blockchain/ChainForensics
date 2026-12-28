@@ -4,8 +4,8 @@
 | --- | --- |
 | V0 | APPROVED. Slices 1–3 complete and gate READY. |
 | V1 | APPROVED. Final gate READY. All six hosted checks passed for `e185f9e` on PR #1. |
-| V2 | READY. Slices 1–4 and the final gate passed. Explicit sprint approval is pending. |
-| V3 | Pending |
+| V2 | APPROVED. Slices 1–4 and the final gate passed. Approval recorded at `731253e`. |
+| V3 | In progress. Slice 1 qualified in Ubuntu WSL2. |
 | V4 | Pending |
 | V5 | Pending |
 | V6 | Pending |
@@ -160,3 +160,9 @@
 - **Done.** Recorded the owner's explicit `APPROVED V2` against gate commit `a737653` and qualified submission `159cf58f81a8a8ba6a9faef130a7568b730c510c`. The `v2-V2-approved` tag identifies this approval record.
 - **Next.** Start Sprint V3 Slice 1 after verifying the approval reference and qualified Ubuntu WSL2 environment.
 - **Blockers.** None for Sprint V2 approval.
+
+## V3 Slice 1
+
+- **Done.** Implemented four logging strategies, an additive SQLite WAL and batch membership, and restart recovery through the qualified writer. The affected regression passed 151 tests. The focused qualification passed 10 tests with 95.86% logging-module coverage, including all strategies on the approved local ledger. [Receipt](../baseline/v3-slice1/qualification.md).
+- **Next.** Build the reproducible workload and measurement harness.
+- **Blockers.** None for Slice 1. Merkle roots under the approved ledger require the member event anchors first, which adds one root transaction per batch.

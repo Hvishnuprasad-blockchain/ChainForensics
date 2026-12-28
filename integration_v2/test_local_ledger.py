@@ -15,6 +15,7 @@ from cf_v2.anchor_queue import AnchorOperation, AnchorQueue, PermanentAnchorErro
 from cf_v2.hash_chain import ChainHead, GENESIS, SQLiteHashChain
 from cf_v2.hash_provider import HashProvider
 from cf_v2.ledger_client import LedgerReader, Web3AnchorTransport
+from cf_v2.logging_strategy import EvidenceLogger, MerkleBatched, SizeBatched, Synchronous, TimeBatched
 from cf_v2.merkle import MerkleTree
 from cf_v2.migration import migrate_up
 from cf_v2.reconcile import reconcile
@@ -50,8 +51,7 @@ def local_node():
                     node.wait()
 
 
-def test_local_ledger_queue_reconciliation_and_public_verification(local_node, tmp_path):
-    web3, artifact = local_node
+def deploy_writer(web3, artifact):
     admin, guardian = web3.eth.accounts[:2]
     signer = web3.eth.account.create()
     web3.eth.wait_for_transaction_receipt(
@@ -66,6 +66,14 @@ def test_local_ledger_queue_reconciliation_and_public_verification(local_node, t
     )
     ledger = reader.contract
     web3.eth.wait_for_transaction_receipt(ledger.functions.setWriter(signer.address, True).transact({"from": admin}))
+    return reader, signer
+
+
+def test_local_ledger_queue_reconciliation_and_public_verification(local_node, tmp_path):
+    web3, artifact = local_node
+    reader, signer = deploy_writer(web3, artifact)
+    ledger = reader.contract
+    guardian = web3.eth.accounts[1]
     assert reader.snapshot().head == GENESIS
     with pytest.raises(ValueError, match="RPC chain"):
         LedgerReader(web3, ledger.address, artifact, chain_id=1, deployment_block=deployment["blockNumber"])
@@ -113,3 +121,34 @@ def test_local_ledger_queue_reconciliation_and_public_verification(local_node, t
     assert [(finding.status, finding.code) for finding in reconcile(path, provider, reader)] == [
         ("pending", "event_unanchored"),
     ]
+
+
+def test_all_logging_strategies_on_approved_ledger(local_node, tmp_path):
+    web3, artifact = local_node
+    provider = HashProvider()
+    expected = None
+    for strategy in (Synchronous(), TimeBatched(10), SizeBatched(2), MerkleBatched(2)):
+        reader, signer = deploy_writer(web3, artifact)
+        path = tmp_path / f"{strategy.mode}.db"
+        migrate_up(path, provider)
+        now = 0
+        logger = EvidenceLogger(path, provider, Web3AnchorTransport(reader, signer.key), strategy,
+                                clock_ns=lambda: now)
+        for index in range(3):
+            now = index * 9
+            logger.log(f"event-{index}", {"value": index})
+        logger.finish()
+        snapshot = reader.snapshot()
+        digests = tuple(anchor.digest for anchor in snapshot.events)
+        if expected is None:
+            expected = digests
+        assert digests == expected
+        assert snapshot.head.position == 3
+        assert reconcile(path, provider, reader) == ()
+        assert all(commitment.state == "confirmed" for commitment in logger.commitments())
+        if strategy.mode == MerkleBatched.mode:
+            assert [(batch.first_event, batch.last_event) for batch in snapshot.batches] == [(1, 2), (3, 3)]
+            assert web3.eth.get_transaction_count(signer.address) == 5
+        else:
+            assert snapshot.batches == ()
+            assert web3.eth.get_transaction_count(signer.address) == 3

@@ -82,6 +82,7 @@ class AnchorQueue:
     def _write(self):
         with closing(sqlite3.connect(self._uri, uri=True)) as db, db:
             db.row_factory = sqlite3.Row
+            db.execute("PRAGMA synchronous=FULL")
             db.execute("BEGIN IMMEDIATE")
             yield db
 
@@ -94,22 +95,25 @@ class AnchorQueue:
         )
 
     def enqueue(self, operation: AnchorOperation) -> int:
-        previous = operation.previous
         with self._write() as db:
-            db.execute(
-                "INSERT INTO v2_anchor_queue(kind, algorithm, digest, previous_algorithm, previous_digest, leaf_count) "
-                "VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(kind, algorithm, digest) DO NOTHING",
-                (operation.kind, operation.digest.algorithm, operation.digest.hex,
-                 None if previous is None else previous.algorithm,
-                 None if previous is None else previous.hex, operation.leaf_count),
-            )
-            row = db.execute(
-                "SELECT * FROM v2_anchor_queue WHERE kind=? AND algorithm=? AND digest=?",
-                (operation.kind, operation.digest.algorithm, operation.digest.hex),
-            ).fetchone()
-            if self._operation(row) != operation:
-                raise ValueError("Anchor already queued with different metadata")
-            return row["id"]
+            return self._enqueue(db, operation)
+
+    def _enqueue(self, db: sqlite3.Connection, operation: AnchorOperation) -> int:
+        previous = operation.previous
+        db.execute(
+            "INSERT INTO v2_anchor_queue(kind, algorithm, digest, previous_algorithm, previous_digest, leaf_count) "
+            "VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(kind, algorithm, digest) DO NOTHING",
+            (operation.kind, operation.digest.algorithm, operation.digest.hex,
+             None if previous is None else previous.algorithm,
+             None if previous is None else previous.hex, operation.leaf_count),
+        )
+        row = db.execute(
+            "SELECT * FROM v2_anchor_queue WHERE kind=? AND algorithm=? AND digest=?",
+            (operation.kind, operation.digest.algorithm, operation.digest.hex),
+        ).fetchone()
+        if self._operation(row) != operation:
+            raise ValueError("Anchor already queued with different metadata")
+        return row["id"]
 
     def state(self, item: int) -> str:
         with closing(sqlite3.connect(self._uri, uri=True)) as db:

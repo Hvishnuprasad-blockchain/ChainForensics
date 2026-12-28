@@ -5,7 +5,8 @@ Complete sprints in order from V0 through V15. V0 freezes and records v1, establ
 | Flags | Default | Allowed values |
 | --- | --- | --- |
 | `V2_HASH_ALGO` | `sha512` | `sha512`, `sha256`, `sha3_256`, `keccak256`, `sha512_256` |
-| `V2_DUAL_HASH`, `V2_HASH_CHAIN`, `V2_MERKLE`, `V2_LOGGING_MODE` | `off` | `off`, `on` |
+| `V2_DUAL_HASH`, `V2_HASH_CHAIN`, `V2_MERKLE` | `off` | `off`, `on` |
+| `V2_LOGGING_MODE` | `off` | `off`, `synchronous`, `time_batched`, `size_batched`, `merkle_batched`, `on` (alias for `synchronous`) |
 | `V2_GATEWAY`, `V2_TX_FIREWALL` | `off` | `off`, `monitor`, `enforce` |
 | `V2_LIVE_MONITOR`, `V2_RPC_MONITOR`, `V2_ALERTS`, `V2_WALLET_WATCH`, `V2_CORRELATION`, `V2_HEALTH`, `V2_THREAT_SCORE`, `V2_MULTICHECK_VERIFY` | `off` | `off`, `on` |
 | `V2_GUARDIAN`, `V2_HOST_INTEGRITY`, `V2_ASSISTANT` | `off` | `off`, `on` |

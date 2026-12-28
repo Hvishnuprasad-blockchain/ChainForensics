@@ -159,6 +159,15 @@ class SQLiteHashChain:
 
     def append(self, evidence: object, *, expected_head: ChainHead) -> ChainRecord:
         stored = canonical_bytes(evidence)
+        with closing(self._connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            return self._append_canonical(db, stored, expected_head)
+
+    def _append_canonical(
+        self, db: sqlite3.Connection, stored: bytes, expected_head: ChainHead,
+    ) -> ChainRecord:
+        if self._read_head(db) != expected_head:
+            raise ChainConflict("Previous chain head does not match")
         position = expected_head.position + 1
         if position > MAX_POSITION:
             raise ChainConflict("Chain has reached its position limit")
@@ -166,21 +175,17 @@ class SQLiteHashChain:
         digest, secondary = self._provider.digest_pair(payload, PayloadType.CHAIN_EVENT)
         previous = None if expected_head.digest is None else expected_head.digest.hex
 
-        with closing(self._connect()) as db, db:
-            db.execute("BEGIN IMMEDIATE")
-            if self._read_head(db) != expected_head:
-                raise ChainConflict("Previous chain head does not match")
-            db.execute(
-                "INSERT INTO v2_chain_events VALUES (?, ?, ?, ?, ?)",
-                (position, stored, previous, digest.hex, None if secondary is None else secondary.hex),
-            )
-            updated = db.execute(
-                "UPDATE v2_chain_head SET position = ?, digest = ? "
-                "WHERE singleton = 1 AND position = ? AND digest IS ?",
-                (position, digest.hex, expected_head.position, previous),
-            )
-            if updated.rowcount != 1:
-                raise ChainConflict("Previous chain head does not match")
+        db.execute(
+            "INSERT INTO v2_chain_events VALUES (?, ?, ?, ?, ?)",
+            (position, stored, previous, digest.hex, None if secondary is None else secondary.hex),
+        )
+        updated = db.execute(
+            "UPDATE v2_chain_head SET position = ?, digest = ? "
+            "WHERE singleton = 1 AND position = ? AND digest IS ?",
+            (position, digest.hex, expected_head.position, previous),
+        )
+        if updated.rowcount != 1:
+            raise ChainConflict("Previous chain head does not match")
         return ChainRecord(position, stored, expected_head.digest, digest, secondary)
 
     def verify(self, trusted_head: ChainHead) -> bool:

@@ -15,7 +15,7 @@ out="$(mktemp -d "$repo/baseline/v2-hosted.XXXXXX")"
 printf 'Receipt directory %s\n' "$out"
 printf '%s\n' "$head" >"$out/commit.txt"
 work="$(mktemp -d /tmp/cf-v2-hosted.XXXXXX)"
-git archive "$head" | tar -x -C "$work"
+git -c core.autocrlf=false archive "$head" | tar -x -C "$work"
 
 run() {
     local name="$1" rc=0
@@ -39,8 +39,9 @@ run remote-references git ls-remote --exit-code origin refs/tags/v1-frozen
 test "$(cut -f1 "$out/remote-references.log")" = 2e98ef9269c0ff17b063709c7c46073649060eb7
 run push git push origin "$head:refs/heads/$branch"
 if ! pr="$(gh pr view "$branch" --json number --jq .number 2>/dev/null)"; then
+    printf '%s\n' 'Qualification for the Sprint V2 forensic ledger and verification work.' >"$work/pr-body.md"
     gh pr create --base main --head "$branch" --title "Sprint V2 forensic integrity" \
-        --body "Qualification for the Sprint V2 forensic ledger and verification work." >"$out/pr-url.txt"
+        --body-file "$work/pr-body.md" >"$out/pr-url.txt"
     pr="$(gh pr view "$branch" --json number --jq .number)"
 fi
 printf '%s\n' "$pr" >"$out/pr-number.txt"
@@ -63,4 +64,19 @@ for (const name of required) {
 }
 console.log("All seven required hosted checks passed for " + head);
 JS
+if (( result != 0 )); then
+    while IFS= read -r job; do
+        gh run view --job "$job" --log-failed >"$out/job-$job.log" 2>&1 || true
+    done < <(node - "$head" "$out/check-rollup.json" <<'JS'
+const [head, file] = process.argv.slice(2);
+const receipt = JSON.parse(require("node:fs").readFileSync(file, "utf8"));
+if (receipt.headRefOid === head) {
+    for (const check of receipt.statusCheckRollup) {
+        const job = /\/job\/(\d+)$/.exec(check.detailsUrl ?? "");
+        if (job && check.conclusion === "FAILURE") console.log(job[1]);
+    }
+}
+JS
+    )
+fi
 exit "$result"

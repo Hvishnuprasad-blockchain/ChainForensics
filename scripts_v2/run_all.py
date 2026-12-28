@@ -43,7 +43,7 @@ def run(result: Result, command: tuple[str, ...], log: Path, env: dict[str, str]
 
 
 def clean_environment() -> dict[str, str]:
-    prefixes = ("CHAINFORENSIS_", "V2_", "SEPOLIA_")
+    prefixes = ("CHAINFORENSIS_", "V2_", "CF_V2_LEDGER_", "SEPOLIA_")
     env = {name: value for name, value in os.environ.items() if not name.upper().startswith(prefixes)}
     env.update(PYTHON_DOTENV_DISABLED="1", DOTENV_CONFIG_PATH=os.devnull,
                HARDHAT_DISABLE_TELEMETRY="true", RECOVERY_ENGINE="rule_based",

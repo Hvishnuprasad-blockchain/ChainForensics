@@ -6,7 +6,7 @@ import pytest
 from cf_v2.flags import EgressMode, Flags, HashAlgorithm, MonitorMode, OSFirewallMode, Switch, load_flags
 
 SWITCHES = (
-    "dual_hash", "hash_chain", "merkle", "logging_mode", "live_monitor", "rpc_monitor",
+    "dual_hash", "hash_chain", "merkle", "verify", "logging_mode", "live_monitor", "rpc_monitor",
     "alerts", "wallet_watch", "correlation", "health", "threat_score", "multicheck_verify",
     "guardian", "host_integrity", "assistant",
 )
@@ -65,6 +65,27 @@ def test_launcher_checks_flags_before_starting(monkeypatch):
     monkeypatch.setenv("V2_GATEWAY", "invalid")
     with pytest.raises(SystemExit, match="Invalid V2_GATEWAY"):
         launcher.main()
+
+
+def test_launcher_enables_the_additive_verifier(monkeypatch):
+    import uvicorn
+    from fastapi import FastAPI
+
+    from cf_v2 import verify_api
+
+    launcher = importlib.import_module("cf_v2.__main__")
+    app = FastAPI()
+    started = []
+    monkeypatch.setenv("V2_VERIFY", "on")
+
+    def configure(flags):
+        assert flags.verify == Switch.ON
+        return app
+
+    monkeypatch.setattr(verify_api, "configured_app", configure)
+    monkeypatch.setattr(uvicorn, "run", lambda application, **kwargs: started.append((application, kwargs)))
+    launcher.main()
+    assert started == [(app, {"host": "127.0.0.1", "port": 8000})]
 
 
 def test_launcher_serves_v1_with_default_flags(monkeypatch):

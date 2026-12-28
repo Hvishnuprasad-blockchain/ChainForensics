@@ -25,7 +25,7 @@ work="$(mktemp -d /tmp/cf-v2-gate.XXXXXX)"
 result=0
 for lane in original corrected; do
     mkdir "$work/$lane"
-    git archive "$head" | tar -x -C "$work/$lane"
+    git -c core.autocrlf=false archive "$head" | tar -x -C "$work/$lane"
     node scripts_v2/prepare_ci.cjs "$work/$lane" "$lane" >"$receipts/prepare-$lane.log" 2>&1
     ln -s "$(realpath "$qualified/node_modules")" "$work/$lane/node_modules"
     ln -s "$(realpath "$qualified/artifacts")" "$work/$lane/artifacts"

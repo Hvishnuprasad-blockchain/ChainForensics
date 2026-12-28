@@ -47,7 +47,7 @@ jobs:
         shell: bash
       - name: Verify bounded V3 research paths
         run: |
-          python -m pytest -q tests_v2/test_v3_experiment.py tests_v2/test_v3_report.py \
+          python -m pytest -q tests_v2/test_v3_experiment.py tests_v2/test_v3_report.py tests_v2/test_v3_hash_study.py \
             | tee "$RUNNER_TEMP/v2-results/v3-research.log"
         shell: bash
       - name: Audit locked V2 test dependencies

@@ -175,6 +175,6 @@
 
 ## V3 Slice 3
 
-- **Done.** Added a resumable full sweep with the six batch sizes, three time intervals, independent seeds, an explicitly simulated asynchronous reference, CSV and SVG regeneration, and cost/window Pareto classification. The three focused WSL2 statistics and research-output tests passed.
-- **Next.** Run the bounded measured and simulated smoke and capture its receipts, then run the independent hash cost study.
+- **Done.** Added a resumable full sweep, an explicitly simulated asynchronous reference, CSV and SVG regeneration, and cost/window Pareto classification. The three focused WSL2 tests passed. The bounded smoke completed all 30 planned runs with zero incomplete runs and generated 12 figures. [Smoke status](../baseline/v3-smoke/sweep-status.json).
+- **Next.** Record the independent hash cost and anchoring measurements and prepare the gate report.
 - **Blockers.** Full sweeps are owner-run. The command and receipt paths are in the [research method](V3_RESEARCH_METHOD.md#owner-full-sweep).

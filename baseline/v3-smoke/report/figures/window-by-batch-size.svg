@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="1222" viewBox="0 0 920 1222" role="img">
+<title>Tamper window by batch size</title>
+<rect width="920" height="1222" fill="white"/>
+<g font-family="system-ui, sans-serif" fill="#192936">
+<text x="24" y="34" font-size="22" text-anchor="start" font-weight="600">Tamper window by batch size</text>
+<text x="24" y="56" font-size="13" text-anchor="start">Points show means across independent seeds. Confidence intervals are in statistics.csv.</text>
+<text x="24" y="90" font-size="15" text-anchor="start" font-weight="600">Measured · bursty</text>
+<line x1="104.00" y1="115.00" x2="104.00" y2="302.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="104.0" y="318" font-size="11" text-anchor="middle">0</text>
+<line x1="208.20" y1="115.00" x2="208.20" y2="302.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="208.2" y="318" font-size="11" text-anchor="middle">1</text>
+<line x1="312.40" y1="115.00" x2="312.40" y2="302.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="312.4" y="318" font-size="11" text-anchor="middle">2</text>
+<line x1="416.60" y1="115.00" x2="416.60" y2="302.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="416.6" y="318" font-size="11" text-anchor="middle">3</text>
+<line x1="520.80" y1="115.00" x2="520.80" y2="302.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="520.8" y="318" font-size="11" text-anchor="middle">4</text>
+<line x1="625.00" y1="115.00" x2="625.00" y2="302.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="625.0" y="318" font-size="11" text-anchor="middle">5</text>
+<line x1="104.00" y1="302.00" x2="625.00" y2="302.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="306.0" font-size="11" text-anchor="end">0</text>
+<line x1="104.00" y1="264.60" x2="625.00" y2="264.60" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="268.6" font-size="11" text-anchor="end">110</text>
+<line x1="104.00" y1="227.20" x2="625.00" y2="227.20" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="231.2" font-size="11" text-anchor="end">219.9</text>
+<line x1="104.00" y1="189.80" x2="625.00" y2="189.80" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="193.79999999999998" font-size="11" text-anchor="end">329.9</text>
+<line x1="104.00" y1="152.40" x2="625.00" y2="152.40" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="156.4" font-size="11" text-anchor="end">439.8</text>
+<line x1="104.00" y1="115.00" x2="625.00" y2="115.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="119.0" font-size="11" text-anchor="end">549.8</text>
+<text x="24" y="111" font-size="11" text-anchor="start">Mean window (ms)</text>
+<text x="364" y="337" font-size="12" text-anchor="middle">Events per batch</text>
+<line x1="208.20" y1="206.19" x2="625.00" y2="205.28" stroke="#935909" stroke-width="1.4"/>
+<circle cx="208.20" cy="206.19" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<circle cx="625.00" cy="205.28" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<circle cx="653.00" cy="115.00" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<text x="665" y="119" font-size="12" text-anchor="start">size batched</text>
+<line x1="208.20" y1="115.00" x2="625.00" y2="145.77" stroke="#803879" stroke-width="1.4"/>
+<circle cx="208.20" cy="115.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<circle cx="625.00" cy="145.77" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<circle cx="653.00" cy="133.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<text x="665" y="137" font-size="12" text-anchor="start">merkle batched</text>
+<text x="24" y="373" font-size="15" text-anchor="start" font-weight="600">Measured · steady</text>
+<line x1="104.00" y1="398.00" x2="104.00" y2="585.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="104.0" y="601" font-size="11" text-anchor="middle">0</text>
+<line x1="208.20" y1="398.00" x2="208.20" y2="585.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="208.2" y="601" font-size="11" text-anchor="middle">1</text>
+<line x1="312.40" y1="398.00" x2="312.40" y2="585.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="312.4" y="601" font-size="11" text-anchor="middle">2</text>
+<line x1="416.60" y1="398.00" x2="416.60" y2="585.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="416.6" y="601" font-size="11" text-anchor="middle">3</text>
+<line x1="520.80" y1="398.00" x2="520.80" y2="585.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="520.8" y="601" font-size="11" text-anchor="middle">4</text>
+<line x1="625.00" y1="398.00" x2="625.00" y2="585.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="625.0" y="601" font-size="11" text-anchor="middle">5</text>
+<line x1="104.00" y1="585.00" x2="625.00" y2="585.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="589.0" font-size="11" text-anchor="end">0</text>
+<line x1="104.00" y1="547.60" x2="625.00" y2="547.60" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="551.6" font-size="11" text-anchor="end">109.1</text>
+<line x1="104.00" y1="510.20" x2="625.00" y2="510.20" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="514.2" font-size="11" text-anchor="end">218.1</text>
+<line x1="104.00" y1="472.80" x2="625.00" y2="472.80" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="476.8" font-size="11" text-anchor="end">327.2</text>
+<line x1="104.00" y1="435.40" x2="625.00" y2="435.40" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="439.4" font-size="11" text-anchor="end">436.2</text>
+<line x1="104.00" y1="398.00" x2="625.00" y2="398.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="402.0" font-size="11" text-anchor="end">545.3</text>
+<text x="24" y="394" font-size="11" text-anchor="start">Mean window (ms)</text>
+<text x="364" y="620" font-size="12" text-anchor="middle">Events per batch</text>
+<line x1="208.20" y1="459.93" x2="625.00" y2="468.80" stroke="#935909" stroke-width="1.4"/>
+<circle cx="208.20" cy="459.93" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<circle cx="625.00" cy="468.80" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<circle cx="653.00" cy="398.00" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<text x="665" y="402" font-size="12" text-anchor="start">size batched</text>
+<line x1="208.20" y1="398.00" x2="625.00" y2="410.40" stroke="#803879" stroke-width="1.4"/>
+<circle cx="208.20" cy="398.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<circle cx="625.00" cy="410.40" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<circle cx="653.00" cy="416.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<text x="665" y="420" font-size="12" text-anchor="start">merkle batched</text>
+<text x="24" y="656" font-size="15" text-anchor="start" font-weight="600">Simulation · bursty</text>
+<line x1="104.00" y1="681.00" x2="104.00" y2="868.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="104.0" y="884" font-size="11" text-anchor="middle">0</text>
+<line x1="208.20" y1="681.00" x2="208.20" y2="868.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="208.2" y="884" font-size="11" text-anchor="middle">1</text>
+<line x1="312.40" y1="681.00" x2="312.40" y2="868.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="312.4" y="884" font-size="11" text-anchor="middle">2</text>
+<line x1="416.60" y1="681.00" x2="416.60" y2="868.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="416.6" y="884" font-size="11" text-anchor="middle">3</text>
+<line x1="520.80" y1="681.00" x2="520.80" y2="868.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="520.8" y="884" font-size="11" text-anchor="middle">4</text>
+<line x1="625.00" y1="681.00" x2="625.00" y2="868.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="625.0" y="884" font-size="11" text-anchor="middle">5</text>
+<line x1="104.00" y1="868.00" x2="625.00" y2="868.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="872.0" font-size="11" text-anchor="end">0</text>
+<line x1="104.00" y1="830.60" x2="625.00" y2="830.60" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="834.6" font-size="11" text-anchor="end">6.175</text>
+<line x1="104.00" y1="793.20" x2="625.00" y2="793.20" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="797.2" font-size="11" text-anchor="end">12.35</text>
+<line x1="104.00" y1="755.80" x2="625.00" y2="755.80" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="759.8" font-size="11" text-anchor="end">18.52</text>
+<line x1="104.00" y1="718.40" x2="625.00" y2="718.40" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="722.4" font-size="11" text-anchor="end">24.7</text>
+<line x1="104.00" y1="681.00" x2="625.00" y2="681.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="685.0" font-size="11" text-anchor="end">30.88</text>
+<text x="24" y="677" font-size="11" text-anchor="start">Mean window (ms)</text>
+<text x="364" y="903" font-size="12" text-anchor="middle">Events per batch</text>
+<line x1="208.20" y1="808.19" x2="625.00" y2="753.68" stroke="#935909" stroke-width="1.4"/>
+<circle cx="208.20" cy="808.19" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<circle cx="625.00" cy="753.68" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<circle cx="653.00" cy="681.00" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<text x="665" y="685" font-size="12" text-anchor="start">size batched</text>
+<line x1="208.20" y1="699.17" x2="625.00" y2="681.00" stroke="#803879" stroke-width="1.4"/>
+<circle cx="208.20" cy="699.17" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<circle cx="625.00" cy="681.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<circle cx="653.00" cy="699.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<text x="665" y="703" font-size="12" text-anchor="start">merkle batched</text>
+<text x="24" y="939" font-size="15" text-anchor="start" font-weight="600">Simulation · steady</text>
+<line x1="104.00" y1="964.00" x2="104.00" y2="1151.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="104.0" y="1167" font-size="11" text-anchor="middle">0</text>
+<line x1="208.20" y1="964.00" x2="208.20" y2="1151.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="208.2" y="1167" font-size="11" text-anchor="middle">1</text>
+<line x1="312.40" y1="964.00" x2="312.40" y2="1151.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="312.4" y="1167" font-size="11" text-anchor="middle">2</text>
+<line x1="416.60" y1="964.00" x2="416.60" y2="1151.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="416.6" y="1167" font-size="11" text-anchor="middle">3</text>
+<line x1="520.80" y1="964.00" x2="520.80" y2="1151.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="520.8" y="1167" font-size="11" text-anchor="middle">4</text>
+<line x1="625.00" y1="964.00" x2="625.00" y2="1151.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="625.0" y="1167" font-size="11" text-anchor="middle">5</text>
+<line x1="104.00" y1="1151.00" x2="625.00" y2="1151.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="1155.0" font-size="11" text-anchor="end">0</text>
+<line x1="104.00" y1="1113.60" x2="625.00" y2="1113.60" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="1117.6" font-size="11" text-anchor="end">10.4</text>
+<line x1="104.00" y1="1076.20" x2="625.00" y2="1076.20" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="1080.2" font-size="11" text-anchor="end">20.8</text>
+<line x1="104.00" y1="1038.80" x2="625.00" y2="1038.80" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="1042.8" font-size="11" text-anchor="end">31.2</text>
+<line x1="104.00" y1="1001.40" x2="625.00" y2="1001.40" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="1005.4" font-size="11" text-anchor="end">41.6</text>
+<line x1="104.00" y1="964.00" x2="625.00" y2="964.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="968.0" font-size="11" text-anchor="end">52</text>
+<text x="24" y="960" font-size="11" text-anchor="start">Mean window (ms)</text>
+<text x="364" y="1186" font-size="12" text-anchor="middle">Events per batch</text>
+<line x1="208.20" y1="1136.62" x2="625.00" y2="1001.76" stroke="#935909" stroke-width="1.4"/>
+<circle cx="208.20" cy="1136.62" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<circle cx="625.00" cy="1001.76" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<circle cx="653.00" cy="964.00" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<text x="665" y="968" font-size="12" text-anchor="start">size batched</text>
+<line x1="208.20" y1="1122.23" x2="625.00" y2="964.00" stroke="#803879" stroke-width="1.4"/>
+<circle cx="208.20" cy="1122.23" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<circle cx="625.00" cy="964.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<circle cx="653.00" cy="982.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<text x="665" y="986" font-size="12" text-anchor="start">merkle batched</text>
+</g></svg>

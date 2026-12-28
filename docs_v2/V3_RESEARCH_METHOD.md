@@ -46,3 +46,19 @@ exit "$rc"
 ```
 
 The sweep writes `plan.json`, `sweep-status.json`, `runs/` and `failure-attempts/`. `report/` contains per-run, per-event, transaction and fault CSVs, seed-level statistics, Pareto membership and figures.
+
+## Hash and anchor benchmarks
+
+The off-chain study uses identical seeded raw bytes across algorithms at 128 B, 4 KiB, 64 KiB and 512 KiB. It times the provider's raw backend and V2 framed API separately. Canonical serialization has its own timing on a JSON record containing a same-size ASCII field. Each operation is warmed up 16 times. Seven samples use 1,500, 700, 120 or 18 operations per repetition respectively. Operation order is shuffled across repetitions. Report per-operation CPU time from `process_time_ns`, with sample spread. The provider uses the installed Python/OpenSSL backend for SHA-family algorithms and PyCryptodome for Keccak-256. CPU flags report available instructions. The study does not verify the runtime dispatch selected by a given backend.
+
+The anchoring study deploys fresh instances of the approved V2 contract with matched initial role, pause and head state. It anchors eight identical synthetic record envelopes for each strategy, using four-record batches for root measurements. Record first versus subsequent writes, measured receipt gas, ABI calldata length, digest words, and fixed storage slots at deployment and after the stream. Calldata bytes can have different values at the same length. The compiler's two-word head layout allocates both fields for both digest widths. For a 256-bit digest the low word remains zero. Duplicate-map entries and per-root batch entries are additional storage outside the five fixed slots inspected.
+
+The event-log-only cost is an analytical subtotal using 21,000 gas for the transaction, 68 nonzero calldata bytes at 16 gas each, and a one-topic 64-byte log at `375 + 375 + 8 × 64`. This model excludes memory expansion, execution, access checks, real calldata zeros, and replay or ordering controls. The receipt log would contain the digest, with zero words for it in application contract state. Historical retrieval and receipt proofs, duplicate checks, and head continuity would require separate infrastructure or a design with additional state. No ledger changes are part of the model. Network confirmation timings for this hypothetical design are unmeasured. Under the same per-event confirmation policy it would have no intentional batching window.
+
+From the repository root, regenerate the tables and figures with the recorded inputs and no new measurements.
+
+```bash
+"$HOME/chainforensics-v1-baseline/.venv/bin/python" -m scripts_v2.v3_report \
+  --sweep baseline/v3-full-run --hash-receipt baseline/v3-hash/benchmark.json \
+  --output baseline/v3-full-run/report
+```

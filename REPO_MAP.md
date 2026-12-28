@@ -146,6 +146,9 @@
 | `scripts_v2/v3_report.py` | Regeneration of statistics, tables and figures from V3 receipts |
 | `scripts_v2/v3_smoke.sh` | Bounded simulation and actual local-ledger smoke qualification |
 | `tests_v2/test_v3_report.py` | Known-answer statistics, Pareto, resume and reproducibility checks |
+| `scripts_v2/v3_hash_study.py` | Repeated hash timing, local anchor receipts, storage observations and mitigations |
+| `tests_v2/test_v3_hash_study.py` | Hash timing output, runtime capability and provenance checks |
+| `baseline/v3-smoke/` | Bounded plan, per-run receipts, summary, generated CSV tables and figures |
 | `baseline/v2-gate.3iWbzO/` | Final cumulative regression, baseline and redacted scan receipts |
 | `baseline/v2-hosted.Da66FL/` | Commit-bound Python and npm audits, remote tag check and submission receipt |
 | `baseline/v2-hosted-recheck.qLv1AX/` | Completed commit-bound hosted rollup for PR #2 |

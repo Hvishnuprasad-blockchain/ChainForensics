@@ -380,7 +380,7 @@ def summarize(timings: list[dict], transactions: list[Transaction], faults: list
     return result
 
 
-def run(config: Configuration, local: tuple[Web3, Path] | None = None) -> dict:
+def run(config: Configuration, local: tuple[Web3, Path] | None = None, *, observe_storage: bool = False) -> dict:
     if config.execution not in {"simulation", "measured"} or (config.execution == "measured") != (local is not None):
         raise ValueError("Measured experiments require the isolated local ledger")
     baseline = config.strategy == "async_baseline"
@@ -464,6 +464,17 @@ def run(config: Configuration, local: tuple[Web3, Path] | None = None) -> dict:
                       event_timings=times, transactions=[asdict(tx) for tx in transactions], fault_results=faults,
                       preparation_failures=observed.preparation_failures, submission_errors=observed.submission_errors,
                       metrics=summarize(complete, transactions, faults, config.gas_price_gwei))
+        if observe_storage and local is not None:
+            eth = local[0].eth
+            address = reader.contract.address
+            after = eth.block_number
+            names = ("event_hi", "event_lo", "batch_hi", "batch_lo", "packed_counters_and_pause")
+            result["fixed_storage_slots"] = [
+                {"slot": index, "field": name,
+                 "deployment": eth.get_storage_at(address, index, reader.deployment_block).hex(),
+                 "after_stream": eth.get_storage_at(address, index, after).hex()}
+                for index, name in enumerate(names)
+            ]
     return result
 
 

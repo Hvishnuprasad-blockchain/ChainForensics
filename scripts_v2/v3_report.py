@@ -261,6 +261,8 @@ def generate(sweep: Path | None, output: Path, hash_receipt: Path | None = None)
         benchmark = json.loads(hash_receipt.read_text(encoding="utf-8"))
         write_csv(output / "hash-cost.csv", benchmark["hash_rows"])
         write_csv(output / "anchor-cost.csv", benchmark["anchors"])
+        write_csv(output / "anchor-storage.csv", ({"configuration": name} | slot
+                  for name, trace in benchmark["anchor_traces"].items() for slot in trace["fixed_storage_slots"]))
         write_csv(output / "mitigation.csv", benchmark["mitigations"])
         write_csv(output / "digest-margin-source-status.csv", benchmark["margin_source_status"])
 

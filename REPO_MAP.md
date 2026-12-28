@@ -104,6 +104,8 @@
 | `cf_v2/legacy_sha256.py` | Read-only verification through the imported V1 event hash |
 | `cf_v2/verification.py` | Public Python evidence verifier with structured outcomes |
 | `docs_v2/ADR-V2-001-CANONICALIZATION.md` | Canonical evidence serialization decision |
+| `docs_v2/ADR-V2-002-LEDGER-DIGEST-LAYOUT.md` | Proposed Solidity digest ABI, head transitions and role policy |
+| `docs_v2/ADR-V2-003-ON-CHAIN-VERIFICATION.md` | Proposed native proof rules and off-chain trust boundary |
 | `docs_v2/v2-cryptographic-vectors.json` | Canonical payload and known-answer vectors |
 | `tests_v2/test_v2_integrity.py` | Vector, canonicalization, legacy, Merkle and SQLite tests |
 | `tests_v2/test_v2_integrity_properties.py` | Deterministic Hypothesis corpus and tamper-detection properties |

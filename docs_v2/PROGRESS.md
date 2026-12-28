@@ -178,3 +178,9 @@
 - **Done.** Added a resumable full sweep, an explicitly simulated asynchronous reference, CSV and SVG regeneration, and cost/window Pareto classification. The three focused WSL2 tests passed. The bounded smoke completed all 30 planned runs with zero incomplete runs and generated 12 figures. [Smoke status](../baseline/v3-smoke/sweep-status.json).
 - **Next.** Record the independent hash cost and anchoring measurements and prepare the gate report.
 - **Blockers.** Full sweeps are owner-run. The command and receipt paths are in the [research method](V3_RESEARCH_METHOD.md#owner-full-sweep).
+
+## V3 Slice 4
+
+- **Done.** Measured five available hash algorithms and dual hashing on the qualified WSL2 environment. Captured 44 actual V2 anchor receipts, fixed-slot storage observations and the mitigation comparison. The focused hash-study test passed. [Benchmark receipts](../baseline/v3-hash/benchmark.json) · [ADR](ADR-V2-004-LOGGING-AND-SHA512.md).
+- **Next.** Record cumulative local qualification and outstanding final gate evidence.
+- **Blockers.** Full-sweep observations and confidence intervals await the owner. The theory table marks unsourced strength estimates `TODO-VERIFY`.

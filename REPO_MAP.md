@@ -149,6 +149,9 @@
 | `scripts_v2/v3_hash_study.py` | Repeated hash timing, local anchor receipts, storage observations and mitigations |
 | `tests_v2/test_v3_hash_study.py` | Hash timing output, runtime capability and provenance checks |
 | `baseline/v3-smoke/` | Bounded plan, per-run receipts, summary, generated CSV tables and figures |
+| `baseline/v3-hash/` | Hash and actual-gas benchmark, runtime metadata, storage observations and regenerated tables |
+| `docs_v2/ADR-V2-004-LOGGING-AND-SHA512.md` | SHA-512 policy, measured trade-offs and provisional record-class recommendations |
+| `scripts_v2/qualify_v3_local.sh` | Candidate-bound local cumulative, protected-path and offline secret-scan receipts |
 | `baseline/v2-gate.3iWbzO/` | Final cumulative regression, baseline and redacted scan receipts |
 | `baseline/v2-hosted.Da66FL/` | Commit-bound Python and npm audits, remote tag check and submission receipt |
 | `baseline/v2-hosted-recheck.qLv1AX/` | Completed commit-bound hosted rollup for PR #2 |

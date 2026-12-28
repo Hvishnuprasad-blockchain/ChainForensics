@@ -1,0 +1,6 @@
+per_event_sha512: 8 receipts
+per_event_sha256: 8 receipts
+merkle_sha512: 10 receipts
+merkle_sha256: 10 receipts
+dual_hash: 8 receipts
+Hash and anchoring receipts: baseline/v3-hash/benchmark.json

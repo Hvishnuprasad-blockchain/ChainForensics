@@ -40,7 +40,8 @@ rc=0
   --first-seed 1001 --seed-count 10 --events 120 --payload-bytes 512 --faults 24 \
   --batch-sizes 1 5 10 25 50 100 --flush-intervals-ms 10 50 250 --gas-price-gwei 20 \
   | tee -a "$out/sweep.log" || rc=$?
-"$CF_V2_PYTHON" -m scripts_v2.v3_report --sweep "$out" --output "$out/report" || exit $?
+"$CF_V2_PYTHON" -m scripts_v2.v3_report --sweep "$out" \
+  --hash-receipt baseline/v3-hash/benchmark.json --output "$out/report" || exit $?
 printf 'Sweep exit %s. Receipts %s\n' "$rc" "$out"
 exit "$rc"
 ```

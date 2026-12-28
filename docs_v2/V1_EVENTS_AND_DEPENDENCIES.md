@@ -80,3 +80,9 @@ For a future lock change, run this block in Ubuntu WSL2. The script captures a f
 ```bash
 cd '/mnt/d/project copy/ChainForensics' && bash scripts_v2/recheck_npm_wsl.sh
 ```
+
+### Zod 4 override compatibility result
+
+The isolated Hardhat `3.18.0` / Zod `4.6.6` override had an operator-reported experimental npm audit exit of 0 with no high or critical findings. The unchanged configuration compiled the contract with solc `0.8.19`. The frozen Hardhat tests passed 7/7, transport passed 1/1, and all 107 frozen checksums matched before and after. [Compatibility receipts](../baseline/v1-audit/zod-compat.J49UIh/exit-codes.txt).
+
+The Zod runtime checks passed 2/3. Package resolution and valid localhost configuration passed. Invalid input raised a `TypeError` instead of returning a field-level issue. The installed `@nomicfoundation/hardhat-zod-utils` calls `result.error.errors.map(...)`, and the error result under Zod 4 leaves `errors` undefined. The override fails runtime qualification. Approval patch generation was skipped, and the checked-in lock remains unchanged. [Runtime failure](../baseline/v1-audit/zod-compat.J49UIh/zod_runtime.log).

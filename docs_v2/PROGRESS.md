@@ -78,3 +78,9 @@
 - **Done.** Resolved two candidate locks offline in a temporary WSL2 workspace without installing packages. The 130-package minimal Hardhat lock still included Hardhat 3.18.0 and affected Zod 3.25.76. The 10-package standalone ethers, Undici, and ws lock excluded Zod and Hardhat. The existing audit and regression receipts were retained.
 - **Next.** Keep the current gate open. Qualify a supported Hardhat fix against the frozen regression when available. An alternate execution path requires explicit owner approval for a parity-verified replacement of the Hardhat-specific regression runner, with all runnable dependencies audited and the frozen sources retained.
 - **Blockers.** The standalone lock cannot execute the frozen regression because the test imports Hardhat and the cumulative runner invokes its CLI. Moving the existing Hardhat runner outside audit coverage would leave GHSA-mrhx-c7xc-m3w5 in a required execution path.
+
+## V1 Zod override qualification
+
+- **Done.** Reviewed the isolated override receipts. The unchanged Hardhat configuration compiled with solc 0.8.19, the frozen contract tests passed 7/7, transport passed 1/1, and all 107 protected checksums matched before and after. The operator reported experimental npm audit exit 0 with no high or critical findings. [Receipts](../baseline/v1-audit/zod-compat.J49UIh/exit-codes.txt).
+- **Next.** Keep the V1 gate open. A future candidate must preserve Hardhat's field-level validation for invalid inputs and pass the required audit and final gate.
+- **Blockers.** The Zod runtime probe passed 2/3. Hardhat's validation helper raised a TypeError for invalid input under the Zod 4.6.6 override. Approval patch generation was skipped and the checked-in lock is unchanged.

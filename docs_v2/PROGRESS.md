@@ -1,0 +1,104 @@
+# V2 sprint progress
+
+| Sprint | Status |
+| --- | --- |
+| V0 | APPROVED. Slices 1–3 complete and gate READY. |
+| V1 | Owner-authorized legacy corrections complete. Original and corrected local gates passed. Hosted CI on PR #1 and explicit sprint approval are pending. |
+| V2 | Pending |
+| V3 | Pending |
+| V4 | Pending |
+| V5 | Pending |
+| V6 | Pending |
+| V7 | Pending |
+| V8 | Pending |
+| V9 | Pending |
+| V10 | Pending |
+| V11 | Pending |
+| V12 | Pending |
+| V13 | Pending |
+| V14 | Pending |
+| V15 | Pending |
+
+## V0 Slice 1
+
+- **Done.** Verified the [WSL baseline evidence](../baseline/README.md#verified-ubuntu-wsl-2-baseline). Hardhat passed 7/7 and pytest passed 141/141 in 35.88 seconds. Both exited 0. Python coverage was 82.86% against an 80% threshold. All 107 protected checksums passed and the v1 diff was empty.
+- **Next.** Begin Slice 2 in a separate session when instructed.
+- **Blockers.** The WSL baseline passed. The evidence records one pytest-counted Starlette deprecation warning and eight SQLite resource warnings outside the summary.
+
+## V0 Slice 2
+
+- **Done.** Verified the ten-case golden snapshot, all three mutation demonstrations, and the [WSL Slice 2 evidence](../baseline/v0-slice2.log). Pytest passed 54 tests with one intentional V2 stub skip in 3.10 seconds and exit 0. V2 coverage was 99% and flag coverage was 100% as reported by pytest.
+- **Next.** Execute Slice 3 and the V0 gate.
+- **Blockers.** No Slice 2 blocker remains. All 107 frozen checksums match and the protected Git diff is empty.
+
+## V0 Slice 3
+
+- **Done.** Verified gate start and end, each with seven successful checks. Hardhat passed 7/7, pytest v1 passed 141/141 at 82.86% coverage, golden API passed 1/1, and pytest v2 passed 54 with one intentional skip at 98.65% coverage. All three mutation tripwires passed. All 107 hashes matched and the protected Git diff was empty. Both Gitleaks rechecks and pip-audit passed.
+- **Next.** Stop at the V0 approval checkpoint. Record approval and create the approval tag only after explicit user approval.
+- **Blockers.** None for the V0 gate. The [gate receipts](../baseline/v0-gate/recheck/exit-codes.txt) came from Ubuntu WSL 2. Hosted CI was syntax-checked locally. The V0 coverage matrix remains a stub.
+
+## V0 approval
+
+- **Done.** Recorded explicit V0 approval against gate commit `816a15a` and the existing gate evidence. The approval tag identifies this approval record.
+- **Next.** Stop before Sprint V1.
+- **Blockers.** None. Windows Git found no tracked content changes and verified all 107 frozen checksums. Repository-local `core.autocrlf=true` keeps Git's comparison consistent across Windows and WSL on the shared checkout.
+
+## V1 Slice 1
+
+- **Done.** Recorded operator confirmation of 14 entry points and their STRIDE analysis. Windows and Ubuntu WSL2 both showed the Hardhat RPC on loopback. Recorded the Windows Solidity editor listeners and loopback Ollama. The matrix tests passed 5/5 in the verified WSL environment, including four blank-field failures and successful regeneration after each restoration.
+- **Next.** Implement the typed event and v1 adapter, pin dependencies, and run the V1 gate.
+- **Blockers.** Windows Firewall reachability was unverified. Future control sprint assignments are proposed.
+
+## V1 Slice 2
+
+- **Done.** Added the typed SecurityEvent, read-only v1 adapter, Linux Python and npm locks, and CI audit configuration. Slice 2 passed 45 tests at 100% statement coverage for the schema and adapter. Both WSL2 gate runs passed all seven checks. Gate end recorded Hardhat 7/7, v1 pytest 141/141 at 82.86%, golden API 1/1, and v2 pytest 104 passes with one existing skip. All 107 protected checksums matched and the frozen v1 Git diff was empty. The gate receipts are in `baseline/v1-gate-start` and `baseline/v1-gate-end` inside the verified WSL workspace.
+- **Next.** Stop at the V1 gate. Review real audit receipts before clearing the gate. [Manual WSL2 audit commands](V1_EVENTS_AND_DEPENDENCIES.md#manual-audit-commands).
+- **Blockers.** The network-dependent `pip-audit` and `npm audit` require manual execution. Windows Firewall reachability for the identified editor listeners remains unverified.
+
+## V1 dependency audit follow-up
+
+- **Done.** Reviewed both operator receipts. Python audit exited 0 with no findings. npm audit exited 1 with 16 high, four moderate, and eight low findings. Updated the V2 lock offline to ethers 6.18.0, Undici 7.30.5, and ws 8.23.1. The Hardhat and toolbox direct versions and the Python lock are unchanged. Verified the new test harness with the existing baseline packages. All 107 protected checksums matched and the frozen v1 Git diff was empty.
+- **Next.** Run the [npm-only recheck and changed-dependency regression](V1_EVENTS_AND_DEPENDENCIES.md#pending-npm-recheck-and-regression) in Ubuntu WSL2. Retain the prior cumulative results for their frozen dependency set. Evaluate the new receipts and remaining advisory before finalizing the V1 gate.
+- **Blockers.** Offline installation could not retrieve the new ws tarball. The npm recheck and changed-dependency runtime tests require manual execution. No compatible Zod remediation was verified, and any exception requires explicit owner approval under the recorded policy.
+
+## V1 npm recheck decision
+
+- **Done.** Verified the recheck JSON and receipts against the checked-in V2 npm manifest and lock. npm installation exited 0, transport passed 1/1, and Hardhat passed 7/7. npm audit exited 1 with 13 high findings, all attributable to GHSA-mrhx-c7xc-m3w5, plus 8 low and 4 moderate findings. Reused the valid Python audit and cumulative regression evidence.
+- **Next.** Retest when a supported fix is available or obtain an explicit repository-owner release decision under the documented exception process. [Dependency decision record](V1_EVENTS_AND_DEPENDENCIES.md#npm-recheck-and-decision).
+- **Blockers.** No compatible Zod patch was found in the inspected registry metadata. The npm audit remains failing, and the V1 gate remains open.
+
+## V1 live registry confirmation
+
+- **Done.** Recorded the operator's December 28 live npm registry check. Hardhat 3.25.0 and the latest relevant plugins still require Zod `^3.23.8`, and Zod 3.25.76 remains the latest Zod 3 release. The audited lock, receipts, and passing implementation and regression results were retained. [Dependency evidence](V1_EVENTS_AND_DEPENDENCIES.md#npm-recheck-and-decision).
+- **Next.** Hold later sprint work under the sequential approval rule. When a supported fix is available, update only the V2 lock, run the npm audit and affected regression checks, and re-gate before requesting explicit V1 approval.
+- **Blockers.** GHSA-mrhx-c7xc-m3w5 still fails the npm gate. No additional independent implementation task remains in the authorized V1 scope. Any separate parallel deliverable requires explicit owner scope. January 10, 2027 remains the remediation deadline.
+
+## V1 isolated toolchain experiment
+
+- **Done.** Resolved two candidate locks offline in a temporary WSL2 workspace without installing packages. The 130-package minimal Hardhat lock still included Hardhat 3.18.0 and affected Zod 3.25.76. The 10-package standalone ethers, Undici, and ws lock excluded Zod and Hardhat. The existing audit and regression receipts were retained.
+- **Next.** Keep the current gate open. Qualify a supported Hardhat fix against the frozen regression when available. An alternate execution path requires explicit owner approval for a parity-verified replacement of the Hardhat-specific regression runner, with all runnable dependencies audited and the frozen sources retained.
+- **Blockers.** The standalone lock cannot execute the frozen regression because the test imports Hardhat and the cumulative runner invokes its CLI. Moving the existing Hardhat runner outside audit coverage would leave GHSA-mrhx-c7xc-m3w5 in a required execution path.
+
+## V1 Zod override qualification
+
+- **Done.** Reviewed the isolated override receipts. The unchanged Hardhat configuration compiled with solc 0.8.19, the frozen contract tests passed 7/7, transport passed 1/1, and all 107 protected checksums matched before and after. The operator reported experimental npm audit exit 0 with no high or critical findings. [Receipts](../baseline/v1-audit/zod-compat.J49UIh/exit-codes.txt).
+- **Next.** Keep the V1 gate open. A future candidate must preserve Hardhat's field-level validation for invalid inputs and pass the required audit and final gate.
+- **Blockers.** The Zod runtime probe passed 2/3. Hardhat's validation helper raised a TypeError for invalid input under the Zod 4.6.6 override. Approval patch generation was skipped and the checked-in lock is unchanged.
+
+## V1 qualified Zod compatibility adoption
+
+- **Done.** Applied the owner-authorized candidate byte-for-byte. npm audit passed with 9 low, 6 moderate, 0 high, and 0 critical findings. Python audit passed. Both Hardhat compatibility suites passed 3/3, including invalid-input rejection and the custom field error. The [local re-gate](../baseline/v1-audit/v1-final-regate.fKbgsb/gate-end.log) passed all seven checks, including Hardhat 7/7, v1 pytest 141/141, the golden API check, and v2 pytest 104 passes with one existing skip at 99.21% coverage. All 14 matrix rows and 107 protected checksums verified, and the frozen Git diff was empty after adoption.
+- **Next.** Verify all required hosted CI checks against the exact adoption commit, including the frozen legacy workflow if branch protection requires it. After the hosted checks pass, stop for explicit V1 approval.
+- **Blockers.** The adopted commit needs hosted CI evidence. The frozen legacy workflow still uses its original dependency lock. The original V1 gate and high/critical thresholds remain in force.
+
+## V1 hosted CI follow-up
+
+- **Done.** PR #1 reported passing V0 security and V1 coverage and dependency audits. The additive regression job now requests tags explicitly and checks for `refs/tags/v1-frozen` before workspace preparation. Local preparation verified the pinned commit and restored all 107 protected files. In WSL2, Node 22.22.1 loaded GNU/Linux EDR 0.22.0. The verified staging helper and audited V2 lock both retain Linux EDR and make Windows EDR optional. [Targeted preflight](../baseline/v1-audit/hosted-ci-preflight.RkGUQO/).
+- **Next.** Update PR #1 and record all required hosted checks on the new commit. For legacy CI repairs, obtain one explicit owner authorization covering the frozen workflow's Node and npm setup and the frozen Python lint fixes. Preserve the existing lint rules, tests, and security thresholds.
+- **Blockers.** The frozen legacy workflow uses Node 20 and runs `npm ci` against a lock with a mandatory Windows EDR package. Its Python test job depends on lint. The legacy flake8 arguments produced 41 diagnostics across 22 files on the checksum-verified frozen WSL2 tree with flake8 7.5.0, including F821 at `chainforensics/simulator/service.py:74:63`. The logger uses `exc` after the exception handler. [Frozen lint output](../baseline/v1-audit/hosted-ci-preflight.RkGUQO/legacy-flake8.log).
+
+## V1 authorized legacy corrections
+
+- **Done.** Applied the authorized 23-file revision and recorded original and corrected checksums without moving `v1-frozen` or changing its manifest. The other 84 protected files matched exactly. Legacy flake8 and compile passed with the audited Linux setup and Node 22.22.1. Both isolated lanes passed the seven cumulative checks. The corrected Python lane also passed the four targeted correction tests, with 108 passes, one existing skip, and 99.21% V2 coverage. [Checksum and scope record](V1_BASELINE_REVISION.md) and [WSL receipts](../baseline/v1-audit/authorized-corrections.5zpNdN/).
+- **Next.** Update PR #1 and verify required hosted checks on the exact correction commit. Keep both baseline lanes in the required cumulative regression.
+- **Blockers.** Hosted CI for the correction commit remains pending. The exact audited locks, security thresholds, and explicit V1 approval checkpoint remain in force.

@@ -1,0 +1,116 @@
+name: ChainForensics V0 regression
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.22.1'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.14.4'
+      - name: Prepare checksum-verified isolated workspace
+        shell: bash
+        run: |
+          git show-ref --verify refs/tags/v1-frozen
+          work="$RUNNER_TEMP/chainforensics-v0"
+          corrected="$RUNNER_TEMP/chainforensics-v1-corrected"
+          mkdir "$work" "$corrected"
+          for lane in "$work" "$corrected"; do
+            git archive HEAD | tar -x -C "$lane"
+          done
+          node scripts_v2/prepare_ci.cjs "$work" original
+          node scripts_v2/prepare_ci.cjs "$corrected" corrected
+          printf 'CF_WORKSPACE=%s\n' "$work" >> "$GITHUB_ENV"
+          printf 'CF_CORRECTED_WORKSPACE=%s\n' "$corrected" >> "$GITHUB_ENV"
+      - name: Install locked baseline dependencies and compile
+        shell: bash
+        run: |
+          cd "$CF_WORKSPACE"
+          bash scripts_v2/install_audited_node.sh
+          python -m venv .venv
+          .venv/bin/python -m pip install -r baseline/linux-pip-freeze.txt
+          .venv/bin/python -m pip check
+          DOTENV_CONFIG_PATH=/dev/null HARDHAT_DISABLE_TELEMETRY=true \
+            ./node_modules/.bin/hardhat --no-typechain compile
+          ln -s "$CF_WORKSPACE/node_modules" "$CF_CORRECTED_WORKSPACE/node_modules"
+          ln -s "$CF_WORKSPACE/artifacts" "$CF_CORRECTED_WORKSPACE/artifacts"
+      - name: Qualify audited Hardhat and transport dependencies
+        shell: bash
+        run: |
+          cd "$CF_WORKSPACE"
+          cp scripts_v2/zod_compat/check-zod-runtime.mjs scripts_v2/zod_compat/check-zod-extended.mjs scripts_v2/check_npm_transport.cjs ./
+          DOTENV_CONFIG_PATH=/dev/null HARDHAT_DISABLE_TELEMETRY=true ZOD_COMPAT_LOCK_DIR="$PWD/dependencies_v2/npm" \
+            node --test check-zod-runtime.mjs check-zod-extended.mjs check_npm_transport.cjs
+      - name: Run cumulative checks against both baselines
+        shell: bash
+        run: |
+          cd "$CF_WORKSPACE"
+          .venv/bin/python scripts_v2/run_all.py --baseline original --logs "$RUNNER_TEMP/v0-results/original"
+          cd "$CF_CORRECTED_WORKSPACE"
+          "$CF_WORKSPACE/.venv/bin/python" scripts_v2/run_all.py --baseline corrected --logs "$RUNNER_TEMP/v0-results/corrected"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: v0-regression-logs
+          path: ${{ runner.temp }}/v0-results
+          if-no-files-found: ignore
+
+  security:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.14.4'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.22.1'
+      - name: Scan Git history for secrets
+        shell: bash
+        run: |
+          tools="$RUNNER_TEMP/v0-security"
+          bash scripts_v2/install_gitleaks.sh "$tools"
+          mkdir "$RUNNER_TEMP/v0-security-reports"
+          bash scripts_v2/scan_secrets.sh "$tools/gitleaks" git "$GITHUB_WORKSPACE" \
+            "$RUNNER_TEMP/v0-security-reports/gitleaks-history"
+      - name: Scan the tracked checkout for secrets
+        if: always()
+        shell: bash
+        run: |
+          tree="$RUNNER_TEMP/v0-security-tree"
+          mkdir "$tree"
+          git archive HEAD | tar -x -C "$tree"
+          bash scripts_v2/scan_secrets.sh "$RUNNER_TEMP/v0-security/gitleaks" dir "$tree" \
+            "$RUNNER_TEMP/v0-security-reports/gitleaks-tree"
+      - name: Audit resolved v1 Python dependencies
+        if: always()
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/v0-audit"
+          "$RUNNER_TEMP/v0-audit/bin/python" -m pip install pip-audit==2.9.0
+          "$RUNNER_TEMP/v0-audit/bin/pip-audit" --strict --disable-pip --no-deps \
+            -r baseline/linux-pip-freeze.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: v0-secret-scan-metadata
+          path: ${{ runner.temp }}/v0-security-reports/*.findings.json
+          if-no-files-found: ignore

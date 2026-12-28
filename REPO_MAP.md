@@ -1,0 +1,93 @@
+# ChainForensics repository map
+
+## Frozen v1
+
+`v1-frozen` points to `2e98ef9269c0ff17b063709c7c46073649060eb7`. The Slice 1 integrity manifest covers its 105 tracked files and two local VS Code files.
+
+| Paths | Contents |
+| --- | --- |
+| `chainforensics/`, `contracts/`, `dashboard/` | Python application, Solidity ledger, and dashboard |
+| `evaluation/`, `data/`, `docs/`, `ARCHITECTURE.md`, `SECURITY.md`, `ChainForensics_Comprehensive_Research_Report.docx` | Evaluation, tracked data, and v1 reference material |
+| `tests/`, `test/ForensicLedger.test.js`, `conftest.py`, `pytest.ini`, `hardhat-tests/` | Python and Hardhat tests and configuration. `hardhat-tests/` was empty at freeze. |
+| `.github/`, `.vscode/launch.json`, `.vscode/tasks.json` | v1 CI and local editor configuration |
+| `.gitignore`, `Dockerfile`, `hardhat.config.js`, `package.json`, `package-lock.json`, `requirements.txt` | Build and dependency configuration |
+| `scripts/`, `types/`, `run_live_system.py`, `load_test_detect.py`, `load_test_report.json`, `coverage.json`, `logs/training_runs.jsonl` | Scripts, contract types, and tracked outputs |
+
+## Sprint V0 additions
+
+| Path | Purpose |
+| --- | --- |
+| `REPO_MAP.md` | Inventory of frozen v1 paths and additive files |
+| `baseline/README.md` | Baseline commands, outcomes, and manifest scope |
+| `baseline/manifest.sha256` | SHA-256 file-integrity checksums |
+| `baseline/pytest.log` | Python suite and coverage startup output |
+| `baseline/hardhat.log` | Hardhat suite startup output |
+| `baseline/hardhat-linux.log` | Full contract baseline output and exit code from Ubuntu WSL 2 |
+| `baseline/pytest-linux.log` | Full Python baseline output, warnings, and exit code from Ubuntu WSL 2 |
+| `baseline/python-coverage.json` | Machine-readable Python statement coverage from the Linux run |
+| `baseline/linux-pip-freeze.txt` | Resolved Python dependency versions for the Linux run |
+| `baseline/linux-pip-install.json` | Python package download provenance and digests for the Linux run |
+| `baseline/v1-api-golden.json` | Ten captured v1 API success and error cases with v2 features off |
+| `baseline/v0-slice2.log` | Slice 2 tests, mutation demonstrations, coverage, and exit code |
+| `coverage_matrix.json` | Generated attack-surface coverage matrix |
+| `docs_v2/PROGRESS.md` | Sprint status and Slice 1 handoff |
+| `cf_v2/__init__.py` | Additive v2 Python package |
+| `cf_v2/__main__.py` | Flag-validating local API entry point |
+| `cf_v2/flags.py` | Typed feature flags and strict environment parsing |
+| `contracts_v2/.gitkeep` | Reserved directory for additive contracts |
+| `scripts_v2/launch.ps1` | Windows v2 launcher |
+| `scripts_v2/launch.sh` | Linux v2 launcher |
+| `tests_v2/__init__.py` | V2 regression test package |
+| `tests_v2/golden.py` | Frozen v1 API capture and snapshot comparison |
+| `tests_v2/import_boundary.py` | Frozen source import guard |
+| `tests_v2/integrity.py` | Protected file SHA-256 verifier |
+| `tests_v2/test_flags.py` | Flag defaults, supported values, rejection, and launch tests |
+| `tests_v2/test_hashing_rule.py` | HashProvider enforcement activation stub |
+| `tests_v2/test_regression.py` | Golden, import, integrity, and mutation checks |
+| `docs_v2/HASHING_RULE.md` | Hashing rule and activation notes |
+| `docs_v2/V0_SLICE2_CHECKS.md` | Manual Slice 2 verification on the existing WSL runner |
+| `.github/workflows/v0.yml` | Additive Linux regression and security workflow |
+| `baseline/ci-editor/launch.json` | Verified local editor launch fixture for isolated CI replay |
+| `baseline/ci-editor/tasks.json` | Verified local editor task fixture for isolated CI replay |
+| `baseline/gitleaks-frozen-review.json` | Exact frozen digest, rules, and spans for nine reviewed findings |
+| `baseline/v0-gate/` | Gate-start table and suite receipts, initial security results, and dependency audit |
+| `baseline/v0-gate/diagnostics/` | Location-only history and tree reports for the nine original matches |
+| `baseline/v0-gate/recheck/` | Gate-end table and suite receipts, reviewed security reports, and final exit codes |
+| `demo_profile.env` | Inactive V14 demo flag profile |
+| `docs_v2/V0_PREFLIGHT.md` | Sandbox results and manual network, admin, and gate commands |
+| `docs_v2/V0_SECRET_REVIEW.md` | Finding-by-finding classification and review scope |
+| `docs_v2/V2_PLAN.md` | Sprint order, flag values, and rollback |
+| `scripts_v2/gate_wsl.sh` | Manual gate using the verified WSL environment |
+| `scripts_v2/install_gitleaks.sh` | Checksum-verified installation of the pinned secret scanner |
+| `scripts_v2/local_ledger.cjs` | Loopback deployment using an ephemeral test account |
+| `scripts_v2/prepare_ci.cjs` | Checksum-verified reconstruction of frozen bytes in isolated CI |
+| `scripts_v2/review_secret_findings.cjs` | Verify exact finding identity and emit dispositions without values |
+| `scripts_v2/run_all.py` | Cumulative V0 regression runner and summary table |
+| `scripts_v2/scan_secrets.sh` | Redacted secret scans with location-only finding reports |
+| `scripts_v2/stage_linux_npm.cjs` | Linux install metadata derived from the frozen npm lock |
+
+## Sprint V1 additions
+
+| Path | Purpose |
+| --- | --- |
+| `docs_v2/ATTACK_SURFACE.md` | Confirmed deployment inventory, planned interfaces, and STRIDE analysis |
+| `scripts_v2/generate_coverage_matrix.py` | Inventory validation and deterministic coverage matrix generation |
+| `tests_v2/test_coverage_matrix.py` | Matrix consistency and incomplete-row rejection |
+| `cf_v2/security_event.py` | Strict immutable SecurityEvent and allowlisted details |
+| `cf_v2/v1_event_adapter.py` | Read-only mapping from frozen v1 forensic events |
+| `tests_v2/test_security_event.py` | Event validation, serialization, and adapter tests |
+| `dependencies_v2/requirements-linux.lock` | Hash-pinned Linux Python runtime dependencies for v2 |
+| `dependencies_v2/npm/package.json` | Exact direct Node toolchain dependencies for v2 |
+| `dependencies_v2/npm/package-lock.json` | Resolved Node toolchain for WSL2 and CI audits |
+| `.github/workflows/v1.yml` | Coverage matrix check and Python and npm audits |
+| `docs_v2/V1_EVENTS_AND_DEPENDENCIES.md` | Schema mapping, lock provenance, and audit exception policy |
+| `scripts_v2/check_npm_transport.cjs` | Loopback regression for the locked Undici, ws, and ethers packages |
+| `scripts_v2/recheck_npm_wsl.sh` | Isolated npm audit recheck and targeted WSL2 regression receipts |
+| `scripts_v2/zod_compat/apply.cjs` | Fail-closed replay of the reviewed Hardhat Zod compatibility patch |
+| `scripts_v2/zod_compat/provenance.json` | Registry origin, lock digest, and exact pre- and post-patch digests |
+| `scripts_v2/zod_compat/check-zod-runtime.mjs` | Locked Zod version and Hardhat invalid-input compatibility |
+| `scripts_v2/zod_compat/check-zod-extended.mjs` | Network, Mocha, and forbidden-field validation cases |
+| `baseline/v1-revised.sha256` | Separate 107-file checksum manifest for the authorized corrections |
+| `docs_v2/V1_BASELINE_REVISION.md` | Scope, justification, and original and revised checksums |
+| `scripts_v2/install_audited_node.sh` | Shared audited Linux Node installation and verified patch replay |
+| `tests_v1_revision/test_corrections.py` | Corrected-baseline RPC fallback and database startup checks |

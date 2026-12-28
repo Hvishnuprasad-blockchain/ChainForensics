@@ -1,0 +1,31 @@
+# Authorized V1 baseline corrections
+
+The owner approved the legacy CI setup, the RPC error path, startup imports, SQLAlchemy model registration, and the documented flake8 fixes. The original `v1-frozen` tag and [107-file manifest](../baseline/manifest.sha256) remain the reference for the original regression lane. The [separate revised manifest](../baseline/v1-revised.sha256) uses the same protected paths and changes only the 23 entries below. Both lanes run the cumulative gate with the audited Node installation. The corrected lane also runs targeted tests for the three functional corrections.
+
+The schema file retains its original line endings. The other corrected files use LF for their recorded bytes. The preparation helper verifies the original bytes from the tag, verifies the exact corrected bytes and authorized path set, and reconstructs each lane in an isolated workspace. All digests below are SHA-256 checksums for the v1 baselines.
+
+| File | Justification | Original SHA-256 | Revised SHA-256 |
+| --- | --- | --- | --- |
+| `.github/workflows/ci.yml` | Use Node 22.22.1 and the shared audited Linux Node installation and patch replay in both legacy jobs. | `11ea24f5371050526a281fa480abd881250d9915a03fc7004bc9008c3077c39c` | `9b4d18fcdedc30926d466a00f1069d7ec9bd6106c1dfb3980a21a872bfe440ab` |
+| `chainforensics/api/dashboard.py` | Resolve documented lint: F401, W291, W293. | `d176dbc13eb6bb08ed0f1ed897d22b37e6d2e4d177956e1eee99ea7fc5a5e473` | `444a2f9e18efdcfcd21d8233d77645b447e578157de9a93b4f0e91b17733231c` |
+| `chainforensics/api/dependencies.py` | Resolve documented lint: W292. | `1e8f392cd60295def82ef468a9d5f96843a55ce33cc47ee6c94862c86dd7ba15` | `f637d800ccf03a95ded86780fc04653124a6126480c854022ada8de60894852f` |
+| `chainforensics/api/errors.py` | Resolve documented lint: W292. | `f6c5fbff68272cf0c43e79992146c9e4120603fedd5cb808e5cf14f6548e9ac5` | `d74552beed236ae8ba647c3607e81a4d4a9e1d3c45e50292aff4ceb09cbe8847` |
+| `chainforensics/api/incidents.py` | Resolve documented lint: F401, W292. | `3091dbcfad6e3e5d842c1b4b3023daf8a61f3a85ec196783e58520c65c773f7c` | `252f3abd8937ebbcbc6cf25ff5cc5ea63438f258422c0deb8fe0882849d2a888` |
+| `chainforensics/api/main.py` | Move the database initializer import to the import section. Keep the startup call in place. Resolve documented lint: E302, E402, W292. | `c346de195f63f4777839ea99a687447efd7bfe53785b9f2adde90903bf9826dd` | `ac1065ddd847c06cf50fd9b9174a0aa40c4042c41d1184ffcabb50169bc1e9f1` |
+| `chainforensics/api/schemas.py` | Resolve documented lint: E303. | `79d687adf40c0baa758747c34b95460e8dc39e94443457361213cad85eb1f96b` | `6247f9cf7b072f17415f6fbaa88e02be0b9e4b83d422b91f791f09241bc048f7` |
+| `chainforensics/api/simulator.py` | Resolve documented lint: F401. | `53978d97ca6302d795ab1d2dea5b90433a89f11f9da7bd9b41f164b6876ce685` | `d0045bb21cc7b8a324d9f7464f38f414ebc2d43061c3d10cff99f4dcc2c9e545` |
+| `chainforensics/api/threats.py` | Resolve documented lint: F401. | `737a1d8030f1913bfae593a835a4e5452028cc31932265444133c2fed6feab0b` | `d9033f0d2203293784be08c7b0033cb94d18b4c0f677b191546d84ccd0c772cb` |
+| `chainforensics/blockchain/abi.py` | Resolve documented lint: W292. | `75cf4c9fbe50e37523f0b085b99444ff95866dbcaa1599255e503d982207670f` | `e7643b63fa13728d9e5071ae1fd7ee0e054a0035cdbfe421b59195766d5c794a` |
+| `chainforensics/blockchain/client.py` | Resolve documented lint: W292. | `d837df64533d7baf3d4e3dfbbef70786d4bb19a51757069bb559f7a64e0fd323` | `ae197ecdd8c8e81047d4750fb7a67c6218915968aaa22eafb10b8fe4fd3bcd2b` |
+| `chainforensics/database/database.py` | Reference the imported model module and create tables from the same shared metadata after both models register. Resolve documented lint: F401, W292. | `8e3726747e3e48bd73c24c2ba900072d3817b8b34d378885d4d947ce962d74d5` | `6d9d381fec24d8e63740d74fab6480b0f32788b0e3be32de88b477ef1212cf44` |
+| `chainforensics/database/init_db.py` | Resolve documented lint: W292. | `323c1f5012dd7cb6209d489d3c24e050adc771df3f71ef992de1cdbaadbe402d` | `7be6143c91a80d80bf64722c1d828f9250dbd95e76463796b854df6937f27309` |
+| `chainforensics/event_builder.py` | Resolve documented lint: W292, W293. | `c947d623141e5cab2e2100768275736431982cb511ee6d151e212a8af8db8095` | `bc94d295e85e298b5f7ca3798734d06408712ffc01c4e587576240451c2db14c` |
+| `chainforensics/exceptions.py` | Resolve documented lint: E302. | `b8a6ef4101491c0f7b6c9bd937aaf139268fb1001e15fa337fe7df6ab38da25f` | `5ad31831f445c8d08f5e0439db0ff906ee542fb851828e9fa079ad6ab2bad31d` |
+| `chainforensics/explainability/generator.py` | Resolve documented lint: W292. | `15f83453939d13cadc09b6a6941371e27890e79040d731cdc524d99ec6ab541d` | `785e4387d042a8bd64f16c5e6f11b08ec5dc77746277491600a1ad15571ec9b5` |
+| `chainforensics/explainability/knowledge_base.py` | Resolve documented lint: F401, W292. | `ef0b82ce0c56ef0204bab9ff00d8429f7792925638da9f3cd62c3ebb2dccf31d` | `63eaa919e209c5480db9512291adb09c6604967db31262f5707edea5a26ea2ca` |
+| `chainforensics/features.py` | Resolve documented lint: W292. | `1dbd975a8bdc6edc3888ca29d6fc74ea1619b0eed3460c603c272f46bc2db91e` | `0ccd479db18ce9819cb112cb7a3c1cdd3e31132ed1fb31963bda544f5860e2d2` |
+| `chainforensics/ingestion.py` | Resolve documented lint: W292. | `aad3e6b7c6201542c4356dda9dbb899b7e440a41a4e40c7a4da0aff94923009f` | `62b2066195b73b90b25ff69a80b7b5a8f186368ced19cb514003c2b6fc3e9f95` |
+| `chainforensics/recovery/llm_provider.py` | Resolve documented lint: E203, F401. | `110d64afcda064cdcf93dbac7fc9a0dfba3a3cbb6c2bf60b3d7866f5f886dde0` | `e1ef54650abf3b80acbb1f488b5acbdbaeb27cfa5ae09cac06c07b67accd8788` |
+| `chainforensics/recovery/simulator.py` | Resolve documented lint: W292. | `dad5d722a52e254adeff630de4882715c174f4f66c010af16955d70aa11a901c` | `5f4e51519828f6a3d7088498d626a0ec1d57c5b382b9e66da1ba872649c1590d` |
+| `chainforensics/recovery/verifier.py` | Resolve documented lint: W292. | `cc9a77797b55cfa47ca93b469e0e33fabd6a53d78e03f0e8a223153d9550168e` | `48671b916d52e5cfcea261147f1c9cd3c7788a3575e7a31abd045f8e2ed9e89d` |
+| `chainforensics/simulator/service.py` | Log the RPC failure while the exception is in scope. Keep the fallback loop running. Resolve documented lint: F401, F821. | `58243ea12d5b261a2eb6f0bf18042a9fd5bb36e480239cf08001e9d163de3506` | `be4b77675ae469c5a6274831fc5e890bca6b3313164fa9ea9cb4f09a2ce76510` |

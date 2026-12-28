@@ -8,7 +8,7 @@ import time
 from typing import Any
 
 import requests
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import BaseModel, Field
 
 from chainforensics.recovery.provider import (
     RecoveryRecommendationProvider,
@@ -134,7 +134,7 @@ class LlmRecoveryProvider(RecoveryRecommendationProvider):
         end = content.rfind("}")
         if start != -1 and end != -1 and end > start:
             try:
-                return json.loads(content[start : end + 1])
+                return json.loads(content[start: end + 1])
             except json.JSONDecodeError:
                 pass
 

@@ -4,7 +4,7 @@
 | --- | --- |
 | V0 | APPROVED. Slices 1–3 complete and gate READY. |
 | V1 | APPROVED. Final gate READY. All six hosted checks passed for `e185f9e` on PR #1. |
-| V2 | Slices 1–4 implemented and locally qualified. Final gate in progress. |
+| V2 | READY. Slices 1–4 and the final gate passed. Explicit sprint approval is pending. |
 | V3 | Pending |
 | V4 | Pending |
 | V5 | Pending |
@@ -148,3 +148,9 @@
 - **Done.** Added a durable FIFO writer with Web3 receipt validation, a read-only reconciler, a flag-gated verification API and CLI, and transactional SQLite migration and rollback. Twenty-five focused tests passed at 88.55% coverage for seven Slice 4 modules, including the live loopback ledger. Fixed Web3 event tuple decoding and verified stored V1 data survives migration and rollback. [Integration and coverage](../baseline/v2-slice4.uLJQND/pytest.log).
 - **Next.** Run cumulative checks against both baselines, final security audits and mandatory hosted CI.
 - **Blockers.** Final gate evidence and explicit Sprint V2 approval are pending.
+
+## V2 final gate
+
+- **Done.** Qualified submission `159cf58f81a8a8ba6a9faef130a7568b730c510c` against both 107-file baselines. The corrected flag tests, both cumulative lanes, the redacted secret scans, all dependency audits and all seven hosted checks passed. [Gate report](V2_GATE_REPORT.md).
+- **Next.** Stop for explicit Sprint V2 approval.
+- **Blockers.** None for qualification. Owner approval of Sprint V2 is pending.

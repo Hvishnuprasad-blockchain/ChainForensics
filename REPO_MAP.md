@@ -134,3 +134,7 @@
 | `scripts_v2/qualify_v2_gate.sh` | Isolated final cumulative regression against both baseline lanes |
 | `scripts_v2/verify_v2_hosted_gate.sh` | Owner-run audits, exact-commit submission and hosted check verification |
 | `baseline/v2-slice4.uLJQND/` | Slice 4 integration and coverage receipts |
+| `docs_v2/V2_GATE_REPORT.md` | Sprint V2 verdict and exact qualification receipts |
+| `baseline/v2-gate.3iWbzO/` | Final cumulative regression, baseline and redacted scan receipts |
+| `baseline/v2-hosted.Da66FL/` | Commit-bound Python and npm audits, remote tag check and submission receipt |
+| `baseline/v2-hosted-recheck.qLv1AX/` | Completed commit-bound hosted rollup for PR #2 |

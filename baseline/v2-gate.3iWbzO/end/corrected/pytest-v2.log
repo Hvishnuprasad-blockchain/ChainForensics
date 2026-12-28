@@ -1,0 +1,57 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/cf-v2-gate.INFGZJ/corrected
+configfile: pytest.ini
+plugins: hypothesis-6.154.0, cov-7.1.0, anyio-4.16.0
+collected 219 items
+
+tests_v2/test_coverage_matrix.py .....                                   [  2%]
+tests_v2/test_flags.py ................................................. [ 24%]
+.                                                                        [ 25%]
+tests_v2/test_hashing_rule.py ..                                         [ 26%]
+tests_v2/test_regression.py .......                                      [ 29%]
+tests_v2/test_security_event.py ........................................ [ 47%]
+.....                                                                    [ 49%]
+tests_v2/test_v2_integration.py ........................                 [ 60%]
+tests_v2/test_v2_integrity.py .......................................... [ 79%]
+.......................                                                  [ 90%]
+tests_v2/test_v2_integrity_properties.py ................                [ 97%]
+tests_v1_revision/test_corrections.py ....                               [ 99%]
+integration_v2/test_local_ledger.py .                                    [100%]
+
+=============================== warnings summary ===============================
+../../../home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.4-final-0 ________________
+
+Name                            Stmts   Miss  Cover
+---------------------------------------------------
+cf_v2/__init__.py                   0      0   100%
+cf_v2/__main__.py                  14      1    93%
+cf_v2/anchor_queue.py             121      2    98%
+cf_v2/canonical.py                 95      6    94%
+cf_v2/cli.py                       54      7    87%
+cf_v2/flags.py                     65      0   100%
+cf_v2/hash_chain.py               102      9    91%
+cf_v2/hash_provider.py             78      2    97%
+cf_v2/ledger_client.py            162     33    80%
+cf_v2/legacy_sha256.py             15      2    87%
+cf_v2/merkle.py                    78      1    99%
+cf_v2/migration.py                 19      0   100%
+cf_v2/reconcile.py                101     13    87%
+cf_v2/security_event.py            41      0   100%
+cf_v2/v1_event_adapter.py          11      0   100%
+cf_v2/verification.py              34      2    94%
+cf_v2/verification_request.py      57      3    95%
+cf_v2/verify_api.py                36      5    86%
+---------------------------------------------------
+TOTAL                            1083     86    92%
+Coverage JSON written to file /mnt/d/project copy/ChainForensics/baseline/v2-gate.3iWbzO/end/corrected/python-v2-coverage.json
+Required test coverage of 85% reached. Total coverage: 92.06%
+======================= 219 passed, 1 warning in 34.97s ========================
+
+Exit code = 0

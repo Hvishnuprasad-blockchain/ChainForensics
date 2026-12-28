@@ -21,6 +21,7 @@ from chainforensics.api.schemas import (
     IncidentReplayResponse,
     TrafficDetectionRequest,
 )
+from chainforensics.database.database import init_db
 from chainforensics.database.repository import get_base_metrics
 from chainforensics.api.dashboard import router as dashboard_router
 from chainforensics.api.incidents import process_traffic_detection, router as incidents_router
@@ -68,7 +69,6 @@ app.include_router(prevention_router)
 app.include_router(simulator_router)
 
 # Auto-initialize database tables on app startup
-from chainforensics.database.database import init_db
 init_db()
 
 # Mount Unified Stable SOC Dashboard
@@ -77,9 +77,11 @@ if dashboard_dir.exists():
     app.mount("/dashboard", StaticFiles(directory=str(dashboard_dir), html=True), name="dashboard")
     app.mount("/dashboard/v2", StaticFiles(directory=str(dashboard_dir), html=True), name="dashboard_v2")
 
+
 @app.get("/", include_in_schema=False)
 def root_redirect() -> RedirectResponse:
     return RedirectResponse(url="/dashboard/")
+
 
 @app.get("/v2", include_in_schema=False)
 def v2_redirect() -> RedirectResponse:

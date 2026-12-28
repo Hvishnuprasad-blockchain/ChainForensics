@@ -3,7 +3,7 @@
 | Sprint | Status |
 | --- | --- |
 | V0 | APPROVED. Slices 1–3 complete and gate READY. |
-| V1 | Local re-gate and audits passed. Hosted security and V1 audits passed on PR #1. The additive regression recheck and frozen legacy CI decision are pending. |
+| V1 | Owner-authorized legacy corrections complete. Original and corrected local gates passed. Hosted CI on PR #1 and explicit sprint approval are pending. |
 | V2 | Pending |
 | V3 | Pending |
 | V4 | Pending |
@@ -96,3 +96,9 @@
 - **Done.** PR #1 reported passing V0 security and V1 coverage and dependency audits. The additive regression job now requests tags explicitly and checks for `refs/tags/v1-frozen` before workspace preparation. Local preparation verified the pinned commit and restored all 107 protected files. In WSL2, Node 22.22.1 loaded GNU/Linux EDR 0.22.0. The verified staging helper and audited V2 lock both retain Linux EDR and make Windows EDR optional. [Targeted preflight](../baseline/v1-audit/hosted-ci-preflight.RkGUQO/).
 - **Next.** Update PR #1 and record all required hosted checks on the new commit. For legacy CI repairs, obtain one explicit owner authorization covering the frozen workflow's Node and npm setup and the frozen Python lint fixes. Preserve the existing lint rules, tests, and security thresholds.
 - **Blockers.** The frozen legacy workflow uses Node 20 and runs `npm ci` against a lock with a mandatory Windows EDR package. Its Python test job depends on lint. The legacy flake8 arguments produced 41 diagnostics across 22 files on the checksum-verified frozen WSL2 tree with flake8 7.5.0, including F821 at `chainforensics/simulator/service.py:74:63`. The logger uses `exc` after the exception handler. [Frozen lint output](../baseline/v1-audit/hosted-ci-preflight.RkGUQO/legacy-flake8.log).
+
+## V1 authorized legacy corrections
+
+- **Done.** Applied the authorized 23-file revision and recorded original and corrected checksums without moving `v1-frozen` or changing its manifest. The other 84 protected files matched exactly. Legacy flake8 and compile passed with the audited Linux setup and Node 22.22.1. Both isolated lanes passed the seven cumulative checks. The corrected Python lane also passed the four targeted correction tests, with 108 passes, one existing skip, and 99.21% V2 coverage. [Checksum and scope record](V1_BASELINE_REVISION.md) and [WSL receipts](../baseline/v1-audit/authorized-corrections.5zpNdN/).
+- **Next.** Update PR #1 and verify required hosted checks on the exact correction commit. Keep both baseline lanes in the required cumulative regression.
+- **Blockers.** Hosted CI for the correction commit remains pending. The exact audited locks, security thresholds, and explicit V1 approval checkpoint remain in force.

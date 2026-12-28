@@ -1,18 +1,24 @@
 """Verify the frozen repository file bytes against the Slice 1 manifest."""
 
 import hashlib
+import os
 import re
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = Path("baseline/manifest.sha256")
+REVISED_MANIFEST = Path("baseline/v1-revised.sha256")
 FROZEN_COUNT = 107
 MANIFEST_ROW = re.compile(r"([0-9a-f]{64})  ([^\\:\r\n]+)")
 
 
+def manifest_path() -> Path:
+    return REVISED_MANIFEST if os.environ.get("CF_TEST_BASELINE") == "corrected" else MANIFEST
+
+
 def protected_files(root: Path = ROOT) -> dict[str, str]:
     records = {}
-    for line in (root / MANIFEST).read_text(encoding="utf-8").splitlines():
+    for line in (root / manifest_path()).read_text(encoding="utf-8").splitlines():
         match = MANIFEST_ROW.fullmatch(line)
         if match is None:
             raise AssertionError("Malformed protected-file manifest row")

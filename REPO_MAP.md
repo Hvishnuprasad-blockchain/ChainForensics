@@ -87,3 +87,7 @@
 | `scripts_v2/zod_compat/provenance.json` | Registry origin, lock digest, and exact pre- and post-patch digests |
 | `scripts_v2/zod_compat/check-zod-runtime.mjs` | Locked Zod version and Hardhat invalid-input compatibility |
 | `scripts_v2/zod_compat/check-zod-extended.mjs` | Network, Mocha, and forbidden-field validation cases |
+| `baseline/v1-revised.sha256` | Separate 107-file checksum manifest for the authorized corrections |
+| `docs_v2/V1_BASELINE_REVISION.md` | Scope, justification, and original and revised checksums |
+| `scripts_v2/install_audited_node.sh` | Shared audited Linux Node installation and verified patch replay |
+| `tests_v1_revision/test_corrections.py` | Corrected-baseline RPC fallback and database startup checks |

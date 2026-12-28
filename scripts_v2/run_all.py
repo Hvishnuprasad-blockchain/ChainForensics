@@ -130,7 +130,9 @@ def print_summary(results: list[Result]) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--logs", type=Path, default=ROOT / "baseline/v0-gate")
-    logs = parser.parse_args().logs.resolve()
+    parser.add_argument("--baseline", choices=("original", "corrected"), default="original")
+    args = parser.parse_args()
+    logs = args.logs.resolve()
     logs.mkdir(parents=True, exist_ok=True)
     before, hardhat, setup, v1, golden, v2, after = results = [
         Result(name) for name in (
@@ -139,6 +141,7 @@ def main() -> int:
         )
     ]
     env = clean_environment()
+    env["CF_TEST_BASELINE"] = args.baseline
     integrity = (*PYTHON, "tests_v2.integrity")
     if run(before, integrity, logs / "manifest-before.log", env):
         run(hardhat, (*HARDHAT, "test", "--no-compile"), logs / "hardhat-v1.log", env)
@@ -147,7 +150,8 @@ def main() -> int:
             logs / "golden.log", env)
         with TemporaryDirectory() as temporary:
             v2_env = dict(env, COVERAGE_FILE=str(Path(temporary) / ".coverage"))
-            run(v2, (*PYTHON, "pytest", "tests_v2", "-ra", "--cov=cf_v2", "--cov-fail-under=85",
+            suites = ("tests_v2", "tests_v1_revision") if args.baseline == "corrected" else ("tests_v2",)
+            run(v2, (*PYTHON, "pytest", *suites, "-ra", "--cov=cf_v2", "--cov-fail-under=85",
                      f"--cov-report=json:{logs / 'python-v2-coverage.json'}", "--cov-report=term"),
                 logs / "pytest-v2.log", v2_env)
         run(after, integrity, logs / "manifest-after.log", env)

@@ -8,7 +8,7 @@ import pytest
 
 from tests_v2.golden import canonical_json, compare_snapshot, strip_volatile
 from tests_v2.import_boundary import check_import_boundary
-from tests_v2.integrity import MANIFEST, ROOT, protected_files, verify_integrity
+from tests_v2.integrity import ROOT, manifest_path, protected_files, verify_integrity
 
 FROZEN_API_FILE = "chainforensics/api/main.py"
 
@@ -74,7 +74,7 @@ def test_tripwire_import_boundary_rejects_mutated_v1_import(tmp_path):
 
 
 def test_tripwire_checksum_rejects_mutated_v1_bytes(tmp_path):
-    _copy_file(MANIFEST, tmp_path)
+    _copy_file(manifest_path(), tmp_path)
     for name in protected_files():
         _copy_file(name, tmp_path)
     verify_integrity(tmp_path)

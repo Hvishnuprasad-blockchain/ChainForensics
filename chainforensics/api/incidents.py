@@ -1,6 +1,5 @@
 import logging
 import os
-from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
@@ -28,10 +27,8 @@ from chainforensics.event_builder import (
     build_forensic_event,
     hash_forensic_event,
 )
-from chainforensics.explainability.generator import generate_explanation
 from chainforensics.recovery.provider import get_recovery_provider
 from chainforensics.recovery.simulator import simulate_recovery
-from chainforensics.recovery.verifier import verify_recovery
 from chainforensics.recovery.enhanced_verifier import EnhancedRecoveryVerifier
 from chainforensics.threat_scoring import assess_event_threat
 

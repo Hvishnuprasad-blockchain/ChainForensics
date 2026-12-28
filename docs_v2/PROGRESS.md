@@ -154,3 +154,9 @@
 - **Done.** Qualified submission `159cf58f81a8a8ba6a9faef130a7568b730c510c` against both 107-file baselines. The corrected flag tests, both cumulative lanes, the redacted secret scans, all dependency audits and all seven hosted checks passed. [Gate report](V2_GATE_REPORT.md).
 - **Next.** Stop for explicit Sprint V2 approval.
 - **Blockers.** None for qualification. Owner approval of Sprint V2 is pending.
+
+## V2 approval
+
+- **Done.** Recorded the owner's explicit `APPROVED V2` against gate commit `a737653` and qualified submission `159cf58f81a8a8ba6a9faef130a7568b730c510c`. The `v2-V2-approved` tag identifies this approval record.
+- **Next.** Start Sprint V3 Slice 1 after verifying the approval reference and qualified Ubuntu WSL2 environment.
+- **Blockers.** None for Sprint V2 approval.

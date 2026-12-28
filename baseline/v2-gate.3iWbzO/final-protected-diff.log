@@ -1,0 +1,4 @@
+All protected paths match the authorized baseline commit in Git
+Both protected manifests match the V1 approval commit
+Original frozen tag 2e98ef9269c0ff17b063709c7c46073649060eb7
+Revised protected baseline e185f9e86dddae92002d664c8ab7494122f390a7

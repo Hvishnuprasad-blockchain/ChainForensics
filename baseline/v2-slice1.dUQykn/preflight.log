@@ -1,0 +1,9 @@
+warning: in the working copy of 'baseline/manifest.sha256', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'baseline/v1-revised.sha256', LF will be replaced by CRLF the next time Git touches it
+5f8f6d823853367e991188f799914f2d477bd0b6
+Python 3.14.4
+v22.22.1
+Prepared 107 checksum-verified protected files for the original baseline
+Verified 107 protected files in the original lane
+Prepared 107 checksum-verified protected files for the corrected baseline
+Verified 107 protected files in the corrected lane

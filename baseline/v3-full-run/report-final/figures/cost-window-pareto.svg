@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="1222" viewBox="0 0 920 1222" role="img">
+<title>Estimated cost and tamper-window frontier</title>
+<rect width="920" height="1222" fill="white"/>
+<g font-family="system-ui, sans-serif" fill="#192936">
+<text x="24" y="34" font-size="22" text-anchor="start" font-weight="600">Estimated cost and tamper-window frontier</text>
+<text x="24" y="56" font-size="13" text-anchor="start">Filled points are non-dominated. Hollow points are dominated. Objectives minimize both axes.</text>
+<text x="24" y="90" font-size="15" text-anchor="start" font-weight="600">Measured · bursty</text>
+<line x1="104.00" y1="115.00" x2="104.00" y2="302.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="104.0" y="318" font-size="11" text-anchor="middle">0</text>
+<line x1="208.20" y1="115.00" x2="208.20" y2="302.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="208.2" y="318" font-size="11" text-anchor="middle">0.07228</text>
+<line x1="312.40" y1="115.00" x2="312.40" y2="302.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="312.4" y="318" font-size="11" text-anchor="middle">0.1446</text>
+<line x1="416.60" y1="115.00" x2="416.60" y2="302.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="416.6" y="318" font-size="11" text-anchor="middle">0.2168</text>
+<line x1="520.80" y1="115.00" x2="520.80" y2="302.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="520.8" y="318" font-size="11" text-anchor="middle">0.2891</text>
+<line x1="625.00" y1="115.00" x2="625.00" y2="302.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="625.0" y="318" font-size="11" text-anchor="middle">0.3614</text>
+<line x1="104.00" y1="302.00" x2="625.00" y2="302.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="306.0" font-size="11" text-anchor="end">0</text>
+<line x1="104.00" y1="264.60" x2="625.00" y2="264.60" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="268.6" font-size="11" text-anchor="end">1512</text>
+<line x1="104.00" y1="227.20" x2="625.00" y2="227.20" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="231.2" font-size="11" text-anchor="end">3023</text>
+<line x1="104.00" y1="189.80" x2="625.00" y2="189.80" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="193.8" font-size="11" text-anchor="end">4535</text>
+<line x1="104.00" y1="152.40" x2="625.00" y2="152.40" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="156.4" font-size="11" text-anchor="end">6046</text>
+<line x1="104.00" y1="115.00" x2="625.00" y2="115.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="119.0" font-size="11" text-anchor="end">7558</text>
+<text x="24" y="111" font-size="11" text-anchor="start">Mean window (ms)</text>
+<text x="364" y="337" font-size="12" text-anchor="middle">Estimated stream cost (ETH)</text>
+<circle cx="358.27" cy="219.12" r="4" fill="white" stroke="#245c85" stroke-width="1.6"/>
+<circle cx="653.00" cy="115.00" r="4" fill="#245c85" stroke="#245c85" stroke-width="1.6"/>
+<text x="665" y="119" font-size="12" text-anchor="start">synchronous</text>
+<circle cx="358.27" cy="212.84" r="4" fill="white" stroke="#006d51" stroke-width="1.6"/>
+<circle cx="358.27" cy="217.60" r="4" fill="white" stroke="#006d51" stroke-width="1.6"/>
+<circle cx="358.27" cy="219.44" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<circle cx="653.00" cy="133.00" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<text x="665" y="137" font-size="12" text-anchor="start">time batched</text>
+<circle cx="358.27" cy="193.02" r="4" fill="white" stroke="#935909" stroke-width="1.6"/>
+<circle cx="358.27" cy="202.55" r="4" fill="white" stroke="#935909" stroke-width="1.6"/>
+<circle cx="358.27" cy="210.26" r="4" fill="white" stroke="#935909" stroke-width="1.6"/>
+<circle cx="358.27" cy="215.74" r="4" fill="white" stroke="#935909" stroke-width="1.6"/>
+<circle cx="358.27" cy="215.90" r="4" fill="white" stroke="#935909" stroke-width="1.6"/>
+<circle cx="358.27" cy="218.63" r="4" fill="white" stroke="#935909" stroke-width="1.6"/>
+<circle cx="653.00" cy="151.00" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<text x="665" y="155" font-size="12" text-anchor="start">size batched</text>
+<circle cx="363.66" cy="115.00" r="4" fill="white" stroke="#803879" stroke-width="1.6"/>
+<circle cx="365.87" cy="170.71" r="4" fill="white" stroke="#803879" stroke-width="1.6"/>
+<circle cx="370.30" cy="190.87" r="4" fill="white" stroke="#803879" stroke-width="1.6"/>
+<circle cx="385.81" cy="203.87" r="4" fill="white" stroke="#803879" stroke-width="1.6"/>
+<circle cx="412.38" cy="197.95" r="4" fill="white" stroke="#803879" stroke-width="1.6"/>
+<circle cx="625.00" cy="125.70" r="4" fill="white" stroke="#803879" stroke-width="1.6"/>
+<circle cx="653.00" cy="169.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<text x="665" y="173" font-size="12" text-anchor="start">merkle batched</text>
+<text x="24" y="373" font-size="15" text-anchor="start" font-weight="600">Measured · steady</text>
+<line x1="104.00" y1="398.00" x2="104.00" y2="585.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="104.0" y="601" font-size="11" text-anchor="middle">0</text>
+<line x1="208.20" y1="398.00" x2="208.20" y2="585.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="208.2" y="601" font-size="11" text-anchor="middle">0.07228</text>
+<line x1="312.40" y1="398.00" x2="312.40" y2="585.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="312.4" y="601" font-size="11" text-anchor="middle">0.1446</text>
+<line x1="416.60" y1="398.00" x2="416.60" y2="585.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="416.6" y="601" font-size="11" text-anchor="middle">0.2168</text>
+<line x1="520.80" y1="398.00" x2="520.80" y2="585.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="520.8" y="601" font-size="11" text-anchor="middle">0.2891</text>
+<line x1="625.00" y1="398.00" x2="625.00" y2="585.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="625.0" y="601" font-size="11" text-anchor="middle">0.3614</text>
+<line x1="104.00" y1="585.00" x2="625.00" y2="585.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="589.0" font-size="11" text-anchor="end">0</text>
+<line x1="104.00" y1="547.60" x2="625.00" y2="547.60" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="551.6" font-size="11" text-anchor="end">1423</text>
+<line x1="104.00" y1="510.20" x2="625.00" y2="510.20" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="514.2" font-size="11" text-anchor="end">2847</text>
+<line x1="104.00" y1="472.80" x2="625.00" y2="472.80" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="476.8" font-size="11" text-anchor="end">4270</text>
+<line x1="104.00" y1="435.40" x2="625.00" y2="435.40" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="439.4" font-size="11" text-anchor="end">5693</text>
+<line x1="104.00" y1="398.00" x2="625.00" y2="398.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="402.0" font-size="11" text-anchor="end">7117</text>
+<text x="24" y="394" font-size="11" text-anchor="start">Mean window (ms)</text>
+<text x="364" y="620" font-size="12" text-anchor="middle">Estimated stream cost (ETH)</text>
+<circle cx="358.27" cy="504.58" r="4" fill="white" stroke="#245c85" stroke-width="1.6"/>
+<circle cx="653.00" cy="398.00" r="4" fill="#245c85" stroke="#245c85" stroke-width="1.6"/>
+<text x="665" y="402" font-size="12" text-anchor="start">synchronous</text>
+<circle cx="358.27" cy="500.28" r="4" fill="white" stroke="#006d51" stroke-width="1.6"/>
+<circle cx="358.27" cy="507.53" r="4" fill="white" stroke="#006d51" stroke-width="1.6"/>
+<circle cx="358.27" cy="508.22" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<circle cx="653.00" cy="416.00" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<text x="665" y="420" font-size="12" text-anchor="start">time batched</text>
+<circle cx="358.27" cy="466.67" r="4" fill="white" stroke="#935909" stroke-width="1.6"/>
+<circle cx="358.27" cy="479.00" r="4" fill="white" stroke="#935909" stroke-width="1.6"/>
+<circle cx="358.27" cy="497.49" r="4" fill="white" stroke="#935909" stroke-width="1.6"/>
+<circle cx="358.27" cy="505.90" r="4" fill="white" stroke="#935909" stroke-width="1.6"/>
+<circle cx="358.27" cy="506.28" r="4" fill="white" stroke="#935909" stroke-width="1.6"/>
+<circle cx="358.27" cy="506.34" r="4" fill="white" stroke="#935909" stroke-width="1.6"/>
+<circle cx="653.00" cy="434.00" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<text x="665" y="438" font-size="12" text-anchor="start">size batched</text>
+<circle cx="363.66" cy="398.00" r="4" fill="white" stroke="#803879" stroke-width="1.6"/>
+<circle cx="365.87" cy="451.55" r="4" fill="white" stroke="#803879" stroke-width="1.6"/>
+<circle cx="370.30" cy="475.81" r="4" fill="white" stroke="#803879" stroke-width="1.6"/>
+<circle cx="385.81" cy="487.69" r="4" fill="white" stroke="#803879" stroke-width="1.6"/>
+<circle cx="412.38" cy="485.19" r="4" fill="white" stroke="#803879" stroke-width="1.6"/>
+<circle cx="625.00" cy="411.67" r="4" fill="white" stroke="#803879" stroke-width="1.6"/>
+<circle cx="653.00" cy="452.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<text x="665" y="456" font-size="12" text-anchor="start">merkle batched</text>
+<text x="24" y="656" font-size="15" text-anchor="start" font-weight="600">Simulation · bursty</text>
+<line x1="104.00" y1="681.00" x2="104.00" y2="868.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="104.0" y="884" font-size="11" text-anchor="middle">0</text>
+<line x1="208.20" y1="681.00" x2="208.20" y2="868.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="208.2" y="884" font-size="11" text-anchor="middle">0.1115</text>
+<line x1="312.40" y1="681.00" x2="312.40" y2="868.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="312.4" y="884" font-size="11" text-anchor="middle">0.2229</text>
+<line x1="416.60" y1="681.00" x2="416.60" y2="868.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="416.6" y="884" font-size="11" text-anchor="middle">0.3344</text>
+<line x1="520.80" y1="681.00" x2="520.80" y2="868.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="520.8" y="884" font-size="11" text-anchor="middle">0.4458</text>
+<line x1="625.00" y1="681.00" x2="625.00" y2="868.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="625.0" y="884" font-size="11" text-anchor="middle">0.5573</text>
+<line x1="104.00" y1="868.00" x2="625.00" y2="868.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="872.0" font-size="11" text-anchor="end">0</text>
+<line x1="104.00" y1="830.60" x2="625.00" y2="830.60" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="834.6" font-size="11" text-anchor="end">191.9</text>
+<line x1="104.00" y1="793.20" x2="625.00" y2="793.20" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="797.2" font-size="11" text-anchor="end">383.8</text>
+<line x1="104.00" y1="755.80" x2="625.00" y2="755.80" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="759.8" font-size="11" text-anchor="end">575.7</text>
+<line x1="104.00" y1="718.40" x2="625.00" y2="718.40" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="722.4" font-size="11" text-anchor="end">767.6</text>
+<line x1="104.00" y1="681.00" x2="625.00" y2="681.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="685.0" font-size="11" text-anchor="end">959.5</text>
+<text x="24" y="677" font-size="11" text-anchor="start">Mean window (ms)</text>
+<text x="364" y="903" font-size="12" text-anchor="middle">Estimated stream cost (ETH)</text>
+<circle cx="379.48" cy="866.15" r="4" fill="#245c85" stroke="#245c85" stroke-width="1.6"/>
+<circle cx="653.00" cy="681.00" r="4" fill="#245c85" stroke="#245c85" stroke-width="1.6"/>
+<text x="665" y="685" font-size="12" text-anchor="start">synchronous</text>
+<circle cx="379.48" cy="828.15" r="4" fill="white" stroke="#006d51" stroke-width="1.6"/>
+<circle cx="379.48" cy="856.84" r="4" fill="white" stroke="#006d51" stroke-width="1.6"/>
+<circle cx="379.48" cy="863.41" r="4" fill="white" stroke="#006d51" stroke-width="1.6"/>
+<circle cx="653.00" cy="699.00" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<text x="665" y="703" font-size="12" text-anchor="start">time batched</text>
+<circle cx="379.48" cy="715.30" r="4" fill="white" stroke="#935909" stroke-width="1.6"/>
+<circle cx="379.48" cy="790.19" r="4" fill="white" stroke="#935909" stroke-width="1.6"/>
+<circle cx="379.48" cy="825.09" r="4" fill="white" stroke="#935909" stroke-width="1.6"/>
+<circle cx="379.48" cy="852.79" r="4" fill="white" stroke="#935909" stroke-width="1.6"/>
+<circle cx="379.48" cy="859.79" r="4" fill="white" stroke="#935909" stroke-width="1.6"/>
+<circle cx="379.48" cy="866.15" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<circle cx="653.00" cy="717.00" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<text x="665" y="721" font-size="12" text-anchor="start">size batched</text>
+<circle cx="383.57" cy="681.00" r="4" fill="white" stroke="#803879" stroke-width="1.6"/>
+<circle cx="385.62" cy="772.26" r="4" fill="white" stroke="#803879" stroke-width="1.6"/>
+<circle cx="389.71" cy="815.28" r="4" fill="white" stroke="#803879" stroke-width="1.6"/>
+<circle cx="404.03" cy="848.51" r="4" fill="white" stroke="#803879" stroke-width="1.6"/>
+<circle cx="428.59" cy="857.16" r="4" fill="white" stroke="#803879" stroke-width="1.6"/>
+<circle cx="625.00" cy="862.64" r="4" fill="white" stroke="#803879" stroke-width="1.6"/>
+<circle cx="653.00" cy="735.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<text x="665" y="739" font-size="12" text-anchor="start">merkle batched</text>
+<circle cx="379.48" cy="847.65" r="4" fill="white" stroke="#4e5761" stroke-width="1.6"/>
+<circle cx="653.00" cy="753.00" r="4" fill="#4e5761" stroke="#4e5761" stroke-width="1.6"/>
+<text x="665" y="757" font-size="12" text-anchor="start">async baseline</text>
+<text x="24" y="939" font-size="15" text-anchor="start" font-weight="600">Simulation · steady</text>
+<line x1="104.00" y1="964.00" x2="104.00" y2="1151.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="104.0" y="1167" font-size="11" text-anchor="middle">0</text>
+<line x1="208.20" y1="964.00" x2="208.20" y2="1151.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="208.2" y="1167" font-size="11" text-anchor="middle">0.1115</text>
+<line x1="312.40" y1="964.00" x2="312.40" y2="1151.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="312.4" y="1167" font-size="11" text-anchor="middle">0.2229</text>
+<line x1="416.60" y1="964.00" x2="416.60" y2="1151.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="416.6" y="1167" font-size="11" text-anchor="middle">0.3344</text>
+<line x1="520.80" y1="964.00" x2="520.80" y2="1151.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="520.8" y="1167" font-size="11" text-anchor="middle">0.4458</text>
+<line x1="625.00" y1="964.00" x2="625.00" y2="1151.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="625.0" y="1167" font-size="11" text-anchor="middle">0.5573</text>
+<line x1="104.00" y1="1151.00" x2="625.00" y2="1151.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="1155.0" font-size="11" text-anchor="end">0</text>
+<line x1="104.00" y1="1113.60" x2="625.00" y2="1113.60" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="1117.6" font-size="11" text-anchor="end">241.7</text>
+<line x1="104.00" y1="1076.20" x2="625.00" y2="1076.20" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="1080.2" font-size="11" text-anchor="end">483.3</text>
+<line x1="104.00" y1="1038.80" x2="625.00" y2="1038.80" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="1042.8" font-size="11" text-anchor="end">725</text>
+<line x1="104.00" y1="1001.40" x2="625.00" y2="1001.40" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="1005.4" font-size="11" text-anchor="end">966.6</text>
+<line x1="104.00" y1="964.00" x2="625.00" y2="964.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="968.0" font-size="11" text-anchor="end">1208</text>
+<text x="24" y="960" font-size="11" text-anchor="start">Mean window (ms)</text>
+<text x="364" y="1186" font-size="12" text-anchor="middle">Estimated stream cost (ETH)</text>
+<circle cx="379.48" cy="1150.38" r="4" fill="#245c85" stroke="#245c85" stroke-width="1.6"/>
+<circle cx="653.00" cy="964.00" r="4" fill="#245c85" stroke="#245c85" stroke-width="1.6"/>
+<text x="665" y="968" font-size="12" text-anchor="start">synchronous</text>
+<circle cx="379.48" cy="1122.95" r="4" fill="white" stroke="#006d51" stroke-width="1.6"/>
+<circle cx="379.48" cy="1144.64" r="4" fill="white" stroke="#006d51" stroke-width="1.6"/>
+<circle cx="379.48" cy="1148.85" r="4" fill="white" stroke="#006d51" stroke-width="1.6"/>
+<circle cx="653.00" cy="982.00" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<text x="665" y="986" font-size="12" text-anchor="start">time batched</text>
+<circle cx="379.48" cy="991.19" r="4" fill="white" stroke="#935909" stroke-width="1.6"/>
+<circle cx="379.48" cy="1068.86" r="4" fill="white" stroke="#935909" stroke-width="1.6"/>
+<circle cx="379.48" cy="1107.50" r="4" fill="white" stroke="#935909" stroke-width="1.6"/>
+<circle cx="379.48" cy="1133.69" r="4" fill="white" stroke="#935909" stroke-width="1.6"/>
+<circle cx="379.48" cy="1142.98" r="4" fill="white" stroke="#935909" stroke-width="1.6"/>
+<circle cx="379.48" cy="1150.38" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<circle cx="653.00" cy="1000.00" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<text x="665" y="1004" font-size="12" text-anchor="start">size batched</text>
+<circle cx="383.57" cy="964.00" r="4" fill="white" stroke="#803879" stroke-width="1.6"/>
+<circle cx="385.62" cy="1054.62" r="4" fill="white" stroke="#803879" stroke-width="1.6"/>
+<circle cx="389.71" cy="1099.71" r="4" fill="white" stroke="#803879" stroke-width="1.6"/>
+<circle cx="404.03" cy="1130.28" r="4" fill="white" stroke="#803879" stroke-width="1.6"/>
+<circle cx="428.59" cy="1141.12" r="4" fill="white" stroke="#803879" stroke-width="1.6"/>
+<circle cx="625.00" cy="1149.76" r="4" fill="white" stroke="#803879" stroke-width="1.6"/>
+<circle cx="653.00" cy="1018.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<text x="665" y="1022" font-size="12" text-anchor="start">merkle batched</text>
+<circle cx="379.48" cy="1136.48" r="4" fill="white" stroke="#4e5761" stroke-width="1.6"/>
+<circle cx="653.00" cy="1036.00" r="4" fill="#4e5761" stroke="#4e5761" stroke-width="1.6"/>
+<text x="665" y="1040" font-size="12" text-anchor="start">async baseline</text>
+</g></svg>

@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="1222" viewBox="0 0 920 1222" role="img">
+<title>Tamper window by flush interval</title>
+<rect width="920" height="1222" fill="white"/>
+<g font-family="system-ui, sans-serif" fill="#192936">
+<text x="24" y="34" font-size="22" text-anchor="start" font-weight="600">Tamper window by flush interval</text>
+<text x="24" y="56" font-size="13" text-anchor="start">Points show means across independent seeds. Confidence intervals are in statistics.csv.</text>
+<text x="24" y="90" font-size="15" text-anchor="start" font-weight="600">Measured · bursty</text>
+<line x1="104.00" y1="115.00" x2="104.00" y2="302.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="104.0" y="318" font-size="11" text-anchor="middle">0</text>
+<line x1="208.20" y1="115.00" x2="208.20" y2="302.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="208.2" y="318" font-size="11" text-anchor="middle">50</text>
+<line x1="312.40" y1="115.00" x2="312.40" y2="302.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="312.4" y="318" font-size="11" text-anchor="middle">100</text>
+<line x1="416.60" y1="115.00" x2="416.60" y2="302.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="416.6" y="318" font-size="11" text-anchor="middle">150</text>
+<line x1="520.80" y1="115.00" x2="520.80" y2="302.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="520.8" y="318" font-size="11" text-anchor="middle">200</text>
+<line x1="625.00" y1="115.00" x2="625.00" y2="302.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="625.0" y="318" font-size="11" text-anchor="middle">250</text>
+<line x1="104.00" y1="302.00" x2="625.00" y2="302.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="306.0" font-size="11" text-anchor="end">0</text>
+<line x1="104.00" y1="264.60" x2="625.00" y2="264.60" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="268.6" font-size="11" text-anchor="end">720.7</text>
+<line x1="104.00" y1="227.20" x2="625.00" y2="227.20" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="231.2" font-size="11" text-anchor="end">1441</text>
+<line x1="104.00" y1="189.80" x2="625.00" y2="189.80" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="193.79999999999998" font-size="11" text-anchor="end">2162</text>
+<line x1="104.00" y1="152.40" x2="625.00" y2="152.40" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="156.4" font-size="11" text-anchor="end">2883</text>
+<line x1="104.00" y1="115.00" x2="625.00" y2="115.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="119.0" font-size="11" text-anchor="end">3604</text>
+<text x="24" y="111" font-size="11" text-anchor="start">Mean window (ms)</text>
+<text x="364" y="337" font-size="12" text-anchor="middle">Flush interval (ms)</text>
+<line x1="124.84" y1="128.84" x2="208.20" y2="124.98" stroke="#006d51" stroke-width="1.4"/>
+<line x1="208.20" y1="124.98" x2="625.00" y2="115.00" stroke="#006d51" stroke-width="1.4"/>
+<circle cx="124.84" cy="128.84" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<circle cx="208.20" cy="124.98" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<circle cx="625.00" cy="115.00" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<circle cx="653.00" cy="115.00" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<text x="665" y="119" font-size="12" text-anchor="start">time batched</text>
+<text x="24" y="373" font-size="15" text-anchor="start" font-weight="600">Measured · steady</text>
+<line x1="104.00" y1="398.00" x2="104.00" y2="585.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="104.0" y="601" font-size="11" text-anchor="middle">0</text>
+<line x1="208.20" y1="398.00" x2="208.20" y2="585.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="208.2" y="601" font-size="11" text-anchor="middle">50</text>
+<line x1="312.40" y1="398.00" x2="312.40" y2="585.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="312.4" y="601" font-size="11" text-anchor="middle">100</text>
+<line x1="416.60" y1="398.00" x2="416.60" y2="585.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="416.6" y="601" font-size="11" text-anchor="middle">150</text>
+<line x1="520.80" y1="398.00" x2="520.80" y2="585.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="520.8" y="601" font-size="11" text-anchor="middle">200</text>
+<line x1="625.00" y1="398.00" x2="625.00" y2="585.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="625.0" y="601" font-size="11" text-anchor="middle">250</text>
+<line x1="104.00" y1="585.00" x2="625.00" y2="585.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="589.0" font-size="11" text-anchor="end">0</text>
+<line x1="104.00" y1="547.60" x2="625.00" y2="547.60" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="551.6" font-size="11" text-anchor="end">644.8</text>
+<line x1="104.00" y1="510.20" x2="625.00" y2="510.20" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="514.2" font-size="11" text-anchor="end">1290</text>
+<line x1="104.00" y1="472.80" x2="625.00" y2="472.80" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="476.8" font-size="11" text-anchor="end">1934</text>
+<line x1="104.00" y1="435.40" x2="625.00" y2="435.40" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="439.4" font-size="11" text-anchor="end">2579</text>
+<line x1="104.00" y1="398.00" x2="625.00" y2="398.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="402.0" font-size="11" text-anchor="end">3224</text>
+<text x="24" y="394" font-size="11" text-anchor="start">Mean window (ms)</text>
+<text x="364" y="620" font-size="12" text-anchor="middle">Flush interval (ms)</text>
+<line x1="124.84" y1="413.99" x2="208.20" y2="415.52" stroke="#006d51" stroke-width="1.4"/>
+<line x1="208.20" y1="415.52" x2="625.00" y2="398.00" stroke="#006d51" stroke-width="1.4"/>
+<circle cx="124.84" cy="413.99" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<circle cx="208.20" cy="415.52" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<circle cx="625.00" cy="398.00" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<circle cx="653.00" cy="398.00" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<text x="665" y="402" font-size="12" text-anchor="start">time batched</text>
+<text x="24" y="656" font-size="15" text-anchor="start" font-weight="600">Simulation · bursty</text>
+<line x1="104.00" y1="681.00" x2="104.00" y2="868.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="104.0" y="884" font-size="11" text-anchor="middle">0</text>
+<line x1="208.20" y1="681.00" x2="208.20" y2="868.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="208.2" y="884" font-size="11" text-anchor="middle">50</text>
+<line x1="312.40" y1="681.00" x2="312.40" y2="868.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="312.4" y="884" font-size="11" text-anchor="middle">100</text>
+<line x1="416.60" y1="681.00" x2="416.60" y2="868.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="416.6" y="884" font-size="11" text-anchor="middle">150</text>
+<line x1="520.80" y1="681.00" x2="520.80" y2="868.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="520.8" y="884" font-size="11" text-anchor="middle">200</text>
+<line x1="625.00" y1="681.00" x2="625.00" y2="868.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="625.0" y="884" font-size="11" text-anchor="middle">250</text>
+<line x1="104.00" y1="868.00" x2="625.00" y2="868.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="872.0" font-size="11" text-anchor="end">0</text>
+<line x1="104.00" y1="830.60" x2="625.00" y2="830.60" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="834.6" font-size="11" text-anchor="end">40.89</text>
+<line x1="104.00" y1="793.20" x2="625.00" y2="793.20" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="797.2" font-size="11" text-anchor="end">81.78</text>
+<line x1="104.00" y1="755.80" x2="625.00" y2="755.80" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="759.8" font-size="11" text-anchor="end">122.7</text>
+<line x1="104.00" y1="718.40" x2="625.00" y2="718.40" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="722.4" font-size="11" text-anchor="end">163.6</text>
+<line x1="104.00" y1="681.00" x2="625.00" y2="681.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="685.0" font-size="11" text-anchor="end">204.5</text>
+<text x="24" y="677" font-size="11" text-anchor="start">Mean window (ms)</text>
+<text x="364" y="903" font-size="12" text-anchor="middle">Flush interval (ms)</text>
+<line x1="124.84" y1="846.46" x2="208.20" y2="815.62" stroke="#006d51" stroke-width="1.4"/>
+<line x1="208.20" y1="815.62" x2="625.00" y2="681.00" stroke="#006d51" stroke-width="1.4"/>
+<circle cx="124.84" cy="846.46" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<circle cx="208.20" cy="815.62" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<circle cx="625.00" cy="681.00" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<circle cx="653.00" cy="681.00" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<text x="665" y="685" font-size="12" text-anchor="start">time batched</text>
+<circle cx="364.50" cy="772.49" r="4" fill="#4e5761" stroke="#4e5761" stroke-width="1.6"/>
+<circle cx="653.00" cy="699.00" r="4" fill="#4e5761" stroke="#4e5761" stroke-width="1.6"/>
+<text x="665" y="703" font-size="12" text-anchor="start">async baseline</text>
+<text x="24" y="939" font-size="15" text-anchor="start" font-weight="600">Simulation · steady</text>
+<line x1="104.00" y1="964.00" x2="104.00" y2="1151.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="104.0" y="1167" font-size="11" text-anchor="middle">0</text>
+<line x1="208.20" y1="964.00" x2="208.20" y2="1151.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="208.2" y="1167" font-size="11" text-anchor="middle">50</text>
+<line x1="312.40" y1="964.00" x2="312.40" y2="1151.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="312.4" y="1167" font-size="11" text-anchor="middle">100</text>
+<line x1="416.60" y1="964.00" x2="416.60" y2="1151.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="416.6" y="1167" font-size="11" text-anchor="middle">150</text>
+<line x1="520.80" y1="964.00" x2="520.80" y2="1151.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="520.8" y="1167" font-size="11" text-anchor="middle">200</text>
+<line x1="625.00" y1="964.00" x2="625.00" y2="1151.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="625.0" y="1167" font-size="11" text-anchor="middle">250</text>
+<line x1="104.00" y1="1151.00" x2="625.00" y2="1151.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="1155.0" font-size="11" text-anchor="end">0</text>
+<line x1="104.00" y1="1113.60" x2="625.00" y2="1113.60" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="1117.6" font-size="11" text-anchor="end">36.25</text>
+<line x1="104.00" y1="1076.20" x2="625.00" y2="1076.20" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="1080.2" font-size="11" text-anchor="end">72.49</text>
+<line x1="104.00" y1="1038.80" x2="625.00" y2="1038.80" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="1042.8" font-size="11" text-anchor="end">108.7</text>
+<line x1="104.00" y1="1001.40" x2="625.00" y2="1001.40" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="1005.4" font-size="11" text-anchor="end">145</text>
+<line x1="104.00" y1="964.00" x2="625.00" y2="964.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="97" y="968.0" font-size="11" text-anchor="end">181.2</text>
+<text x="24" y="960" font-size="11" text-anchor="start">Mean window (ms)</text>
+<text x="364" y="1186" font-size="12" text-anchor="middle">Flush interval (ms)</text>
+<line x1="124.84" y1="1136.64" x2="208.20" y2="1108.62" stroke="#006d51" stroke-width="1.4"/>
+<line x1="208.20" y1="1108.62" x2="625.00" y2="964.00" stroke="#006d51" stroke-width="1.4"/>
+<circle cx="124.84" cy="1136.64" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<circle cx="208.20" cy="1108.62" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<circle cx="625.00" cy="964.00" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<circle cx="653.00" cy="964.00" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<text x="665" y="968" font-size="12" text-anchor="start">time batched</text>
+<circle cx="364.50" cy="1054.17" r="4" fill="#4e5761" stroke="#4e5761" stroke-width="1.6"/>
+<circle cx="653.00" cy="982.00" r="4" fill="#4e5761" stroke="#4e5761" stroke-width="1.6"/>
+<text x="665" y="986" font-size="12" text-anchor="start">async baseline</text>
+</g></svg>

@@ -1,0 +1,8 @@
+Collecting hypothesis==6.154.0 (from -r /mnt/d/project copy/ChainForensics/dependencies_v2/requirements-test-linux.lock (line 3))
+  Downloading hypothesis-6.154.0-py3-none-any.whl (542 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 542.1/542.1 kB 676.5 kB/s eta 0:00:00
+Collecting sortedcontainers==2.4.0 (from -r /mnt/d/project copy/ChainForensics/dependencies_v2/requirements-test-linux.lock (line 5))
+  Using cached sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+Installing collected packages: sortedcontainers, hypothesis
+
+Successfully installed hypothesis-6.154.0 sortedcontainers-2.4.0

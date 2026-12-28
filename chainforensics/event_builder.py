@@ -51,7 +51,7 @@ def canonicalize_event(event: dict[str, Any]) -> bytes:
     can emit keys in arbitrary order unless explicitly sorted. If two
     identical logical forensic events have keys inserted in different orders,
     un-sorted serialization would generate different SHA-256 digests.
-    
+
     By strictly enforcing `sort_keys=True` and compact separators (',', ':'),
     identical logical content is guaranteed to produce byte-for-byte identical
     representations regardless of language, platform, or dictionary insertion

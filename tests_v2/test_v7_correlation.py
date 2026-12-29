@@ -160,3 +160,50 @@ def test_late_explicit_attestations_resolve_retained_observations(tmp_path):
     engine.step(NOW)
     engine.publish(logger, alerts)
     assert alerts.snapshot()[0].campaign_status == "complete"
+
+
+def test_revocation_retracts_and_configuration_conflict_fails_closed(tmp_path):
+    path, logger, store = build(tmp_path)
+    items = events("revoked")
+    ids = seed_links(logger, "revoked", items)
+    config = CorrelationConfig(issuers=frozenset({"fixture-authority"}), attestations=frozenset(ids),
+                               revocations=frozenset({"reviewed-revocation"}))
+    state = tmp_path / "revoke.sqlite3"
+    engine = Correlation(state, path, config)
+    append(logger, items)
+    engine.step(NOW)
+    engine.publish(logger, store)
+    assert store.snapshot()[0].campaign_status == "complete"
+    logger.accept("reviewed-revocation", {"schema_version": 1, "kind": "scope_revocation",
+                                          "issuer": "fixture-authority", "attestation": ids[2]})
+    engine.step(NOW)
+    engine.publish(logger, store)
+    assert store.snapshot()[0].campaign_status == "retracted"
+    with pytest.raises(ValueError, match="policy changed"):
+        Correlation(state, path, config.model_copy(update={"window_seconds": 60}))
+
+
+def test_malformed_unsupported_and_ineligible_records_are_counted(tmp_path):
+    path, logger, _ = build(tmp_path)
+    engine = Correlation(tmp_path / "metric.sqlite3", path, CorrelationConfig())
+    item = events("schema-test")[0].model_dump(mode="json")
+    logger.accept("malformed", {"layer": "wallet"})
+    logger.accept("version", item | {"schema_version": 99})
+    logger.accept(item["id"], item | {"layer": "health"})
+    logger.accept("ordinary", {"version": 1})
+    engine.step(NOW)
+    metrics = engine.stats()[2]
+    assert metrics == {"malformed_record": 1, "unsupported_version": 1, "ineligible_event": 1, "ineligible_record": 1}
+
+
+def test_link_validity_and_proof_format_validation():
+    from pydantic import ValidationError
+
+    scope = dict(scope="case", chain=CHAIN, wallet=WALLET, method="observed_request", event_id="observation",
+                 entity=IP, issuer="fixture", support="proof", valid_from=NOW, valid_until=NOW + timedelta(seconds=30))
+    for mutation in (
+        {"valid_until": NOW}, {"valid_until": NOW + timedelta(seconds=90)}, {"event_id": None},
+        {"entity": EventEntity(kind="client_id", value="redacted")}, {"method": "authenticated_principal"},
+    ):
+        with pytest.raises(ValidationError):
+            ScopeLink(**(scope | mutation))

@@ -226,4 +226,7 @@
 | `tests_v2/test_v7_coverage.py` | Coverage freshness and authenticated route qualification |
 | `integration_v2/test_v7_local.py` | Isolated worker failures and trusted-head verification on Hardhat |
 | `scripts_v2/v7_measure.py` | Preregistered campaign corpus, V5 comparison and measurement receipts |
+| `scripts_v2/v7_health_summary.py` | Independent sink timing, per-run aggregates and missing-trial validation |
+| `scripts_v2/qualify_v7.sh` | Exact-commit V7 qualification and hosted workflow |
+| `docs_v2/V7_OPERATIONS.md` | V7 runtime settings, evidence operation and monitoring boundaries |
 | `baseline/v7-qualification/approved-campaign-manifest/manifest.json` | Frozen campaign labels, run seeds and approved thresholds |

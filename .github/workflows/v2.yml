@@ -72,6 +72,14 @@ jobs:
               --cov-report=term --cov-report="json:$RUNNER_TEMP/v2-results/v6-coverage.json" \
               | tee "$RUNNER_TEMP/v2-results/v6-wallet.log"
         shell: bash
+      - name: Verify V7 campaign correlation, sentinel, and coverage policy
+        run: |
+          export CHAINFORENSIS_DATABASE_URL="sqlite:///$RUNNER_TEMP/v2-results/v7-disposable.db"
+          python -m pytest -q tests_v2/test_v7_correlation.py tests_v2/test_v7_health.py tests_v2/test_v7_coverage.py \
+            --cov=cf_v2.correlation --cov=cf_v2.health --cov-report=term \
+            --cov-report="json:$RUNNER_TEMP/v2-results/v7-coverage.json" \
+            | tee "$RUNNER_TEMP/v2-results/v7.log"
+        shell: bash
       - name: Audit locked V2 test dependencies
         if: always()
         run: |

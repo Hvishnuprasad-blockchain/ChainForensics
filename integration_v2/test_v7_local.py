@@ -421,3 +421,253 @@ def test_enabled_ingestion_delivery_and_correlation_worker_cohort(local_node, tm
             if sentinel.is_alive():
                 sentinel.kill()
                 sentinel.join(5)
+
+
+PUBLIC_ORIGIN = "https://gateway.test"
+STREAM_CAPABILITY = "disposable-v7-stream"
+
+
+def free_port():
+    import socket
+
+    with socket.socket() as candidate:
+        candidate.bind(("127.0.0.1", 0))
+        return candidate.getsockname()[1]
+
+
+def run_fixture_upstream(port, directory):
+    from pathlib import Path
+
+    from cf_v2.gateway.launch import run_upstream
+    from tests_v2.golden import API_KEY
+
+    home = Path(directory)
+    for name in tuple(os.environ):
+        if name.startswith("CHAINFORENSIS_"):
+            os.environ.pop(name)
+    os.environ.update(PYTHON_DOTENV_DISABLED="1", CHAINFORENSIS_API_KEY=API_KEY,
+                      CHAINFORENSIS_DATABASE_URL=f"sqlite:///{home / 'upstream.sqlite3'}",
+                      RECOVERY_ENGINE="rule_based", CF_V5_INTERNAL_KEY=STREAM_CAPABILITY,
+                      CF_V5_ALERT_DB=str(home / "alerts.sqlite3"))
+    run_upstream(Flags(alerts=Switch.ON), port)
+
+
+def run_fixture_gateway(port, upstream, health_path, deployment, directory):
+    from pathlib import Path
+    from time import time
+
+    import uvicorn
+
+    from cf_v2.gateway.app import Gateway, Settings
+    from cf_v2.gateway.auth import Credentials, SigningKey
+    from cf_v2.live_service import ALERT_ROUTE
+    from tests_v2.test_logging_strategy import Ledger
+
+    home = Path(directory)
+    now = int(time())
+    creds = Credentials("v7-fixture", "v7-fixture", SigningKey("active", bytes(range(64)), now - 30, now + 600))
+    evidence = Evidence(EvidenceLogger(home / "evidence.sqlite3", HashProvider(), Ledger(), Synchronous()))
+    live = LiveService(Flags(alerts=Switch.ON), {"CF_V5_ALERT_DB": str(home / "alerts.sqlite3")}, evidence)
+    live.health = Reporter(HeartbeatStore(health_path), deployment)
+    proxy = Gateway(Settings("monitor", f"http://127.0.0.1:{upstream}", PUBLIC_ORIGIN, frozenset(), creds),
+                    evidence, streams=(ALERT_ROUTE,), live=live, stream_key=STREAM_CAPABILITY)
+    uvicorn.run(proxy.app, host="127.0.0.1", port=port, access_log=False, log_level="error", proxy_headers=False)
+
+
+@pytest.mark.parametrize("target", ["gateway", "upstream"])
+@pytest.mark.parametrize("trial", range(3))
+def test_gateway_and_upstream_process_loss(tmp_path, target, trial):
+    from time import time
+
+    from cf_v2.alerts import AlertConfig, AlertStore
+    from cf_v2.gateway.auth import Credentials, SigningKey
+    from tests_v2.golden import API_KEY, DETECTION
+
+    file = tmp_path / "beats.sqlite3"
+    state = tmp_path / "sentinel.sqlite3"
+    active = frozenset({"gateway", "upstream", "v1_detector", "alert_stream", "gateway_evidence", "anchoring_writer",
+                        "main_alerts"})
+    profile = Deployment(enabled=active)
+    beats = HeartbeatStore(file)
+    migrate_up(tmp_path / "evidence.sqlite3", HashProvider())
+    AlertStore(tmp_path / "alerts.sqlite3", AlertConfig())
+    public_port, upstream_port = free_port(), free_port()
+    ctx = multiprocessing.get_context("spawn")
+    stop, receipts = ctx.Event(), ctx.Queue()
+    processes = {}
+    current = int(time())
+    credentials = Credentials("v7-fixture", "v7-fixture",
+                              SigningKey("active", bytes(range(64)), current - 30, current + 600))
+    headers = {"Host": "gateway.test", "Authorization": "Bearer " + credentials.issue("fixture", {"read"}),
+               "X-API-Key": API_KEY}
+
+    def launch(name):
+        function, args = ((run_fixture_upstream, (upstream_port, str(tmp_path))) if name == "upstream" else
+                          (run_fixture_gateway, (public_port, upstream_port, file, profile, str(tmp_path))))
+        process = ctx.Process(target=function, args=args)
+        process.start()
+        processes[name] = process
+
+    def observe_request(path, body=None):
+        try:
+            with httpx.Client(trust_env=False, timeout=1) as client:
+                address = f"http://127.0.0.1:{public_port}{path}"
+                result = client.get(address, headers=headers) if body is None else client.post(address, json=body,
+                                                                                              headers=headers)
+            return 200 <= result.status_code < 300
+        except httpx.HTTPError:
+            return False
+
+    def ready(name):
+        beat = beats.latest(local_boot()).get(name)
+        return beat and beat.status == "healthy"
+
+    with local_sink(receipts) as endpoint:
+        watcher = ctx.Process(target=standalone_sentinel, args=(file, state, profile, endpoint, stop))
+        try:
+            launch("upstream")
+            launch("gateway")
+            observed(lambda: observe_request("/_gateway/healthz"), monotonic() + 15)
+            observed(lambda: ready("upstream") and ready("alert_stream"), monotonic() + 15)
+            assert observe_request("/detect", DETECTION), "V1 detector boundary did not complete a fixture request"
+            observed(lambda: all(ready(name) for name in active), monotonic() + 10)
+            watcher.start()
+            observed(lambda: state.is_file(), monotonic() + 5)
+            touched = active if target == "gateway" else {"upstream", "alert_stream", "v1_detector"}
+            death = monotonic()
+            processes[target].kill()
+            processes[target].join(4)
+            assert processes[target].exitcode == -signal.SIGKILL
+            deadline = death + 12
+            acknowledged = {}
+            while acknowledged.keys() != touched and monotonic() < deadline:
+                try:
+                    stamp, alert = receipts.get(timeout=.15)
+                except Empty:
+                    continue
+                name = alert["component"]
+                if name in touched and alert["transition"] == "open" and alert["reason"] in {"stale", "degraded"}:
+                    acknowledged[name] = (stamp, alert)
+            assert acknowledged.keys() == touched, sorted(touched - acknowledged.keys())
+            launch(target)
+            observed(lambda: observe_request("/_gateway/healthz")
+                     and ready("alert_stream") and ready("upstream"), monotonic() + 15)
+            observed(lambda: observe_request("/detect", DETECTION), monotonic() + 10)
+            observed(lambda: all(ready(name) for name in touched), monotonic() + 10)
+            recovered = set()
+            deadline = monotonic() + 12
+            while recovered != touched and monotonic() < deadline:
+                try:
+                    _, alert = receipts.get(timeout=.15)
+                except Empty:
+                    continue
+                name = alert["component"]
+                if name in acknowledged and alert["transition"] == "recovered" and (
+                    alert["reason"] == acknowledged[name][1]["reason"]
+                ):
+                    recovered.add(name)
+            assert recovered == touched
+            rows = [{"component": name, "variant": target, "trial": trial, "killed": death,
+                     "detected": alert["detected_monotonic"], "acknowledged": ack,
+                     "latency_ms": elapsed_ms(ack, death), "recovered": name in recovered}
+                    for name, (ack, alert) in sorted(acknowledged.items())]
+            assert max(row["latency_ms"] for row in rows) <= 12000
+            receipt_root = os.getenv("CF_V7_FAILURE_RECEIPTS")
+            if receipt_root:
+                from pathlib import Path
+
+                with (Path(receipt_root) / f"gateway-{target}-{trial}.json").open("x", encoding="utf-8") as out:
+                    json.dump(rows, out, sort_keys=True)
+                    out.write("\n")
+        finally:
+            for process in processes.values():
+                if process.is_alive():
+                    process.terminate()
+            for process in processes.values():
+                process.join(5)
+                if process.is_alive():
+                    process.kill()
+                    process.join(5)
+            stop.set()
+            if watcher.pid is not None:
+                watcher.join(5)
+                if watcher.is_alive():
+                    watcher.kill()
+                    watcher.join(5)
+
+
+@pytest.mark.parametrize("trial", range(3))
+def test_independent_threshold_violations_with_live_heartbeat(tmp_path, trial):
+    from cf_v2.health.components import Heartbeat, utc_now
+
+    expected = {
+        "flow_detector": "stalled", "flow_replay": "queue_lag", "wallet_watcher": "block_lag",
+        "anchoring_writer": "queue_lag", "main_alerts": "dropped", "telegram_delivery": "degraded",
+    }
+    profile = Deployment(enabled=frozenset(expected))
+    beat_path = tmp_path / "beat.sqlite3"
+    health = HeartbeatStore(beat_path)
+    start = monotonic() - 20
+    ctx = multiprocessing.get_context("spawn")
+    stop, receipts = ctx.Event(), ctx.Queue()
+
+    def mark(name, work="idle", status="healthy", **data):
+        health.record(Heartbeat(component=name, instance="threshold-worker", boot=local_boot(), launched=start,
+                                monotonic=monotonic(), observed=utc_now(), status=status, work=work, **data))
+
+    with local_sink(receipts) as endpoint:
+        state = tmp_path / "state.sqlite3"
+        process = ctx.Process(target=standalone_sentinel, args=(beat_path, state, profile, endpoint, stop))
+        for name in expected:
+            mark(name)
+        process.start()
+        try:
+            observed(state.is_file, monotonic() + 8)
+            start_fault = monotonic()
+            mark("flow_detector", work="busy", progress=start, pending_since=start)
+            mark("flow_replay", work="busy", oldest_seconds=6.)
+            mark("wallet_watcher", work="busy", lag_blocks=9)
+            mark("anchoring_writer", work="busy", oldest_seconds=16.)
+            mark("main_alerts", dropped=1)
+            mark("telegram_delivery", status="degraded")
+            deadline = start_fault + 12
+            opened = {}
+            while opened.keys() != expected.keys() and monotonic() < deadline:
+                try:
+                    stamp, notice = receipts.get(timeout=.15)
+                except Empty:
+                    continue
+                name = notice["component"]
+                if notice["transition"] == "open" and expected.get(name) == notice["reason"]:
+                    opened[name] = (stamp, notice)
+            assert opened.keys() == expected.keys(), sorted(expected.keys() - opened.keys())
+            for name in expected:
+                mark(name, dropped=int(name == "main_alerts"))
+            seen_recovery = set()
+            deadline = monotonic() + 7
+            while seen_recovery != expected.keys() and monotonic() < deadline:
+                try:
+                    _, notice = receipts.get(timeout=.15)
+                except Empty:
+                    continue
+                name = notice["component"]
+                if notice["transition"] == "recovered" and expected.get(name) == notice["reason"]:
+                    seen_recovery.add(name)
+            assert seen_recovery == expected.keys()
+            rows = [{"component": name, "variant": "thresholds", "reason": expected[name], "trial": trial,
+                     "violation": start_fault, "detected": notice["detected_monotonic"], "acknowledged": stamp,
+                     "latency_ms": elapsed_ms(stamp, start_fault), "recovered": name in seen_recovery}
+                    for name, (stamp, notice) in sorted(opened.items())]
+            receipt_root = os.getenv("CF_V7_FAILURE_RECEIPTS")
+            if receipt_root:
+                from pathlib import Path
+
+                with (Path(receipt_root) / f"thresholds-{trial}.json").open("x", encoding="utf-8") as out:
+                    json.dump(rows, out, sort_keys=True)
+                    out.write("\n")
+        finally:
+            stop.set()
+            process.join(5)
+            if process.is_alive():
+                process.kill()
+                process.join(5)

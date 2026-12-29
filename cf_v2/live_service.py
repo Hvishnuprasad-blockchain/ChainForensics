@@ -380,7 +380,7 @@ class LiveService:
         from cf_v2.health.components import Sample
 
         depth, oldest, drops = self.workers.health_samples.get(channel, (0, None, 0))
-        checkpoint = self.workers.successes[channel]
+        checkpoint = self.workers.successes.get(channel, 0)
         return Sample(work="busy" if depth else "idle", checkpoint=str(checkpoint), depth=depth, dropped=drops,
                       oldest_seconds=max(0., time() - oldest) if oldest else 0.,
                       status="degraded" if self.workers.unavailable.get(channel) else "healthy")

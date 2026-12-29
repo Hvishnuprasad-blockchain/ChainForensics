@@ -120,3 +120,129 @@ def test_delivery_failure_has_bounded_retry_and_no_recursive_alert(tmp_path):
             db.execute("UPDATE sentinel_outbox SET due=0")
     assert not asyncio.run(sentinel.deliver_one(unavailable))
     assert len(alerts(sentinel)) == 1
+
+
+def test_reporter_marks_worker_failure_and_keeps_finite_eof_visible(tmp_path):
+    from cf_v2.health.components import Reporter, Sample
+
+    store = HeartbeatStore(tmp_path / "beats.sqlite3")
+    policy = Deployment(enabled=frozenset({"flow_replay", "flow_detector"}), heartbeat_interval=.01)
+    reporter = Reporter(store, policy, "boot")
+
+    async def exercise():
+        async def failing():
+            raise RuntimeError("fixture worker failed")
+
+        async def complete():
+            await asyncio.sleep(.01)
+
+        with pytest.raises(RuntimeError):
+            await reporter.track("flow_detector", failing, lambda: Sample(work="busy"))
+        task = asyncio.create_task(reporter.track(
+            "flow_replay", complete, lambda: Sample(work="idle", checkpoint="finished"), finite=True
+        ))
+        for _ in range(50):
+            snapshot = store.latest("boot")
+            if snapshot.get("flow_replay") and snapshot["flow_replay"].work == "complete":
+                break
+            await asyncio.sleep(.01)
+        task.cancel()
+        await asyncio.gather(task, return_exceptions=True)
+        await reporter.track("rpc_jsonl", complete, lambda: Sample(work="idle"))
+
+    asyncio.run(exercise())
+    latest = store.latest("boot")
+    assert latest["flow_replay"].work == "complete"
+    assert latest["flow_detector"].status == "failed"
+    assert "rpc_jsonl" not in latest
+
+
+def test_invalid_health_configuration_and_generation_samples(tmp_path):
+    from pydantic import ValidationError
+    from cf_v2.health.components import configured_deployment, dedicated_path
+
+    with pytest.raises(ValidationError):
+        Deployment(enabled=frozenset({"unregistered"}))
+    with pytest.raises(ValueError):
+        dedicated_path("relative.db")
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(Deployment(enabled=frozenset({"main_alerts"})).model_dump_json(), encoding="utf-8")
+    assert configured_deployment({"CF_V7_HEALTH_MANIFEST": str(manifest)}).enabled == {"main_alerts"}
+    manifest.write_text("x" * 32770, encoding="utf-8")
+    with pytest.raises(ValueError):
+        configured_deployment({"CF_V7_HEALTH_MANIFEST": str(manifest)})
+    with pytest.raises(ValidationError):
+        heartbeat(1, progress=2.)
+    store = HeartbeatStore(tmp_path / "beat.sqlite3")
+    store.record(heartbeat(4))
+    store.record(heartbeat(3))
+    assert store.latest("boot")["main_alerts"].monotonic == 4
+
+
+def test_process_evaluator_delivery_loops_service_pending_rows(tmp_path):
+    sentinel = Sentinel(HeartbeatStore(tmp_path / "missing.sqlite3", create=False), tmp_path / "sentinel.sqlite3",
+                        Deployment(enabled=frozenset(), sweep_seconds=.02), "boot")
+    delivered = []
+
+    async def exercise():
+        async def accept(payload):
+            delivered.append(SentinelAlert.model_validate_json(payload))
+
+        tasks = [asyncio.create_task(sentinel.evaluate_loop()), asyncio.create_task(sentinel.delivery_loop(accept))]
+        try:
+            for _ in range(50):
+                if delivered:
+                    return
+                await asyncio.sleep(.02)
+            pytest.fail("No independent heartbeat-store alert")
+        finally:
+            for task in tasks:
+                task.cancel()
+            await asyncio.gather(*tasks, return_exceptions=True)
+
+    asyncio.run(exercise())
+    assert len(delivered) == 1 and delivered[0].component == "heartbeat_store"
+
+
+def test_standalone_entrypoint_uses_send_only_transport(tmp_path, monkeypatch):
+    from time import monotonic
+
+    from cf_v2.health import sentinel as runtime
+    from cf_v2.health.components import local_boot, utc_now
+
+    store = HeartbeatStore(tmp_path / "beats.sqlite3")
+    manifest = tmp_path / "deployment.json"
+    manifest.write_text(Deployment(enabled=frozenset({"main_alerts"}), sweep_seconds=.02).model_dump_json(),
+                        encoding="utf-8")
+    started = monotonic()
+    store.record(Heartbeat(component="main_alerts", instance="fixture", boot=local_boot(),
+                           launched=started, monotonic=started, observed=utc_now(), status="failed", work="unknown"))
+    outgoing = []
+
+    class Sender:
+        def __init__(self, *_args, **_kwargs):
+            self.client = self
+        async def send(self, message):
+            outgoing.append(message)
+        async def aclose(self):
+            return None
+
+    monkeypatch.setattr(runtime, "TelegramSender", Sender)
+    env = {"V2_HEALTH": "on", "CF_V7_HEARTBEAT_DB": str(tmp_path / "beats.sqlite3"),
+           "CF_V7_SENTINEL_DB": str(tmp_path / "sentinel.sqlite3"), "CF_V7_HEALTH_MANIFEST": str(manifest),
+           "V2_TELEGRAM_BOT_TOKEN": "fixture", "V2_TELEGRAM_ALLOWED_CHAT_IDS": "1"}
+
+    async def exercise():
+        task = asyncio.create_task(runtime.serve(env))
+        try:
+            for _ in range(70):
+                if outgoing:
+                    return
+                await asyncio.sleep(.02)
+            pytest.fail("Standalone sentinel did not send the independently generated alert")
+        finally:
+            task.cancel()
+            await asyncio.gather(task, return_exceptions=True)
+
+    asyncio.run(exercise())
+    assert len(outgoing) == 1 and "main_alerts failed" in outgoing[0]

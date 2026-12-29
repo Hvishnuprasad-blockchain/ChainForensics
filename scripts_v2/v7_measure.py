@@ -11,10 +11,11 @@ from contextlib import closing
 from datetime import timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from time import monotonic_ns, sleep
+from time import monotonic_ns, sleep, time
 
 from cf_v2.alerts import AlertConfig, AlertStore
 from cf_v2.correlation import CampaignIncident, Correlation, CorrelationConfig
+from cf_v2.gateway.auth import Credentials, SigningKey
 from cf_v2.hash_provider import HashProvider, PayloadType
 from cf_v2.monitoring import FlowRecord, RPCConfig, RPCMonitor, RPCTelemetry, ReplaySource, flow_detector
 from tests_v2.test_v7_correlation import CHAIN, NOW, append, build, events, seed_links
@@ -117,6 +118,17 @@ def case_inputs(case, seed, dataset):
 def trial(case, seed, dataset, root, *, paced=True):
     path, logger, store = build(root)
     baseline = AlertStore(root / "single-layer.sqlite3", AlertConfig())
+    controls = []
+    if case["stratum"] == "mixed_benign":
+        stamp = int(time())
+        credentials = Credentials("v7-local", "v7-local", SigningKey("fixture", bytes(range(64)), stamp - 1,
+                                                                     stamp + 600))
+        token = credentials.issue("fixture-observer", {"read"}, now=stamp)
+        assert credentials.verify(token, stamp).subject == "fixture-observer"
+        logger.accept(case["id"] + "-routine-anchor", {"kind": "fixture_authorized_evidence", "schema_version": 1})
+        logger.run_ready()
+        assert logger.commitments()[0].state == "confirmed"
+        controls = ["approved_RPC_method", "verified_V4_principal", "authorized_V2_submission_and_commitment"]
     expected = case["constituents"]
     items, options, noises = case_inputs(case, seed, dataset)
     links = seed_links(logger, case["id"], events(case["id"]), **options) if items else ()
@@ -169,6 +181,7 @@ def trial(case, seed, dataset, root, *, paced=True):
             "waiting_ms": (eligible - first) / 1e6 if eligible is not None else None,
             "baseline_constituents": len(baseline_ids.intersection(expected)),
             "baseline_campaign_support": "unsupported",
+            "normal_controls": controls,
             "provenance": "dataset replay and synthetic RPC" if noises or not items else "constructed observation sequence"}
 
 

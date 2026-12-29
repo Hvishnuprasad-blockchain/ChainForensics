@@ -198,6 +198,10 @@ class Gateway:
         from cf_v2.health.components import Sample
 
         status, count = self.health_progress.get(component, ("unknown", 0))
+        if component == "v1_detector":
+            upstream_status, _ = self.health_progress.get("upstream", ("unknown", 0))
+            if upstream_status != "healthy":
+                status = upstream_status
         return Sample(work="idle", status=status, checkpoint=str(count))
 
     def anchor_probe(self):

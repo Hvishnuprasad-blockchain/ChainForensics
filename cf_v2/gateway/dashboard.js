@@ -95,6 +95,7 @@ action("simulate", "/api/v2/simulator/execute", () => ({
 }));
 action("trigger", "/api/dashboard/trigger", () => ({
   attack_type: byId("type").value, packet_count: Number(byId("packets").value),
+  src_ip: byId("source").value, dst_ip: byId("destination").value, dst_port: Number(byId("port").value),
 }));
 refresh();
 setInterval(refresh, 6000);

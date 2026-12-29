@@ -23,6 +23,9 @@ PAGE = """<!doctype html>
 <label><input id="commit" type="checkbox" checked>Commit on-chain</label><button>Execute scenario</button></form>
 <form id="trigger"><label for="type">Attack type</label><input id="type" value="DoS" maxlength="100" required>
 <label for="packets">Packet count</label><input id="packets" type="number" min="1" max="1000000" value="400" required>
+<label for="source">Source IP</label><input id="source" value="198.51.100.42" maxlength="45" required>
+<label for="destination">Destination IP</label><input id="destination" value="10.0.0.5" maxlength="45" required>
+<label for="port">Destination port</label><input id="port" type="number" min="1" max="65535" value="80" required>
 <button>Trigger pipeline</button></form><pre id="result" aria-live="polite"></pre></section></main></body></html>"""
 
 

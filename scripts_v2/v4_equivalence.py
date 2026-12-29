@@ -15,7 +15,8 @@ from unittest.mock import patch
 def qualify(output):
     output = output.resolve()
     with TemporaryDirectory() as directory:
-        env = {key: value for key, value in os.environ.items() if not key.startswith(("V2_", "CHAINFORENSIS_"))}
+        env = {key: value for key, value in os.environ.items()
+               if not key.startswith(("V2_", "CHAINFORENSIS_", "SEPOLIA_", "GROQ_", "CF_V2_LEDGER_"))}
         env.update(PYTHON_DOTENV_DISABLED="1",
                    CHAINFORENSIS_DATABASE_URL=f"sqlite:///{directory}/golden.db", RECOVERY_ENGINE="rule_based")
         with patch.dict(os.environ, env, clear=True):
@@ -46,13 +47,40 @@ def qualify(output):
 
                     observed = _exercise_api(factory, proxy.app)
                     compare_snapshot(observed)
+                    dashboard_proxy, _ = gateway(creds, upstream)
+                    with factory(dashboard_proxy.app) as browser:
+                        dashboard = check_dashboard(browser, creds)
                     bench_proxy, _ = gateway(creds, upstream)
                     with listening(bench_proxy.app) as proxied:
                         stats = benchmark(upstream, proxied)
             finally:
                 engine.dispose()
-    output.write_text(json.dumps({"golden_cases": len(observed), "golden_match": True, "latency": stats}, indent=2) + "\n",
+    output.write_text(json.dumps({"golden_cases": len(observed), "golden_match": True,
+                                 "dashboard": dashboard, "latency": stats}, indent=2) + "\n",
                       encoding="utf-8")
+
+
+def check_dashboard(browser, creds):
+    from chainforensics.api import dashboard
+
+    origin = str(browser.base_url).rstrip("/")
+    token = creds.issue("browser-fixture", ("read", "operate"))
+    sign_in = browser.post("/_gateway/session", headers={"Origin": origin, "Authorization": f"Bearer {token}"})
+    sign_in.raise_for_status()
+    form = {"attack_type": "DoS", "packet_count": 420, "src_ip": "198.51.100.99", "dst_ip": "192.0.2.25",
+            "dst_port": 8443}
+    with patch.object(dashboard, "Web3") as rpc:
+        rpc.return_value.is_connected.return_value = False
+        trigger = browser.post("/api/dashboard/trigger", headers={"Origin": origin}, json=form)
+        trigger.raise_for_status()
+        stats = browser.get("/api/dashboard/stats", headers={"Sec-Fetch-Site": "same-origin"})
+        stats.raise_for_status()
+    replay = next(row for row in stats.json()["incidents"]["items"] if row["id"] == trigger.json()["incident_id"])
+    assert (replay["source_ip"], replay["destination_ip"], replay["destination_port"]) == (
+        form["src_ip"], form["dst_ip"], form["dst_port"],
+    )
+    return {"session": sign_in.status_code, "trigger": trigger.status_code, "poll": stats.status_code,
+            "incident_fields_preserved": True}
 
 
 def benchmark(upstream, proxied):

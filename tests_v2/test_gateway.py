@@ -188,7 +188,13 @@ def test_cookie_and_csrf(creds, upstream):
         assert 0 < int(cookie.split("Max-Age=")[1].split(";")[0]) <= 30
         assert client.get("/api/dashboard/stats", headers={"Sec-Fetch-Site": "same-origin"}).status_code == 200
         assert client.post("/api/dashboard/trigger", json={}).status_code == 403
-        assert client.post("/api/dashboard/trigger", headers={"Origin": ORIGIN}, json={}).status_code == 200
+        form = {"attack_type": "DoS", "packet_count": 400, "src_ip": "198.51.100.42", "dst_ip": "2001:db8::1",
+                "dst_port": 443}
+        assert client.post("/api/dashboard/trigger", headers={"Origin": ORIGIN}, json=form).status_code == 200
+        assert client.post("/api/dashboard/trigger", headers={"Origin": ORIGIN},
+                           json=form | {"dst_port": "443"}).status_code == 422
+        assert client.post("/api/dashboard/trigger", headers={"Origin": ORIGIN},
+                           json=form | {"src_ip": "invalid"}).status_code == 422
 
 
 def test_streams_real_loopback(creds, upstream):

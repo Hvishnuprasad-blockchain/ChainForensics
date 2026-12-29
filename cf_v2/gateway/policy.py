@@ -3,9 +3,10 @@
 import re
 from collections import Counter
 from dataclasses import dataclass
+from ipaddress import ip_address
 from urllib.parse import parse_qsl
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 from cf_v2.canonical import parse_json
 
@@ -60,6 +61,17 @@ class Trigger(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid")
     attack_type: str = Field(default="DoS", min_length=1, max_length=100, pattern=r"^[A-Za-z0-9 _-]+$")
     packet_count: int = Field(default=400, ge=1, le=1_000_000)
+    src_ip: str = Field(default="198.51.100.42", max_length=45)
+    dst_ip: str = Field(default="10.0.0.5", max_length=45)
+    dst_port: int = Field(default=80, ge=1, le=65535)
+
+    @field_validator("src_ip", "dst_ip")
+    @classmethod
+    def validate_address(cls, value):
+        if "%" in value:
+            raise ValueError("Address must omit its interface scope")
+        ip_address(value)
+        return value
 
 
 def validate(route, params, raw_query, body):

@@ -40,6 +40,10 @@ CREATE TABLE IF NOT EXISTS campaign_input (
     PRIMARY KEY(id,scope)
 );
 CREATE INDEX IF NOT EXISTS campaign_input_scope ON campaign_input(scope,stamp,id);
+CREATE TABLE IF NOT EXISTS campaign_unlinked (
+    id TEXT PRIMARY KEY, position INTEGER NOT NULL, raw BLOB NOT NULL, algorithm TEXT NOT NULL,
+    digest TEXT NOT NULL, accepted TEXT NOT NULL, stamp TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS campaign_scope (scope TEXT PRIMARY KEY, newest TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS campaign_revoked (id TEXT PRIMARY KEY);
 CREATE TABLE IF NOT EXISTS campaign_state (
@@ -110,26 +114,30 @@ class CorrelationConfig(EventModel):
         return self
 
 
-class Projection(EventModel):
+class NormalizedEvent(EventModel):
     schema_version: Literal[1] = 1
     source_version: Literal[0, 1]
     original_id: Reference
     layer: Layer
-    event_type: Reference
+    event_type: str
     event_time: Timestamp
     observation_time: Timestamp | None = None
     accepted_time: Timestamp
     severity: Reference
     confidence: Weight
     entity: EventEntity
+    evidence_position: int
+    evidence_digest: Reference
+    chain: Reference | None = None
+    block_hash: Reference | None = None
+    transaction: Reference | None = None
+
+
+class Projection(NormalizedEvent):
     relationship: Reference
     support: Reference
     relationship_confidence: Weight
-    evidence_position: int
-    evidence_digest: Reference
-    chain: Chain | None = None
-    block_hash: Reference | None = None
-    transaction: Reference | None = None
+    chain: Chain
 
 
 class CampaignIncident(EventModel):
@@ -293,6 +301,8 @@ class Correlation:
     def step(self, now, limit=100):
         with self.write() as db:
             cursor, started = db.execute("SELECT height,started FROM campaign_cursor").fetchone()
+            cutoff = now - timedelta(seconds=self.config.window_seconds + self.config.late_seconds)
+            db.execute("DELETE FROM campaign_unlinked WHERE stamp<?", (cutoff.isoformat(),))
             rows = evidence_page(self.source, cursor, limit)
             for position, data, algorithm, digest, accepted_ns in rows:
                 self.ingest(db, position, data, algorithm, digest, utc(accepted_ns))
@@ -304,13 +314,18 @@ class Correlation:
         self.last_checkpoint = cursor
         return len(rows)
 
-    def ingest(self, db, position, data, algorithm, digest, accepted):
+    def ingest(self, db, position, data, algorithm, digest, accepted, *, registry_position=None, resolved_at=None):
         try:
             wrapper = parse_json(data)
             payload = wrapper["evidence"]
             if (isinstance(payload, dict) and payload.get("kind") == "scope_revocation"
                     and wrapper["event_id"] in self.config.revocations):
                 self.revoke(db, payload)
+                self.retry_links(db, position, accepted)
+                return
+            if (isinstance(payload, dict) and payload.get("kind") in {"scope_attestation", "scope_link_evidence"}
+                    and self.config.attestations):
+                self.retry_links(db, position, accepted)
                 return
             if not isinstance(payload, dict) or "layer" not in payload:
                 self.metric(db, "ineligible_record")
@@ -323,6 +338,13 @@ class Correlation:
             event = parse_as(SecurityEvent, payload)
             if wrapper["event_id"] != event.id:
                 raise ValueError("Evidence envelope identity mismatch")
+            normalized = NormalizedEvent(
+                source_version=version, original_id=event.id, layer=event.layer, event_type=event.type,
+                event_time=event.ts, observation_time=observed_time, accepted_time=accepted, severity=event.severity,
+                confidence=event.confidence, entity=event.entity, evidence_position=position,
+                evidence_digest=f"{algorithm}:{digest}", chain=event.details.chain_ref, block_hash=event.details.block_hash,
+                transaction=event.details.tx_hash,
+            )
         except (KeyError, TypeError, ValueError):
             self.metric(db, "malformed_record")
             return
@@ -337,33 +359,33 @@ class Correlation:
             self.metric(db, "duplicate_event")
             return
         revoked = frozenset(row[0] for row in db.execute("SELECT id FROM campaign_revoked"))
-        registry = self.registry(position, revoked)
-        result = self.link_for(event, registry, accepted)
+        registry = self.registry(registry_position or position, revoked)
+        valid_at = resolved_at or accepted
+        result = self.link_for(event, registry, valid_at)
         if not result:
             self.metric(db, "ambiguous_link" if result is False else "missing_link")
+            self.defer(db, event, position, data, algorithm, digest, accepted, registry_position)
             return
         reference, link = result
         if event.layer != "wallet" and not any(
             wallet_link.key == link.key and wallet_link.valid_from <= event.ts < wallet_link.valid_until
-            and accepted < wallet_link.valid_until
+            and valid_at < wallet_link.valid_until
             for _, wallet_link in registry[1].get((link.chain, link.wallet), ())
         ):
             self.metric(db, "missing_wallet_registration")
+            self.defer(db, event, position, data, algorithm, digest, accepted, registry_position)
             return
         scopes = db.execute("SELECT newest FROM campaign_scope WHERE scope=?", (link.key,)).fetchone()
         if scopes and event.ts < datetime.fromisoformat(scopes[0]) - timedelta(seconds=self.config.late_seconds):
             self.metric(db, "late_event")
+            db.execute("DELETE FROM campaign_unlinked WHERE id=?", (event.id,))
             return
         if db.execute("SELECT count(*) FROM campaign_input").fetchone()[0] >= self.config.event_limit:
             raise CapacityError("Correlation observation capacity reached")
         try:
             observation = Projection(
-                source_version=version, original_id=event.id, layer=event.layer, event_type=event.type,
-                event_time=event.ts, observation_time=observed_time, accepted_time=accepted, severity=event.severity,
-                confidence=event.confidence, entity=event.entity, relationship=reference, support=link.support,
-                relationship_confidence=link.weight, evidence_position=position,
-                evidence_digest=f"{algorithm}:{digest}", chain=link.chain, block_hash=event.details.block_hash,
-                transaction=event.details.tx_hash,
+                **(normalized.model_dump() | {"chain": link.chain}), relationship=reference, support=link.support,
+                relationship_confidence=link.weight,
             )
         except ValidationError:
             self.metric(db, "malformed_projection")
@@ -371,9 +393,26 @@ class Correlation:
         stamp = event.ts.isoformat()
         db.execute("INSERT INTO campaign_input(id,scope,stage,stamp,payload) VALUES (?,?,?,?,?)",
                    (event.id, link.key, stage, stamp, observation.model_dump_json()))
+        db.execute("DELETE FROM campaign_unlinked WHERE id=?", (event.id,))
         db.execute("""INSERT INTO campaign_scope VALUES (?,?)
                       ON CONFLICT(scope) DO UPDATE SET newest=max(newest,excluded.newest)""", (link.key, stamp))
         self.evaluate(db, link.key, link)
+
+    def defer(self, db, event, position, data, algorithm, digest, accepted, registry_position):
+        if registry_position is not None:
+            return
+        retained = db.execute("SELECT count(*) FROM campaign_unlinked").fetchone()[0]
+        if retained >= self.config.event_limit:
+            raise CapacityError("Correlation unlinked observation capacity reached")
+        db.execute("INSERT OR IGNORE INTO campaign_unlinked VALUES (?,?,?,?,?,?,?)",
+                   (event.id, position, data, algorithm, digest, accepted.isoformat(), event.ts.isoformat()))
+
+    def retry_links(self, db, position, accepted):
+        pending = db.execute("""SELECT position,raw,algorithm,digest,accepted FROM campaign_unlinked
+                                ORDER BY position""").fetchall()
+        for original, data, algorithm, digest, observed in pending:
+            self.ingest(db, original, data, algorithm, digest, datetime.fromisoformat(observed),
+                        registry_position=position, resolved_at=accepted)
 
     def evaluate(self, db, scope, link=None):
         active = [CampaignIncident.model_validate_json(row[0]) for row in
@@ -382,9 +421,11 @@ class Correlation:
                         in db.execute("""SELECT stage,payload,campaign,invalid FROM campaign_input
                                          WHERE scope=? ORDER BY stamp,id""", (scope,))]
         for prior in active:
-            if prior.status == "closed":
-                continue
             chosen = self.select(observations, prior.constituent_ids[0], prior.id)
+            if prior.status == "closed" and chosen and all(
+                event_id in {item.original_id for item in chosen} for event_id in prior.constituent_ids
+            ):
+                continue
             if not chosen or confidence(chosen) < .54:
                 if prior.status != "retracted":
                     self.save(db, prior.model_copy(update={"revision": prior.revision + 1, "status": "retracted",
@@ -465,11 +506,12 @@ class Correlation:
     def correct(self, db, event):
         related = event.details.related_event
         rows = db.execute("SELECT scope,payload FROM campaign_input WHERE id=?", (related,)).fetchall()
+        revoked = frozenset(row[0] for row in db.execute("SELECT id FROM campaign_revoked"))
         for scope, raw in rows:
             original = Projection.model_validate_json(raw)
             if original.chain != event.details.chain_ref:
                 continue
-            invalid = int(event.type == "wallet_observation_orphaned")
+            invalid = int(event.type == "wallet_observation_orphaned" or original.relationship in revoked)
             db.execute("UPDATE campaign_input SET invalid=? WHERE id=? AND scope=?", (invalid, related, scope))
             self.evaluate(db, scope)
         if not rows:

@@ -144,3 +144,19 @@ def test_campaign_corrects_orphan_and_restoration(tmp_path):
     engine.step(NOW + timedelta(hours=1))
     engine.publish(logger, store)
     assert store.snapshot()[0].campaign_status == "closed"
+
+
+def test_late_explicit_attestations_resolve_retained_observations(tmp_path):
+    path, logger, alerts = build(tmp_path)
+    items = events("later")
+    ids = frozenset(f"later-link-{index}" for index in range(3))
+    engine = Correlation(tmp_path / "state.sqlite3", path,
+                         CorrelationConfig(issuers=frozenset({"fixture-authority"}), attestations=ids))
+    append(logger, items)
+    engine.step(NOW)
+    engine.publish(logger, alerts)
+    assert alerts.snapshot() == []
+    seed_links(logger, "later", items)
+    engine.step(NOW)
+    engine.publish(logger, alerts)
+    assert alerts.snapshot()[0].campaign_status == "complete"

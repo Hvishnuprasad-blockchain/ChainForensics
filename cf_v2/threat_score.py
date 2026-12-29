@@ -50,9 +50,13 @@ def classify(layer, identifier):
 def calculate(layer, identifier, confidence, *, recurrence_count=0, recurrence_status="available",
               campaign_status="absent"):
     """Grade one classification. Optional contributions use fixed zero imputations."""
+    return _calculate(layer, identifier, confidence, classify(layer, identifier), recurrence_count,
+                      recurrence_status, campaign_status)
+
+
+def _calculate(layer, identifier, confidence, classification, recurrence_count, recurrence_status, campaign_status):
     if type(recurrence_count) is not int or recurrence_count < 0:
         raise ValueError("Recurrence must be a nonnegative distinct-incident count")
-    classification = classify(layer, identifier)
     result = {"formula_version": VERSION, "class_table_version": VERSION,
               "layer": layer, "detector_identifier": identifier, "status": "unscored"}
     if classification is None:

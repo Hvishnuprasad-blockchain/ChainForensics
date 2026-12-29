@@ -243,3 +243,18 @@
 | `tests_v2/test_v8_threat_score.py` | Formula, taxonomy, input and threshold regression checks |
 | `tests_v2/test_v8_threat_projection.py` | Journal, campaign, restart and gateway qualification |
 | `docs_v2/V8_SLICE_1_REPORT.md` | Scoring validation, incident provenance, focused qualification and Slice 2 decision gate |
+
+## Sprint V8 Slice 2
+
+| Path | Purpose |
+| --- | --- |
+| `cf_v2/recovery_evidence.py` | Strict enrolled admission, sensor, mitigation, health and recurrence evidence and live predicates |
+| `cf_v2/recovery_verifier.py` | Durable attempts, bounded claims, fenced check persistence, recurrence and gated confirmation candidates |
+| `cf_v2/host_integrity.py` | Host/asset-scoped fixture schema, independent attestation validation and scoring |
+| `contracts_v2/RecoveryRegistryV2.sol` | Append-only companion registry with full digest identity, writer control and event evidence |
+| `tests_v2/test_v8_recovery_evidence.py` | Evidence and host tamper fixture qualification |
+| `tests_v2/test_v8_recovery_verifier.py` | Durable transition coverage, restart, concurrency and approved wall-clock windows |
+| `test_v2/RecoveryRegistryV2.test.js` | Registry authorization, receipt, identity and append-only contract tests |
+| `docs_v2/V8_SLICE_2_REPORT.md` | Timing, enrollment, transitions, dataset candidates, qualification and Slice 3 integration inventory |
+| `baseline/v8-slice1/` | Preserved original scoring coverage, test receipts and sanitized initial-failure evidence |
+| `baseline/v8-slice2/` | Python, wall-clock, contract and frozen-manifest evidence |

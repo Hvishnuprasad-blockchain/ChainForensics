@@ -13,6 +13,7 @@ from cf_v2.canonical import canonical_bytes
 from cf_v2.flags import Switch
 from cf_v2.hash_provider import HashProvider
 from cf_v2.recovery_evidence import Observation, Recurrence, Remediation, Target, evaluate_observation
+from cf_v2.recovery_migration import initialize_confirmation
 
 SLOTS = ((0, 15_000), (30_000, 45_000), (60_000, 75_000))
 ADMISSION_MS = 10_000
@@ -99,6 +100,7 @@ class EnhancedRecoveryVerifier:
                 raise ValueError("Recovery cannot use another application's storage")
             for statement in SCHEMA:
                 db.execute(statement)
+            initialize_confirmation(db)
             db.execute("INSERT OR IGNORE INTO v8_recovery_meta VALUES (1,?,0)", (provider.algorithm.value,))
             if db.execute("SELECT algorithm FROM v8_recovery_meta").fetchone()[0] != provider.algorithm.value:
                 raise ValueError("Recovery identity algorithm differs from the durable store")
@@ -177,6 +179,9 @@ class EnhancedRecoveryVerifier:
                     self._audit(db, attempt, now, existing["state"], existing["state"], "conflicting_admission")
                     return None
                 return attempt
+            mode = db.execute("SELECT mode FROM v8_confirmation_config").fetchone()
+            if mode is not None and mode[0] == "drain":
+                return None
             if not self.authority.verify(remediation, "remediation", target.scope, target.destination, now):
                 return None
             t0 = remediation.observed_ms

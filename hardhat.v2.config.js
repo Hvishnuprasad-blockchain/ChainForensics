@@ -5,6 +5,7 @@ import hardhatNode from "./node_modules/hardhat/dist/src/internal/builtin-plugin
 export default defineConfig({
     plugins: [toolbox, hardhatNode],
     solidity: { version: "0.8.19" },
+    typechain: { dontOverrideCompile: true },
     paths: {
         sources: "./contracts_v2",
         tests: { mocha: "./test_v2" },

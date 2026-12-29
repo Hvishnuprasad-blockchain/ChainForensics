@@ -67,8 +67,13 @@ def run(flags):
             raise ValueError("Fixture RPC telemetry cannot supply trusted recurrence")
         threat = ThreatProjection(threat_path, env["CF_GATEWAY_EVIDENCE_DB"], HashProvider.from_flags(flags),
                                   correlation=live.correlation if live else None, trusted_rpc=trusted_rpc)
+    recovery = None
+    if flags.multicheck_verify == Switch.ON:
+        from cf_v2.recovery_api import RecoveryView
+
+        recovery = RecoveryView(env["CF_V8_RECOVERY_DB"], env["CF_V8_RECOVERY_SCOPE"])
     gateway = Gateway(settings, evidence, streams=streams, enable_verify=flags.verify == Switch.ON,
-                      live=live, stream_key=stream_key, coverage=coverage, threat=threat)
+                      live=live, stream_key=stream_key, coverage=coverage, threat=threat, recovery=recovery)
     child_env = {key: value for key, value in env.items() if not key.startswith(
         ("CF_GATEWAY_", "CF_V5_", "CF_V6_", "CF_V7_", "CF_V8_", "V2_TELEGRAM_"))}
     if stream_key:

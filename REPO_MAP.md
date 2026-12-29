@@ -258,3 +258,17 @@
 | `docs_v2/V8_SLICE_2_REPORT.md` | Timing, enrollment, transitions, dataset candidates, qualification and Slice 3 integration inventory |
 | `baseline/v8-slice1/` | Preserved original scoring coverage, test receipts and sanitized initial-failure evidence |
 | `baseline/v8-slice2/` | Python, wall-clock, contract and frozen-manifest evidence |
+
+## Sprint V8 Slice 3
+
+| Path | Purpose |
+| --- | --- |
+| `cf_v2/recovery_migration.py` | Atomic additive outbox schema, pinned destination, and verified hold-on-restore SQLite copies |
+| `cf_v2/recovery_outbox.py` | Eligibility, fenced transaction processing, recurrence coordination and canonical lifecycle |
+| `cf_v2/recovery_transport.py` | Disposable loopback registry signer, receipt and event reconciliation |
+| `cf_v2/recovery_api.py` | Scoped read-only recovery and confirmation view |
+| `tests_v2/test_v8_recovery_outbox.py` | Atomic handoff, restart, worker, authorization, retry and reorganization checks |
+| `tests_v2/test_v8_recovery_api_migration.py` | Scoped gateway authorization, old-schema upgrade and verified guarded restoration |
+| `integration_v2/test_v8_recovery_local.py` | Local-chain outcome matrix, ambiguous acknowledgement, actual reorganization and receipt capture |
+| `docs_v2/V8_SLICE_3_REPORT.md` | Implementation results, mapping proposal and remaining operational and qualification gates |
+| `baseline/v8-slice3/` | Focused and local-chain results, retained intermediate failures, coverage and integrity receipts |

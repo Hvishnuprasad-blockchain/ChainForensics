@@ -26,6 +26,8 @@ def main() -> None:
         raise SystemExit("V7 monitoring requires the protected V4 gateway launcher")
     if flags.threat_score == Switch.ON:
         raise SystemExit("V8 threat scoring requires the protected V4 gateway launcher")
+    if flags.multicheck_verify == Switch.ON:
+        raise SystemExit("V8 recovery status requires the protected V4 gateway launcher")
 
     import uvicorn
 

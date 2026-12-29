@@ -221,7 +221,7 @@ def execute(out, registered):
     cases = {case["id"]: case for case in definitions}
     results = []
     with TemporaryDirectory(prefix="cf-v7-warm-") as tmp:
-        trial({"id": "warm", "stratum": "complete", "expected_stages": [], "constituents": [],
+        trial({"id": "warm", "stratum": "complete", "stages": [], "constituents": [],
                "case_number": 0, "restart": False}, 7, dataset, Path(tmp), paced=False)
     with (out / "campaign-trials.jsonl").open("x", encoding="utf-8") as receipts:
         for seed in SEEDS:

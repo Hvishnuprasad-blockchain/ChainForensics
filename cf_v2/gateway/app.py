@@ -180,7 +180,14 @@ class Gateway:
                     result = await self.client.get(self.settings.upstream + "/health", timeout=1.)
                     result.raise_for_status()
                 else:
-                    await asyncio.wait_for(asyncio.to_thread(self.live.store.snapshot, 1), 1.)
+                    headers = {"x-cf-v5-stream": self.stream_key or ""}
+                    async with asyncio.timeout(1.):
+                        async with self.client.stream("GET", self.settings.upstream + "/api/v2/alerts/stream",
+                                                      headers=headers) as response:
+                            response.raise_for_status()
+                            line = await anext(response.aiter_lines(), "")
+                            if not line.startswith("data: "):
+                                raise ValueError("Missing alert stream snapshot")
                 count += 1
                 self.health_progress[component] = ("healthy", count)
             except (httpx.HTTPError, TimeoutError, OSError, RuntimeError, ValueError, sqlite3.Error):

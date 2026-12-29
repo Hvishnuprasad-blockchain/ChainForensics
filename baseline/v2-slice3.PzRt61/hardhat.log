@@ -1,0 +1,19 @@
+No contracts to compile
+
+Running Mocha tests
+
+
+  ForensicLedgerV2
+    ✔ checks constructor policy and emits genesis configuration (123ms)
+    ✔ separates roles, emits writer transitions and enforces pause (100ms)
+    ✔ compares full event and batch heads atomically and rejects duplicates (110ms)
+    ✔ rejects unknown IDs, invalid layouts and mismatched stream policies (97ms)
+    ✔ checks both sequence guards using local forced storage
+    ✔ accepts Python native proofs including odd levels and historical roots (689ms)
+    ✔ rejects every malformed or unsupported proof class (2178ms)
+    ✔ captures gas for ledger state transitions and head reads (60ms)
+
+
+  8 passing (3s)
+
+

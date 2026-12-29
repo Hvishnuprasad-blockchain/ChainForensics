@@ -1,0 +1,6 @@
+algorithm,digest_bits,runtime,classical_preimage,classical_collision,theoretical_quantum_preimage,theoretical_quantum_collision,source_status
+sha512,512,available,TODO-VERIFY,TODO-VERIFY,TODO-VERIFY,TODO-VERIFY,No supplied or verified source for hardness estimates
+sha256,256,available,TODO-VERIFY,TODO-VERIFY,TODO-VERIFY,TODO-VERIFY,No supplied or verified source for hardness estimates
+sha3_256,256,available,TODO-VERIFY,TODO-VERIFY,TODO-VERIFY,TODO-VERIFY,No supplied or verified source for hardness estimates
+keccak256,256,available,TODO-VERIFY,TODO-VERIFY,TODO-VERIFY,TODO-VERIFY,No supplied or verified source for hardness estimates
+sha512_256,256,available,TODO-VERIFY,TODO-VERIFY,TODO-VERIFY,TODO-VERIFY,No supplied or verified source for hardness estimates

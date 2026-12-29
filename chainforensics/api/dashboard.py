@@ -25,7 +25,6 @@ from chainforensics.database.repository import (
     update_recovery_result,
 )
 from chainforensics.event_builder import build_forensic_event, hash_forensic_event
-from chainforensics.explainability.generator import generate_explanation
 from chainforensics.recovery.provider import get_recovery_provider
 from chainforensics.recovery.simulator import simulate_recovery
 from chainforensics.recovery.verifier import verify_recovery
@@ -296,7 +295,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background-color: var(--bg-dark);
-      background-image: 
+      background-image:
         radial-gradient(at 10% 20%, rgba(6, 182, 212, 0.08) 0px, transparent 50%),
         radial-gradient(at 90% 10%, rgba(99, 102, 241, 0.08) 0px, transparent 50%),
         radial-gradient(at 50% 90%, rgba(16, 185, 129, 0.05) 0px, transparent 50%);
@@ -665,7 +664,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
         <div class="kpi-label">Blockchain Block Height</div>
         <div class="kpi-val" id="block-number">--</div>
         <div class="kpi-sub">
-          <span id="chain-label">Ethereum Sepolia</span> &bull; 
+          <span id="chain-label">Ethereum Sepolia</span> &bull;
           <span class="code-text" id="rpc-endpoint" style="max-width:110px; overflow:hidden; text-overflow:ellipsis;">RPC</span>
         </div>
       </div>
@@ -862,7 +861,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
 
       document.getElementById('modal-flow-id').innerText = item.flow_id;
       document.getElementById('modal-timestamp').innerText = item.timestamp;
-      
+
       const badge = document.getElementById('modal-attack-badge');
       badge.className = 'badge ' + item.attack_type.toLowerCase();
       badge.innerText = item.attack_type;
@@ -975,7 +974,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
         const shortHash = item.event_hash ? item.event_hash.slice(0, 14) + '...' : 'N/A';
         const shortTx = item.event_transaction_hash ? '0x' + item.event_transaction_hash.slice(0, 10) + '...' : 'pending';
         const recBadge = item.recovery_verified ? '<span class="badge verified">VERIFIED</span>' : '<span class="badge escalated">ESCALATED</span>';
-        
+
         return `
           <tr class="incident-row" onclick="openReplayModal('${item.event_hash}')" title="Click to view complete forensic replay & blockchain proof">
             <td>

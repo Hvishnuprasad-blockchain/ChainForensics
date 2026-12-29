@@ -1,0 +1,389 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="1920" viewBox="0 0 920 1920" role="img">
+<title>Throughput (events/s)</title>
+<rect width="920" height="1920" fill="white"/>
+<g font-family="system-ui, sans-serif" fill="#192936">
+<text x="24" y="34" font-size="22" text-anchor="start" font-weight="600">Throughput (events/s)</text>
+<text x="24" y="56" font-size="13" text-anchor="start">Points are seed-level means across runs. Error bars show 95% confidence intervals when available.</text>
+<text x="24" y="90" font-size="15" text-anchor="start" font-weight="600">Measured · bursty</text>
+<line x1="280.00" y1="107.00" x2="280.00" y2="475.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="280.0" y="494" font-size="11" text-anchor="middle">0</text>
+<line x1="400.00" y1="107.00" x2="400.00" y2="475.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="400.0" y="494" font-size="11" text-anchor="middle">3.163</text>
+<line x1="520.00" y1="107.00" x2="520.00" y2="475.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="520.0" y="494" font-size="11" text-anchor="middle">6.327</text>
+<line x1="640.00" y1="107.00" x2="640.00" y2="475.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="640.0" y="494" font-size="11" text-anchor="middle">9.49</text>
+<line x1="760.00" y1="107.00" x2="760.00" y2="475.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="760.0" y="494" font-size="11" text-anchor="middle">12.65</text>
+<line x1="880.00" y1="107.00" x2="880.00" y2="475.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="880.0000000000001" y="494" font-size="11" text-anchor="middle">15.82</text>
+<text x="24" y="126" font-size="13" text-anchor="start">Synchronous</text>
+<line x1="811.43" y1="122.00" x2="880.00" y2="122.00" stroke="#245c85" stroke-width="2"/>
+<line x1="811.43" y1="118.00" x2="811.43" y2="126.00" stroke="#245c85" stroke-width="1"/>
+<line x1="880.00" y1="118.00" x2="880.00" y2="126.00" stroke="#245c85" stroke-width="1"/>
+<circle cx="845.71" cy="122.00" r="4" fill="#245c85" stroke="#245c85" stroke-width="1.6"/>
+<text x="24" y="149" font-size="13" text-anchor="start">TimeBatched · 10 ms</text>
+<line x1="821.13" y1="145.00" x2="878.76" y2="145.00" stroke="#006d51" stroke-width="2"/>
+<line x1="821.13" y1="141.00" x2="821.13" y2="149.00" stroke="#006d51" stroke-width="1"/>
+<line x1="878.76" y1="141.00" x2="878.76" y2="149.00" stroke="#006d51" stroke-width="1"/>
+<circle cx="849.94" cy="145.00" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<text x="24" y="172" font-size="13" text-anchor="start">TimeBatched · 50 ms</text>
+<line x1="805.95" y1="168.00" x2="878.60" y2="168.00" stroke="#006d51" stroke-width="2"/>
+<line x1="805.95" y1="164.00" x2="805.95" y2="172.00" stroke="#006d51" stroke-width="1"/>
+<line x1="878.60" y1="164.00" x2="878.60" y2="172.00" stroke="#006d51" stroke-width="1"/>
+<circle cx="842.27" cy="168.00" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<text x="24" y="195" font-size="13" text-anchor="start">TimeBatched · 250 ms</text>
+<line x1="810.26" y1="191.00" x2="857.32" y2="191.00" stroke="#006d51" stroke-width="2"/>
+<line x1="810.26" y1="187.00" x2="810.26" y2="195.00" stroke="#006d51" stroke-width="1"/>
+<line x1="857.32" y1="187.00" x2="857.32" y2="195.00" stroke="#006d51" stroke-width="1"/>
+<circle cx="833.79" cy="191.00" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<text x="24" y="218" font-size="13" text-anchor="start">SizeBatched · n=1</text>
+<line x1="799.40" y1="214.00" x2="863.94" y2="214.00" stroke="#935909" stroke-width="2"/>
+<line x1="799.40" y1="210.00" x2="799.40" y2="218.00" stroke="#935909" stroke-width="1"/>
+<line x1="863.94" y1="210.00" x2="863.94" y2="218.00" stroke="#935909" stroke-width="1"/>
+<circle cx="831.67" cy="214.00" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<text x="24" y="241" font-size="13" text-anchor="start">SizeBatched · n=5</text>
+<line x1="824.25" y1="237.00" x2="870.44" y2="237.00" stroke="#935909" stroke-width="2"/>
+<line x1="824.25" y1="233.00" x2="824.25" y2="241.00" stroke="#935909" stroke-width="1"/>
+<line x1="870.44" y1="233.00" x2="870.44" y2="241.00" stroke="#935909" stroke-width="1"/>
+<circle cx="847.35" cy="237.00" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<text x="24" y="264" font-size="13" text-anchor="start">SizeBatched · n=10</text>
+<line x1="811.43" y1="260.00" x2="864.07" y2="260.00" stroke="#935909" stroke-width="2"/>
+<line x1="811.43" y1="256.00" x2="811.43" y2="264.00" stroke="#935909" stroke-width="1"/>
+<line x1="864.07" y1="256.00" x2="864.07" y2="264.00" stroke="#935909" stroke-width="1"/>
+<circle cx="837.75" cy="260.00" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<text x="24" y="287" font-size="13" text-anchor="start">SizeBatched · n=25</text>
+<line x1="802.37" y1="283.00" x2="850.77" y2="283.00" stroke="#935909" stroke-width="2"/>
+<line x1="802.37" y1="279.00" x2="802.37" y2="287.00" stroke="#935909" stroke-width="1"/>
+<line x1="850.77" y1="279.00" x2="850.77" y2="287.00" stroke="#935909" stroke-width="1"/>
+<circle cx="826.57" cy="283.00" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<text x="24" y="310" font-size="13" text-anchor="start">SizeBatched · n=50</text>
+<line x1="776.19" y1="306.00" x2="843.30" y2="306.00" stroke="#935909" stroke-width="2"/>
+<line x1="776.19" y1="302.00" x2="776.19" y2="310.00" stroke="#935909" stroke-width="1"/>
+<line x1="843.30" y1="302.00" x2="843.30" y2="310.00" stroke="#935909" stroke-width="1"/>
+<circle cx="809.75" cy="306.00" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<text x="24" y="333" font-size="13" text-anchor="start">SizeBatched · n=100</text>
+<line x1="775.86" y1="329.00" x2="806.86" y2="329.00" stroke="#935909" stroke-width="2"/>
+<line x1="775.86" y1="325.00" x2="775.86" y2="333.00" stroke="#935909" stroke-width="1"/>
+<line x1="806.86" y1="325.00" x2="806.86" y2="333.00" stroke="#935909" stroke-width="1"/>
+<circle cx="791.36" cy="329.00" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<text x="24" y="356" font-size="13" text-anchor="start">MerkleBatched · n=1</text>
+<line x1="566.27" y1="352.00" x2="583.66" y2="352.00" stroke="#803879" stroke-width="2"/>
+<line x1="566.27" y1="348.00" x2="566.27" y2="356.00" stroke="#803879" stroke-width="1"/>
+<line x1="583.66" y1="348.00" x2="583.66" y2="356.00" stroke="#803879" stroke-width="1"/>
+<circle cx="574.97" cy="352.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<text x="24" y="379" font-size="13" text-anchor="start">MerkleBatched · n=5</text>
+<line x1="745.57" y1="375.00" x2="791.75" y2="375.00" stroke="#803879" stroke-width="2"/>
+<line x1="745.57" y1="371.00" x2="745.57" y2="379.00" stroke="#803879" stroke-width="1"/>
+<line x1="791.75" y1="371.00" x2="791.75" y2="379.00" stroke="#803879" stroke-width="1"/>
+<circle cx="768.66" cy="375.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<text x="24" y="402" font-size="13" text-anchor="start">MerkleBatched · n=10</text>
+<line x1="790.87" y1="398.00" x2="835.82" y2="398.00" stroke="#803879" stroke-width="2"/>
+<line x1="790.87" y1="394.00" x2="790.87" y2="402.00" stroke="#803879" stroke-width="1"/>
+<line x1="835.82" y1="394.00" x2="835.82" y2="402.00" stroke="#803879" stroke-width="1"/>
+<circle cx="813.34" cy="398.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<text x="24" y="425" font-size="13" text-anchor="start">MerkleBatched · n=25</text>
+<line x1="793.44" y1="421.00" x2="845.32" y2="421.00" stroke="#803879" stroke-width="2"/>
+<line x1="793.44" y1="417.00" x2="793.44" y2="425.00" stroke="#803879" stroke-width="1"/>
+<line x1="845.32" y1="417.00" x2="845.32" y2="425.00" stroke="#803879" stroke-width="1"/>
+<circle cx="819.38" cy="421.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<text x="24" y="448" font-size="13" text-anchor="start">MerkleBatched · n=50</text>
+<line x1="787.63" y1="444.00" x2="833.17" y2="444.00" stroke="#803879" stroke-width="2"/>
+<line x1="787.63" y1="440.00" x2="787.63" y2="448.00" stroke="#803879" stroke-width="1"/>
+<line x1="833.17" y1="440.00" x2="833.17" y2="448.00" stroke="#803879" stroke-width="1"/>
+<circle cx="810.40" cy="444.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<text x="24" y="471" font-size="13" text-anchor="start">MerkleBatched · n=100</text>
+<line x1="733.64" y1="467.00" x2="793.80" y2="467.00" stroke="#803879" stroke-width="2"/>
+<line x1="733.64" y1="463.00" x2="733.64" y2="471.00" stroke="#803879" stroke-width="1"/>
+<line x1="793.80" y1="463.00" x2="793.80" y2="471.00" stroke="#803879" stroke-width="1"/>
+<circle cx="763.72" cy="467.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<text x="24" y="536" font-size="15" text-anchor="start" font-weight="600">Measured · steady</text>
+<line x1="280.00" y1="553.00" x2="280.00" y2="921.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="280.0" y="940" font-size="11" text-anchor="middle">0</text>
+<line x1="400.00" y1="553.00" x2="400.00" y2="921.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="400.0" y="940" font-size="11" text-anchor="middle">3.158</text>
+<line x1="520.00" y1="553.00" x2="520.00" y2="921.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="520.0" y="940" font-size="11" text-anchor="middle">6.317</text>
+<line x1="640.00" y1="553.00" x2="640.00" y2="921.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="640.0" y="940" font-size="11" text-anchor="middle">9.475</text>
+<line x1="760.00" y1="553.00" x2="760.00" y2="921.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="760.0" y="940" font-size="11" text-anchor="middle">12.63</text>
+<line x1="880.00" y1="553.00" x2="880.00" y2="921.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="880.0" y="940" font-size="11" text-anchor="middle">15.79</text>
+<text x="24" y="572" font-size="13" text-anchor="start">Synchronous</text>
+<line x1="798.81" y1="568.00" x2="880.00" y2="568.00" stroke="#245c85" stroke-width="2"/>
+<line x1="798.81" y1="564.00" x2="798.81" y2="572.00" stroke="#245c85" stroke-width="1"/>
+<line x1="880.00" y1="564.00" x2="880.00" y2="572.00" stroke="#245c85" stroke-width="1"/>
+<circle cx="839.41" cy="568.00" r="4" fill="#245c85" stroke="#245c85" stroke-width="1.6"/>
+<text x="24" y="595" font-size="13" text-anchor="start">TimeBatched · 10 ms</text>
+<line x1="817.68" y1="591.00" x2="876.11" y2="591.00" stroke="#006d51" stroke-width="2"/>
+<line x1="817.68" y1="587.00" x2="817.68" y2="595.00" stroke="#006d51" stroke-width="1"/>
+<line x1="876.11" y1="587.00" x2="876.11" y2="595.00" stroke="#006d51" stroke-width="1"/>
+<circle cx="846.89" cy="591.00" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<text x="24" y="618" font-size="13" text-anchor="start">TimeBatched · 50 ms</text>
+<line x1="827.41" y1="614.00" x2="872.74" y2="614.00" stroke="#006d51" stroke-width="2"/>
+<line x1="827.41" y1="610.00" x2="827.41" y2="618.00" stroke="#006d51" stroke-width="1"/>
+<line x1="872.74" y1="610.00" x2="872.74" y2="618.00" stroke="#006d51" stroke-width="1"/>
+<circle cx="850.08" cy="614.00" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<text x="24" y="641" font-size="13" text-anchor="start">TimeBatched · 250 ms</text>
+<line x1="795.66" y1="637.00" x2="872.68" y2="637.00" stroke="#006d51" stroke-width="2"/>
+<line x1="795.66" y1="633.00" x2="795.66" y2="641.00" stroke="#006d51" stroke-width="1"/>
+<line x1="872.68" y1="633.00" x2="872.68" y2="641.00" stroke="#006d51" stroke-width="1"/>
+<circle cx="834.17" cy="637.00" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<text x="24" y="664" font-size="13" text-anchor="start">SizeBatched · n=1</text>
+<line x1="804.96" y1="660.00" x2="876.38" y2="660.00" stroke="#935909" stroke-width="2"/>
+<line x1="804.96" y1="656.00" x2="804.96" y2="664.00" stroke="#935909" stroke-width="1"/>
+<line x1="876.38" y1="656.00" x2="876.38" y2="664.00" stroke="#935909" stroke-width="1"/>
+<circle cx="840.67" cy="660.00" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<text x="24" y="687" font-size="13" text-anchor="start">SizeBatched · n=5</text>
+<line x1="816.23" y1="683.00" x2="874.21" y2="683.00" stroke="#935909" stroke-width="2"/>
+<line x1="816.23" y1="679.00" x2="816.23" y2="687.00" stroke="#935909" stroke-width="1"/>
+<line x1="874.21" y1="679.00" x2="874.21" y2="687.00" stroke="#935909" stroke-width="1"/>
+<circle cx="845.22" cy="683.00" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<text x="24" y="710" font-size="13" text-anchor="start">SizeBatched · n=10</text>
+<line x1="834.15" y1="706.00" x2="870.99" y2="706.00" stroke="#935909" stroke-width="2"/>
+<line x1="834.15" y1="702.00" x2="834.15" y2="710.00" stroke="#935909" stroke-width="1"/>
+<line x1="870.99" y1="702.00" x2="870.99" y2="710.00" stroke="#935909" stroke-width="1"/>
+<circle cx="852.57" cy="706.00" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<text x="24" y="733" font-size="13" text-anchor="start">SizeBatched · n=25</text>
+<line x1="816.93" y1="729.00" x2="848.66" y2="729.00" stroke="#935909" stroke-width="2"/>
+<line x1="816.93" y1="725.00" x2="816.93" y2="733.00" stroke="#935909" stroke-width="1"/>
+<line x1="848.66" y1="725.00" x2="848.66" y2="733.00" stroke="#935909" stroke-width="1"/>
+<circle cx="832.79" cy="729.00" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<text x="24" y="756" font-size="13" text-anchor="start">SizeBatched · n=50</text>
+<line x1="745.31" y1="752.00" x2="838.80" y2="752.00" stroke="#935909" stroke-width="2"/>
+<line x1="745.31" y1="748.00" x2="745.31" y2="756.00" stroke="#935909" stroke-width="1"/>
+<line x1="838.80" y1="748.00" x2="838.80" y2="756.00" stroke="#935909" stroke-width="1"/>
+<circle cx="792.06" cy="752.00" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<text x="24" y="779" font-size="13" text-anchor="start">SizeBatched · n=100</text>
+<line x1="752.22" y1="775.00" x2="783.87" y2="775.00" stroke="#935909" stroke-width="2"/>
+<line x1="752.22" y1="771.00" x2="752.22" y2="779.00" stroke="#935909" stroke-width="1"/>
+<line x1="783.87" y1="771.00" x2="783.87" y2="779.00" stroke="#935909" stroke-width="1"/>
+<circle cx="768.04" cy="775.00" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<text x="24" y="802" font-size="13" text-anchor="start">MerkleBatched · n=1</text>
+<line x1="571.36" y1="798.00" x2="587.11" y2="798.00" stroke="#803879" stroke-width="2"/>
+<line x1="571.36" y1="794.00" x2="571.36" y2="802.00" stroke="#803879" stroke-width="1"/>
+<line x1="587.11" y1="794.00" x2="587.11" y2="802.00" stroke="#803879" stroke-width="1"/>
+<circle cx="579.24" cy="798.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<text x="24" y="825" font-size="13" text-anchor="start">MerkleBatched · n=5</text>
+<line x1="750.50" y1="821.00" x2="780.76" y2="821.00" stroke="#803879" stroke-width="2"/>
+<line x1="750.50" y1="817.00" x2="750.50" y2="825.00" stroke="#803879" stroke-width="1"/>
+<line x1="780.76" y1="817.00" x2="780.76" y2="825.00" stroke="#803879" stroke-width="1"/>
+<circle cx="765.63" cy="821.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<text x="24" y="848" font-size="13" text-anchor="start">MerkleBatched · n=10</text>
+<line x1="785.56" y1="844.00" x2="822.63" y2="844.00" stroke="#803879" stroke-width="2"/>
+<line x1="785.56" y1="840.00" x2="785.56" y2="848.00" stroke="#803879" stroke-width="1"/>
+<line x1="822.63" y1="840.00" x2="822.63" y2="848.00" stroke="#803879" stroke-width="1"/>
+<circle cx="804.09" cy="844.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<text x="24" y="871" font-size="13" text-anchor="start">MerkleBatched · n=25</text>
+<line x1="794.00" y1="867.00" x2="837.23" y2="867.00" stroke="#803879" stroke-width="2"/>
+<line x1="794.00" y1="863.00" x2="794.00" y2="871.00" stroke="#803879" stroke-width="1"/>
+<line x1="837.23" y1="863.00" x2="837.23" y2="871.00" stroke="#803879" stroke-width="1"/>
+<circle cx="815.62" cy="867.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<text x="24" y="894" font-size="13" text-anchor="start">MerkleBatched · n=50</text>
+<line x1="793.14" y1="890.00" x2="817.57" y2="890.00" stroke="#803879" stroke-width="2"/>
+<line x1="793.14" y1="886.00" x2="793.14" y2="894.00" stroke="#803879" stroke-width="1"/>
+<line x1="817.57" y1="886.00" x2="817.57" y2="894.00" stroke="#803879" stroke-width="1"/>
+<circle cx="805.35" cy="890.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<text x="24" y="917" font-size="13" text-anchor="start">MerkleBatched · n=100</text>
+<line x1="750.35" y1="913.00" x2="781.15" y2="913.00" stroke="#803879" stroke-width="2"/>
+<line x1="750.35" y1="909.00" x2="750.35" y2="917.00" stroke="#803879" stroke-width="1"/>
+<line x1="781.15" y1="909.00" x2="781.15" y2="917.00" stroke="#803879" stroke-width="1"/>
+<circle cx="765.75" cy="913.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<text x="24" y="982" font-size="15" text-anchor="start" font-weight="600">Simulation · bursty</text>
+<line x1="280.00" y1="999.00" x2="280.00" y2="1390.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="280.0" y="1409" font-size="11" text-anchor="middle">0</text>
+<line x1="400.00" y1="999.00" x2="400.00" y2="1390.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="400.0" y="1409" font-size="11" text-anchor="middle">15.54</text>
+<line x1="520.00" y1="999.00" x2="520.00" y2="1390.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="520.0" y="1409" font-size="11" text-anchor="middle">31.07</text>
+<line x1="640.00" y1="999.00" x2="640.00" y2="1390.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="640.0" y="1409" font-size="11" text-anchor="middle">46.61</text>
+<line x1="760.00" y1="999.00" x2="760.00" y2="1390.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="760.0" y="1409" font-size="11" text-anchor="middle">62.15</text>
+<line x1="880.00" y1="999.00" x2="880.00" y2="1390.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="880.0" y="1409" font-size="11" text-anchor="middle">77.69</text>
+<text x="24" y="1018" font-size="13" text-anchor="start">Synchronous</text>
+<line x1="872.33" y1="1014.00" x2="880.00" y2="1014.00" stroke="#245c85" stroke-width="2"/>
+<line x1="872.33" y1="1010.00" x2="872.33" y2="1018.00" stroke="#245c85" stroke-width="1"/>
+<line x1="880.00" y1="1010.00" x2="880.00" y2="1018.00" stroke="#245c85" stroke-width="1"/>
+<circle cx="876.17" cy="1014.00" r="4" fill="#245c85" stroke="#245c85" stroke-width="1.6"/>
+<text x="24" y="1041" font-size="13" text-anchor="start">TimeBatched · 10 ms</text>
+<line x1="868.55" y1="1037.00" x2="876.09" y2="1037.00" stroke="#006d51" stroke-width="2"/>
+<line x1="868.55" y1="1033.00" x2="868.55" y2="1041.00" stroke="#006d51" stroke-width="1"/>
+<line x1="876.09" y1="1033.00" x2="876.09" y2="1041.00" stroke="#006d51" stroke-width="1"/>
+<circle cx="872.32" cy="1037.00" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<text x="24" y="1064" font-size="13" text-anchor="start">TimeBatched · 50 ms</text>
+<line x1="865.89" y1="1060.00" x2="873.63" y2="1060.00" stroke="#006d51" stroke-width="2"/>
+<line x1="865.89" y1="1056.00" x2="865.89" y2="1064.00" stroke="#006d51" stroke-width="1"/>
+<line x1="873.63" y1="1056.00" x2="873.63" y2="1064.00" stroke="#006d51" stroke-width="1"/>
+<circle cx="869.76" cy="1060.00" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<text x="24" y="1087" font-size="13" text-anchor="start">TimeBatched · 250 ms</text>
+<line x1="842.49" y1="1083.00" x2="852.60" y2="1083.00" stroke="#006d51" stroke-width="2"/>
+<line x1="842.49" y1="1079.00" x2="842.49" y2="1087.00" stroke="#006d51" stroke-width="1"/>
+<line x1="852.60" y1="1079.00" x2="852.60" y2="1087.00" stroke="#006d51" stroke-width="1"/>
+<circle cx="847.55" cy="1083.00" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<text x="24" y="1110" font-size="13" text-anchor="start">SizeBatched · n=1</text>
+<line x1="872.33" y1="1106.00" x2="880.00" y2="1106.00" stroke="#935909" stroke-width="2"/>
+<line x1="872.33" y1="1102.00" x2="872.33" y2="1110.00" stroke="#935909" stroke-width="1"/>
+<line x1="880.00" y1="1102.00" x2="880.00" y2="1110.00" stroke="#935909" stroke-width="1"/>
+<circle cx="876.17" cy="1106.00" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<text x="24" y="1133" font-size="13" text-anchor="start">SizeBatched · n=5</text>
+<line x1="867.25" y1="1129.00" x2="874.98" y2="1129.00" stroke="#935909" stroke-width="2"/>
+<line x1="867.25" y1="1125.00" x2="867.25" y2="1133.00" stroke="#935909" stroke-width="1"/>
+<line x1="874.98" y1="1125.00" x2="874.98" y2="1133.00" stroke="#935909" stroke-width="1"/>
+<circle cx="871.11" cy="1129.00" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<text x="24" y="1156" font-size="13" text-anchor="start">SizeBatched · n=10</text>
+<line x1="862.94" y1="1152.00" x2="870.60" y2="1152.00" stroke="#935909" stroke-width="2"/>
+<line x1="862.94" y1="1148.00" x2="862.94" y2="1156.00" stroke="#935909" stroke-width="1"/>
+<line x1="870.60" y1="1148.00" x2="870.60" y2="1156.00" stroke="#935909" stroke-width="1"/>
+<circle cx="866.77" cy="1152.00" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<text x="24" y="1179" font-size="13" text-anchor="start">SizeBatched · n=25</text>
+<line x1="848.63" y1="1175.00" x2="855.92" y2="1175.00" stroke="#935909" stroke-width="2"/>
+<line x1="848.63" y1="1171.00" x2="848.63" y2="1179.00" stroke="#935909" stroke-width="1"/>
+<line x1="855.92" y1="1171.00" x2="855.92" y2="1179.00" stroke="#935909" stroke-width="1"/>
+<circle cx="852.28" cy="1175.00" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<text x="24" y="1202" font-size="13" text-anchor="start">SizeBatched · n=50</text>
+<line x1="848.63" y1="1198.00" x2="855.92" y2="1198.00" stroke="#935909" stroke-width="2"/>
+<line x1="848.63" y1="1194.00" x2="848.63" y2="1202.00" stroke="#935909" stroke-width="1"/>
+<line x1="855.92" y1="1194.00" x2="855.92" y2="1202.00" stroke="#935909" stroke-width="1"/>
+<circle cx="852.28" cy="1198.00" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<text x="24" y="1225" font-size="13" text-anchor="start">SizeBatched · n=100</text>
+<line x1="794.51" y1="1221.00" x2="799.85" y2="1221.00" stroke="#935909" stroke-width="2"/>
+<line x1="794.51" y1="1217.00" x2="794.51" y2="1225.00" stroke="#935909" stroke-width="1"/>
+<line x1="799.85" y1="1217.00" x2="799.85" y2="1225.00" stroke="#935909" stroke-width="1"/>
+<circle cx="797.18" cy="1221.00" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<text x="24" y="1248" font-size="13" text-anchor="start">MerkleBatched · n=1</text>
+<line x1="860.46" y1="1244.00" x2="867.82" y2="1244.00" stroke="#803879" stroke-width="2"/>
+<line x1="860.46" y1="1240.00" x2="860.46" y2="1248.00" stroke="#803879" stroke-width="1"/>
+<line x1="867.82" y1="1240.00" x2="867.82" y2="1248.00" stroke="#803879" stroke-width="1"/>
+<circle cx="864.14" cy="1244.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<text x="24" y="1271" font-size="13" text-anchor="start">MerkleBatched · n=5</text>
+<line x1="864.28" y1="1267.00" x2="871.94" y2="1267.00" stroke="#803879" stroke-width="2"/>
+<line x1="864.28" y1="1263.00" x2="864.28" y2="1271.00" stroke="#803879" stroke-width="1"/>
+<line x1="871.94" y1="1263.00" x2="871.94" y2="1271.00" stroke="#803879" stroke-width="1"/>
+<circle cx="868.11" cy="1267.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<text x="24" y="1294" font-size="13" text-anchor="start">MerkleBatched · n=10</text>
+<line x1="861.47" y1="1290.00" x2="869.10" y2="1290.00" stroke="#803879" stroke-width="2"/>
+<line x1="861.47" y1="1286.00" x2="861.47" y2="1294.00" stroke="#803879" stroke-width="1"/>
+<line x1="869.10" y1="1286.00" x2="869.10" y2="1294.00" stroke="#803879" stroke-width="1"/>
+<circle cx="865.29" cy="1290.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<text x="24" y="1317" font-size="13" text-anchor="start">MerkleBatched · n=25</text>
+<line x1="847.24" y1="1313.00" x2="854.50" y2="1313.00" stroke="#803879" stroke-width="2"/>
+<line x1="847.24" y1="1309.00" x2="847.24" y2="1317.00" stroke="#803879" stroke-width="1"/>
+<line x1="854.50" y1="1309.00" x2="854.50" y2="1317.00" stroke="#803879" stroke-width="1"/>
+<circle cx="850.87" cy="1313.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<text x="24" y="1340" font-size="13" text-anchor="start">MerkleBatched · n=50</text>
+<line x1="847.24" y1="1336.00" x2="854.50" y2="1336.00" stroke="#803879" stroke-width="2"/>
+<line x1="847.24" y1="1332.00" x2="847.24" y2="1340.00" stroke="#803879" stroke-width="1"/>
+<line x1="854.50" y1="1332.00" x2="854.50" y2="1340.00" stroke="#803879" stroke-width="1"/>
+<circle cx="850.87" cy="1336.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<text x="24" y="1363" font-size="13" text-anchor="start">MerkleBatched · n=100</text>
+<line x1="792.24" y1="1359.00" x2="797.53" y2="1359.00" stroke="#803879" stroke-width="2"/>
+<line x1="792.24" y1="1355.00" x2="792.24" y2="1363.00" stroke="#803879" stroke-width="1"/>
+<line x1="797.53" y1="1355.00" x2="797.53" y2="1363.00" stroke="#803879" stroke-width="1"/>
+<circle cx="794.88" cy="1359.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<text x="24" y="1386" font-size="13" text-anchor="start">Async simulation · 125 ms</text>
+<line x1="858.94" y1="1382.00" x2="871.72" y2="1382.00" stroke="#4e5761" stroke-width="2"/>
+<line x1="858.94" y1="1378.00" x2="858.94" y2="1386.00" stroke="#4e5761" stroke-width="1"/>
+<line x1="871.72" y1="1378.00" x2="871.72" y2="1386.00" stroke="#4e5761" stroke-width="1"/>
+<circle cx="865.33" cy="1382.00" r="4" fill="#4e5761" stroke="#4e5761" stroke-width="1.6"/>
+<text x="24" y="1451" font-size="15" text-anchor="start" font-weight="600">Simulation · steady</text>
+<line x1="280.00" y1="1468.00" x2="280.00" y2="1859.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="280.0" y="1878" font-size="11" text-anchor="middle">0</text>
+<line x1="400.00" y1="1468.00" x2="400.00" y2="1859.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="400.0" y="1878" font-size="11" text-anchor="middle">10.15</text>
+<line x1="520.00" y1="1468.00" x2="520.00" y2="1859.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="520.0" y="1878" font-size="11" text-anchor="middle">20.3</text>
+<line x1="640.00" y1="1468.00" x2="640.00" y2="1859.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="640.0" y="1878" font-size="11" text-anchor="middle">30.45</text>
+<line x1="760.00" y1="1468.00" x2="760.00" y2="1859.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="760.0" y="1878" font-size="11" text-anchor="middle">40.6</text>
+<line x1="880.00" y1="1468.00" x2="880.00" y2="1859.00" stroke="#d8e0e7" stroke-width="1"/>
+<text x="880.0" y="1878" font-size="11" text-anchor="middle">50.76</text>
+<text x="24" y="1487" font-size="13" text-anchor="start">Synchronous</text>
+<line x1="870.51" y1="1483.00" x2="880.00" y2="1483.00" stroke="#245c85" stroke-width="2"/>
+<line x1="870.51" y1="1479.00" x2="870.51" y2="1487.00" stroke="#245c85" stroke-width="1"/>
+<line x1="880.00" y1="1479.00" x2="880.00" y2="1487.00" stroke="#245c85" stroke-width="1"/>
+<circle cx="875.25" cy="1483.00" r="4" fill="#245c85" stroke="#245c85" stroke-width="1.6"/>
+<text x="24" y="1510" font-size="13" text-anchor="start">TimeBatched · 10 ms</text>
+<line x1="870.51" y1="1506.00" x2="880.00" y2="1506.00" stroke="#006d51" stroke-width="2"/>
+<line x1="870.51" y1="1502.00" x2="870.51" y2="1510.00" stroke="#006d51" stroke-width="1"/>
+<line x1="880.00" y1="1502.00" x2="880.00" y2="1510.00" stroke="#006d51" stroke-width="1"/>
+<circle cx="875.25" cy="1506.00" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<text x="24" y="1533" font-size="13" text-anchor="start">TimeBatched · 50 ms</text>
+<line x1="869.33" y1="1529.00" x2="878.78" y2="1529.00" stroke="#006d51" stroke-width="2"/>
+<line x1="869.33" y1="1525.00" x2="869.33" y2="1533.00" stroke="#006d51" stroke-width="1"/>
+<line x1="878.78" y1="1525.00" x2="878.78" y2="1533.00" stroke="#006d51" stroke-width="1"/>
+<circle cx="874.06" cy="1529.00" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<text x="24" y="1556" font-size="13" text-anchor="start">TimeBatched · 250 ms</text>
+<line x1="857.55" y1="1552.00" x2="868.35" y2="1552.00" stroke="#006d51" stroke-width="2"/>
+<line x1="857.55" y1="1548.00" x2="857.55" y2="1556.00" stroke="#006d51" stroke-width="1"/>
+<line x1="868.35" y1="1548.00" x2="868.35" y2="1556.00" stroke="#006d51" stroke-width="1"/>
+<circle cx="862.95" cy="1552.00" r="4" fill="#006d51" stroke="#006d51" stroke-width="1.6"/>
+<text x="24" y="1579" font-size="13" text-anchor="start">SizeBatched · n=1</text>
+<line x1="870.51" y1="1575.00" x2="880.00" y2="1575.00" stroke="#935909" stroke-width="2"/>
+<line x1="870.51" y1="1571.00" x2="870.51" y2="1579.00" stroke="#935909" stroke-width="1"/>
+<line x1="880.00" y1="1571.00" x2="880.00" y2="1579.00" stroke="#935909" stroke-width="1"/>
+<circle cx="875.25" cy="1575.00" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<text x="24" y="1602" font-size="13" text-anchor="start">SizeBatched · n=5</text>
+<line x1="866.60" y1="1598.00" x2="875.97" y2="1598.00" stroke="#935909" stroke-width="2"/>
+<line x1="866.60" y1="1594.00" x2="866.60" y2="1602.00" stroke="#935909" stroke-width="1"/>
+<line x1="875.97" y1="1594.00" x2="875.97" y2="1602.00" stroke="#935909" stroke-width="1"/>
+<circle cx="871.28" cy="1598.00" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<text x="24" y="1625" font-size="13" text-anchor="start">SizeBatched · n=10</text>
+<line x1="861.79" y1="1621.00" x2="871.00" y2="1621.00" stroke="#935909" stroke-width="2"/>
+<line x1="861.79" y1="1617.00" x2="861.79" y2="1625.00" stroke="#935909" stroke-width="1"/>
+<line x1="871.00" y1="1617.00" x2="871.00" y2="1625.00" stroke="#935909" stroke-width="1"/>
+<circle cx="866.40" cy="1621.00" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<text x="24" y="1648" font-size="13" text-anchor="start">SizeBatched · n=25</text>
+<line x1="852.40" y1="1644.00" x2="861.31" y2="1644.00" stroke="#935909" stroke-width="2"/>
+<line x1="852.40" y1="1640.00" x2="852.40" y2="1648.00" stroke="#935909" stroke-width="1"/>
+<line x1="861.31" y1="1640.00" x2="861.31" y2="1648.00" stroke="#935909" stroke-width="1"/>
+<circle cx="856.86" cy="1644.00" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<text x="24" y="1671" font-size="13" text-anchor="start">SizeBatched · n=50</text>
+<line x1="852.40" y1="1667.00" x2="861.31" y2="1667.00" stroke="#935909" stroke-width="2"/>
+<line x1="852.40" y1="1663.00" x2="852.40" y2="1671.00" stroke="#935909" stroke-width="1"/>
+<line x1="861.31" y1="1663.00" x2="861.31" y2="1671.00" stroke="#935909" stroke-width="1"/>
+<circle cx="856.86" cy="1667.00" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<text x="24" y="1694" font-size="13" text-anchor="start">SizeBatched · n=100</text>
+<line x1="851.66" y1="1690.00" x2="860.74" y2="1690.00" stroke="#935909" stroke-width="2"/>
+<line x1="851.66" y1="1686.00" x2="851.66" y2="1694.00" stroke="#935909" stroke-width="1"/>
+<line x1="860.74" y1="1686.00" x2="860.74" y2="1694.00" stroke="#935909" stroke-width="1"/>
+<circle cx="856.20" cy="1690.00" r="4" fill="#935909" stroke="#935909" stroke-width="1.6"/>
+<text x="24" y="1717" font-size="13" text-anchor="start">MerkleBatched · n=1</text>
+<line x1="869.53" y1="1713.00" x2="878.99" y2="1713.00" stroke="#803879" stroke-width="2"/>
+<line x1="869.53" y1="1709.00" x2="869.53" y2="1717.00" stroke="#803879" stroke-width="1"/>
+<line x1="878.99" y1="1709.00" x2="878.99" y2="1717.00" stroke="#803879" stroke-width="1"/>
+<circle cx="874.26" cy="1713.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<text x="24" y="1740" font-size="13" text-anchor="start">MerkleBatched · n=5</text>
+<line x1="865.63" y1="1736.00" x2="874.97" y2="1736.00" stroke="#803879" stroke-width="2"/>
+<line x1="865.63" y1="1732.00" x2="865.63" y2="1740.00" stroke="#803879" stroke-width="1"/>
+<line x1="874.97" y1="1732.00" x2="874.97" y2="1740.00" stroke="#803879" stroke-width="1"/>
+<circle cx="870.30" cy="1736.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<text x="24" y="1763" font-size="13" text-anchor="start">MerkleBatched · n=10</text>
+<line x1="860.84" y1="1759.00" x2="870.02" y2="1759.00" stroke="#803879" stroke-width="2"/>
+<line x1="860.84" y1="1755.00" x2="860.84" y2="1763.00" stroke="#803879" stroke-width="1"/>
+<line x1="870.02" y1="1755.00" x2="870.02" y2="1763.00" stroke="#803879" stroke-width="1"/>
+<circle cx="865.43" cy="1759.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<text x="24" y="1786" font-size="13" text-anchor="start">MerkleBatched · n=25</text>
+<line x1="851.48" y1="1782.00" x2="860.36" y2="1782.00" stroke="#803879" stroke-width="2"/>
+<line x1="851.48" y1="1778.00" x2="851.48" y2="1786.00" stroke="#803879" stroke-width="1"/>
+<line x1="860.36" y1="1778.00" x2="860.36" y2="1786.00" stroke="#803879" stroke-width="1"/>
+<circle cx="855.92" cy="1782.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<text x="24" y="1809" font-size="13" text-anchor="start">MerkleBatched · n=50</text>
+<line x1="851.48" y1="1805.00" x2="860.36" y2="1805.00" stroke="#803879" stroke-width="2"/>
+<line x1="851.48" y1="1801.00" x2="851.48" y2="1809.00" stroke="#803879" stroke-width="1"/>
+<line x1="860.36" y1="1801.00" x2="860.36" y2="1809.00" stroke="#803879" stroke-width="1"/>
+<circle cx="855.92" cy="1805.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<text x="24" y="1832" font-size="13" text-anchor="start">MerkleBatched · n=100</text>
+<line x1="850.38" y1="1828.00" x2="859.17" y2="1828.00" stroke="#803879" stroke-width="2"/>
+<line x1="850.38" y1="1824.00" x2="850.38" y2="1832.00" stroke="#803879" stroke-width="1"/>
+<line x1="859.17" y1="1824.00" x2="859.17" y2="1832.00" stroke="#803879" stroke-width="1"/>
+<circle cx="854.78" cy="1828.00" r="4" fill="#803879" stroke="#803879" stroke-width="1.6"/>
+<text x="24" y="1855" font-size="13" text-anchor="start">Async simulation · 125 ms</text>
+<line x1="866.83" y1="1851.00" x2="876.39" y2="1851.00" stroke="#4e5761" stroke-width="2"/>
+<line x1="866.83" y1="1847.00" x2="866.83" y2="1855.00" stroke="#4e5761" stroke-width="1"/>
+<line x1="876.39" y1="1847.00" x2="876.39" y2="1855.00" stroke="#4e5761" stroke-width="1"/>
+<circle cx="871.61" cy="1851.00" r="4" fill="#4e5761" stroke="#4e5761" stroke-width="1.6"/>
+</g></svg>

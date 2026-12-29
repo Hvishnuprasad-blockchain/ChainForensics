@@ -4,6 +4,20 @@ const byId = (id) => document.getElementById(id);
 const show = (id, value) => { byId(id).textContent = JSON.stringify(value, null, 2); };
 let polling = false;
 let incidents = [];
+let alertStream;
+
+function connectAlerts() {
+  if (alertStream) return;
+  alertStream = new EventSource("/api/v2/alerts/stream");
+  alertStream.onmessage = ({data}) => {
+    byId("alerts").hidden = false;
+    show("alert-state", JSON.parse(data));
+  };
+  alertStream.onerror = () => {
+    byId("alerts").hidden = true;
+    if (alertStream.readyState === EventSource.CLOSED) alertStream = null;
+  };
+}
 
 function renderIncident() {
   const selected = incidents.find((item) => item.event_hash === byId("incident").value);
@@ -39,6 +53,7 @@ async function refresh() {
     byId("feeds").hidden = false;
     byId("sign-in").hidden = true;
     byId("status").textContent = "";
+    connectAlerts();
     const feeds = [
       ["/api/v2/prevention/attacks", (value) => show("prevention", value)],
       ["/api/v2/simulator/blockchain/status", (value) => show("chain", value)],
@@ -53,6 +68,9 @@ async function refresh() {
     ];
     await Promise.allSettled(feeds.map(async ([path, render]) => render(await request(path))));
   } catch (error) {
+    alertStream?.close();
+    alertStream = null;
+    byId("alerts").hidden = true;
     byId("status").textContent = error.message;
     byId("sign-in").hidden = false;
     byId("feeds").hidden = true;

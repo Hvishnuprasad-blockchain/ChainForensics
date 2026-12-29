@@ -75,7 +75,9 @@ class Flags:
 def load_flags(environment: Mapping[str, str] | None = None) -> Flags:
     env = os.environ if environment is None else environment
     by_key = {f"V2_{field.name.upper()}": field for field in fields(Flags)}
-    unknown = sorted(key for key in env if key.upper().startswith("V2_") and key not in by_key)
+    channel_settings = {"V2_TELEGRAM_BOT_TOKEN", "V2_TELEGRAM_ALLOWED_CHAT_IDS"}
+    unknown = sorted(key for key in env if key.upper().startswith("V2_")
+                     and key not in by_key and key not in channel_settings)
     if unknown:
         raise ValueError(f"Unknown v2 flag(s): {', '.join(unknown)}")
 

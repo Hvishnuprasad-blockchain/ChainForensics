@@ -3,7 +3,7 @@
 import asyncio
 import re
 from collections import Counter
-from contextlib import asynccontextmanager, suppress
+from contextlib import asynccontextmanager, nullcontext, suppress
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from http import HTTPStatus
@@ -27,7 +27,7 @@ from cf_v2.gateway.policy import ROUTES, discretionary, validate
 HOP = {b"connection", b"keep-alive", b"proxy-authenticate", b"proxy-authorization", b"te", b"trailer",
        b"transfer-encoding", b"upgrade", b"proxy-connection"}
 STRIP = HOP | {b"host", b"origin", b"cookie", b"authorization", b"content-length", b"forwarded",
-               b"x-real-ip", b"x-correlation-id"}
+               b"x-real-ip", b"x-correlation-id", b"x-cf-v5-stream"}
 ALLOW_HEADERS = {"authorization", "content-type", "x-api-key", "last-event-id"}
 SECURITY = {"X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer",
             "X-Frame-Options": "DENY", "Cache-Control": "no-store"}
@@ -102,9 +102,11 @@ def relay_headers(raw, response=False, legacy=False):
 
 
 class Gateway:
-    def __init__(self, settings, evidence, streams=(), enable_verify=True):
+    def __init__(self, settings, evidence, streams=(), enable_verify=True, live=None, stream_key=None):
         self.settings = settings
         self.evidence = evidence
+        self.live = live
+        self.stream_key = stream_key
         self.routes = tuple(route for route in ROUTES if enable_verify or route.path != "/v2/verify") + tuple(streams)
         if any(route.transport not in {"ws", "sse"} or route.permission is None or not SAFE_RAW.fullmatch(route.path.encode())
                or "{" in route.path or "}" in route.path for route in streams):
@@ -127,7 +129,8 @@ class Gateway:
             self.client = client
             workers = [asyncio.create_task(self.evidence.persist()), asyncio.create_task(self.evidence.anchor())]
             try:
-                yield
+                async with self.live.lifespan() if self.live else nullcontext():
+                    yield
             finally:
                 with suppress(TimeoutError):
                     await asyncio.wait_for(self.evidence.pending.join(), 5)
@@ -328,6 +331,8 @@ class Gateway:
     async def proxy(self, request, route, data, identity):
         target = self.target(request)
         headers = relay_headers(request.scope["headers"], legacy=route.permission is None)
+        if self.stream_key and route.path == "/api/v2/alerts/stream":
+            headers.append((b"x-cf-v5-stream", self.stream_key.encode("ascii")))
         timeout = httpx.Timeout(30 if route.transport == "sse" else route.deadline, connect=3)
         upstream = self.client.build_request(request.method, target, headers=headers, content=data, timeout=timeout)
         stream_context = None

@@ -356,3 +356,37 @@ def test_protected_launcher_uses_a_distinct_loopback_child(monkeypatch, tmp_path
     monkeypatch.setattr(launch.uvicorn, "run", lambda app, **opts: captured.append(opts))
     launch.run_upstream(Flags(), 8001)
     assert captured[0]["host"] == "127.0.0.1" and captured[0]["port"] == 8001
+
+
+def test_v5_alert_snapshot_through_protected_gateway(tmp_path, creds):
+    from datetime import datetime, timezone
+
+    from cf_v2.alerts import AlertConfig, AlertStore
+    from cf_v2.live_service import ALERT_ROUTE, INTERNAL_HEADER, stream_route
+    from cf_v2.security_event import EventEntity, RedactedDetails, SecurityEvent
+
+    store = AlertStore(tmp_path / "v5-alerts.sqlite3", AlertConfig())
+    timestamp = datetime.now(timezone.utc)
+    store.aggregate(SecurityEvent(
+        id="stream-test", ts=timestamp, layer="rpc", entity=EventEntity(kind="client_id", value="fixture"),
+        type="rpc_port_probe", severity="low", confidence=0.6, stage="recon",
+        details=RedactedDetails(), incident_ref=None,
+    ))
+    key = "fixture-boot-capability"
+    child = Starlette(routes=[stream_route(store.path, key)])
+    with listening(child) as upstream:
+        proxy = Gateway(Settings("monitor", upstream, ORIGIN, frozenset(), creds),
+                        Evidence(RecordingLogger()), streams=(ALERT_ROUTE,), stream_key=key)
+        path = ALERT_ROUTE.path
+        assert httpx.get(upstream + path, headers={INTERNAL_HEADER: "guess"}).status_code == 403
+        with listening(proxy.app) as endpoint, httpx.Client(base_url=endpoint, timeout=4) as client:
+            headers = {"Host": "gateway.test"}
+            assert client.get(path, headers=headers).status_code == 401
+            assert client.get(path, headers={**headers, "Authorization": "Bearer invalid"}).status_code == 401
+            authenticated = {**headers, **bearer(creds)}
+            assert client.get(path, headers={**authenticated, "Origin": "https://unauthorized.test"}).status_code == 403
+            for _ in range(2):
+                with client.stream("GET", path, headers=authenticated) as response:
+                    assert response.status_code == 200
+                    line = next(response.iter_lines())
+                    assert line.startswith("data: ") and "rpc_port_probe" in line

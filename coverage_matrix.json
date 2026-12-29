@@ -47,6 +47,24 @@
       "status": "Flagged gateway and isolated loopback tests"
     },
     {
+      "entry_point": "V5 flow and RPC ingestion",
+      "example_attacks": "Resource exhaustion, invalid telemetry, duplicate observations",
+      "prevent_control": "Require bounded queues, validated telemetry and authorized inputs",
+      "detect_control": "Track drops, invalid records and RPC rule crossings",
+      "owning_sprint": "V5",
+      "test_id": "V5-INGESTION",
+      "status": "Flagged replay and defensive RPC monitoring"
+    },
+    {
+      "entry_point": "V5 notification and alert stream",
+      "example_attacks": "Alert flooding, unauthorized chat commands, channel outage",
+      "prevent_control": "Persist grouped alerts, bound delivery work and use the V4 authenticated SSE relay",
+      "detect_control": "Track rejections, delivery failures and suppression",
+      "owning_sprint": "V5",
+      "test_id": "V5-ALERTS",
+      "status": "Flagged channels and authenticated dashboard stream"
+    },
+    {
       "entry_point": "WebSocket and SSE feeds",
       "example_attacks": "Cross-client subscription, resume cursor abuse, event leakage, slow consumers",
       "prevent_control": "Authenticate connection handshakes and bound relay concurrency, buffers and credential lifetime",

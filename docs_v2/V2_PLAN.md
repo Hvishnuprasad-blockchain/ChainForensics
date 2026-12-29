@@ -14,4 +14,6 @@ Complete sprints in order from V0 through V15. V0 freezes and records v1, establ
 | `V2_OS_FIREWALL` | `off` | `off`, `dry_run`, `enforce` |
 | `V2_EGRESS` | `off` | `off`, `monitor`, `dry_run`, `enforce` |
 
+V5 uses `V2_LIVE_MONITOR`, `V2_RPC_MONITOR` and `V2_ALERTS` with the protected gateway launcher. [Monitoring operations](V5_MONITORING.md)
+
 For rollback, clear the sprint's flags or set them to `off`, restore `V2_HASH_ALGO=sha512` if changed, and restart the previous approved release. Use only the tested rollback for that sprint's additive database migration. Run the frozen-file, golden API, and cumulative checks after the rollback. The `v1-frozen` tag identifies the v1 recovery point.

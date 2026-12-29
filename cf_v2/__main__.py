@@ -14,9 +14,12 @@ def main() -> None:
 
         try:
             run(flags)
-        except (ValueError, OSError):
+        except (ValueError, OSError, KeyError):
             raise SystemExit("Invalid gateway configuration or unavailable startup resource") from None
         return
+
+    if Switch.ON in (flags.live_monitor, flags.rpc_monitor, flags.alerts):
+        raise SystemExit("V5 monitoring requires the protected V4 gateway launcher")
 
     import uvicorn
 

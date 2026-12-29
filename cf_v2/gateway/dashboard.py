@@ -15,6 +15,7 @@ PAGE = """<!doctype html>
 <input id="token" type="password" autocomplete="off" required><button>Sign in</button></form>
 <p id="status" role="status"></p>
 <section id="feeds" hidden><h2>Overview and recent incidents</h2><pre id="stats"></pre>
+<section id="alerts" hidden><h2>Live alerts</h2><pre id="alert-state"></pre></section>
 <h2>Incident replay</h2><label for="incident">Incident</label><select id="incident"></select><pre id="replay"></pre>
 <h2>Prevention</h2><pre id="prevention"></pre>
 <h2>Simulator</h2><pre id="chain"></pre>

@@ -4,6 +4,7 @@ import os
 import subprocess
 import sys
 from pathlib import Path
+from secrets import token_urlsafe
 from urllib.parse import urlsplit
 
 import uvicorn
@@ -39,8 +40,21 @@ def run(flags):
     if port != listen_port:
         raise ValueError("Gateway public origin must match the TLS listener port")
     evidence = configured_evidence(flags, env)
-    gateway = Gateway(settings, evidence, enable_verify=flags.verify == Switch.ON)
-    child_env = {key: value for key, value in env.items() if not key.startswith("CF_GATEWAY_")}
+    live, stream_key, streams = None, None, ()
+    if Switch.ON in (flags.alerts, flags.live_monitor, flags.rpc_monitor):
+        from cf_v2.live_service import ALERT_ROUTE, LiveService
+
+        live = LiveService(flags, env, evidence)
+        if flags.alerts == Switch.ON:
+            stream_key = token_urlsafe(32)
+            streams = (ALERT_ROUTE,)
+    gateway = Gateway(settings, evidence, streams=streams, enable_verify=flags.verify == Switch.ON,
+                      live=live, stream_key=stream_key)
+    child_env = {key: value for key, value in env.items() if not key.startswith(
+        ("CF_GATEWAY_", "CF_V5_", "V2_TELEGRAM_"))}
+    if stream_key:
+        child_env["CF_V5_INTERNAL_KEY"] = stream_key
+        child_env["CF_V5_ALERT_DB"] = env["CF_V5_ALERT_DB"]
     child = subprocess.Popen([sys.executable, "-m", "cf_v2.gateway.launch", str(upstream_port)], env=child_env)
     try:
         uvicorn.run(gateway.app, host="0.0.0.0", port=listen_port, proxy_headers=False, access_log=False,
@@ -57,7 +71,14 @@ def run(flags):
 
 
 def run_upstream(flags, port):
-    uvicorn.run(backend(flags), host="127.0.0.1", port=port, proxy_headers=False,
+    app = backend(flags)
+    if flags.alerts == Switch.ON:
+        from chainforensics.api.main import app as frozen_app
+        from cf_v2.live_service import alert_path, stream_route
+
+        app = frozen_app if isinstance(app, str) else app
+        app.router.routes.insert(0, stream_route(alert_path(os.environ), os.environ.get("CF_V5_INTERNAL_KEY")))
+    uvicorn.run(app, host="127.0.0.1", port=port, proxy_headers=False,
                 access_log=False, ws_max_size=65536, ws_max_queue=4)
 
 

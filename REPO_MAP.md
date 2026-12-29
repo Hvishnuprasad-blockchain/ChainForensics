@@ -179,6 +179,15 @@
 | `cf_v2/gateway/dashboard.py` | Same-origin browser sign-in and dashboard pages |
 | `cf_v2/gateway/dashboard.js` | Local browser client for dashboard reads and actions |
 | `tests_v2/test_gateway.py` | Isolated gateway, stream, browser and launcher qualification |
+| `cf_v2/monitoring.py` | V5 bounded replay, authorized lab metadata capture and RPC rules |
+| `cf_v2/alerts.py` | V5 alert aggregation, evidence references and delivery state |
+| `cf_v2/notification_channels.py` | V5 Telegram, TLS SMTP and desktop providers |
+| `cf_v2/live_service.py` | V5 gateway lifecycle, evidence submission and alert SSE |
+| `tests_v2/test_v5_monitor.py` | V5 deterministic monitoring and notification fixtures |
+| `scripts_v2/qualify_v5_local.sh` | V5 WSL qualification with disposable databases |
+| `scripts_v2/v5_latency.py` | V5 fake and owner-operated Telegram acknowledgment measurements |
+| `scripts_v2/v5_dataset.py` | Compatibility smoke for the existing detector and CICIDS2017 records |
+| `docs_v2/V5_MONITORING.md` | V5 operation, coverage and limitations |
 | `tests_v2/test_gateway_sql.py` | Syntax-aware V2 SQL construction checks and fixtures |
 | `scripts_v2/v4_equivalence.py` | Monitor-mode golden comparison and matched loopback latency |
 | `scripts_v2/qualify_v4_gate.sh` | Local, audit, submit and hosted exact-commit qualification phases |

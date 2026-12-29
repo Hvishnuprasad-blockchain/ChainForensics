@@ -56,6 +56,13 @@ jobs:
             | tee "$RUNNER_TEMP/v2-results/v4-gateway.log"
           python -m scripts_v2.v4_equivalence "$RUNNER_TEMP/v2-results/v4-equivalence.json"
         shell: bash
+      - name: Verify bounded V5 replay, alerting and channel fixtures
+        run: |
+          export CHAINFORENSIS_DATABASE_URL="sqlite:///$RUNNER_TEMP/v2-results/v5-disposable.db"
+          mkdir -p "$RUNNER_TEMP/v2-results"
+          python -m pytest -q tests_v2/test_v5_monitor.py | tee "$RUNNER_TEMP/v2-results/v5-tests.log"
+          python -m scripts_v2.v5_latency > "$RUNNER_TEMP/v2-results/v5-fake-latency.json"
+        shell: bash
       - name: Audit locked V2 test dependencies
         if: always()
         run: |

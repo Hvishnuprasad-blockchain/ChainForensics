@@ -7,7 +7,7 @@
 | V2 | APPROVED. Slices 1–4 and the final gate passed. Approval recorded at `731253e`. |
 | V3 | APPROVED. Full owner sweep and exact-submission qualification complete. Approval recorded at `v2-V3-approved`. |
 | V4 | APPROVED. Slices 1–3 and the final gate passed. Approval recorded at `v2-V4-approved`. |
-| V5 | Pending |
+| V5 | In qualification. Telegram checkpoint confirmed by owner. |
 | V6 | Pending |
 | V7 | Pending |
 | V8 | Pending |

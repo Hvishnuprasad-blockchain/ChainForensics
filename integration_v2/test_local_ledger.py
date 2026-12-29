@@ -184,3 +184,32 @@ def test_gateway_denials_reach_the_approved_ledger(local_node, tmp_path):
         assert [entry.state for entry in logger.commitments()] == ["confirmed"]
         assert reader.snapshot().head.position == 1
     assert reconcile(path, provider, reader) == ()
+
+
+def test_v5_rpc_findings_reach_the_approved_ledger(local_node, tmp_path):
+    from datetime import datetime, timezone
+    from types import SimpleNamespace
+
+    from cf_v2.flags import Flags, Switch
+    from cf_v2.live_service import LiveService
+    from cf_v2.monitoring import RPCConfig, RPCMonitor, RPCTelemetry
+    from cf_v2.security_event import EventEntity
+
+    web3, artifact = local_node
+    reader, signer = deploy_writer(web3, artifact)
+    provider = HashProvider()
+    path = tmp_path / "v5-evidence.db"
+    migrate_up(path, provider)
+    logger = EvidenceLogger(path, provider, Web3AnchorTransport(reader, signer.key), Synchronous())
+    service = LiveService(Flags(alerts=Switch.ON), {"CF_V5_ALERT_DB": str(tmp_path / "v5-alerts.sqlite3")},
+                          SimpleNamespace(logger=logger))
+    finding, = RPCMonitor(RPCConfig()).detect(RPCTelemetry(
+        id="v5-isolated-privileged-observation", ts=datetime.now(timezone.utc),
+        source=EventEntity(kind="ip", value="192.0.2.10"), kind="rpc_request", method="admin_nodeInfo",
+    ))
+    service.persist_one(finding, detected=0)
+    assert service.store.snapshot()[0].evidence_sample == finding.id
+    logger.run_ready()
+    assert [entry.state for entry in logger.commitments()] == ["confirmed"]
+    assert reader.snapshot().head.position == 1
+    assert reconcile(path, provider, reader) == ()

@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HARDHAT = ("node", str(ROOT / "node_modules/hardhat/dist/src/cli.js"))
 PYTHON = (sys.executable, "-m")
 TIMEOUT = 110
+INTEGRATION_TIMEOUT = 300
 
 
 @dataclass
@@ -26,17 +27,17 @@ class Result:
     exit_code: int | None = None
 
 
-def run(result: Result, command: tuple[str, ...], log: Path, env: dict[str, str]) -> bool:
+def run(result: Result, command: tuple[str, ...], log: Path, env: dict[str, str], *, timeout: int = TIMEOUT) -> bool:
     with log.open("w", encoding="utf-8") as output:
         try:
             completed = subprocess.run(command, cwd=ROOT, env=env, stdout=output,
-                                       stderr=subprocess.STDOUT, timeout=TIMEOUT)
+                                       stderr=subprocess.STDOUT, timeout=timeout)
             result.exit_code = completed.returncode
         except FileNotFoundError as exc:
             output.write(f"{exc}\n")
             result.exit_code = 127
         except subprocess.TimeoutExpired:
-            output.write(f"Command exceeded {TIMEOUT} seconds\n")
+            output.write(f"Command exceeded {timeout} seconds\n")
             result.exit_code = 124
         output.write(f"\nExit code = {result.exit_code}\n")
     return result.exit_code == 0
@@ -156,9 +157,11 @@ def main() -> int:
             if args.v2_contract_workspace is not None:
                 v2_env["CF_V2_CONTRACT_WORKSPACE"] = str(args.v2_contract_workspace.resolve())
                 suites += ("integration_v2",)
+            # The V7 process-loss tests wait for real heartbeat and recovery deadlines.
+            timeout = INTEGRATION_TIMEOUT if args.v2_contract_workspace is not None else TIMEOUT
             run(v2, (*PYTHON, "pytest", *suites, "-ra", "--cov=cf_v2", "--cov-fail-under=85",
                      f"--cov-report=json:{logs / 'python-v2-coverage.json'}", "--cov-report=term"),
-                logs / "pytest-v2.log", v2_env)
+                logs / "pytest-v2.log", v2_env, timeout=timeout)
         run(after, integrity, logs / "manifest-after.log", env)
     print_summary(results)
     return int(any(result.exit_code != 0 for result in results))

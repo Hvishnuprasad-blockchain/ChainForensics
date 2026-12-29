@@ -8,7 +8,7 @@
 | V3 | APPROVED. Full owner sweep and exact-submission qualification complete. Approval recorded at `v2-V3-approved`. |
 | V4 | APPROVED. Slices 1–3 and the final gate passed. Approval recorded at `v2-V4-approved`. |
 | V5 | APPROVED. Slices 1–4 and the final gate passed. Approval recorded at `v2-V5-approved`. |
-| V6 | READY. Exact-commit qualification passed. Explicit owner approval pending. |
+| V6 | APPROVED. Slices 1–4 and the final gate passed. Approval recorded at `v2-V6-approved`. |
 | V7 | Pending |
 | V8 | Pending |
 | V9 | Pending |
@@ -256,3 +256,11 @@
 - **Done.** Qualified Slices 1–4 on `14af7bcd0a32f330424f17b16c66b7df2fc5c73d`. Both protected baseline lanes and all seven hosted checks passed. [Gate Report](V6_GATE_REPORT.md)
 - **Next.** Stop at the explicit V6 owner approval checkpoint.
 - **Blockers.** Owner approval is pending.
+
+## V6 approval
+
+- **Done.** Recorded the owner's explicit `APPROVED V6` against Gate Report commit `a71f6d794133765e3d682780d4259d337aacde08` and qualified submission `14af7bcd0a32f330424f17b16c66b7df2fc5c73d` on PR #6. The annotated tag `v2-V6-approved` identifies this approval record. [V6 Gate Report](V6_GATE_REPORT.md)
+- **Qualification.** 111 focused tests passed at 87.48% statement coverage. Disposable Hardhat runs exercised reorganization recovery, process restart, RPC recovery, evidence anchoring and authenticated alert delivery. Deterministic token, approval, drain and lookalike fixtures used synthetic observations. Both protected baseline lanes passed. The V2 Hardhat and dependency audit receipts were reused after verifying identical inputs. [Qualification receipts](../baseline/v6-qualification/14af7bcd0a32f330424f17b16c66b7df2fc5c73d/)
+- **Coverage boundary.** V6 monitors confirmed activity for explicitly configured wallets and contracts under standard RPC visibility, with bounded reorganization recovery. Pending or dropped transactions, untraced internal activity and unsupported assets fall outside that coverage. Prevention belongs to V9. The default-off `V2_WALLET_WATCH` flag uses the existing SHA-512 evidence pipeline, V4 gateway authentication and V5 alerts. [Wallet monitoring operations](V6_WALLET_OPERATIONS.md)
+- **Next.** Stop at Sprint V6 approval.
+- **Blockers.** None for Sprint V6 approval.

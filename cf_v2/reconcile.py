@@ -8,7 +8,7 @@ from typing import Literal, Protocol
 
 from cf_v2.anchor_queue import RetryableAnchorError
 from cf_v2.hash_chain import ChainHead, ChainRecord, record_matches
-from cf_v2.hash_provider import SECONDARY_ALGORITHM, Digest, HashProvider
+from cf_v2.hash_provider import ALGORITHM_IDS, SECONDARY_ALGORITHM, Digest, HashProvider
 from cf_v2.ledger_client import LedgerSnapshot
 from cf_v2.merkle import MerkleTree
 
@@ -22,6 +22,29 @@ class Finding:
     status: Literal["violation", "pending", "unavailable"]
     code: str
     position: int | None = None
+
+
+def compare_confirmed_head(uri, provider, algorithm_id, position, digest):
+    """Compare the confirmed head with its local prefix using the V2 digest type."""
+    if algorithm_id != ALGORITHM_IDS[provider.algorithm]:
+        return "local_policy_mismatch"
+    with closing(sqlite3.connect(uri, uri=True)) as db, db:
+        db.execute("BEGIN")
+        local = db.execute(
+            "SELECT algorithm, position, digest FROM v2_chain_head WHERE singleton=1"
+        ).fetchone()
+        if local is None or local[0] != provider.algorithm:
+            return "local_policy_mismatch"
+        if local[1] < position:
+            return "confirmed_head_mismatch"
+        if position == 0:
+            return None if digest is None else "confirmed_head_mismatch"
+        record = db.execute("SELECT digest FROM v2_chain_events WHERE position=?", (position,)).fetchone()
+    if record is None or Digest(provider.algorithm, record[0]) != digest:
+        return "confirmed_head_mismatch"
+    if local[1] == position and Digest(provider.algorithm, local[2]) != digest:
+        return "chain_head_mismatch"
+    return None
 
 
 def _local(path: str | Path, provider: HashProvider):

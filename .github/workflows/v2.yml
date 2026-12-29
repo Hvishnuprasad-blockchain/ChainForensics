@@ -63,6 +63,15 @@ jobs:
           python -m pytest -q tests_v2/test_v5_monitor.py | tee "$RUNNER_TEMP/v2-results/v5-tests.log"
           python -m scripts_v2.v5_latency > "$RUNNER_TEMP/v2-results/v5-fake-latency.json"
         shell: bash
+      - name: Verify V6 wallet monitoring and statement coverage
+        run: |
+          export CHAINFORENSIS_DATABASE_URL="sqlite:///$RUNNER_TEMP/v2-results/v6-disposable.db"
+          CF_V2_CONTRACT_WORKSPACE="$(cat "$RUNNER_TEMP/v2-results/contract/workspace.txt")" \
+            python -m pytest -q tests_v2/test_wallet_watcher.py integration_v2/test_wallet_local.py \
+              --cov=cf_v2.wallet_watcher --cov=cf_v2.wallet_detectors --cov-fail-under=85 \
+              --cov-report=term --cov-report="json:$RUNNER_TEMP/v2-results/v6-coverage.json" \
+              | tee "$RUNNER_TEMP/v2-results/v6-wallet.log"
+        shell: bash
       - name: Audit locked V2 test dependencies
         if: always()
         run: |

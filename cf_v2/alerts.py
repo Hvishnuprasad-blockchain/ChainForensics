@@ -97,7 +97,8 @@ class AlertStore:
         detected = now if detected is None else detected
         window = int(event.ts.timestamp() // self.config.window_seconds)
         source = event.entity.model_dump_json()
-        digest, _ = HashProvider().evidence(["v5_alert", source, event.type, window])
+        scope = [event.details.chain_ref] if event.layer == "wallet" else []
+        digest, _ = HashProvider().evidence(["v5_alert", source, event.type, window, *scope])
         identifier = digest.to_bytes().hex()
         stamp = event.ts.isoformat()
         with self.transaction() as db:

@@ -195,3 +195,15 @@
 | `docs_v2/V4_GATEWAY_OPERATIONS.md` | Protected launch, credentials, telemetry and deployment limits |
 | `docs_v2/V4_GATE_REPORT.md` | Final V4 verdict and exact qualification receipt index |
 | `baseline/v4-qualification/3ca8d75cee7cab5ebed27af0bce182dbf8f7a64a/` | Final focused, cumulative, audit and hosted receipts |
+
+## Sprint V6 additions
+
+| Path | Purpose |
+| --- | --- |
+| `cf_v2/wallet_watcher.py` | Chain policy validation, RPC ingestion, reorg recovery and durable evidence outbox |
+| `cf_v2/wallet_detectors.py` | Confirmed ledger, operator, watched-address and lookalike rules |
+| `tests_v2/test_wallet_watcher.py` | Deterministic watcher recovery and wallet observation fixtures |
+| `integration_v2/test_wallet_local.py` | Disposable Hardhat wallet, evidence and gateway tests |
+| `scripts_v2/qualify_v6.sh` | Exact-commit local qualification and hosted PR workflow |
+| `docs_v2/V6_WALLET_OPERATIONS.md` | Watch configuration, operations and supported observation limits |
+| `docs_v2/V6_GATE_REPORT.md` | V6 gate status and qualification receipts |

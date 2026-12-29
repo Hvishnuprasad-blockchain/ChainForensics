@@ -30,12 +30,39 @@
     },
     {
       "entry_point": "Wallet signing, transaction submission, and public ledger contract",
-      "example_attacks": "Unauthorized signing, transaction replay, abusive contract writes",
-      "prevent_control": "Isolate signing credentials, verify chain and transaction policy before signing, and enforce ledger write authorization",
-      "detect_control": "Correlate signing and ledger activity by transaction reference and alert on unknown signers or intent mismatches",
+      "example_attacks": "Unauthorized operator transactions, rejected role calls, unexpected writer changes, divergent evidence head",
+      "prevent_control": "Isolate signing credentials and enforce ledger roles, with automated prevention assigned to V9",
+      "detect_control": "Reconcile confirmed sender, nonce and transaction hash with durable intents, track writer changes and compare confirmed full-width evidence head",
       "owning_sprint": "V6",
       "test_id": "AS-WALLET",
-      "status": "Present"
+      "status": "Implemented, V6 gate pending"
+    },
+    {
+      "entry_point": "Canonical EVM blockchain ingestion",
+      "example_attacks": "RPC outages, stale blocks, canonical chain reorganization",
+      "prevent_control": "Use a trusted RPC source",
+      "detect_control": "Confirmation depth, transactionally persisted checkpoints, bounded reorg replay and forensic corrections",
+      "owning_sprint": "V6",
+      "test_id": "AS-WALLET-REORG",
+      "status": "Implemented, V6 gate pending"
+    },
+    {
+      "entry_point": "Registered user wallets and token operators",
+      "example_attacks": "Unusual outflows, broad approvals, rapid drain patterns, denylisted interactions",
+      "prevent_control": "User verification of recipients and spenders, with automated prevention assigned to V9",
+      "detect_control": "Threshold-based native and configured token monitoring, distinct approval and operator rules, and chain-scoped denylist matching",
+      "owning_sprint": "V6",
+      "test_id": "AS-WALLET-USER",
+      "status": "Implemented, V6 gate pending"
+    },
+    {
+      "entry_point": "Watched address counterparties",
+      "example_attacks": "Small unsolicited transfers from lookalikes resembling known recipients",
+      "prevent_control": "Independently verify the complete recipient address",
+      "detect_control": "Compare both ends against an explicit address book and bounded outbound history and corroborate with dust transfer context",
+      "owning_sprint": "V6",
+      "test_id": "AS-WALLET-POISON",
+      "status": "Implemented, V6 gate pending"
     },
     {
       "entry_point": "API and dashboard gateway",

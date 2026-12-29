@@ -41,7 +41,7 @@ def run(flags):
         raise ValueError("Gateway public origin must match the TLS listener port")
     evidence = configured_evidence(flags, env)
     live, stream_key, streams = None, None, ()
-    if Switch.ON in (flags.alerts, flags.live_monitor, flags.rpc_monitor):
+    if Switch.ON in (flags.alerts, flags.live_monitor, flags.rpc_monitor, flags.wallet_watch):
         from cf_v2.live_service import ALERT_ROUTE, LiveService
 
         live = LiveService(flags, env, evidence)
@@ -51,7 +51,7 @@ def run(flags):
     gateway = Gateway(settings, evidence, streams=streams, enable_verify=flags.verify == Switch.ON,
                       live=live, stream_key=stream_key)
     child_env = {key: value for key, value in env.items() if not key.startswith(
-        ("CF_GATEWAY_", "CF_V5_", "V2_TELEGRAM_"))}
+        ("CF_GATEWAY_", "CF_V5_", "CF_V6_", "V2_TELEGRAM_"))}
     if stream_key:
         child_env["CF_V5_INTERNAL_KEY"] = stream_key
         child_env["CF_V5_ALERT_DB"] = env["CF_V5_ALERT_DB"]

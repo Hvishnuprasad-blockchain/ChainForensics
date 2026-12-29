@@ -75,6 +75,9 @@ class LiveService:
         if flags.alerts == Switch.ON:
             self.configure_alerts()
         self.ingestions = []
+        self.wallet = None
+        if flags.wallet_watch == Switch.ON:
+            self.wallet = self.configure_wallet()
         if flags.live_monitor == Switch.ON:
             from chainforensics.model import load_detector
 
@@ -121,6 +124,35 @@ class LiveService:
             self.telegram = Telegram(token, chats.split(","), self.store, self.submit, self.workers.reserve)
             providers["telegram"] = self.telegram.send
 
+    def configure_wallet(self):
+        from cf_v2.hash_provider import HashProvider
+        from cf_v2.wallet_detectors import WalletDetectors
+        from cf_v2.wallet_watcher import RPC, WalletWatcher, WatchConfig
+
+        env = self.env
+        if self.store is None:
+            raise ValueError("Wallet monitoring requires V5 alerts")
+        config = WatchConfig.model_validate_json(env["CF_V6_WALLET_CONFIG"])
+        path = Path(env["CF_V6_WALLET_DB"])
+        evidence_path = Path(env["CF_GATEWAY_EVIDENCE_DB"])
+        if (not path.is_absolute() or path.suffix != ".sqlite3" or
+                path.resolve() in {evidence_path.resolve(), Path(alert_path(env)).resolve()}):
+            raise ValueError("Wallet monitoring requires a dedicated absolute .sqlite3 path")
+        ledger_address = env["CF_V2_LEDGER_ADDRESS"].lower()
+        if config.chain_id != int(env["CF_V2_LEDGER_CHAIN_ID"]):
+            raise ValueError("Wallet and evidence ledgers must use the same chain")
+        if config.operator:
+            from web3 import Web3
+
+            signer = Web3().eth.account.from_key(env["CF_GATEWAY_LEDGER_SIGNER"])
+            if config.operator != signer.address.lower():
+                raise ValueError("Operator must be the configured evidence signer")
+        rpc = RPC(env["CF_V2_LEDGER_RPC_URL"], config)
+        detectors = WalletDetectors(config, rpc, evidence_path=evidence_path,
+                                    provider=HashProvider.from_flags(self.flags), ledger_address=ledger_address,
+                                    artifact=env["CF_V2_LEDGER_ARTIFACT"])
+        return WalletWatcher(path, config, rpc, detectors)
+
     def submit(self, event):
         try:
             self.pending.put_nowait((event, time()))
@@ -131,7 +163,7 @@ class LiveService:
 
     def persist_one(self, event, detected):
         self.evidence.logger.accept(event.id, event.model_dump(mode="json"))
-        if self.store and event.layer in {"flow", "rpc"}:
+        if self.store and event.layer in {"flow", "rpc", "wallet"}:
             self.store.aggregate(event, detected=detected)
 
     async def persist(self):
@@ -193,6 +225,8 @@ class LiveService:
     @asynccontextmanager
     async def lifespan(self):
         jobs = [self.persist]
+        if self.wallet:
+            jobs.extend((self.wallet.run, self.dispatch_wallet))
         for ingestion, producer in self.ingestions:
             jobs.extend((ingestion.run, producer))
         if self.workers:
@@ -208,6 +242,12 @@ class LiveService:
             await asyncio.gather(*tasks, return_exceptions=True)
             if self.telegram:
                 await self.telegram.client.aclose()
+
+    async def dispatch_wallet(self):
+        def sink(event):
+            self.persist_one(event, time())
+
+        await self.wallet.dispatch(sink)
 
     def delivery_job(self, channel):
         async def job():

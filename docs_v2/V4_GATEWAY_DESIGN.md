@@ -1,6 +1,6 @@
 # Sprint V4 Slice 1 gateway design
 
-Proposed for explicit owner approval. The protected launcher will expose a separate ASGI application in `cf_v2/gateway/` and use a server-owned route table to forward to one configured loopback API. Sprint deadline is January 10, 2027.
+The owner explicitly approved the rule table, authentication design and outage ADR at `c7e28d9`. The protected launcher exposes a separate ASGI application in `cf_v2/gateway/` and uses a server-owned route table to forward to one configured loopback API. Sprint deadline is January 10, 2027.
 
 ## Preconditions verified
 

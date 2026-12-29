@@ -1,6 +1,6 @@
 # ADR V2-005 Gateway failure and recovery
 
-Proposed for Sprint V4 Slice 1 approval.
+Approved by the owner in Sprint V4 Slice 1 against `c7e28d9`.
 
 The Windows and Linux V2 launch scripts already invoke `python -m cf_v2`. Extend that entry point into a supervisor when the gateway is enabled. Start the V1 API and the optional V2 verifier on a fixed, configured `127.0.0.1` port distinct from the gateway listener. Run the gateway as the sole remote application listener. Accept only operator-configured loopback upstream destinations. Disable proxy environment routing and redirects in the proxy client. Validate the public host and TLS configuration at startup. The dashboard routes share the loopback API listener today. Any additional upstream service requires the same binding policy.
 

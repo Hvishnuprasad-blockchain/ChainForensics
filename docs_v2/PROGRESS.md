@@ -6,7 +6,7 @@
 | V1 | APPROVED. Final gate READY. All six hosted checks passed for `e185f9e` on PR #1. |
 | V2 | APPROVED. Slices 1–4 and the final gate passed. Approval recorded at `731253e`. |
 | V3 | APPROVED. Full owner sweep and exact-submission qualification complete. Approval recorded at `v2-V3-approved`. |
-| V4 | Slice 1 approved. Gateway implementation and qualification in progress. |
+| V4 | READY. Slices 1–3 and the final gate passed. Explicit owner approval pending. |
 | V5 | Pending |
 | V6 | Pending |
 | V7 | Pending |
@@ -220,3 +220,9 @@
 - **Done.** Added the separate TLS-facing gateway and loopback API launcher, signed browser and API credentials, authenticated HTTP and loopback streaming, bounded request policy, and the existing evidence sink integration. Focused loopback tests and the local ledger handoff passed. [Operations](V4_GATEWAY_OPERATIONS.md).
 - **Next.** Bind final cumulative, audit and hosted receipts to the V4 submission SHA and publish the Gate Report.
 - **Blockers.** Final qualification is in progress.
+
+## V4 final gate
+
+- **Done.** Qualified `3ca8d75cee7cab5ebed27af0bce182dbf8f7a64a` on PR #4. Both baseline lanes, the focused gateway and ledger checks, the V1 golden and dashboard qualification, all four audits, both secret scans and seven hosted checks passed. [Gate Report](V4_GATE_REPORT.md).
+- **Next.** Stop for explicit Sprint V4 approval.
+- **Blockers.** Owner approval is pending.

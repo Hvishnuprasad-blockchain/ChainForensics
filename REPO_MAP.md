@@ -183,3 +183,5 @@
 | `scripts_v2/v4_equivalence.py` | Monitor-mode golden comparison and matched loopback latency |
 | `scripts_v2/qualify_v4_gate.sh` | Local, audit, submit and hosted exact-commit qualification phases |
 | `docs_v2/V4_GATEWAY_OPERATIONS.md` | Protected launch, credentials, telemetry and deployment limits |
+| `docs_v2/V4_GATE_REPORT.md` | Final V4 verdict and exact qualification receipt index |
+| `baseline/v4-qualification/3ca8d75cee7cab5ebed27af0bce182dbf8f7a64a/` | Final focused, cumulative, audit and hosted receipts |

@@ -216,3 +216,5 @@
 | `docs_v2/V7_CORRELATION_DESIGN.md` | Proposed event normalization, explicit entity linking, campaign rule and durable alert threading |
 | `docs_v2/V7_HEALTH_DESIGN.md` | Proposed component inventory, isolated sentinel, durable alert evidence and authenticated coverage API |
 | `docs_v2/V7_MEASUREMENT_PLAN.md` | Proposed independent labels, workloads, timing endpoints and acceptance thresholds |
+| `cf_v2/correlation.py` | V7 journal projection, scoped links, campaign state and revision outbox |
+| `tests_v2/test_v7_correlation.py` | Disposable V7 campaign, relationship and replay qualification |

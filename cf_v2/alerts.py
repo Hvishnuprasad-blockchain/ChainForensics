@@ -29,6 +29,8 @@ class AlertEvent(EventModel):
     count: Annotated[int, Field(ge=1)]
     evidence_sample: Reference
     channels: dict[Channel, str]
+    campaign_status: Literal["partial", "complete", "closed", "retracted"] | None = Field(
+        default=None, exclude_if=lambda value: value is None)
 
 
 class AlertConfig(EventModel):
@@ -66,6 +68,10 @@ CREATE INDEX IF NOT EXISTS v5_groups_latest ON v5_groups(latest DESC, id);
 CREATE TABLE IF NOT EXISTS v5_bot_state (bot TEXT PRIMARY KEY, last_update INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS v5_bot_command (bot TEXT NOT NULL, chat TEXT NOT NULL, last REAL NOT NULL,
                                           PRIMARY KEY(bot, chat));
+CREATE TABLE IF NOT EXISTS v7_campaign_thread (
+    alert TEXT PRIMARY KEY REFERENCES v5_groups(id), revision INTEGER NOT NULL, status TEXT NOT NULL,
+    peak INTEGER NOT NULL
+);
 """
 
 
@@ -124,9 +130,46 @@ class AlertStore:
                            (identifier, channel, state, detected, now, now + self.config.digest_seconds))
         return identifier
 
+    def campaign(self, incident, evidence_id):
+        """Apply one campaign revision through the existing alert queue."""
+        now = time()
+        severity = SEVERITIES.index(incident.severity)
+        with self.transaction() as db:
+            prior = db.execute("SELECT revision,peak FROM v7_campaign_thread WHERE alert=?", (incident.id,)).fetchone()
+            if prior is not None and incident.revision <= prior["revision"]:
+                return incident.id
+            source = EventEntity(kind="address", value=incident.wallet).model_dump_json()
+            db.execute("""INSERT INTO v5_groups VALUES (?,?,?,?,?,?,?,?,?)
+                          ON CONFLICT(id) DO UPDATE SET severity=excluded.severity,
+                          first=excluded.first, latest=excluded.latest, count=excluded.count, sample=excluded.sample""",
+                       (incident.id, source, "v7_wallet_sequence", 0, severity, incident.first.isoformat(),
+                        incident.latest.isoformat(), len(incident.constituent_ids), evidence_id))
+            peak = prior["peak"] if prior else -1
+            db.execute("""INSERT INTO v7_campaign_thread VALUES (?,?,?,?)
+                          ON CONFLICT(alert) DO UPDATE SET revision=excluded.revision, status=excluded.status,
+                          peak=excluded.peak""",
+                       (incident.id, incident.revision, incident.status, max(severity, peak)))
+            if severity > peak and incident.status in ("partial", "complete"):
+                for channel in dict.fromkeys(self.route(incident.severity)):
+                    state = "visible" if channel == "dashboard" else "queued"
+                    if channel not in self.enabled:
+                        state = "unavailable"
+                    elif state == "queued" and db.execute("""SELECT count(*) FROM v5_delivery WHERE channel=?
+                            AND alert!=? AND state IN ('queued','sending','deferred')""",
+                                                          (channel, incident.id)).fetchone()[0] >= self.config.capacity:
+                        state = "suppressed"
+                    db.execute("""INSERT INTO v5_delivery (alert,channel,state,t_detect,t_enqueued,due) VALUES (?,?,?,?,?,?)
+                                  ON CONFLICT(alert,channel) DO UPDATE SET state=excluded.state,t_detect=excluded.t_detect,
+                                  attempts=0,t_enqueued=excluded.t_enqueued,due=excluded.due,t_started=NULL,
+                                  t_send_ack=NULL,failure=NULL""",
+                               (incident.id, channel, state, now, now, now + self.config.digest_seconds))
+        return incident.id
+
     def snapshot(self, limit=30):
         with self.transaction(write=False) as db:
-            groups = db.execute("SELECT * FROM v5_groups ORDER BY latest DESC, id LIMIT ?", (limit,)).fetchall()
+            groups = db.execute("""SELECT g.*,c.status AS campaign_status FROM v5_groups g
+                                   LEFT JOIN v7_campaign_thread c ON g.id=c.alert
+                                   ORDER BY latest DESC, id LIMIT ?""", (limit,)).fetchall()
             result = []
             for row in groups:
                 channels = db.execute("SELECT channel, state FROM v5_delivery WHERE alert=?", (row["id"],))
@@ -134,7 +177,8 @@ class AlertStore:
                                          detection_type=row["type"], severity=SEVERITIES[row["severity"]],
                                          window=row["window"], first_detection=row["first"],
                                          latest_detection=row["latest"], count=row["count"],
-                                         evidence_sample=row["sample"], channels=dict(channels)))
+                                         evidence_sample=row["sample"], channels=dict(channels),
+                                         campaign_status=row["campaign_status"]))
             return result
 
     def claim(self, channel, now, limit):

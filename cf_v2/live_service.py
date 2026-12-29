@@ -15,7 +15,7 @@ from starlette.responses import Response, StreamingResponse
 from starlette.routing import Route as StarletteRoute
 
 from cf_v2.alerts import AlertConfig, AlertStore, DeliveryWorkers
-from cf_v2.flags import Switch
+from cf_v2.flags import LoggingMode, Switch
 from cf_v2.gateway.policy import Route
 from cf_v2.monitoring import (
     Ingestion, ReplaySource, RPCConfig, RPCMonitor, RPCTelemetry, capture_lab, cicids_records, flow_detector, replay,
@@ -75,6 +75,17 @@ class LiveService:
         if flags.alerts == Switch.ON:
             self.configure_alerts()
         self.ingestions = []
+        self.correlation = None
+        if flags.correlation == Switch.ON:
+            from cf_v2.correlation import Correlation, CorrelationConfig
+
+            if self.store is None or flags.logging_mode != LoggingMode.SYNCHRONOUS:
+                raise ValueError("Correlation requires V5 alerts and synchronous V2 evidence")
+            path = Path(env["CF_V7_CORRELATION_DB"])
+            if not path.is_absolute() or path.suffix != ".sqlite3" or path.resolve() == Path(self.store.path).resolve():
+                raise ValueError("Correlation requires a dedicated absolute .sqlite3 path")
+            config = CorrelationConfig.model_validate_json(env.get("CF_V7_CORRELATION_CONFIG", "{}"))
+            self.correlation = Correlation(path, env["CF_GATEWAY_EVIDENCE_DB"], config)
         self.wallet = None
         if flags.wallet_watch == Switch.ON:
             self.wallet = self.configure_wallet()
@@ -224,6 +235,8 @@ class LiveService:
     @asynccontextmanager
     async def lifespan(self):
         jobs = [self.persist]
+        if self.correlation:
+            jobs.extend((self.correlation.run, self.publish_campaigns))
         if self.wallet:
             jobs.extend((self.wallet.run, self.dispatch_wallet))
         for ingestion, producer in self.ingestions:
@@ -247,6 +260,14 @@ class LiveService:
             self.persist_one(event, time())
 
         await self.wallet.dispatch(sink)
+
+    async def publish_campaigns(self):
+        while True:
+            try:
+                await asyncio.to_thread(self.correlation.publish, self.evidence.logger, self.store)
+            except Exception:
+                LOG.warning("v7_campaign_delivery_retry")
+            await asyncio.sleep(.1)
 
     def delivery_job(self, channel):
         async def job():

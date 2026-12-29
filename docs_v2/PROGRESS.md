@@ -276,3 +276,9 @@
 - **Done.** The owner explicitly approved the architecture and evidence-based entity-linking policy and separately approved the measurement methodology and thresholds at planning commit `042e69f25af17d950cb876b2321f6b4391afd7b9`.
 - **Next.** Implement Slices 2–4 and qualify three runs of 60 positive and 100 negative scenarios each, plus isolated component-failure trials. Required thresholds are at least 95% recall, at most 1% false campaigns, at most 2 seconds p95 time-to-correlate, and at most 10 seconds p95 and 12 seconds maximum blind-spot latency to independent sink acknowledgment. [Approved measurement plan](V7_MEASUREMENT_PLAN.md)
 - **Blockers.** None at the Slice 1 approval checkpoint.
+
+## V7 Slice 2
+
+- **Done.** Added the durable campaign engine, attested entity links and V5 campaign thread integration.
+- **Next.** Add isolated health monitoring and extend focused qualification through the integrated launchers.
+- **Blockers.** Final integrated qualification is pending.

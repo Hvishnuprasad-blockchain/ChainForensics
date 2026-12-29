@@ -22,6 +22,8 @@ def main() -> None:
         raise SystemExit("V5 monitoring requires the protected V4 gateway launcher")
     if flags.wallet_watch == Switch.ON:
         raise SystemExit("V6 wallet monitoring requires the protected V4 gateway launcher")
+    if Switch.ON in (flags.correlation, flags.health):
+        raise SystemExit("V7 monitoring requires the protected V4 gateway launcher")
 
     import uvicorn
 

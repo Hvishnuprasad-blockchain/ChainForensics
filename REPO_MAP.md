@@ -224,3 +224,6 @@
 | `tests_v2/test_v7_health.py` | Sentinel policy, independent delivery, and evidence recovery fixtures |
 | `cf_v2/health/coverage.py` | Validated static inventory and live health view through V4 |
 | `tests_v2/test_v7_coverage.py` | Coverage freshness and authenticated route qualification |
+| `integration_v2/test_v7_local.py` | Isolated worker failures and trusted-head verification on Hardhat |
+| `scripts_v2/v7_measure.py` | Preregistered campaign corpus, V5 comparison and measurement receipts |
+| `baseline/v7-qualification/approved-campaign-manifest/manifest.json` | Frozen campaign labels, run seeds and approved thresholds |

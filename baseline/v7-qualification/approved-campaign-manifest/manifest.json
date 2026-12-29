@@ -1,0 +1,1868 @@
+{
+  "approval": "042e69f25af17d950cb876b2321f6b4391afd7b9",
+  "blind_max_ms": 12000,
+  "blind_p95_ms_max": 10000,
+  "campaign_p95_ms_max": 2000,
+  "campaign_timeout_ms": 5000,
+  "definitions": [
+    {
+      "case_number": 0,
+      "constituents": [
+        "complete-00-0",
+        "complete-00-1",
+        "complete-00-2",
+        "complete-00-3"
+      ],
+      "id": "complete-00",
+      "restart": true,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "complete"
+    },
+    {
+      "case_number": 1,
+      "constituents": [
+        "complete-01-0",
+        "complete-01-1",
+        "complete-01-2",
+        "complete-01-3"
+      ],
+      "id": "complete-01",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "complete"
+    },
+    {
+      "case_number": 2,
+      "constituents": [
+        "complete-02-0",
+        "complete-02-1",
+        "complete-02-2",
+        "complete-02-3"
+      ],
+      "id": "complete-02",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "complete"
+    },
+    {
+      "case_number": 3,
+      "constituents": [
+        "complete-03-0",
+        "complete-03-1",
+        "complete-03-2",
+        "complete-03-3"
+      ],
+      "id": "complete-03",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "complete"
+    },
+    {
+      "case_number": 4,
+      "constituents": [
+        "complete-04-0",
+        "complete-04-1",
+        "complete-04-2",
+        "complete-04-3"
+      ],
+      "id": "complete-04",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "complete"
+    },
+    {
+      "case_number": 5,
+      "constituents": [
+        "complete-05-0",
+        "complete-05-1",
+        "complete-05-2",
+        "complete-05-3"
+      ],
+      "id": "complete-05",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "complete"
+    },
+    {
+      "case_number": 6,
+      "constituents": [
+        "complete-06-0",
+        "complete-06-1",
+        "complete-06-2",
+        "complete-06-3"
+      ],
+      "id": "complete-06",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "complete"
+    },
+    {
+      "case_number": 7,
+      "constituents": [
+        "complete-07-0",
+        "complete-07-1",
+        "complete-07-2",
+        "complete-07-3"
+      ],
+      "id": "complete-07",
+      "restart": true,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "complete"
+    },
+    {
+      "case_number": 8,
+      "constituents": [
+        "complete-08-0",
+        "complete-08-1",
+        "complete-08-2",
+        "complete-08-3"
+      ],
+      "id": "complete-08",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "complete"
+    },
+    {
+      "case_number": 9,
+      "constituents": [
+        "complete-09-0",
+        "complete-09-1",
+        "complete-09-2",
+        "complete-09-3"
+      ],
+      "id": "complete-09",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "complete"
+    },
+    {
+      "case_number": 10,
+      "constituents": [
+        "complete-10-0",
+        "complete-10-1",
+        "complete-10-2",
+        "complete-10-3"
+      ],
+      "id": "complete-10",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "complete"
+    },
+    {
+      "case_number": 11,
+      "constituents": [
+        "complete-11-0",
+        "complete-11-1",
+        "complete-11-2",
+        "complete-11-3"
+      ],
+      "id": "complete-11",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "complete"
+    },
+    {
+      "case_number": 12,
+      "constituents": [
+        "complete-12-0",
+        "complete-12-1",
+        "complete-12-2",
+        "complete-12-3"
+      ],
+      "id": "complete-12",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "complete"
+    },
+    {
+      "case_number": 13,
+      "constituents": [
+        "complete-13-0",
+        "complete-13-1",
+        "complete-13-2",
+        "complete-13-3"
+      ],
+      "id": "complete-13",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "complete"
+    },
+    {
+      "case_number": 14,
+      "constituents": [
+        "complete-14-0",
+        "complete-14-1",
+        "complete-14-2",
+        "complete-14-3"
+      ],
+      "id": "complete-14",
+      "restart": true,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "complete"
+    },
+    {
+      "case_number": 15,
+      "constituents": [
+        "complete-15-0",
+        "complete-15-1",
+        "complete-15-2",
+        "complete-15-3"
+      ],
+      "id": "complete-15",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "complete"
+    },
+    {
+      "case_number": 16,
+      "constituents": [
+        "complete-16-0",
+        "complete-16-1",
+        "complete-16-2",
+        "complete-16-3"
+      ],
+      "id": "complete-16",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "complete"
+    },
+    {
+      "case_number": 17,
+      "constituents": [
+        "complete-17-0",
+        "complete-17-1",
+        "complete-17-2",
+        "complete-17-3"
+      ],
+      "id": "complete-17",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "complete"
+    },
+    {
+      "case_number": 18,
+      "constituents": [
+        "complete-18-0",
+        "complete-18-1",
+        "complete-18-2",
+        "complete-18-3"
+      ],
+      "id": "complete-18",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "complete"
+    },
+    {
+      "case_number": 19,
+      "constituents": [
+        "complete-19-0",
+        "complete-19-1",
+        "complete-19-2",
+        "complete-19-3"
+      ],
+      "id": "complete-19",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "complete"
+    },
+    {
+      "case_number": 20,
+      "constituents": [
+        "complete-20-0",
+        "complete-20-1",
+        "complete-20-2",
+        "complete-20-3"
+      ],
+      "id": "complete-20",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "complete"
+    },
+    {
+      "case_number": 21,
+      "constituents": [
+        "complete-21-0",
+        "complete-21-1",
+        "complete-21-2",
+        "complete-21-3"
+      ],
+      "id": "complete-21",
+      "restart": true,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "complete"
+    },
+    {
+      "case_number": 22,
+      "constituents": [
+        "complete-22-0",
+        "complete-22-1",
+        "complete-22-2",
+        "complete-22-3"
+      ],
+      "id": "complete-22",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "complete"
+    },
+    {
+      "case_number": 23,
+      "constituents": [
+        "complete-23-0",
+        "complete-23-1",
+        "complete-23-2",
+        "complete-23-3"
+      ],
+      "id": "complete-23",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "complete"
+    },
+    {
+      "case_number": 24,
+      "constituents": [
+        "complete-24-0",
+        "complete-24-1",
+        "complete-24-2",
+        "complete-24-3"
+      ],
+      "id": "complete-24",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "complete"
+    },
+    {
+      "case_number": 25,
+      "constituents": [
+        "complete-25-0",
+        "complete-25-1",
+        "complete-25-2",
+        "complete-25-3"
+      ],
+      "id": "complete-25",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "complete"
+    },
+    {
+      "case_number": 26,
+      "constituents": [
+        "complete-26-0",
+        "complete-26-1",
+        "complete-26-2",
+        "complete-26-3"
+      ],
+      "id": "complete-26",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "complete"
+    },
+    {
+      "case_number": 27,
+      "constituents": [
+        "complete-27-0",
+        "complete-27-1",
+        "complete-27-2",
+        "complete-27-3"
+      ],
+      "id": "complete-27",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "complete"
+    },
+    {
+      "case_number": 28,
+      "constituents": [
+        "complete-28-0",
+        "complete-28-1",
+        "complete-28-2",
+        "complete-28-3"
+      ],
+      "id": "complete-28",
+      "restart": true,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "complete"
+    },
+    {
+      "case_number": 29,
+      "constituents": [
+        "complete-29-0",
+        "complete-29-1",
+        "complete-29-2",
+        "complete-29-3"
+      ],
+      "id": "complete-29",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "complete"
+    },
+    {
+      "case_number": 0,
+      "constituents": [
+        "out_of_order-00-0",
+        "out_of_order-00-1",
+        "out_of_order-00-2",
+        "out_of_order-00-3"
+      ],
+      "id": "out_of_order-00",
+      "restart": true,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "out_of_order"
+    },
+    {
+      "case_number": 1,
+      "constituents": [
+        "out_of_order-01-0",
+        "out_of_order-01-1",
+        "out_of_order-01-2",
+        "out_of_order-01-3"
+      ],
+      "id": "out_of_order-01",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "out_of_order"
+    },
+    {
+      "case_number": 2,
+      "constituents": [
+        "out_of_order-02-0",
+        "out_of_order-02-1",
+        "out_of_order-02-2",
+        "out_of_order-02-3"
+      ],
+      "id": "out_of_order-02",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "out_of_order"
+    },
+    {
+      "case_number": 3,
+      "constituents": [
+        "out_of_order-03-0",
+        "out_of_order-03-1",
+        "out_of_order-03-2",
+        "out_of_order-03-3"
+      ],
+      "id": "out_of_order-03",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "out_of_order"
+    },
+    {
+      "case_number": 4,
+      "constituents": [
+        "out_of_order-04-0",
+        "out_of_order-04-1",
+        "out_of_order-04-2",
+        "out_of_order-04-3"
+      ],
+      "id": "out_of_order-04",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "out_of_order"
+    },
+    {
+      "case_number": 5,
+      "constituents": [
+        "out_of_order-05-0",
+        "out_of_order-05-1",
+        "out_of_order-05-2",
+        "out_of_order-05-3"
+      ],
+      "id": "out_of_order-05",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "out_of_order"
+    },
+    {
+      "case_number": 6,
+      "constituents": [
+        "out_of_order-06-0",
+        "out_of_order-06-1",
+        "out_of_order-06-2",
+        "out_of_order-06-3"
+      ],
+      "id": "out_of_order-06",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "out_of_order"
+    },
+    {
+      "case_number": 7,
+      "constituents": [
+        "out_of_order-07-0",
+        "out_of_order-07-1",
+        "out_of_order-07-2",
+        "out_of_order-07-3"
+      ],
+      "id": "out_of_order-07",
+      "restart": true,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "out_of_order"
+    },
+    {
+      "case_number": 8,
+      "constituents": [
+        "out_of_order-08-0",
+        "out_of_order-08-1",
+        "out_of_order-08-2",
+        "out_of_order-08-3"
+      ],
+      "id": "out_of_order-08",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "out_of_order"
+    },
+    {
+      "case_number": 9,
+      "constituents": [
+        "out_of_order-09-0",
+        "out_of_order-09-1",
+        "out_of_order-09-2",
+        "out_of_order-09-3"
+      ],
+      "id": "out_of_order-09",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "out_of_order"
+    },
+    {
+      "case_number": 10,
+      "constituents": [
+        "out_of_order-10-0",
+        "out_of_order-10-1",
+        "out_of_order-10-2",
+        "out_of_order-10-3"
+      ],
+      "id": "out_of_order-10",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "out_of_order"
+    },
+    {
+      "case_number": 11,
+      "constituents": [
+        "out_of_order-11-0",
+        "out_of_order-11-1",
+        "out_of_order-11-2",
+        "out_of_order-11-3"
+      ],
+      "id": "out_of_order-11",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "out_of_order"
+    },
+    {
+      "case_number": 12,
+      "constituents": [
+        "out_of_order-12-0",
+        "out_of_order-12-1",
+        "out_of_order-12-2",
+        "out_of_order-12-3"
+      ],
+      "id": "out_of_order-12",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "out_of_order"
+    },
+    {
+      "case_number": 13,
+      "constituents": [
+        "out_of_order-13-0",
+        "out_of_order-13-1",
+        "out_of_order-13-2",
+        "out_of_order-13-3"
+      ],
+      "id": "out_of_order-13",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "out_of_order"
+    },
+    {
+      "case_number": 14,
+      "constituents": [
+        "out_of_order-14-0",
+        "out_of_order-14-1",
+        "out_of_order-14-2",
+        "out_of_order-14-3"
+      ],
+      "id": "out_of_order-14",
+      "restart": true,
+      "stages": [
+        "recon",
+        "access",
+        "execution",
+        "impact"
+      ],
+      "stratum": "out_of_order"
+    },
+    {
+      "case_number": 0,
+      "constituents": [
+        "partial-00-0",
+        "partial-00-1",
+        "partial-00-2"
+      ],
+      "id": "partial-00",
+      "restart": true,
+      "stages": [
+        "recon",
+        "access",
+        "execution"
+      ],
+      "stratum": "partial"
+    },
+    {
+      "case_number": 1,
+      "constituents": [
+        "partial-01-0",
+        "partial-01-1",
+        "partial-01-2"
+      ],
+      "id": "partial-01",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution"
+      ],
+      "stratum": "partial"
+    },
+    {
+      "case_number": 2,
+      "constituents": [
+        "partial-02-0",
+        "partial-02-1",
+        "partial-02-2"
+      ],
+      "id": "partial-02",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution"
+      ],
+      "stratum": "partial"
+    },
+    {
+      "case_number": 3,
+      "constituents": [
+        "partial-03-0",
+        "partial-03-1",
+        "partial-03-2"
+      ],
+      "id": "partial-03",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution"
+      ],
+      "stratum": "partial"
+    },
+    {
+      "case_number": 4,
+      "constituents": [
+        "partial-04-0",
+        "partial-04-1",
+        "partial-04-2"
+      ],
+      "id": "partial-04",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution"
+      ],
+      "stratum": "partial"
+    },
+    {
+      "case_number": 5,
+      "constituents": [
+        "partial-05-0",
+        "partial-05-1",
+        "partial-05-2"
+      ],
+      "id": "partial-05",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution"
+      ],
+      "stratum": "partial"
+    },
+    {
+      "case_number": 6,
+      "constituents": [
+        "partial-06-0",
+        "partial-06-1",
+        "partial-06-2"
+      ],
+      "id": "partial-06",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution"
+      ],
+      "stratum": "partial"
+    },
+    {
+      "case_number": 7,
+      "constituents": [
+        "partial-07-0",
+        "partial-07-1",
+        "partial-07-2"
+      ],
+      "id": "partial-07",
+      "restart": true,
+      "stages": [
+        "recon",
+        "access",
+        "execution"
+      ],
+      "stratum": "partial"
+    },
+    {
+      "case_number": 8,
+      "constituents": [
+        "partial-08-0",
+        "partial-08-1",
+        "partial-08-2"
+      ],
+      "id": "partial-08",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution"
+      ],
+      "stratum": "partial"
+    },
+    {
+      "case_number": 9,
+      "constituents": [
+        "partial-09-0",
+        "partial-09-1",
+        "partial-09-2"
+      ],
+      "id": "partial-09",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution"
+      ],
+      "stratum": "partial"
+    },
+    {
+      "case_number": 10,
+      "constituents": [
+        "partial-10-0",
+        "partial-10-1",
+        "partial-10-2"
+      ],
+      "id": "partial-10",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution"
+      ],
+      "stratum": "partial"
+    },
+    {
+      "case_number": 11,
+      "constituents": [
+        "partial-11-0",
+        "partial-11-1",
+        "partial-11-2"
+      ],
+      "id": "partial-11",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution"
+      ],
+      "stratum": "partial"
+    },
+    {
+      "case_number": 12,
+      "constituents": [
+        "partial-12-0",
+        "partial-12-1",
+        "partial-12-2"
+      ],
+      "id": "partial-12",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution"
+      ],
+      "stratum": "partial"
+    },
+    {
+      "case_number": 13,
+      "constituents": [
+        "partial-13-0",
+        "partial-13-1",
+        "partial-13-2"
+      ],
+      "id": "partial-13",
+      "restart": false,
+      "stages": [
+        "recon",
+        "access",
+        "execution"
+      ],
+      "stratum": "partial"
+    },
+    {
+      "case_number": 14,
+      "constituents": [
+        "partial-14-0",
+        "partial-14-1",
+        "partial-14-2"
+      ],
+      "id": "partial-14",
+      "restart": true,
+      "stages": [
+        "recon",
+        "access",
+        "execution"
+      ],
+      "stratum": "partial"
+    },
+    {
+      "case_number": 0,
+      "constituents": [],
+      "id": "mixed_benign-00",
+      "restart": false,
+      "stages": [],
+      "stratum": "mixed_benign"
+    },
+    {
+      "case_number": 1,
+      "constituents": [],
+      "id": "mixed_benign-01",
+      "restart": false,
+      "stages": [],
+      "stratum": "mixed_benign"
+    },
+    {
+      "case_number": 2,
+      "constituents": [],
+      "id": "mixed_benign-02",
+      "restart": false,
+      "stages": [],
+      "stratum": "mixed_benign"
+    },
+    {
+      "case_number": 3,
+      "constituents": [],
+      "id": "mixed_benign-03",
+      "restart": false,
+      "stages": [],
+      "stratum": "mixed_benign"
+    },
+    {
+      "case_number": 4,
+      "constituents": [],
+      "id": "mixed_benign-04",
+      "restart": false,
+      "stages": [],
+      "stratum": "mixed_benign"
+    },
+    {
+      "case_number": 5,
+      "constituents": [],
+      "id": "mixed_benign-05",
+      "restart": false,
+      "stages": [],
+      "stratum": "mixed_benign"
+    },
+    {
+      "case_number": 6,
+      "constituents": [],
+      "id": "mixed_benign-06",
+      "restart": false,
+      "stages": [],
+      "stratum": "mixed_benign"
+    },
+    {
+      "case_number": 7,
+      "constituents": [],
+      "id": "mixed_benign-07",
+      "restart": false,
+      "stages": [],
+      "stratum": "mixed_benign"
+    },
+    {
+      "case_number": 8,
+      "constituents": [],
+      "id": "mixed_benign-08",
+      "restart": false,
+      "stages": [],
+      "stratum": "mixed_benign"
+    },
+    {
+      "case_number": 9,
+      "constituents": [],
+      "id": "mixed_benign-09",
+      "restart": false,
+      "stages": [],
+      "stratum": "mixed_benign"
+    },
+    {
+      "case_number": 10,
+      "constituents": [],
+      "id": "mixed_benign-10",
+      "restart": false,
+      "stages": [],
+      "stratum": "mixed_benign"
+    },
+    {
+      "case_number": 11,
+      "constituents": [],
+      "id": "mixed_benign-11",
+      "restart": false,
+      "stages": [],
+      "stratum": "mixed_benign"
+    },
+    {
+      "case_number": 12,
+      "constituents": [],
+      "id": "mixed_benign-12",
+      "restart": false,
+      "stages": [],
+      "stratum": "mixed_benign"
+    },
+    {
+      "case_number": 13,
+      "constituents": [],
+      "id": "mixed_benign-13",
+      "restart": false,
+      "stages": [],
+      "stratum": "mixed_benign"
+    },
+    {
+      "case_number": 14,
+      "constituents": [],
+      "id": "mixed_benign-14",
+      "restart": false,
+      "stages": [],
+      "stratum": "mixed_benign"
+    },
+    {
+      "case_number": 15,
+      "constituents": [],
+      "id": "mixed_benign-15",
+      "restart": false,
+      "stages": [],
+      "stratum": "mixed_benign"
+    },
+    {
+      "case_number": 16,
+      "constituents": [],
+      "id": "mixed_benign-16",
+      "restart": false,
+      "stages": [],
+      "stratum": "mixed_benign"
+    },
+    {
+      "case_number": 17,
+      "constituents": [],
+      "id": "mixed_benign-17",
+      "restart": false,
+      "stages": [],
+      "stratum": "mixed_benign"
+    },
+    {
+      "case_number": 18,
+      "constituents": [],
+      "id": "mixed_benign-18",
+      "restart": false,
+      "stages": [],
+      "stratum": "mixed_benign"
+    },
+    {
+      "case_number": 19,
+      "constituents": [],
+      "id": "mixed_benign-19",
+      "restart": false,
+      "stages": [],
+      "stratum": "mixed_benign"
+    },
+    {
+      "case_number": 0,
+      "constituents": [],
+      "id": "missing_stage-00",
+      "restart": false,
+      "stages": [],
+      "stratum": "missing_stage"
+    },
+    {
+      "case_number": 1,
+      "constituents": [],
+      "id": "missing_stage-01",
+      "restart": false,
+      "stages": [],
+      "stratum": "missing_stage"
+    },
+    {
+      "case_number": 2,
+      "constituents": [],
+      "id": "missing_stage-02",
+      "restart": false,
+      "stages": [],
+      "stratum": "missing_stage"
+    },
+    {
+      "case_number": 3,
+      "constituents": [],
+      "id": "missing_stage-03",
+      "restart": false,
+      "stages": [],
+      "stratum": "missing_stage"
+    },
+    {
+      "case_number": 4,
+      "constituents": [],
+      "id": "missing_stage-04",
+      "restart": false,
+      "stages": [],
+      "stratum": "missing_stage"
+    },
+    {
+      "case_number": 5,
+      "constituents": [],
+      "id": "missing_stage-05",
+      "restart": false,
+      "stages": [],
+      "stratum": "missing_stage"
+    },
+    {
+      "case_number": 6,
+      "constituents": [],
+      "id": "missing_stage-06",
+      "restart": false,
+      "stages": [],
+      "stratum": "missing_stage"
+    },
+    {
+      "case_number": 7,
+      "constituents": [],
+      "id": "missing_stage-07",
+      "restart": false,
+      "stages": [],
+      "stratum": "missing_stage"
+    },
+    {
+      "case_number": 8,
+      "constituents": [],
+      "id": "missing_stage-08",
+      "restart": false,
+      "stages": [],
+      "stratum": "missing_stage"
+    },
+    {
+      "case_number": 9,
+      "constituents": [],
+      "id": "missing_stage-09",
+      "restart": false,
+      "stages": [],
+      "stratum": "missing_stage"
+    },
+    {
+      "case_number": 10,
+      "constituents": [],
+      "id": "missing_stage-10",
+      "restart": false,
+      "stages": [],
+      "stratum": "missing_stage"
+    },
+    {
+      "case_number": 11,
+      "constituents": [],
+      "id": "missing_stage-11",
+      "restart": false,
+      "stages": [],
+      "stratum": "missing_stage"
+    },
+    {
+      "case_number": 12,
+      "constituents": [],
+      "id": "missing_stage-12",
+      "restart": false,
+      "stages": [],
+      "stratum": "missing_stage"
+    },
+    {
+      "case_number": 13,
+      "constituents": [],
+      "id": "missing_stage-13",
+      "restart": false,
+      "stages": [],
+      "stratum": "missing_stage"
+    },
+    {
+      "case_number": 14,
+      "constituents": [],
+      "id": "missing_stage-14",
+      "restart": false,
+      "stages": [],
+      "stratum": "missing_stage"
+    },
+    {
+      "case_number": 15,
+      "constituents": [],
+      "id": "missing_stage-15",
+      "restart": false,
+      "stages": [],
+      "stratum": "missing_stage"
+    },
+    {
+      "case_number": 16,
+      "constituents": [],
+      "id": "missing_stage-16",
+      "restart": false,
+      "stages": [],
+      "stratum": "missing_stage"
+    },
+    {
+      "case_number": 17,
+      "constituents": [],
+      "id": "missing_stage-17",
+      "restart": false,
+      "stages": [],
+      "stratum": "missing_stage"
+    },
+    {
+      "case_number": 18,
+      "constituents": [],
+      "id": "missing_stage-18",
+      "restart": false,
+      "stages": [],
+      "stratum": "missing_stage"
+    },
+    {
+      "case_number": 19,
+      "constituents": [],
+      "id": "missing_stage-19",
+      "restart": false,
+      "stages": [],
+      "stratum": "missing_stage"
+    },
+    {
+      "case_number": 0,
+      "constituents": [],
+      "id": "shared_ip-00",
+      "restart": false,
+      "stages": [],
+      "stratum": "shared_ip"
+    },
+    {
+      "case_number": 1,
+      "constituents": [],
+      "id": "shared_ip-01",
+      "restart": false,
+      "stages": [],
+      "stratum": "shared_ip"
+    },
+    {
+      "case_number": 2,
+      "constituents": [],
+      "id": "shared_ip-02",
+      "restart": false,
+      "stages": [],
+      "stratum": "shared_ip"
+    },
+    {
+      "case_number": 3,
+      "constituents": [],
+      "id": "shared_ip-03",
+      "restart": false,
+      "stages": [],
+      "stratum": "shared_ip"
+    },
+    {
+      "case_number": 4,
+      "constituents": [],
+      "id": "shared_ip-04",
+      "restart": false,
+      "stages": [],
+      "stratum": "shared_ip"
+    },
+    {
+      "case_number": 5,
+      "constituents": [],
+      "id": "shared_ip-05",
+      "restart": false,
+      "stages": [],
+      "stratum": "shared_ip"
+    },
+    {
+      "case_number": 6,
+      "constituents": [],
+      "id": "shared_ip-06",
+      "restart": false,
+      "stages": [],
+      "stratum": "shared_ip"
+    },
+    {
+      "case_number": 7,
+      "constituents": [],
+      "id": "shared_ip-07",
+      "restart": false,
+      "stages": [],
+      "stratum": "shared_ip"
+    },
+    {
+      "case_number": 8,
+      "constituents": [],
+      "id": "shared_ip-08",
+      "restart": false,
+      "stages": [],
+      "stratum": "shared_ip"
+    },
+    {
+      "case_number": 9,
+      "constituents": [],
+      "id": "shared_ip-09",
+      "restart": false,
+      "stages": [],
+      "stratum": "shared_ip"
+    },
+    {
+      "case_number": 10,
+      "constituents": [],
+      "id": "shared_ip-10",
+      "restart": false,
+      "stages": [],
+      "stratum": "shared_ip"
+    },
+    {
+      "case_number": 11,
+      "constituents": [],
+      "id": "shared_ip-11",
+      "restart": false,
+      "stages": [],
+      "stratum": "shared_ip"
+    },
+    {
+      "case_number": 12,
+      "constituents": [],
+      "id": "shared_ip-12",
+      "restart": false,
+      "stages": [],
+      "stratum": "shared_ip"
+    },
+    {
+      "case_number": 13,
+      "constituents": [],
+      "id": "shared_ip-13",
+      "restart": false,
+      "stages": [],
+      "stratum": "shared_ip"
+    },
+    {
+      "case_number": 14,
+      "constituents": [],
+      "id": "shared_ip-14",
+      "restart": false,
+      "stages": [],
+      "stratum": "shared_ip"
+    },
+    {
+      "case_number": 15,
+      "constituents": [],
+      "id": "shared_ip-15",
+      "restart": false,
+      "stages": [],
+      "stratum": "shared_ip"
+    },
+    {
+      "case_number": 16,
+      "constituents": [],
+      "id": "shared_ip-16",
+      "restart": false,
+      "stages": [],
+      "stratum": "shared_ip"
+    },
+    {
+      "case_number": 17,
+      "constituents": [],
+      "id": "shared_ip-17",
+      "restart": false,
+      "stages": [],
+      "stratum": "shared_ip"
+    },
+    {
+      "case_number": 18,
+      "constituents": [],
+      "id": "shared_ip-18",
+      "restart": false,
+      "stages": [],
+      "stratum": "shared_ip"
+    },
+    {
+      "case_number": 19,
+      "constituents": [],
+      "id": "shared_ip-19",
+      "restart": false,
+      "stages": [],
+      "stratum": "shared_ip"
+    },
+    {
+      "case_number": 0,
+      "constituents": [],
+      "id": "ambiguous-00",
+      "restart": false,
+      "stages": [],
+      "stratum": "ambiguous"
+    },
+    {
+      "case_number": 1,
+      "constituents": [],
+      "id": "ambiguous-01",
+      "restart": false,
+      "stages": [],
+      "stratum": "ambiguous"
+    },
+    {
+      "case_number": 2,
+      "constituents": [],
+      "id": "ambiguous-02",
+      "restart": false,
+      "stages": [],
+      "stratum": "ambiguous"
+    },
+    {
+      "case_number": 3,
+      "constituents": [],
+      "id": "ambiguous-03",
+      "restart": false,
+      "stages": [],
+      "stratum": "ambiguous"
+    },
+    {
+      "case_number": 4,
+      "constituents": [],
+      "id": "ambiguous-04",
+      "restart": false,
+      "stages": [],
+      "stratum": "ambiguous"
+    },
+    {
+      "case_number": 5,
+      "constituents": [],
+      "id": "ambiguous-05",
+      "restart": false,
+      "stages": [],
+      "stratum": "ambiguous"
+    },
+    {
+      "case_number": 6,
+      "constituents": [],
+      "id": "ambiguous-06",
+      "restart": false,
+      "stages": [],
+      "stratum": "ambiguous"
+    },
+    {
+      "case_number": 7,
+      "constituents": [],
+      "id": "ambiguous-07",
+      "restart": false,
+      "stages": [],
+      "stratum": "ambiguous"
+    },
+    {
+      "case_number": 8,
+      "constituents": [],
+      "id": "ambiguous-08",
+      "restart": false,
+      "stages": [],
+      "stratum": "ambiguous"
+    },
+    {
+      "case_number": 9,
+      "constituents": [],
+      "id": "ambiguous-09",
+      "restart": false,
+      "stages": [],
+      "stratum": "ambiguous"
+    },
+    {
+      "case_number": 10,
+      "constituents": [],
+      "id": "ambiguous-10",
+      "restart": false,
+      "stages": [],
+      "stratum": "ambiguous"
+    },
+    {
+      "case_number": 11,
+      "constituents": [],
+      "id": "ambiguous-11",
+      "restart": false,
+      "stages": [],
+      "stratum": "ambiguous"
+    },
+    {
+      "case_number": 12,
+      "constituents": [],
+      "id": "ambiguous-12",
+      "restart": false,
+      "stages": [],
+      "stratum": "ambiguous"
+    },
+    {
+      "case_number": 13,
+      "constituents": [],
+      "id": "ambiguous-13",
+      "restart": false,
+      "stages": [],
+      "stratum": "ambiguous"
+    },
+    {
+      "case_number": 14,
+      "constituents": [],
+      "id": "ambiguous-14",
+      "restart": false,
+      "stages": [],
+      "stratum": "ambiguous"
+    },
+    {
+      "case_number": 15,
+      "constituents": [],
+      "id": "ambiguous-15",
+      "restart": false,
+      "stages": [],
+      "stratum": "ambiguous"
+    },
+    {
+      "case_number": 16,
+      "constituents": [],
+      "id": "ambiguous-16",
+      "restart": false,
+      "stages": [],
+      "stratum": "ambiguous"
+    },
+    {
+      "case_number": 17,
+      "constituents": [],
+      "id": "ambiguous-17",
+      "restart": false,
+      "stages": [],
+      "stratum": "ambiguous"
+    },
+    {
+      "case_number": 18,
+      "constituents": [],
+      "id": "ambiguous-18",
+      "restart": false,
+      "stages": [],
+      "stratum": "ambiguous"
+    },
+    {
+      "case_number": 19,
+      "constituents": [],
+      "id": "ambiguous-19",
+      "restart": false,
+      "stages": [],
+      "stratum": "ambiguous"
+    },
+    {
+      "case_number": 0,
+      "constituents": [],
+      "id": "other_chain-00",
+      "restart": false,
+      "stages": [],
+      "stratum": "other_chain"
+    },
+    {
+      "case_number": 1,
+      "constituents": [],
+      "id": "other_chain-01",
+      "restart": false,
+      "stages": [],
+      "stratum": "other_chain"
+    },
+    {
+      "case_number": 2,
+      "constituents": [],
+      "id": "other_chain-02",
+      "restart": false,
+      "stages": [],
+      "stratum": "other_chain"
+    },
+    {
+      "case_number": 3,
+      "constituents": [],
+      "id": "other_chain-03",
+      "restart": false,
+      "stages": [],
+      "stratum": "other_chain"
+    },
+    {
+      "case_number": 4,
+      "constituents": [],
+      "id": "other_chain-04",
+      "restart": false,
+      "stages": [],
+      "stratum": "other_chain"
+    },
+    {
+      "case_number": 5,
+      "constituents": [],
+      "id": "other_chain-05",
+      "restart": false,
+      "stages": [],
+      "stratum": "other_chain"
+    },
+    {
+      "case_number": 6,
+      "constituents": [],
+      "id": "other_chain-06",
+      "restart": false,
+      "stages": [],
+      "stratum": "other_chain"
+    },
+    {
+      "case_number": 7,
+      "constituents": [],
+      "id": "other_chain-07",
+      "restart": false,
+      "stages": [],
+      "stratum": "other_chain"
+    },
+    {
+      "case_number": 8,
+      "constituents": [],
+      "id": "other_chain-08",
+      "restart": false,
+      "stages": [],
+      "stratum": "other_chain"
+    },
+    {
+      "case_number": 9,
+      "constituents": [],
+      "id": "other_chain-09",
+      "restart": false,
+      "stages": [],
+      "stratum": "other_chain"
+    },
+    {
+      "case_number": 10,
+      "constituents": [],
+      "id": "other_chain-10",
+      "restart": false,
+      "stages": [],
+      "stratum": "other_chain"
+    },
+    {
+      "case_number": 11,
+      "constituents": [],
+      "id": "other_chain-11",
+      "restart": false,
+      "stages": [],
+      "stratum": "other_chain"
+    },
+    {
+      "case_number": 12,
+      "constituents": [],
+      "id": "other_chain-12",
+      "restart": false,
+      "stages": [],
+      "stratum": "other_chain"
+    },
+    {
+      "case_number": 13,
+      "constituents": [],
+      "id": "other_chain-13",
+      "restart": false,
+      "stages": [],
+      "stratum": "other_chain"
+    },
+    {
+      "case_number": 14,
+      "constituents": [],
+      "id": "other_chain-14",
+      "restart": false,
+      "stages": [],
+      "stratum": "other_chain"
+    },
+    {
+      "case_number": 15,
+      "constituents": [],
+      "id": "other_chain-15",
+      "restart": false,
+      "stages": [],
+      "stratum": "other_chain"
+    },
+    {
+      "case_number": 16,
+      "constituents": [],
+      "id": "other_chain-16",
+      "restart": false,
+      "stages": [],
+      "stratum": "other_chain"
+    },
+    {
+      "case_number": 17,
+      "constituents": [],
+      "id": "other_chain-17",
+      "restart": false,
+      "stages": [],
+      "stratum": "other_chain"
+    },
+    {
+      "case_number": 18,
+      "constituents": [],
+      "id": "other_chain-18",
+      "restart": false,
+      "stages": [],
+      "stratum": "other_chain"
+    },
+    {
+      "case_number": 19,
+      "constituents": [],
+      "id": "other_chain-19",
+      "restart": false,
+      "stages": [],
+      "stratum": "other_chain"
+    }
+  ],
+  "false_rate_max": 0.01,
+  "pacing_ms": 25,
+  "plan_digest": "60ef0a5e39bbbf589e70a2e2ac5ed13100a426663ef1633cd01b807ac22e2e36ca62b6277a9fc55655bfaee310e3270e327091193433aba15905d3d7c3679f01",
+  "recall_min": 0.95,
+  "seeds": [
+    7,
+    17,
+    29
+  ]
+}

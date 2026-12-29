@@ -234,7 +234,9 @@ class Sentinel:
     async def delivery_loop(self, send):
         while True:
             try:
-                await self.deliver_one(send)
+                for _ in range(32):
+                    if not await self.deliver_one(send):
+                        break
             except sqlite3.Error:
                 LOG.warning("v7_sentinel_outbox_unavailable")
             await asyncio.sleep(self.config.sweep_seconds)

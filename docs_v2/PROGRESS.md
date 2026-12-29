@@ -9,7 +9,7 @@
 | V4 | APPROVED. Slices 1–3 and the final gate passed. Approval recorded at `v2-V4-approved`. |
 | V5 | APPROVED. Slices 1–4 and the final gate passed. Approval recorded at `v2-V5-approved`. |
 | V6 | APPROVED. Slices 1–4 and the final gate passed. Approval recorded at `v2-V6-approved`. |
-| V7 | READY. Local and hosted qualification passed. Explicit owner approval pending. |
+| V7 | APPROVED. Local and hosted qualification passed. Approval recorded at `v2-V7-approved`. |
 | V8 | Pending |
 | V9 | Pending |
 | V10 | Pending |
@@ -306,3 +306,9 @@
 - **Done.** Qualified `f38c5159131520971188ec28c7e162e3c4c4f0ee` on PR #7. All 138 independent notifications and recoveries passed, with 8.665 seconds p95 and 8.749 seconds maximum. Both cumulative lanes, both protected manifests, all security gates and all seven hosted checks passed. [Gate report](V7_GATE_REPORT.md)
 - **Next.** Stop at the explicit V7 owner approval checkpoint. [Exact candidate receipts](../baseline/v7-qualification/f38c5159131520971188ec28c7e162e3c4c4f0ee/)
 - **Blockers.** Owner approval is pending.
+
+## V7 owner approval
+
+- **Done.** Recorded explicit owner approval for qualified candidate `f38c5159131520971188ec28c7e162e3c4c4f0ee` on PR #7 and qualification record `f471de4f6826828945447ece861a25d9ff883100`. The annotated tag `v2-V7-approved` identifies this approval. [V7 Gate Report](V7_GATE_REPORT.md)
+- **Verification.** All seven hosted checks, the approved measurement thresholds, all 138 independent notifications and recoveries, all 120 deterministic replays, both cumulative lanes and the protected manifests passed. Receipt input comparisons verified the reuse. The V7 flags default to `off`.
+- **Next.** Stop at Sprint V7 approval. PR #7 remains open at the qualified implementation commit, consistent with the preceding sprint PRs.

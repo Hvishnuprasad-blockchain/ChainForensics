@@ -163,3 +163,10 @@
 | `baseline/v2-gate.3iWbzO/` | Final cumulative regression, baseline and redacted scan receipts |
 | `baseline/v2-hosted.Da66FL/` | Commit-bound Python and npm audits, remote tag check and submission receipt |
 | `baseline/v2-hosted-recheck.qLv1AX/` | Completed commit-bound hosted rollup for PR #2 |
+
+## Sprint V4 additions
+
+| Path | Purpose |
+| --- | --- |
+| `docs_v2/V4_GATEWAY_DESIGN.md` | Proposed rule table, authentication, route inventory and qualification design |
+| `docs_v2/ADR-V2-005-GATEWAY-FAILURE.md` | Proposed V2 launcher isolation, liveness and recovery policy |

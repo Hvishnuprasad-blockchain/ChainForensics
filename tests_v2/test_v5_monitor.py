@@ -1,9 +1,12 @@
 """Deterministic V5 fixtures. Every database is disposable."""
 
 import asyncio
+import smtplib
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from time import time
+from types import SimpleNamespace
 
 import httpx
 import pytest
@@ -12,7 +15,10 @@ from starlette.applications import Starlette
 from cf_v2.alerts import AlertConfig, AlertStore, DeliveryFailure, DeliveryWorkers
 from cf_v2.flags import Flags, Switch
 from cf_v2.live_service import ALERT_PATH, INTERNAL_HEADER, LiveService, stream_route
-from cf_v2.monitoring import Ingestion, ReplaySource, RPCConfig, RPCMonitor, RPCTelemetry, cicids_records, replay
+from cf_v2.monitoring import (
+    FlowRecord, Ingestion, ReplaySource, RPCConfig, RPCMonitor, RPCTelemetry, capture_lab, cicids_records,
+    flow_detector, replay,
+)
 from cf_v2.notification_channels import SMTP, Telegram, desktop
 from cf_v2.security_event import EventEntity, RedactedDetails, SecurityEvent
 
@@ -288,3 +294,89 @@ def test_telegram_provider_failure_does_not_expose_token(tmp_path):
         assert "fixture" not in str(raised.value)
         await bot.client.aclose()
     asyncio.run(exercise())
+
+
+def test_telegram_poll_uses_cursor_and_stops_on_permanent_provider_rejection(tmp_path):
+    from unittest.mock import AsyncMock
+
+    async def exercise():
+        bot = Telegram("12:" + "fixture", ["123"], AlertStore(tmp_path / "alerts.sqlite3", AlertConfig()),
+                       lambda _: None, lambda: True)
+        update = {"update_id": 7, "message": {"chat": {"id": 123}, "text": "/help"}}
+        assert bot.cursor() is None
+        bot.api = AsyncMock(side_effect=[
+            [update], {}, DeliveryFailure("telegram_rejected", permanent=True),
+        ])
+        await bot.poll()
+        assert bot.api.await_args_list[2].args[1]["offset"] == 8
+        await bot.client.aclose()
+    asyncio.run(exercise())
+
+
+def test_smtp_rejects_bad_credentials_and_unverified_certificates():
+    class FailureSMTP:
+        def __init__(self, *_args, **kwargs):
+            assert kwargs["context"].check_hostname
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_exc):
+            pass
+
+        def login(self, *_args):
+            raise smtplib.SMTPAuthenticationError(535, b"provider fixture private text")
+
+    smtp = SMTP("mail.example.test", 465, "fixture", "placeholder", "from@example.test",
+                ("to@example.test",), factory=FailureSMTP)
+    with pytest.raises(DeliveryFailure) as raised:
+        smtp.deliver("fixture")
+    assert raised.value.code == "smtp_rejected" and raised.value.permanent
+    assert "private text" not in str(raised.value)
+
+    with pytest.raises(ValueError):
+        SMTP("mail.example.test", 25, "fixture", "placeholder", "from@example.test",
+             ("to@example.test",), mode="plaintext")
+    with pytest.raises(ValueError):
+        SMTP("mail.example.test", 465, "fixture", "placeholder", "from@example.test",
+             ("to@example.test\nBcc: fixture@example.test",))
+
+
+def test_flow_detector_uses_existing_feature_contract():
+    from chainforensics.features import FEATURE_COLUMNS
+
+    fake = SimpleNamespace(
+        cleaner=SimpleNamespace(transform=lambda frame: frame),
+        model=SimpleNamespace(classes_=["BENIGN", "DDoS"], predict=lambda _: ["DDoS"],
+                              predict_proba=lambda _: [[0.05, 0.95]]),
+    )
+    detect = flow_detector(fake)
+    source = ReplaySource("synthetic", "fixture")
+    features = dict.fromkeys(FEATURE_COLUMNS, 1)
+    detection, = detect(FlowRecord("flow-fixture", START, source, features))
+    assert detection.layer == "flow" and detection.confidence == 0.95
+    assert detection.entity.value == "dataset:fixture"
+    fake.model.predict = lambda _: ["BENIGN"]
+    assert not detect(FlowRecord("flow-fixture", START, source, features, SOURCE))
+    with pytest.raises(ValueError):
+        detect(FlowRecord("flow-fixture", START, source, {"Flow Duration": 1}))
+
+
+def test_optional_capture_keeps_only_scoped_headers(monkeypatch):
+    ip, tcp = object(), object()
+    packet = {ip: SimpleNamespace(src="192.0.2.1"), tcp: SimpleNamespace(dport=8545)}
+
+    def sniff(**kwargs):
+        assert not kwargs["store"]
+        assert "src net 192.0.2.0/24 and dst net 192.0.2.0/24" in kwargs["filter"]
+        assert kwargs["iface"] == "isolated"
+        kwargs["prn"](packet)
+
+    module = SimpleNamespace(IP=ip, TCP=tcp, sniff=sniff)
+    monkeypatch.setitem(sys.modules, "scapy", SimpleNamespace(all=module))
+    monkeypatch.setitem(sys.modules, "scapy.all", module)
+    observation, = capture_lab("isolated", "192.0.2.0/24", 2, 5)
+    assert observation.source == SOURCE and observation.destination_port == 8545
+    assert observation.kind == "connection_attempt" and observation.method is None
+    with pytest.raises(ValueError):
+        capture_lab("isolated", "192.0.2.0/24", 0, 5)

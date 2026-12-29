@@ -3,10 +3,11 @@
 set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 head=$(git rev-parse HEAD)
-phase=${1:?Pass local, audits, submit or hosted}
+phase=${1:?Pass local, cumulative, audits, submit or hosted}
 out="$PWD/baseline/v4-qualification/$head/$phase"
 mkdir -p "$out"
 printf '%s\n' "$head" > "$out/commit.txt"
+trap 'printf "%s\n" "$?" > "$out/phase-status.txt"' EXIT
 python=${CF_V2_PYTHON:-$HOME/chainforensics-v1-baseline/.venv/bin/python}
 branch=v4-security-gateway
 test "$(node --version)" = v22.22.1
@@ -19,12 +20,17 @@ case "$phase" in
     "$python" -m scripts_v2.generate_coverage_matrix --check > "$out/coverage-matrix.log"
     "$python" -m pytest -q -s tests_v2/test_gateway.py tests_v2/test_gateway_sql.py \
         integration_v2/test_local_ledger.py::test_gateway_denials_reach_the_approved_ledger \
-        --cov=cf_v2.gateway --cov-report="json:$out/gateway-coverage.json" --cov-report=term \
+        --cov=cf_v2.gateway --cov-fail-under=85 --cov-report="json:$out/gateway-coverage.json" --cov-report=term \
         > "$out/gateway-tests.log" 2>&1
     "$python" -m scripts_v2.v4_equivalence "$out/equivalence.json" > "$out/equivalence.log" 2>&1
-    bash scripts_v2/qualify_v3_local.sh "$out/cumulative" > "$out/cumulative.log" 2>&1
     tail -n 20 "$out/gateway-tests.log"
-    cat "$out/cumulative/exit-codes.txt"
+    ;;
+  cumulative)
+    export PYTHONPATH=${PYTHONPATH:-/tmp/cf-v2-slice1.zLXTZj/test-dependencies}
+    export CF_V2_CONTRACT_WORKSPACE=${CF_V2_CONTRACT_WORKSPACE:-/tmp/cf-v2-ledger.SsVvqu}
+    export CF_V3_GITLEAKS=${CF_V3_GITLEAKS:-$HOME/chainforensics-v0-gate.9ShnPn/tools/gitleaks}
+    bash scripts_v2/qualify_v3_local.sh "$out" > "$out/qualification.log" 2>&1
+    cat "$out/exit-codes.txt"
     ;;
   audits)
     audit=${CF_V2_PIP_AUDIT:-$HOME/chainforensics-v0-gate.9ShnPn/audit/bin/pip-audit}

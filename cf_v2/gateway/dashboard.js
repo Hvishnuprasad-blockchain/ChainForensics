@@ -3,6 +3,25 @@
 const byId = (id) => document.getElementById(id);
 const show = (id, value) => { byId(id).textContent = JSON.stringify(value, null, 2); };
 let polling = false;
+let incidents = [];
+
+function renderIncident() {
+  const selected = incidents.find((item) => item.event_hash === byId("incident").value);
+  show("replay", selected || "No incident selected");
+}
+
+function updateIncidents(items) {
+  const selector = byId("incident");
+  const selected = selector.value;
+  incidents = items;
+  selector.replaceChildren();
+  for (const item of incidents) {
+    const label = [item.attack_type, item.timestamp, item.event_hash].filter(Boolean).join(" · ");
+    selector.add(new Option(label, item.event_hash));
+  }
+  if (incidents.some((item) => item.event_hash === selected)) selector.value = selected;
+  renderIncident();
+}
 
 async function request(path, options = {}) {
   const response = await fetch(path, { credentials: "same-origin", ...options });
@@ -15,6 +34,7 @@ async function refresh() {
   polling = true;
   try {
     const stats = await request("/api/dashboard/stats");
+    updateIncidents(stats.incidents?.items || []);
     show("stats", stats);
     byId("feeds").hidden = false;
     byId("sign-in").hidden = true;
@@ -53,6 +73,7 @@ byId("sign-in").addEventListener("submit", async (event) => {
     byId("status").textContent = error.message;
   }
 });
+byId("incident").addEventListener("change", renderIncident);
 
 function action(formId, path, body) {
   byId(formId).addEventListener("submit", async (event) => {

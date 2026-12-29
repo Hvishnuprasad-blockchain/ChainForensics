@@ -121,6 +121,34 @@ def test_rotation_and_token_validation(creds):
             creds.verify(value, instant)
 
 
+def test_signing_environment_and_trusted_issuer(creds, monkeypatch, capsys):
+    import sys
+
+    from cf_v2.gateway import auth
+
+    env = {"CF_GATEWAY_ISSUER": creds.issuer, "CF_GATEWAY_AUDIENCE": creds.audience}
+    for label, key in (("ACTIVE", creds.active), ("PREVIOUS", creds.previous)):
+        fields = {"KID": key.kid, "SECRET": auth.encode(key.secret), "START": str(key.starts), "END": str(key.ends)}
+        env.update({f"CF_GATEWAY_{label}_{name}": value for name, value in fields.items()})
+    assert Credentials.from_environment(env) == creds
+    with pytest.raises(ValueError, match="Incomplete"):
+        Credentials.from_environment(env | {"CF_GATEWAY_PREVIOUS_START": "invalid"})
+    with pytest.raises(ValueError, match="Invalid gateway signing key"):
+        Credentials.from_environment(env | {"CF_GATEWAY_ACTIVE_SECRET": auth.encode(b"short")})
+    with pytest.raises(ValueError, match="rotation overlap"):
+        Credentials.from_environment(env | {"CF_GATEWAY_PREVIOUS_KID": creds.active.kid})
+    with pytest.raises(ValueError, match="validity window"):
+        Credentials.from_environment({key: value for key, value in env.items() if "PREVIOUS" not in key}
+                                     | {"CF_GATEWAY_ACTIVE_END": str(int(time()) - 1)})
+    for key, value in env.items():
+        monkeypatch.setenv(key, value)
+    monkeypatch.setattr(sys, "argv", ["issue", "fixture-owner", "read", "--ttl", "60"])
+    auth.main()
+    output = capsys.readouterr()
+    assert creds.verify(output.out.strip()).subject == "fixture-owner"
+    assert not output.err
+
+
 @pytest.mark.parametrize("mode", ["monitor", "enforce"])
 def test_routes_mandatory_policy_and_evidence(creds, upstream, mode):
     proxy, logger = gateway(creds, upstream[0], mode)

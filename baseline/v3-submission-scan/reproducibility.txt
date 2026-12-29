@@ -1,0 +1,1 @@
+﻿Verified identical existing sweep and finalized CSV and SVG outputs with diff -qr -x adr-measured-results.md. The finalizer also emitted the measured ADR table. Comparison exited 0.

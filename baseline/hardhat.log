@@ -1,0 +1,24 @@
+Command: node_modules/.bin/hardhat.cmd test mocha --no-compile
+node:os:306
+    throw new ERR_SYSTEM_ERROR(ctx);
+          ^
+System.Management.Automation.RemoteException
+SystemError [ERR_SYSTEM_ERROR]: A system error occurred: uv_os_get_passwd returned ENOMEM (not enough memory)
+    at Object.userInfo (node:os:306:11)
+    at file:///D:/project%20copy/ChainForensics/node_modules/tsx/dist/temporary-directory-Du7LpLp9.mjs:1:659
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:655:26)
+    at async file:///D:/project%20copy/ChainForensics/node_modules/hardhat/dist/src/cli.js:11:18 {
+  code: 'ERR_SYSTEM_ERROR',
+  info: {
+    errno: -4057,
+    code: 'ENOMEM',
+    message: 'not enough memory',
+    syscall: 'uv_os_get_passwd'
+  },
+  errno: [Getter/Setter],
+  syscall: [Getter/Setter]
+}
+System.Management.Automation.RemoteException
+Node.js v25.6.1
+Exit code: 1

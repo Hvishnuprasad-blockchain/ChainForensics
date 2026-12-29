@@ -1,0 +1,5 @@
+﻿submission=55c19f1e30b63b952f4bd234d83cb280faa0bb2f
+v1-frozen=2e98ef9269c0ff17b063709c7c46073649060eb7
+v2-approved=731253ea2d434384ecd7d80eabfdd128da191ee1
+107 protected paths and both manifests match the V1 approval commit.
+Qualified V2 code, tests, contracts, dependency locks and workflows match the local candidate.

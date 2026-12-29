@@ -1,0 +1,5 @@
+Command: .venv/Scripts/python.exe -m pytest tests/ --ignore=tests/test_blockchain_local.py --ignore=tests/test_blockchain_duplicate.py --ignore=tests/test_sprint4_integration.py --ignore=tests/test_sprint5_real_persistence.py --cov=chainforensics --cov-report=term-missing --cov-report=json:baseline/python-coverage.json --cov-fail-under=80 -v
+did not find executable at '<USERPROFILE>\AppData\Local\Programs\Python\Python314\python.exe': Access is denied.
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+Exit code: 103

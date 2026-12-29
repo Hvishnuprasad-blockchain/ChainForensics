@@ -1,0 +1,29 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: /mnt/d/project copy/ChainForensics
+configfile: pytest.ini
+plugins: cov-7.1.0, anyio-4.16.0
+collected 72 items
+
+tests_v2/test_v2_integrity.py .......................................... [ 58%]
+.......................                                                  [ 90%]
+tests_v2/test_hashing_rule.py ..                                         [ 93%]
+tests_v2/test_coverage_matrix.py .....                                   [100%]
+
+- generated xml file: /mnt/d/project copy/ChainForensics/baseline/v2-slice1.vghjMm/pytest.xml -
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.4-final-0 ________________
+
+Name                     Stmts   Miss  Cover   Missing
+------------------------------------------------------
+cf_v2/canonical.py          95      6    94%   22, 83, 98, 101-102, 107
+cf_v2/hash_chain.py         98     10    90%   47, 51, 91, 95, 97-98, 157, 176, 201-202
+cf_v2/hash_provider.py      78      2    97%   73, 96
+cf_v2/legacy_sha256.py      15      2    87%   19-20
+cf_v2/merkle.py             78      2    97%   44, 129
+cf_v2/verification.py       34      2    94%   49-50
+------------------------------------------------------
+TOTAL                      398     24    94%
+Coverage JSON written to file /mnt/d/project copy/ChainForensics/baseline/v2-slice1.vghjMm/coverage.json
+Required test coverage of 85% reached. Total coverage: 93.97%
+============================== 72 passed in 3.02s ==============================

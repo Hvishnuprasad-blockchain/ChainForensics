@@ -1,0 +1,23 @@
+{
+  "commit": "2e98ef9269c0ff17b063709c7c46073649060eb7",
+  "files": {
+    "docs/API_REFERENCE.md": {
+      "sha256": "eeeed0e4b4012bc7461bad71086dfef564d22b8c49969866eb3689fcd098317b",
+      "rule": "curl-auth-header",
+      "classification": "documentation-placeholder",
+      "spans": [[300, 304], [317, 317], [320, 320], [324, 324], [327, 327]]
+    },
+    "docs/SETUP.md": {
+      "sha256": "0a7ff703d896057d686e84854029feaecb3eec6a677e570186f49163b2155e73",
+      "rule": "generic-api-key",
+      "classification": "public-hardhat-account-0",
+      "spans": [[148, 148]]
+    },
+    "tests/test_sprint2_blockchain.py": {
+      "sha256": "438e2ce1b8f9ceb6fc34bf91f235a0bb223f8bd55ea8d5c70826f957c25a4f2b",
+      "rule": "generic-api-key",
+      "classification": "public-hardhat-account-0",
+      "spans": [[105, 105], [144, 144], [163, 163]]
+    }
+  }
+}

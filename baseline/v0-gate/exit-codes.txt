@@ -1,0 +1,5 @@
+Gate start = 0
+Gitleaks history = 1
+Gitleaks tree = 1
+pip-audit = 0
+Gate end = blocked

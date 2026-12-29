@@ -1,0 +1,83 @@
+[
+  {
+    "RuleID": "generic-api-key",
+    "File": "/tmp/cf-v2-scan.Na1PFl/tests/test_sprint2_blockchain.py",
+    "StartLine": 105,
+    "EndLine": 105,
+    "Commit": "",
+    "Fingerprint": "/tmp/cf-v2-scan.Na1PFl/tests/test_sprint2_blockchain.py:generic-api-key:105",
+    "disposition": "public-hardhat-account-0"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "/tmp/cf-v2-scan.Na1PFl/tests/test_sprint2_blockchain.py",
+    "StartLine": 144,
+    "EndLine": 144,
+    "Commit": "",
+    "Fingerprint": "/tmp/cf-v2-scan.Na1PFl/tests/test_sprint2_blockchain.py:generic-api-key:144",
+    "disposition": "public-hardhat-account-0"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "/tmp/cf-v2-scan.Na1PFl/tests/test_sprint2_blockchain.py",
+    "StartLine": 163,
+    "EndLine": 163,
+    "Commit": "",
+    "Fingerprint": "/tmp/cf-v2-scan.Na1PFl/tests/test_sprint2_blockchain.py:generic-api-key:163",
+    "disposition": "public-hardhat-account-0"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "/tmp/cf-v2-scan.Na1PFl/docs/SETUP.md",
+    "StartLine": 148,
+    "EndLine": 148,
+    "Commit": "",
+    "Fingerprint": "/tmp/cf-v2-scan.Na1PFl/docs/SETUP.md:generic-api-key:148",
+    "disposition": "public-hardhat-account-0"
+  },
+  {
+    "RuleID": "curl-auth-header",
+    "File": "/tmp/cf-v2-scan.Na1PFl/docs/API_REFERENCE.md",
+    "StartLine": 300,
+    "EndLine": 304,
+    "Commit": "",
+    "Fingerprint": "/tmp/cf-v2-scan.Na1PFl/docs/API_REFERENCE.md:curl-auth-header:300",
+    "disposition": "documentation-placeholder"
+  },
+  {
+    "RuleID": "curl-auth-header",
+    "File": "/tmp/cf-v2-scan.Na1PFl/docs/API_REFERENCE.md",
+    "StartLine": 317,
+    "EndLine": 317,
+    "Commit": "",
+    "Fingerprint": "/tmp/cf-v2-scan.Na1PFl/docs/API_REFERENCE.md:curl-auth-header:317",
+    "disposition": "documentation-placeholder"
+  },
+  {
+    "RuleID": "curl-auth-header",
+    "File": "/tmp/cf-v2-scan.Na1PFl/docs/API_REFERENCE.md",
+    "StartLine": 320,
+    "EndLine": 320,
+    "Commit": "",
+    "Fingerprint": "/tmp/cf-v2-scan.Na1PFl/docs/API_REFERENCE.md:curl-auth-header:320",
+    "disposition": "documentation-placeholder"
+  },
+  {
+    "RuleID": "curl-auth-header",
+    "File": "/tmp/cf-v2-scan.Na1PFl/docs/API_REFERENCE.md",
+    "StartLine": 324,
+    "EndLine": 324,
+    "Commit": "",
+    "Fingerprint": "/tmp/cf-v2-scan.Na1PFl/docs/API_REFERENCE.md:curl-auth-header:324",
+    "disposition": "documentation-placeholder"
+  },
+  {
+    "RuleID": "curl-auth-header",
+    "File": "/tmp/cf-v2-scan.Na1PFl/docs/API_REFERENCE.md",
+    "StartLine": 327,
+    "EndLine": 327,
+    "Commit": "",
+    "Fingerprint": "/tmp/cf-v2-scan.Na1PFl/docs/API_REFERENCE.md:curl-auth-header:327",
+    "disposition": "documentation-placeholder"
+  }
+]

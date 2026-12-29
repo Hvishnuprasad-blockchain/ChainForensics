@@ -1,0 +1,15 @@
+{
+  "verifyProof.sha256": 56351,
+  "verifyProof.keccak256": 50432,
+  "deploy": 2172430,
+  "setWriter.grant": 46469,
+  "pause": 44847,
+  "unpause": 23011,
+  "eventHead": 28442,
+  "batchHead": 28775,
+  "anchorEvent.512bit": 122779,
+  "anchorBatchRoot.512bit": 109424,
+  "setWriter.revoke": 24557,
+  "anchorEvent.256bit": 102896,
+  "anchorBatchRoot.256bit": 89541
+}

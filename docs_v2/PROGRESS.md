@@ -7,7 +7,7 @@
 | V2 | APPROVED. Slices 1–4 and the final gate passed. Approval recorded at `731253e`. |
 | V3 | APPROVED. Full owner sweep and exact-submission qualification complete. Approval recorded at `v2-V3-approved`. |
 | V4 | APPROVED. Slices 1–3 and the final gate passed. Approval recorded at `v2-V4-approved`. |
-| V5 | READY. Awaiting explicit owner approval. |
+| V5 | APPROVED. Slices 1–4 and the final gate passed. Approval recorded at `v2-V5-approved`. |
 | V6 | Pending |
 | V7 | Pending |
 | V8 | Pending |
@@ -238,3 +238,9 @@
 - **Done.** Qualified Slices 1–4 on exact submission `d64f60af048e85236fb7d4cbb1d0eb8ad3c1b399`. The owner completed Telegram setup and measurement. [V5 Gate Report](V5_GATE_REPORT.md)
 - **Next.** Stop for explicit Sprint V5 approval.
 - **Blockers.** Owner approval is pending.
+
+## V5 approval
+
+- **Done.** Recorded the owner’s explicit `APPROVED V5` against Gate Report commit `f34682748eb580ece3ddbacec6c40ec9a01a1cd2` and qualified submission `d64f60af048e85236fb7d4cbb1d0eb8ad3c1b399` on PR #5. The annotated tag `v2-V5-approved` identifies this approval record. [V5 Gate Report](V5_GATE_REPORT.md)
+- **Qualification scope.** WSL CICIDS2017 replay used a separate, hash-pinned and audited scikit-learn 1.9.1 environment. Optional packet capture and desktop notifications were qualified with isolated adapter fixtures. Live packet capture and desktop display remain outside that qualification. The redacted owner Telegram receipt records one API acknowledgment at 799.667 ms. [Monitoring operations](V5_MONITORING.md) · [Telegram receipt](../baseline/v5-qualification/d64f60a/owner-telegram.json)
+- **Next.** Stop at Sprint V5 approval.

@@ -8,7 +8,7 @@
 | V3 | APPROVED. Full owner sweep and exact-submission qualification complete. Approval recorded at `v2-V3-approved`. |
 | V4 | APPROVED. Slices 1–3 and the final gate passed. Approval recorded at `v2-V4-approved`. |
 | V5 | APPROVED. Slices 1–4 and the final gate passed. Approval recorded at `v2-V5-approved`. |
-| V6 | Slices 1–4 implemented. Final gate in progress. |
+| V6 | READY. Exact-commit qualification passed. Explicit owner approval pending. |
 | V7 | Pending |
 | V8 | Pending |
 | V9 | Pending |
@@ -250,3 +250,9 @@
 - **Done.** Verified V0–V5 approval tags and the V5 qualification receipts. Added the confirmation-pinned watcher, ledger and operator rules, user address policies, and explainable lookalike detection.
 - **Next.** Qualify the exact candidate through the local and hosted gates. [Operations](V6_WALLET_OPERATIONS.md).
 - **Blockers.** Final qualification and owner approval are pending. [Gate Report](V6_GATE_REPORT.md).
+
+## V6 final gate
+
+- **Done.** Qualified Slices 1–4 on `14af7bcd0a32f330424f17b16c66b7df2fc5c73d`. Both protected baseline lanes and all seven hosted checks passed. [Gate Report](V6_GATE_REPORT.md)
+- **Next.** Stop at the explicit V6 owner approval checkpoint.
+- **Blockers.** Owner approval is pending.

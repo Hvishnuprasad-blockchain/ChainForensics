@@ -207,3 +207,4 @@
 | `scripts_v2/qualify_v6.sh` | Exact-commit local qualification and hosted PR workflow |
 | `docs_v2/V6_WALLET_OPERATIONS.md` | Watch configuration, operations and supported observation limits |
 | `docs_v2/V6_GATE_REPORT.md` | V6 gate status and qualification receipts |
+| `baseline/v6-qualification/14af7bcd0a32f330424f17b16c66b7df2fc5c73d/` | Exact candidate receipts and verified unchanged-input receipt reuse |

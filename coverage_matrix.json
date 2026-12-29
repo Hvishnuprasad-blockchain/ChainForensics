@@ -35,7 +35,7 @@
       "detect_control": "Reconcile confirmed sender, nonce and transaction hash with durable intents, track writer changes and compare confirmed full-width evidence head",
       "owning_sprint": "V6",
       "test_id": "AS-WALLET",
-      "status": "Implemented, V6 gate pending"
+      "status": "Implemented and qualified"
     },
     {
       "entry_point": "Canonical EVM blockchain ingestion",
@@ -44,7 +44,7 @@
       "detect_control": "Confirmation depth, transactionally persisted checkpoints, bounded reorg replay and forensic corrections",
       "owning_sprint": "V6",
       "test_id": "AS-WALLET-REORG",
-      "status": "Implemented, V6 gate pending"
+      "status": "Implemented and qualified"
     },
     {
       "entry_point": "Registered user wallets and token operators",
@@ -53,7 +53,7 @@
       "detect_control": "Threshold-based native and configured token monitoring, distinct approval and operator rules, and chain-scoped denylist matching",
       "owning_sprint": "V6",
       "test_id": "AS-WALLET-USER",
-      "status": "Implemented, V6 gate pending"
+      "status": "Implemented and qualified"
     },
     {
       "entry_point": "Watched address counterparties",
@@ -62,7 +62,7 @@
       "detect_control": "Compare both ends against an explicit address book and bounded outbound history and corroborate with dust transfer context",
       "owning_sprint": "V6",
       "test_id": "AS-WALLET-POISON",
-      "status": "Implemented, V6 gate pending"
+      "status": "Implemented and qualified"
     },
     {
       "entry_point": "API and dashboard gateway",

@@ -23,7 +23,7 @@ case "$phase" in
     export COVERAGE_FILE="$stage/.coverage"
     "$python" -m scripts_v2.generate_coverage_matrix --check > "$out/coverage-matrix.log"
     "$python" -m pytest -q -p no:cacheprovider tests_v2/test_wallet_watcher.py integration_v2/test_wallet_local.py \
-      tests_v2/test_flags.py tests_v2/test_security_event.py tests_v2/test_hashing_rule.py \
+      tests_v2/test_flags.py tests_v2/test_security_event.py tests_v2/test_hashing_rule.py tests_v2/test_gateway_sql.py \
       --cov=cf_v2.wallet_watcher --cov=cf_v2.wallet_detectors --cov-fail-under=85 --cov-report=term \
       --cov-report="json:$out/coverage.json" > "$out/focused.log" 2>&1
     tail -n 20 "$out/focused.log"

@@ -227,8 +227,8 @@ class WalletWatcher:
                     block = dict(number=observation["height"], hash=observation["hash"], timestamp=observation["stamp"])
                     self.queue(db, event_for(self.chain, block, self.chain, "wallet_observation_orphaned", "medium",
                                              identity=[epoch, observation["id"]], related_event=observation["id"]))
-                for table in ("wallet_blocks", "wallet_observations"):
-                    db.execute(f"DELETE FROM {table} WHERE chain=? AND height>?", (self.chain, ancestor))
+                db.execute("DELETE FROM wallet_blocks WHERE chain=? AND height>?", (self.chain, ancestor))
+                db.execute("DELETE FROM wallet_observations WHERE chain=? AND height>?", (self.chain, ancestor))
                 db.execute("UPDATE wallet_cursor SET height=?, epoch=? WHERE chain=?", (ancestor, epoch, self.chain))
                 return saved
         block = dict(number=height, hash=tip["hash"], timestamp=tip["stamp"])
@@ -291,9 +291,9 @@ class WalletWatcher:
             db.execute("INSERT INTO wallet_blocks VALUES (?, ?, ?, ?, ?)",
                        (self.chain, height, hex_value(block["hash"]), block["timestamp"], json.dumps(state)))
             db.execute("UPDATE wallet_cursor SET height=? WHERE chain=?", (height, self.chain))
-            for table in ("wallet_blocks", "wallet_observations"):
-                db.execute(f"DELETE FROM {table} WHERE chain=? AND height<?",
-                           (self.chain, height - self.config.recovery))
+            cutoff = height - self.config.recovery
+            db.execute("DELETE FROM wallet_blocks WHERE chain=? AND height<?", (self.chain, cutoff))
+            db.execute("DELETE FROM wallet_observations WHERE chain=? AND height<?", (self.chain, cutoff))
             self.lag -= 1
             return True
 

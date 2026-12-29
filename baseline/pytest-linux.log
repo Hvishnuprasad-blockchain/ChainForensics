@@ -1,0 +1,232 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/vishnu_prasad/chainforensics-v1-baseline/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/vishnu_prasad/chainforensics-v1-baseline
+configfile: pytest.ini
+plugins: cov-7.1.0, anyio-4.16.0
+collecting ... collected 141 items
+
+tests/test_blockchain_duplicate.py::test_python_client_rejects_duplicate_event PASSED [  0%]
+tests/test_blockchain_local.py::test_python_client_local_hardhat_round_trip PASSED [  1%]
+tests/test_blockchain_retry.py::test_rpc_retry_backoff PASSED            [  2%]
+tests/test_database_repository.py::test_real_incident_persistence PASSED [  2%]
+tests/test_database_repository.py::test_incident_filtering PASSED        [  3%]
+tests/test_database_repository.py::test_missing_incident_returns_none PASSED [  4%]
+tests/test_database_repository.py::test_count_incidents PASSED           [  4%]
+tests/test_database_repository.py::test_get_base_metrics PASSED          [  5%]
+tests/test_event_builder.py::test_hash_is_deterministic_regardless_of_dict_order PASSED [  6%]
+tests/test_explainability.py::test_all_supported_attack_types_generate_output PASSED [  7%]
+tests/test_explainability.py::test_generated_explanation_contains_real_event_values PASSED [  7%]
+tests/test_explainability.py::test_recovery_recommendations_contain_real_values PASSED [  8%]
+tests/test_explainability.py::test_quantitative_metrics_included_in_explanation PASSED [  9%]
+tests/test_explainability.py::test_unknown_attack_type_uses_manual_review_fallback PASSED [  9%]
+tests/test_explainability.py::test_sql_injection_demonstration_attack_type PASSED [ 10%]
+tests/test_explainability.py::test_existing_attack_types_remain_supported_after_extension PASSED [ 11%]
+tests/test_recovery.py::test_verified_success_calls_mark_recovery_verified_once PASSED [ 12%]
+tests/test_recovery.py::test_find_event_index_scans_actual_chain PASSED  [ 12%]
+tests/test_recovery.py::test_find_event_index_returns_none_when_missing PASSED [ 13%]
+tests/test_recovery.py::test_escalated_failure_does_not_write_blockchain PASSED [ 14%]
+tests/test_recovery.py::test_simulator_verified_for_recovered_portscan PASSED [ 14%]
+tests/test_recovery.py::test_simulator_escalates_unresolved_portscan PASSED [ 15%]
+tests/test_sprint1_detection.py::TestFeatureCleanerUnit::test_handles_infinite_value_without_crashing_or_corrupting PASSED [ 16%]
+tests/test_sprint1_detection.py::TestFeatureCleanerUnit::test_handles_nan_without_dropping_rows PASSED [ 17%]
+tests/test_sprint1_detection.py::TestFeatureCleanerUnit::test_handles_negative_flow_duration PASSED [ 17%]
+tests/test_sprint1_detection.py::TestFeatureCleanerUnit::test_requires_fit_before_transform PASSED [ 18%]
+tests/test_sprint1_detection.py::TestFeatureCleanerUnit::test_rejects_missing_feature_column PASSED [ 19%]
+tests/test_sprint1_detection.py::TestFeatureCleanerUnit::test_rejects_all_nan_feature PASSED [ 19%]
+tests/test_sprint1_detection.py::TestModelInferenceUnit::test_rejects_non_dataframe PASSED [ 20%]
+tests/test_sprint1_detection.py::TestModelInferenceUnit::test_rejects_wrong_number_of_columns PASSED [ 21%]
+tests/test_sprint1_detection.py::TestModelInferenceUnit::test_rejects_wrong_column_names PASSED [ 21%]
+tests/test_sprint1_detection.py::TestModelInferenceUnit::test_valid_input_produces_predictions PASSED [ 22%]
+tests/test_sprint1_detection.py::TestModelInferenceUnit::test_rejects_corrupted_artifact PASSED [ 23%]
+tests/test_sprint1_detection.py::TestIngestionUnit::test_normalizes_leading_space_columns PASSED [ 24%]
+tests/test_sprint1_detection.py::TestIngestionUnit::test_maps_cicids_labels_to_internal PASSED [ 24%]
+tests/test_sprint1_detection.py::TestIngestionUnit::test_rejects_unknown_labels_without_crashing PASSED [ 25%]
+tests/test_sprint1_detection.py::TestIngestionUnit::test_rejects_missing_file PASSED [ 26%]
+tests/test_sprint1_detection.py::TestIngestionUnit::test_rejects_missing_label_column PASSED [ 26%]
+tests/test_sprint1_detection.py::TestIngestionUnit::test_reports_inf_and_nan_cells PASSED [ 27%]
+tests/test_sprint1_detection.py::TestFullPipelineIntegration::test_csv_to_train_to_inference PASSED [ 28%]
+tests/test_sprint1_detection.py::TestFullPipelineIntegration::test_versioned_model_files_coexist PASSED [ 29%]
+tests/test_sprint1_detection.py::TestSecurityNegative::test_no_eval_or_exec_in_ingestion_module PASSED [ 29%]
+tests/test_sprint1_detection.py::TestSecurityNegative::test_malicious_csv_cell_not_executed PASSED [ 30%]
+tests/test_sprint1_detection.py::TestSecurityNegative::test_no_eval_or_exec_in_features_module PASSED [ 31%]
+tests/test_sprint1_detection.py::TestTrainingLogStructure::test_log_contains_required_fields PASSED [ 31%]
+tests/test_sprint2_blockchain.py::TestEventBuilderDeterminism::test_hash_is_deterministic_regardless_of_dict_insertion_order PASSED [ 32%]
+tests/test_sprint2_blockchain.py::TestEventBuilderDeterminism::test_canonicalize_produces_compact_json_without_whitespace PASSED [ 33%]
+tests/test_sprint2_blockchain.py::TestEventBuilderDeterminism::test_build_forensic_event_standardizes_types PASSED [ 34%]
+tests/test_sprint2_blockchain.py::TestBlockchainClientInputValidation::test_rejects_empty_hash PASSED [ 34%]
+tests/test_sprint2_blockchain.py::TestBlockchainClientInputValidation::test_rejects_short_hash PASSED [ 35%]
+tests/test_sprint2_blockchain.py::TestBlockchainClientInputValidation::test_rejects_non_hex_hash PASSED [ 36%]
+tests/test_sprint2_blockchain.py::TestBlockchainClientInputValidation::test_rejects_negative_index PASSED [ 36%]
+tests/test_sprint2_blockchain.py::TestBlockchainClientInputValidation::test_rejects_non_int_index PASSED [ 37%]
+tests/test_sprint2_blockchain.py::TestRPCRetryAndBackoff::test_exponential_backoff_timing_and_attempts PASSED [ 38%]
+tests/test_sprint2_blockchain.py::TestRPCRetryAndBackoff::test_transient_failure_recovers_on_retry PASSED [ 39%]
+tests/test_sprint2_blockchain.py::TestLiveHardhatIntegration::test_log_event_and_round_trip PASSED [ 39%]
+tests/test_sprint2_blockchain.py::TestLiveHardhatIntegration::test_duplicate_hash_rejection PASSED [ 40%]
+tests/test_sprint3_integration.py::test_real_sprint_pipeline_event_to_explanation PASSED [ 41%]
+tests/test_sprint4_integration.py::test_sprint4_real_local_closed_loop PASSED [ 41%]
+tests/test_sprint5_real_persistence.py::test_real_sprint4_incident_is_persisted PASSED [ 42%]
+tests/test_sprint6_business_logic.py::test_feature_cleaner_repairs_nan_inf_and_negative_duration PASSED [ 43%]
+tests/test_sprint6_business_logic.py::test_feature_cleaner_requires_fit_before_transform PASSED [ 43%]
+tests/test_sprint6_business_logic.py::test_feature_cleaner_rejects_missing_feature_column PASSED [ 44%]
+tests/test_sprint6_business_logic.py::test_feature_cleaner_rejects_feature_with_no_usable_training_values PASSED [ 45%]
+tests/test_sprint6_business_logic.py::test_validate_ranges_accepts_clean_features PASSED [ 46%]
+tests/test_sprint6_business_logic.py::test_validate_ranges_rejects_non_dataframe PASSED [ 46%]
+tests/test_sprint6_business_logic.py::test_validate_ranges_rejects_missing_column PASSED [ 47%]
+tests/test_sprint6_business_logic.py::test_validate_ranges_rejects_nan_and_infinity PASSED [ 48%]
+tests/test_sprint6_business_logic.py::test_split_features_and_labels_returns_features_without_label PASSED [ 48%]
+tests/test_sprint6_business_logic.py::test_split_features_and_labels_rejects_missing_label PASSED [ 49%]
+tests/test_sprint6_business_logic.py::test_load_csv_normalizes_columns_labels_and_rejects_unknown PASSED [ 50%]
+tests/test_sprint6_business_logic.py::test_load_csv_maps_cicids_labels PASSED [ 51%]
+tests/test_sprint6_business_logic.py::test_load_csv_rejects_missing_file PASSED [ 51%]
+tests/test_sprint6_business_logic.py::test_load_csv_rejects_missing_label_column PASSED [ 52%]
+tests/test_sprint6_business_logic.py::test_load_csv_records_inf_and_nan_cells PASSED [ 53%]
+tests/test_sprint6_business_logic.py::test_train_load_and_predict_real_model PASSED [ 53%]
+tests/test_sprint6_business_logic.py::test_predict_rejects_non_dataframe PASSED [ 54%]
+tests/test_sprint6_business_logic.py::test_predict_rejects_wrong_feature_contract PASSED [ 55%]
+tests/test_sprint6_business_logic.py::test_load_detector_rejects_invalid_artifact PASSED [ 56%]
+tests/test_sprint6_business_logic.py::test_recovery_benign_is_verified PASSED [ 56%]
+tests/test_sprint6_business_logic.py::test_recovery_threshold_rules[PortScan-packet_count-200-verified] PASSED [ 57%]
+tests/test_sprint6_business_logic.py::test_recovery_threshold_rules[PortScan-packet_count-201-escalated] PASSED [ 58%]
+tests/test_sprint6_business_logic.py::test_recovery_threshold_rules[DoS-packet_count-500-verified] PASSED [ 58%]
+tests/test_sprint6_business_logic.py::test_recovery_threshold_rules[DoS-packet_count-501-escalated] PASSED [ 59%]
+tests/test_sprint6_business_logic.py::test_recovery_threshold_rules[BruteForce-failed_attempts-20-verified] PASSED [ 60%]
+tests/test_sprint6_business_logic.py::test_recovery_threshold_rules[BruteForce-failed_attempts-21-escalated] PASSED [ 60%]
+tests/test_sprint6_business_logic.py::test_recovery_threshold_rules[SQLInjection-suspicious_queries-10-verified] PASSED [ 61%]
+tests/test_sprint6_business_logic.py::test_recovery_threshold_rules[SQLInjection-suspicious_queries-11-escalated] PASSED [ 62%]
+tests/test_sprint6_business_logic.py::test_recovery_missing_required_feature_escalates[PortScan-packet_count] PASSED [ 63%]
+tests/test_sprint6_business_logic.py::test_recovery_missing_required_feature_escalates[DoS-packet_count] PASSED [ 63%]
+tests/test_sprint6_business_logic.py::test_recovery_missing_required_feature_escalates[BruteForce-failed_attempts] PASSED [ 64%]
+tests/test_sprint6_business_logic.py::test_recovery_missing_required_feature_escalates[SQLInjection-suspicious_queries] PASSED [ 65%]
+tests/test_sprint6_business_logic.py::test_recovery_rejects_boolean_as_numeric_feature PASSED [ 65%]
+tests/test_sprint6_business_logic.py::test_unknown_attack_type_requires_manual_review PASSED [ 66%]
+tests/test_sprint6_coverage_gaps.py::TestErrorsModule::test_create_correlation_id_is_uuid_string PASSED [ 67%]
+tests/test_sprint6_coverage_gaps.py::TestErrorsModule::test_generic_error_response_structure PASSED [ 68%]
+tests/test_sprint6_coverage_gaps.py::TestErrorsModule::test_generic_error_response_500 PASSED [ 68%]
+tests/test_sprint6_coverage_gaps.py::TestErrorsModule::test_generic_exception_handler_returns_500 PASSED [ 69%]
+tests/test_sprint6_coverage_gaps.py::TestErrorsModule::test_api_unhandled_exception_returns_500_not_traceback PASSED [ 70%]
+tests/test_sprint6_coverage_gaps.py::TestDependenciesAuth::test_missing_api_key_header_returns_401 PASSED [ 70%]
+tests/test_sprint6_coverage_gaps.py::TestDependenciesAuth::test_wrong_api_key_returns_401 PASSED [ 71%]
+tests/test_sprint6_coverage_gaps.py::TestDependenciesAuth::test_correct_api_key_returns_200 PASSED [ 72%]
+tests/test_sprint6_coverage_gaps.py::TestDependenciesAuth::test_missing_server_api_key_env_returns_500 PASSED [ 73%]
+tests/test_sprint6_coverage_gaps.py::TestDetectEndpointCoverage::test_detect_new_incident_no_blockchain PASSED [ 73%]
+tests/test_sprint6_coverage_gaps.py::TestDetectEndpointCoverage::test_detect_duplicate_returns_cached PASSED [ 74%]
+tests/test_sprint6_coverage_gaps.py::TestDetectEndpointCoverage::test_detect_invalid_payload_returns_422 PASSED [ 75%]
+tests/test_sprint6_coverage_gaps.py::TestDetectEndpointCoverage::test_detect_with_mocked_blockchain_write PASSED [ 75%]
+tests/test_sprint6_coverage_gaps.py::TestDetectEndpointCoverage::test_detect_blockchain_failure_degrades_gracefully PASSED [ 76%]
+tests/test_sprint6_coverage_gaps.py::TestDashboardStats::test_dashboard_stats_no_auth_required PASSED [ 77%]
+tests/test_sprint6_coverage_gaps.py::TestDashboardStats::test_dashboard_stats_with_incidents PASSED [ 78%]
+tests/test_sprint6_coverage_gaps.py::TestDashboardStats::test_dashboard_html_root_returns_200 PASSED [ 78%]
+tests/test_sprint6_coverage_gaps.py::TestValidationErrorHandler::test_invalid_json_body_returns_safe_422 PASSED [ 79%]
+tests/test_sprint6_e2e_pipeline.py::TestEndToEndPipeline::test_full_pipeline_dos_attack_verified PASSED [ 80%]
+tests/test_sprint6_e2e_pipeline.py::TestEndToEndPipeline::test_full_pipeline_portscan_escalated PASSED [ 80%]
+tests/test_sprint6_e2e_pipeline.py::TestEndToEndPipeline::test_full_pipeline_benign_event PASSED [ 81%]
+tests/test_sprint6_e2e_pipeline.py::TestEndToEndPipeline::test_full_pipeline_unknown_attack_manual_review PASSED [ 82%]
+tests/test_sprint6_e2e_pipeline.py::TestAPIEndToEnd::test_api_health_and_incidents PASSED [ 82%]
+tests/test_v2_features.py::test_compute_threat_score_levels PASSED       [ 83%]
+tests/test_v2_features.py::test_assess_event_threat_with_db_history PASSED [ 84%]
+tests/test_v2_features.py::test_enhanced_recovery_fully_recovered_with_onchain_write PASSED [ 85%]
+tests/test_v2_features.py::test_enhanced_recovery_still_at_risk_produces_zero_onchain_writes PASSED [ 85%]
+tests/test_v2_features.py::test_enhanced_recovery_escalated_produces_zero_onchain_writes PASSED [ 86%]
+tests/test_v2_features.py::test_v1_verify_recovery_regression_intact PASSED [ 87%]
+tests/test_v2_features.py::test_threat_registry_proactive_prevention_flow PASSED [ 87%]
+tests/test_v2_features.py::test_benign_traffic_not_prevented PASSED      [ 88%]
+tests/test_v2_llm_recovery.py::test_rule_based_recovery_provider PASSED  [ 89%]
+tests/test_v2_llm_recovery.py::test_llm_provider_success_mock PASSED     [ 90%]
+tests/test_v2_llm_recovery.py::test_llm_provider_missing_key_triggers_fallback PASSED [ 90%]
+tests/test_v2_llm_recovery.py::test_llm_provider_timeout_triggers_fallback PASSED [ 91%]
+tests/test_v2_llm_recovery.py::test_llm_provider_malformed_json_triggers_fallback PASSED [ 92%]
+tests/test_v2_llm_recovery.py::test_llm_provider_strict_mode_raises PASSED [ 92%]
+tests/test_v2_llm_recovery.py::test_factory_function PASSED              [ 93%]
+tests/test_v2_simulator.py::test_cicids_scenarios_exist PASSED           [ 94%]
+tests/test_v2_simulator.py::test_get_scenario_by_id PASSED               [ 95%]
+tests/test_v2_simulator.py::test_sepolia_network_status_structure PASSED [ 95%]
+tests/test_v2_simulator.py::test_execute_simulation_benign_flow PASSED   [ 96%]
+tests/test_v2_simulator.py::test_execute_simulation_dos_hulk_with_ai_recovery PASSED [ 97%]
+tests/test_v2_simulator.py::test_api_list_scenarios PASSED               [ 97%]
+tests/test_v2_simulator.py::test_api_get_scenario_detail PASSED          [ 98%]
+tests/test_v2_simulator.py::test_api_blockchain_status PASSED            [ 99%]
+tests/test_v2_simulator.py::test_api_execute_simulation_endpoint PASSED  [100%]/usr/lib/python3.14/collections/__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ec3ffb3bb50>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.14/collections/__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ec3ffb3aa70>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.14/collections/__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ec3ffb72d40>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.14/collections/__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ec3ffbd67a0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.14/collections/__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ec3ffbd66b0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.14/collections/__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ec3ffa327a0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.14/collections/__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ec3ffa84b80>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.14/collections/__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ec3ffa87a60>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+
+
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.4-final-0 ________________
+
+Name                                              Stmts   Miss  Cover   Missing
+-------------------------------------------------------------------------------
+chainforensics/__init__.py                            0      0   100%
+chainforensics/api/__init__.py                        0      0   100%
+chainforensics/api/dashboard.py                     122     58    52%   65, 70-80, 91-92, 95-96, 142-254
+chainforensics/api/dependencies.py                   22      4    82%   23-28
+chainforensics/api/errors.py                         14      0   100%
+chainforensics/api/incidents.py                      88      3    97%   59-60, 176
+chainforensics/api/main.py                           66      5    92%   82, 86, 147, 174, 195
+chainforensics/api/prevention.py                     27     10    63%   32-49, 62-64, 77-79
+chainforensics/api/schemas.py                        96      2    98%   52, 62
+chainforensics/api/simulator.py                      45      9    80%   80-84, 95-99
+chainforensics/api/threats.py                        28     15    46%   23-46
+chainforensics/blockchain/__init__.py                 0      0   100%
+chainforensics/blockchain/abi.py                     14      2    86%   27, 37
+chainforensics/blockchain/client.py                 112     13    88%   63, 68, 73, 78, 83, 195, 320, 401, 440, 447, 469, 521, 530
+chainforensics/cli.py                                54     54     0%   12-153
+chainforensics/database/__init__.py                   0      0   100%
+chainforensics/database/database.py                  20      4    80%   40-45
+chainforensics/database/init_db.py                    4      4     0%   1-6
+chainforensics/database/models.py                    46      0   100%
+chainforensics/database/repository.py                79      7    91%   92, 141, 214, 219, 358-360
+chainforensics/event_builder.py                      11      0   100%
+chainforensics/exceptions.py                          4      0   100%
+chainforensics/explainability/__init__.py             0      0   100%
+chainforensics/explainability/generator.py           66     12    82%   14, 40-41, 45-46, 55-56, 60-61, 68-69, 111
+chainforensics/explainability/knowledge_base.py      11      0   100%
+chainforensics/features.py                           60      2    97%   205, 293
+chainforensics/forensics/__init__.py                  0      0   100%
+chainforensics/ingestion.py                          59      2    97%   67, 84
+chainforensics/model.py                              94      7    93%   222, 227, 233, 269-270, 279-280
+chainforensics/prevention/__init__.py                 2      0   100%
+chainforensics/prevention/threat_registry.py         64     14    78%   62-65, 86, 104-113, 158-161, 180-182
+chainforensics/recovery/__init__.py                   0      0   100%
+chainforensics/recovery/enhanced_verifier.py        107     10    91%   42, 88-89, 91-92, 97-98, 119-121
+chainforensics/recovery/llm_provider.py             128     25    80%   53-55, 125-130, 136-139, 193-209, 218-219
+chainforensics/recovery/provider.py                  26      1    96%   34
+chainforensics/recovery/simulator.py                 49      0   100%
+chainforensics/recovery/verifier.py                  35      4    89%   26, 33, 37, 109
+chainforensics/simulator/__init__.py                  0      0   100%
+chainforensics/simulator/cicids_scenarios.py         10      0   100%
+chainforensics/simulator/service.py                 123     25    80%   53, 69-70, 72-74, 108, 118, 120, 151-168, 197-202, 224-225, 240
+chainforensics/threat_scoring.py                     35      3    91%   97-99
+-------------------------------------------------------------------------------
+TOTAL                                              1721    295    83%
+Coverage JSON written to file baseline/python-coverage.json
+Required test coverage of 80% reached. Total coverage: 82.86%
+======================= 141 passed, 1 warning in 35.88s ========================
+Pytest exit code = 0

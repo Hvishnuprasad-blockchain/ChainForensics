@@ -1,0 +1,232 @@
+# ChainForensics repository map
+
+## Frozen v1
+
+`v1-frozen` points to `2e98ef9269c0ff17b063709c7c46073649060eb7`. The Slice 1 integrity manifest covers its 105 tracked files and two local VS Code files.
+
+| Paths | Contents |
+| --- | --- |
+| `chainforensics/`, `contracts/`, `dashboard/` | Python application, Solidity ledger, and dashboard |
+| `evaluation/`, `data/`, `docs/`, `ARCHITECTURE.md`, `SECURITY.md`, `ChainForensics_Comprehensive_Research_Report.docx` | Evaluation, tracked data, and v1 reference material |
+| `tests/`, `test/ForensicLedger.test.js`, `conftest.py`, `pytest.ini`, `hardhat-tests/` | Python and Hardhat tests and configuration. `hardhat-tests/` was empty at freeze. |
+| `.github/`, `.vscode/launch.json`, `.vscode/tasks.json` | v1 CI and local editor configuration |
+| `.gitignore`, `Dockerfile`, `hardhat.config.js`, `package.json`, `package-lock.json`, `requirements.txt` | Build and dependency configuration |
+| `scripts/`, `types/`, `run_live_system.py`, `load_test_detect.py`, `load_test_report.json`, `coverage.json`, `logs/training_runs.jsonl` | Scripts, contract types, and tracked outputs |
+
+## Sprint V0 additions
+
+| Path | Purpose |
+| --- | --- |
+| `REPO_MAP.md` | Inventory of frozen v1 paths and additive files |
+| `baseline/README.md` | Baseline commands, outcomes, and manifest scope |
+| `baseline/manifest.sha256` | SHA-256 file-integrity checksums |
+| `baseline/pytest.log` | Python suite and coverage startup output |
+| `baseline/hardhat.log` | Hardhat suite startup output |
+| `baseline/hardhat-linux.log` | Full contract baseline output and exit code from Ubuntu WSL 2 |
+| `baseline/pytest-linux.log` | Full Python baseline output, warnings, and exit code from Ubuntu WSL 2 |
+| `baseline/python-coverage.json` | Machine-readable Python statement coverage from the Linux run |
+| `baseline/linux-pip-freeze.txt` | Resolved Python dependency versions for the Linux run |
+| `baseline/linux-pip-install.json` | Python package download provenance and digests for the Linux run |
+| `baseline/v1-api-golden.json` | Ten captured v1 API success and error cases with v2 features off |
+| `baseline/v0-slice2.log` | Slice 2 tests, mutation demonstrations, coverage, and exit code |
+| `coverage_matrix.json` | Generated attack-surface coverage matrix |
+| `docs_v2/PROGRESS.md` | Sprint status and Slice 1 handoff |
+| `cf_v2/__init__.py` | Additive v2 Python package |
+| `cf_v2/__main__.py` | Flag-validating local API entry point |
+| `cf_v2/flags.py` | Typed feature flags and strict environment parsing |
+| `contracts_v2/.gitkeep` | Reserved directory for additive contracts |
+| `scripts_v2/launch.ps1` | Windows v2 launcher |
+| `scripts_v2/launch.sh` | Linux v2 launcher |
+| `tests_v2/__init__.py` | V2 regression test package |
+| `tests_v2/golden.py` | Frozen v1 API capture and snapshot comparison |
+| `tests_v2/import_boundary.py` | Frozen source import guard |
+| `tests_v2/integrity.py` | Protected file SHA-256 verifier |
+| `tests_v2/test_flags.py` | Flag defaults, supported values, rejection, and launch tests |
+| `tests_v2/test_hashing_rule.py` | AST enforcement of the V2 HashProvider boundary |
+| `tests_v2/test_regression.py` | Golden, import, integrity, and mutation checks |
+| `docs_v2/HASHING_RULE.md` | Hashing rule and activation notes |
+| `docs_v2/V0_SLICE2_CHECKS.md` | Manual Slice 2 verification on the existing WSL runner |
+| `.github/workflows/v0.yml` | Additive Linux regression and security workflow |
+| `baseline/ci-editor/launch.json` | Verified local editor launch fixture for isolated CI replay |
+| `baseline/ci-editor/tasks.json` | Verified local editor task fixture for isolated CI replay |
+| `baseline/gitleaks-frozen-review.json` | Exact frozen digest, rules, and spans for nine reviewed findings |
+| `baseline/v0-gate/` | Gate-start table and suite receipts, initial security results, and dependency audit |
+| `baseline/v0-gate/diagnostics/` | Location-only history and tree reports for the nine original matches |
+| `baseline/v0-gate/recheck/` | Gate-end table and suite receipts, reviewed security reports, and final exit codes |
+| `demo_profile.env` | Inactive V14 demo flag profile |
+| `docs_v2/V0_PREFLIGHT.md` | Sandbox results and manual network, admin, and gate commands |
+| `docs_v2/V0_SECRET_REVIEW.md` | Finding-by-finding classification and review scope |
+| `docs_v2/V2_PLAN.md` | Sprint order, flag values, and rollback |
+| `scripts_v2/gate_wsl.sh` | Manual gate using the verified WSL environment |
+| `scripts_v2/install_gitleaks.sh` | Checksum-verified installation of the pinned secret scanner |
+| `scripts_v2/local_ledger.cjs` | Loopback deployment using an ephemeral test account |
+| `scripts_v2/prepare_ci.cjs` | Checksum-verified reconstruction of frozen bytes in isolated CI |
+| `scripts_v2/review_secret_findings.cjs` | Verify exact finding identity and emit dispositions without values |
+| `scripts_v2/run_all.py` | Cumulative V0 regression runner and summary table |
+| `scripts_v2/scan_secrets.sh` | Redacted secret scans with location-only finding reports |
+| `scripts_v2/stage_linux_npm.cjs` | Linux install metadata derived from the frozen npm lock |
+
+## Sprint V1 additions
+
+| Path | Purpose |
+| --- | --- |
+| `docs_v2/ATTACK_SURFACE.md` | Confirmed deployment inventory, planned interfaces, and STRIDE analysis |
+| `scripts_v2/generate_coverage_matrix.py` | Inventory validation and deterministic coverage matrix generation |
+| `tests_v2/test_coverage_matrix.py` | Matrix consistency and incomplete-row rejection |
+| `cf_v2/security_event.py` | Strict immutable SecurityEvent and allowlisted details |
+| `cf_v2/v1_event_adapter.py` | Read-only mapping from frozen v1 forensic events |
+| `tests_v2/test_security_event.py` | Event validation, serialization, and adapter tests |
+| `dependencies_v2/requirements-linux.lock` | Hash-pinned Linux Python runtime dependencies for v2 |
+| `dependencies_v2/npm/package.json` | Exact direct Node toolchain dependencies for v2 |
+| `dependencies_v2/npm/package-lock.json` | Resolved Node toolchain for WSL2 and CI audits |
+| `.github/workflows/v1.yml` | Coverage matrix check and Python and npm audits |
+| `docs_v2/V1_EVENTS_AND_DEPENDENCIES.md` | Schema mapping, lock provenance, and audit exception policy |
+| `scripts_v2/check_npm_transport.cjs` | Loopback regression for the locked Undici, ws, and ethers packages |
+| `scripts_v2/recheck_npm_wsl.sh` | Isolated npm audit recheck and targeted WSL2 regression receipts |
+| `scripts_v2/zod_compat/apply.cjs` | Fail-closed replay of the reviewed Hardhat Zod compatibility patch |
+| `scripts_v2/zod_compat/provenance.json` | Registry origin, lock digest, and exact pre- and post-patch digests |
+| `scripts_v2/zod_compat/check-zod-runtime.mjs` | Locked Zod version and Hardhat invalid-input compatibility |
+| `scripts_v2/zod_compat/check-zod-extended.mjs` | Network, Mocha, and forbidden-field validation cases |
+| `baseline/v1-revised.sha256` | Separate 107-file checksum manifest for the authorized corrections |
+| `docs_v2/V1_BASELINE_REVISION.md` | Scope, justification, and original and revised checksums |
+| `scripts_v2/install_audited_node.sh` | Shared audited Linux Node installation and verified patch replay |
+| `tests_v1_revision/test_corrections.py` | Corrected-baseline RPC fallback and database startup checks |
+| `baseline/v1-hosted-ci.json` | PR #1 head SHA and the six successful hosted check receipts |
+
+## Sprint V2 additions
+
+| Path | Purpose |
+| --- | --- |
+| `cf_v2/canonical.py` | Versioned canonical UTF-8 JSON encoder and strict parser |
+| `cf_v2/hash_provider.py` | Hash policy, typed digests, payload framing and dual hashing |
+| `cf_v2/hash_chain.py` | SQLite persistence and externally checkpointed chain verification |
+| `cf_v2/merkle.py` | Ordered Merkle trees, typed proofs and inclusion verification |
+| `cf_v2/legacy_sha256.py` | Read-only verification through the imported V1 event hash |
+| `cf_v2/verification.py` | Public Python evidence verifier with structured outcomes |
+| `docs_v2/ADR-V2-001-CANONICALIZATION.md` | Canonical evidence serialization decision |
+| `docs_v2/ADR-V2-002-LEDGER-DIGEST-LAYOUT.md` | Proposed Solidity digest ABI, head transitions and role policy |
+| `docs_v2/ADR-V2-003-ON-CHAIN-VERIFICATION.md` | Proposed native proof rules and off-chain trust boundary |
+| `docs_v2/v2-cryptographic-vectors.json` | Canonical payload and known-answer vectors |
+| `tests_v2/test_v2_integrity.py` | Vector, canonicalization, legacy, Merkle and SQLite tests |
+| `tests_v2/test_v2_integrity_properties.py` | Deterministic Hypothesis corpus and tamper-detection properties |
+| `dependencies_v2/requirements-test-linux.lock` | Hash-pinned property-test tools for Ubuntu and CI |
+| `scripts_v2/qualify_v2_slice1.sh` | Ubuntu environment and baseline verification, test and audit receipts |
+| `.github/workflows/v2.yml` | Focused integrity tests, test-lock audit and receipt uploads |
+| `baseline/v2-slice1.vghjMm/` | Offline Slice 1 baseline, pytest and coverage receipts |
+| `baseline/v2-slice1.dUQykn/` | Owner-run dependency install, audit and initial property-test receipts |
+| `baseline/v2-slice1.s37qIo/` | Corrected Hypothesis replay and generated case counts |
+| `contracts_v2/ForensicLedgerV2.sol` | Approved additive forensic anchoring and native Merkle verification contract |
+| `hardhat.v2.config.js` | Separate qualified Hardhat compile, artifact and test paths for the V2 contract |
+| `test_v2/ForensicLedgerV2.test.js` | Contract transitions, revert coverage, proof parity and gas tests |
+| `scripts_v2/merkle_vectors.py` | Generates native parity vectors directly from the Python Merkle implementation |
+| `scripts_v2/qualify_v2_contract.sh` | Isolated V2 Solidity compilation and Hardhat receipts |
+| `baseline/v2-slice3.PzRt61/` | Qualified compile, toolchain, Hardhat and gas receipts |
+| `cf_v2/anchor_queue.py` | Durable SQLite FIFO, nonce sequencing and signed transaction replay |
+| `cf_v2/ledger_client.py` | Web3 transport and confirmation-pinned ledger snapshots |
+| `cf_v2/migration.py` | Additive V2 SQLite migration and rollback |
+| `cf_v2/reconcile.py` | Read-only ledger and database reconciliation |
+| `cf_v2/verification_request.py` | Shared strict API and CLI verification request schema |
+| `cf_v2/verify_api.py` | Flag-gated public verification route |
+| `cf_v2/cli.py` | Public verification and reconciliation CLI and explicit migration commands |
+| `tests_v2/test_v2_integration.py` | Queue, public verification, reconciliation and migration tests |
+| `integration_v2/test_local_ledger.py` | Live loopback signing, receipt, confirmation and verification integration |
+| `docs_v2/V2_INTEGRITY_OPERATIONS.md` | Verification, migration, queue and ledger trust configuration |
+| `scripts_v2/qualify_v2_gate.sh` | Isolated final cumulative regression against both baseline lanes |
+| `scripts_v2/verify_v2_hosted_gate.sh` | Owner-run audits, exact-commit submission and hosted check verification |
+| `baseline/v2-slice4.uLJQND/` | Slice 4 integration and coverage receipts |
+| `docs_v2/V2_GATE_REPORT.md` | Sprint V2 verdict and exact qualification receipts |
+| `cf_v2/logging_strategy.py` | Logging flush policies, durable evidence ingestion and ledger queue recovery |
+| `tests_v2/test_logging_strategy.py` | Evidence equivalence, flush boundaries, idempotency and crash recovery tests |
+| `docs_v2/V3_LOGGING_OPERATIONS.md` | Logging configuration, ledger mapping, WAL durability and recovery model |
+| `baseline/v3-slice1/qualification.md` | WSL2 strategy unit, coverage and live integration qualification receipt |
+| `scripts_v2/v3_experiment.py` | Seeded logging runs, receipt metrics and disposable replica checks |
+| `tests_v2/test_v3_experiment.py` | Workload determinism, integrity detection and metric denominator checks |
+| `docs_v2/V3_RESEARCH_METHOD.md` | Workload, timing, cost and synthetic integrity-fault assumptions |
+| `scripts_v2/v3_sweep.py` | Resumable seeded sweep with one atomic receipt per run |
+| `scripts_v2/v3_report.py` | Regeneration of statistics, tables and figures from V3 receipts |
+| `scripts_v2/v3_smoke.sh` | Bounded simulation and actual local-ledger smoke qualification |
+| `tests_v2/test_v3_report.py` | Known-answer statistics, Pareto, resume and reproducibility checks |
+| `scripts_v2/v3_hash_study.py` | Repeated hash timing, local anchor receipts, storage observations and mitigations |
+| `tests_v2/test_v3_hash_study.py` | Hash timing output, runtime capability and provenance checks |
+| `baseline/v3-smoke/` | Bounded plan, per-run receipts, summary, generated CSV tables and figures |
+| `baseline/v3-hash/` | Hash and actual-gas benchmark, runtime metadata, storage observations and regenerated tables |
+| `docs_v2/ADR-V2-004-LOGGING-AND-SHA512.md` | SHA-512 policy, measured trade-offs and provisional record-class recommendations |
+| `scripts_v2/qualify_v3_local.sh` | Candidate-bound local cumulative, protected-path and offline secret-scan receipts |
+| `baseline/v3-gate/` | Initial cumulative and secret-scan evidence on the first candidate |
+| `baseline/v3-gate-recheck/` | Passing cumulative and secret-scan evidence on the corrected candidate |
+| `docs_v2/V3_GATE_REPORT.md` | Sprint V3 local qualification, research results and outstanding final gate items |
+| `scripts_v2/v3_finalize.py` | Full-sweep receipt validation, final report generation and ADR tables |
+| `docs_v2/V3_FINAL_QUALIFICATION.md` | Research, dependency audit and exact-commit hosted qualification procedure |
+| `baseline/v3-full-run/` | Owner sweep plan, 660 receipts, final tables and research figures |
+| `baseline/v3-submission-scan/` | Exact-submission redacted scans, reproducibility and protected-path verification |
+| `baseline/v3-remote/55c19f1e30b63b952f4bd234d83cb280faa0bb2f/` | Dependency audit and PR #3 hosted qualification receipts bound to the exact commit |
+| `baseline/v2-gate.3iWbzO/` | Final cumulative regression, baseline and redacted scan receipts |
+| `baseline/v2-hosted.Da66FL/` | Commit-bound Python and npm audits, remote tag check and submission receipt |
+| `baseline/v2-hosted-recheck.qLv1AX/` | Completed commit-bound hosted rollup for PR #2 |
+
+## Sprint V4 additions
+
+| Path | Purpose |
+| --- | --- |
+| `docs_v2/V4_GATEWAY_DESIGN.md` | Proposed rule table, authentication, route inventory and qualification design |
+| `docs_v2/ADR-V2-005-GATEWAY-FAILURE.md` | Proposed V2 launcher isolation, liveness and recovery policy |
+| `cf_v2/gateway/__init__.py` | Gateway package boundary |
+| `cf_v2/gateway/app.py` | ASGI request policy, HTTP proxy and authenticated SSE/WebSocket relays |
+| `cf_v2/gateway/auth.py` | HS512 credentials, rotation and trusted operator issuance |
+| `cf_v2/gateway/policy.py` | Authoritative route table, strict schemas and bounded heuristic checks |
+| `cf_v2/gateway/evidence.py` | Bounded, redacted handoff to the V3 logging and anchoring pipeline |
+| `cf_v2/gateway/launch.py` | TLS-facing gateway and loopback-only upstream supervisor |
+| `cf_v2/gateway/dashboard.py` | Same-origin browser sign-in and dashboard pages |
+| `cf_v2/gateway/dashboard.js` | Local browser client for dashboard reads and actions |
+| `tests_v2/test_gateway.py` | Isolated gateway, stream, browser and launcher qualification |
+| `cf_v2/monitoring.py` | V5 bounded replay, authorized lab metadata capture and RPC rules |
+| `cf_v2/alerts.py` | V5 alert aggregation, evidence references and delivery state |
+| `cf_v2/notification_channels.py` | V5 Telegram, TLS SMTP and desktop providers |
+| `cf_v2/live_service.py` | V5 gateway lifecycle, evidence submission and alert SSE |
+| `tests_v2/test_v5_monitor.py` | V5 deterministic monitoring and notification fixtures |
+| `scripts_v2/qualify_v5_local.sh` | V5 WSL qualification with disposable databases |
+| `scripts_v2/v5_latency.py` | V5 fake and owner-operated Telegram acknowledgment measurements |
+| `scripts_v2/v5_dataset.py` | Compatibility smoke for the existing detector and CICIDS2017 records |
+| `docs_v2/V5_MONITORING.md` | V5 operation, coverage and limitations |
+| `docs_v2/V5_GATE_REPORT.md` | V5 exact-submission qualification, verdict and receipt links |
+| `tests_v2/test_gateway_sql.py` | Syntax-aware V2 SQL construction checks and fixtures |
+| `scripts_v2/v4_equivalence.py` | Monitor-mode golden comparison and matched loopback latency |
+| `scripts_v2/qualify_v4_gate.sh` | Local, audit, submit and hosted exact-commit qualification phases |
+| `docs_v2/V4_GATEWAY_OPERATIONS.md` | Protected launch, credentials, telemetry and deployment limits |
+| `docs_v2/V4_GATE_REPORT.md` | Final V4 verdict and exact qualification receipt index |
+| `baseline/v4-qualification/3ca8d75cee7cab5ebed27af0bce182dbf8f7a64a/` | Final focused, cumulative, audit and hosted receipts |
+
+## Sprint V6 additions
+
+| Path | Purpose |
+| --- | --- |
+| `cf_v2/wallet_watcher.py` | Chain policy validation, RPC ingestion, reorg recovery and durable evidence outbox |
+| `cf_v2/wallet_detectors.py` | Confirmed ledger, operator, watched-address and lookalike rules |
+| `tests_v2/test_wallet_watcher.py` | Deterministic watcher recovery and wallet observation fixtures |
+| `integration_v2/test_wallet_local.py` | Disposable Hardhat wallet, evidence and gateway tests |
+| `scripts_v2/qualify_v6.sh` | Exact-commit local qualification and hosted PR workflow |
+| `docs_v2/V6_WALLET_OPERATIONS.md` | Watch configuration, operations and supported observation limits |
+| `docs_v2/V6_GATE_REPORT.md` | V6 gate status and qualification receipts |
+| `baseline/v6-qualification/14af7bcd0a32f330424f17b16c66b7df2fc5c73d/` | Exact candidate receipts and verified unchanged-input receipt reuse |
+
+## Sprint V7 planning additions
+
+| Path | Purpose |
+| --- | --- |
+| `docs_v2/V7_CORRELATION_DESIGN.md` | Proposed event normalization, explicit entity linking, campaign rule and durable alert threading |
+| `docs_v2/V7_HEALTH_DESIGN.md` | Proposed component inventory, isolated sentinel, durable alert evidence and authenticated coverage API |
+| `docs_v2/V7_MEASUREMENT_PLAN.md` | Proposed independent labels, workloads, timing endpoints and acceptance thresholds |
+| `cf_v2/correlation.py` | V7 journal projection, scoped links, campaign state and revision outbox |
+| `tests_v2/test_v7_correlation.py` | Disposable V7 campaign, relationship and replay qualification |
+| `cf_v2/health/__init__.py` | V7 health runtime package |
+| `cf_v2/health/components.py` | Deployment inventory, heartbeat store and worker progress reporting |
+| `cf_v2/health/sentinel.py` | Independent sentinel, emergency outbox and V2 evidence importer |
+| `tests_v2/test_v7_health.py` | Sentinel policy, independent delivery, and evidence recovery fixtures |
+| `cf_v2/health/coverage.py` | Validated static inventory and live health view through V4 |
+| `tests_v2/test_v7_coverage.py` | Coverage freshness and authenticated route qualification |
+| `integration_v2/test_v7_local.py` | Isolated worker failures and trusted-head verification on Hardhat |
+| `scripts_v2/v7_measure.py` | Preregistered campaign corpus, V5 comparison and measurement receipts |
+| `scripts_v2/v7_health_summary.py` | Independent sink timing, per-run aggregates and missing-trial validation |
+| `scripts_v2/qualify_v7.sh` | Exact-commit V7 qualification and hosted workflow |
+| `docs_v2/V7_OPERATIONS.md` | V7 runtime settings, evidence operation and monitoring boundaries |
+| `baseline/v7-qualification/approved-campaign-manifest/manifest.json` | Frozen campaign labels, run seeds and approved thresholds |

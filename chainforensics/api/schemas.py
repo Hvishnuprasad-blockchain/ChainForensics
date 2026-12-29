@@ -126,7 +126,6 @@ class IncidentListResponse(BaseModel):
     total: int
 
 
-
 class IncidentReplayResponse(BaseModel):
     """
     Full replay response for one incident.

@@ -1,0 +1,14 @@
+Full Test Suite + Coverage	pass	1m12s	https://github.com/Hvishnuprasad-blockchain/ChainForensics/actions/runs/52260400361/job/161612793695	
+Lint (flake8)	pass	13s	https://github.com/Hvishnuprasad-blockchain/ChainForensics/actions/runs/52260400361/job/161612578063	
+Smart Contract Tests (Hardhat)	pass	21s	https://github.com/Hvishnuprasad-blockchain/ChainForensics/actions/runs/52260400361/job/161612577713	
+coverage-and-dependencies	pass	26s	https://github.com/Hvishnuprasad-blockchain/ChainForensics/actions/runs/52260400350/job/161612577970	
+integrity	pass	1m32s	https://github.com/Hvishnuprasad-blockchain/ChainForensics/actions/runs/52260400561/job/161612577749	
+regression	pass	2m15s	https://github.com/Hvishnuprasad-blockchain/ChainForensics/actions/runs/52260400438/job/161612578838	
+security	pass	31s	https://github.com/Hvishnuprasad-blockchain/ChainForensics/actions/runs/52260400438/job/161612578396	
+Full Test Suite + Coverage	pass	1m12s	https://github.com/Hvishnuprasad-blockchain/ChainForensics/actions/runs/52260400361/job/161612793695	
+Lint (flake8)	pass	13s	https://github.com/Hvishnuprasad-blockchain/ChainForensics/actions/runs/52260400361/job/161612578063	
+Smart Contract Tests (Hardhat)	pass	21s	https://github.com/Hvishnuprasad-blockchain/ChainForensics/actions/runs/52260400361/job/161612577713	
+coverage-and-dependencies	pass	26s	https://github.com/Hvishnuprasad-blockchain/ChainForensics/actions/runs/52260400350/job/161612577970	
+integrity	pass	1m32s	https://github.com/Hvishnuprasad-blockchain/ChainForensics/actions/runs/52260400561/job/161612577749	
+regression	pass	2m15s	https://github.com/Hvishnuprasad-blockchain/ChainForensics/actions/runs/52260400438/job/161612578838	
+security	pass	31s	https://github.com/Hvishnuprasad-blockchain/ChainForensics/actions/runs/52260400438/job/161612578396	

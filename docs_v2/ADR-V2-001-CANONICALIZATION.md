@@ -1,0 +1,13 @@
+# ADR V2-001 — Canonical evidence serialization
+
+Status: Implemented for V2 Slice 1. Profile version: `1`.
+
+V2 hashes a strict JSON value encoded as UTF-8 without a byte-order mark or trailing newline. Objects have string keys sorted lexicographically by Unicode scalar value. Arrays preserve their order. The encoder writes compact separators. It escapes quotes and backslashes, uses the short JSON escapes for backspace, tab, newline, form feed and carriage return, and writes other U+0000 through U+001F characters as lowercase four-digit Unicode escapes. All other scalar values are emitted as UTF-8. No Unicode normalization is applied. The composed and decomposed forms of a character remain distinct. Invalid UTF-8 and unpaired surrogates are rejected.
+
+Null is emitted as `null`. An absent object member has no serialization and differs from a member with a null value. Booleans are `true` and `false`. The JSON parser rejects duplicate decoded keys at every depth, including aliases spelled with escapes. Callers handling original JSON must pass its bytes through `parse_json` before any parser that could discard duplicate keys or round numbers. Python inputs use exact built-in JSON container and scalar types plus `Decimal`. Tuples, bytes, sets, implicit string conversions and non-string object keys are rejected.
+
+JSON numeric tokens are read as exact base-ten values. Python floats use their shortest round-trippable decimal spelling, and Python integers and `Decimal` are exact. Values equal as decimals have one spelling, including integer-valued fractions and signed zero. Zero is `0`. Remove trailing coefficient zeros and compute the adjusted decimal exponent. Use plain decimal when that exponent is in `[-6, 20]`. Otherwise use one leading digit, a decimal point only when fractional digits remain, lowercase `e` and an exponent without a leading plus or extra zeros. Examples include `1`, `0.000001`, `1e-7` and `1e21`. NaN and infinities fail. The profile caps precision at 256 significant digits and absolute adjusted exponent at 1000. Raw number tokens may contain up to 2048 characters.
+
+The maximum nesting depth is 64, measured from zero at the root. Input JSON and generated canonical bytes each have a 1,048,576-byte cap. Exact decimal values outside the profile are rejected. This is a ChainForensics profile with its own version byte.
+
+Published vectors give the input JSON, canonical UTF-8 in hexadecimal, the algorithm ID, and the expected framed digest. Legacy evidence uses the original V1 serialization and has a separate algorithm label. [Vectors](v2-cryptographic-vectors.json) · [Hash and Merkle format](HASHING_RULE.md).

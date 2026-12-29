@@ -1,0 +1,78 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/vishnu_prasad/chainforensics-v1-baseline/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/vishnu_prasad/chainforensics-v1-baseline
+configfile: pytest.ini
+plugins: cov-7.1.0, anyio-4.16.0
+collecting ... collected 55 items
+
+tests_v2/test_flags.py::test_all_defaults PASSED                         [  1%]
+tests_v2/test_flags.py::test_supported_flag_values[dual_hash-Switch] PASSED [  3%]
+tests_v2/test_flags.py::test_supported_flag_values[hash_chain-Switch] PASSED [  5%]
+tests_v2/test_flags.py::test_supported_flag_values[merkle-Switch] PASSED [  7%]
+tests_v2/test_flags.py::test_supported_flag_values[logging_mode-Switch] PASSED [  9%]
+tests_v2/test_flags.py::test_supported_flag_values[live_monitor-Switch] PASSED [ 10%]
+tests_v2/test_flags.py::test_supported_flag_values[rpc_monitor-Switch] PASSED [ 12%]
+tests_v2/test_flags.py::test_supported_flag_values[alerts-Switch] PASSED [ 14%]
+tests_v2/test_flags.py::test_supported_flag_values[wallet_watch-Switch] PASSED [ 16%]
+tests_v2/test_flags.py::test_supported_flag_values[correlation-Switch] PASSED [ 18%]
+tests_v2/test_flags.py::test_supported_flag_values[health-Switch] PASSED [ 20%]
+tests_v2/test_flags.py::test_supported_flag_values[threat_score-Switch] PASSED [ 21%]
+tests_v2/test_flags.py::test_supported_flag_values[multicheck_verify-Switch] PASSED [ 23%]
+tests_v2/test_flags.py::test_supported_flag_values[guardian-Switch] PASSED [ 25%]
+tests_v2/test_flags.py::test_supported_flag_values[host_integrity-Switch] PASSED [ 27%]
+tests_v2/test_flags.py::test_supported_flag_values[assistant-Switch] PASSED [ 29%]
+tests_v2/test_flags.py::test_supported_flag_values[hash_algo-HashAlgorithm] PASSED [ 30%]
+tests_v2/test_flags.py::test_supported_flag_values[gateway-MonitorMode] PASSED [ 32%]
+tests_v2/test_flags.py::test_supported_flag_values[tx_firewall-MonitorMode] PASSED [ 34%]
+tests_v2/test_flags.py::test_supported_flag_values[os_firewall-OSFirewallMode] PASSED [ 36%]
+tests_v2/test_flags.py::test_supported_flag_values[egress-EgressMode] PASSED [ 38%]
+tests_v2/test_flags.py::test_invalid_values_fail_loudly[dual_hash] PASSED [ 40%]
+tests_v2/test_flags.py::test_invalid_values_fail_loudly[hash_chain] PASSED [ 41%]
+tests_v2/test_flags.py::test_invalid_values_fail_loudly[merkle] PASSED   [ 43%]
+tests_v2/test_flags.py::test_invalid_values_fail_loudly[logging_mode] PASSED [ 45%]
+tests_v2/test_flags.py::test_invalid_values_fail_loudly[live_monitor] PASSED [ 47%]
+tests_v2/test_flags.py::test_invalid_values_fail_loudly[rpc_monitor] PASSED [ 49%]
+tests_v2/test_flags.py::test_invalid_values_fail_loudly[alerts] PASSED   [ 50%]
+tests_v2/test_flags.py::test_invalid_values_fail_loudly[wallet_watch] PASSED [ 52%]
+tests_v2/test_flags.py::test_invalid_values_fail_loudly[correlation] PASSED [ 54%]
+tests_v2/test_flags.py::test_invalid_values_fail_loudly[health] PASSED   [ 56%]
+tests_v2/test_flags.py::test_invalid_values_fail_loudly[threat_score] PASSED [ 58%]
+tests_v2/test_flags.py::test_invalid_values_fail_loudly[multicheck_verify] PASSED [ 60%]
+tests_v2/test_flags.py::test_invalid_values_fail_loudly[guardian] PASSED [ 61%]
+tests_v2/test_flags.py::test_invalid_values_fail_loudly[host_integrity] PASSED [ 63%]
+tests_v2/test_flags.py::test_invalid_values_fail_loudly[assistant] PASSED [ 65%]
+tests_v2/test_flags.py::test_invalid_values_fail_loudly[hash_algo] PASSED [ 67%]
+tests_v2/test_flags.py::test_invalid_values_fail_loudly[gateway] PASSED  [ 69%]
+tests_v2/test_flags.py::test_invalid_values_fail_loudly[tx_firewall] PASSED [ 70%]
+tests_v2/test_flags.py::test_invalid_values_fail_loudly[os_firewall] PASSED [ 72%]
+tests_v2/test_flags.py::test_invalid_values_fail_loudly[egress] PASSED   [ 74%]
+tests_v2/test_flags.py::test_unknown_flags_fail_loudly[V2_UNKNOWN] PASSED [ 76%]
+tests_v2/test_flags.py::test_unknown_flags_fail_loudly[V2_HASH_ALG] PASSED [ 78%]
+tests_v2/test_flags.py::test_unknown_flags_fail_loudly[v2_merkle] PASSED [ 80%]
+tests_v2/test_flags.py::test_unrelated_environment_is_ignored PASSED     [ 81%]
+tests_v2/test_flags.py::test_launcher_checks_flags_before_starting PASSED [ 83%]
+tests_v2/test_flags.py::test_launcher_serves_v1_with_default_flags PASSED [ 85%]
+tests_v2/test_hashing_rule.py::test_v2_hashing_rule SKIPPED (V2 spri...) [ 87%]
+tests_v2/test_regression.py::test_v1_api_matches_golden PASSED           [ 89%]
+tests_v2/test_regression.py::test_normalization_removes_only_correlation_identifiers PASSED [ 90%]
+tests_v2/test_regression.py::test_v1_does_not_import_v2 PASSED           [ 92%]
+tests_v2/test_regression.py::test_frozen_file_checksums PASSED           [ 94%]
+tests_v2/test_regression.py::test_tripwire_golden_rejects_mutated_response PASSED [ 96%]
+tests_v2/test_regression.py::test_tripwire_import_boundary_rejects_mutated_v1_import PASSED [ 98%]
+tests_v2/test_regression.py::test_tripwire_checksum_rejects_mutated_v1_bytes PASSED [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.4-final-0 ________________
+
+Name                Stmts   Miss  Cover
+---------------------------------------
+cf_v2/__init__.py       0      0   100%
+cf_v2/__main__.py      10      1    90%
+cf_v2/flags.py         64      0   100%
+---------------------------------------
+TOTAL                  74      1    99%
+=========================== short test summary info ============================
+SKIPPED [1] tests_v2/test_hashing_rule.py:8: V2 sprint activates HashProvider rule enforcement
+======================== 54 passed, 1 skipped in 3.10s =========================
+Slice 2 pytest exit code = 0

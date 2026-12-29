@@ -1,0 +1,3654 @@
+{
+  "schema_version": 1,
+  "source_commit": "1d50085c1720ad32fa232ac51959307ecf8f43f4",
+  "environment": {
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "architecture": "x86_64",
+    "kernel": "6.18.33.2-microsoft-standard-WSL2",
+    "cpu_model": "AMD Ryzen 5 7235HS",
+    "cpu_sha_features": [
+      "sha_ni"
+    ],
+    "python": "3.14.4",
+    "openssl": "OpenSSL 3.5.5 27 Jan 2026",
+    "sqlite": "3.46.1",
+    "web3": "8.0.0",
+    "pycryptodome": "3.24.1",
+    "node": "22.22.1",
+    "hardhat": "3.18.0"
+  },
+  "configuration": {
+    "seed": 173,
+    "repetitions": 7,
+    "warm_up": 16,
+    "clock": "process_time_ns",
+    "gas_price_gwei": 20.0
+  },
+  "hash_rows": [
+    {
+      "mode": "canonical_serialization",
+      "algorithm": "",
+      "raw_input_bytes": 128,
+      "bytes_processed": 175,
+      "iterations_per_repetition": 1500,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        7688.933333333333,
+        8523.93,
+        7731.728,
+        8153.818666666667,
+        8416.906666666666,
+        9933.04,
+        9894.238666666666
+      ],
+      "mean_ns": 8620.370761904762,
+      "median_ns": 8416.906666666666,
+      "sd_ns": 937.3251770536895,
+      "min_ns": 7688.933333333333,
+      "max_ns": 9933.04
+    },
+    {
+      "mode": "raw_hash",
+      "algorithm": "sha512",
+      "raw_input_bytes": 128,
+      "bytes_processed": 128,
+      "iterations_per_repetition": 1500,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        2211.852,
+        1773.3833333333334,
+        1804.0613333333333,
+        1745.8506666666667,
+        2126.001333333333,
+        1824.3006666666668,
+        1750.9273333333333
+      ],
+      "mean_ns": 1890.9109523809523,
+      "median_ns": 1804.0613333333333,
+      "sd_ns": 193.52048603312602,
+      "min_ns": 1745.8506666666667,
+      "max_ns": 2211.852
+    },
+    {
+      "mode": "framed_hash",
+      "algorithm": "sha512",
+      "raw_input_bytes": 128,
+      "bytes_processed": 128,
+      "iterations_per_repetition": 1500,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        4923.895333333333,
+        4986.460666666667,
+        5989.330666666667,
+        5434.527333333333,
+        4887.526,
+        6048.239333333333,
+        5247.198
+      ],
+      "mean_ns": 5359.5967619047615,
+      "median_ns": 5247.198,
+      "sd_ns": 490.0609722059806,
+      "min_ns": 4887.526,
+      "max_ns": 6048.239333333333
+    },
+    {
+      "mode": "raw_hash",
+      "algorithm": "sha256",
+      "raw_input_bytes": 128,
+      "bytes_processed": 128,
+      "iterations_per_repetition": 1500,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        1314.0086666666666,
+        2035.108,
+        1352.3813333333333,
+        1297.3233333333333,
+        1851.4186666666667,
+        2200.556,
+        1283.8846666666666
+      ],
+      "mean_ns": 1619.2400952380951,
+      "median_ns": 1352.3813333333333,
+      "sd_ns": 396.91616940933767,
+      "min_ns": 1283.8846666666666,
+      "max_ns": 2200.556
+    },
+    {
+      "mode": "framed_hash",
+      "algorithm": "sha256",
+      "raw_input_bytes": 128,
+      "bytes_processed": 128,
+      "iterations_per_repetition": 1500,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        4381.602666666667,
+        5190.0886666666665,
+        5897.028666666667,
+        5110.056,
+        5424.234666666666,
+        5453.05,
+        5797.749333333333
+      ],
+      "mean_ns": 5321.972857142857,
+      "median_ns": 5424.234666666666,
+      "sd_ns": 505.18798870735236,
+      "min_ns": 4381.602666666667,
+      "max_ns": 5897.028666666667
+    },
+    {
+      "mode": "raw_hash",
+      "algorithm": "sha3_256",
+      "raw_input_bytes": 128,
+      "bytes_processed": 128,
+      "iterations_per_repetition": 1500,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        1771.466,
+        1951.2753333333333,
+        3049.566,
+        1742.4906666666666,
+        2121.172,
+        1785.58,
+        1758.542
+      ],
+      "mean_ns": 2025.7274285714284,
+      "median_ns": 1785.58,
+      "sd_ns": 472.0220650014272,
+      "min_ns": 1742.4906666666666,
+      "max_ns": 3049.566
+    },
+    {
+      "mode": "framed_hash",
+      "algorithm": "sha3_256",
+      "raw_input_bytes": 128,
+      "bytes_processed": 128,
+      "iterations_per_repetition": 1500,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        5879.167333333334,
+        6459.666666666667,
+        6130.573333333334,
+        7276.782,
+        5930.826,
+        5159.717333333333,
+        6799.346666666666
+      ],
+      "mean_ns": 6233.725619047619,
+      "median_ns": 6130.573333333334,
+      "sd_ns": 688.057300105789,
+      "min_ns": 5159.717333333333,
+      "max_ns": 7276.782
+    },
+    {
+      "mode": "raw_hash",
+      "algorithm": "keccak256",
+      "raw_input_bytes": 128,
+      "bytes_processed": 128,
+      "iterations_per_repetition": 1500,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        7649.170666666667,
+        7678.426666666666,
+        7088.223333333333,
+        7971.592,
+        7484.684666666667,
+        7929.538,
+        6987.424666666667
+      ],
+      "mean_ns": 7541.294285714285,
+      "median_ns": 7649.170666666667,
+      "sd_ns": 383.3147966182589,
+      "min_ns": 6987.424666666667,
+      "max_ns": 7971.592
+    },
+    {
+      "mode": "framed_hash",
+      "algorithm": "keccak256",
+      "raw_input_bytes": 128,
+      "bytes_processed": 128,
+      "iterations_per_repetition": 1500,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        11690.259333333333,
+        11267.761333333334,
+        12658.328666666666,
+        12711.704,
+        12879.249333333333,
+        14180.951333333333,
+        11996.729333333333
+      ],
+      "mean_ns": 12483.569047619047,
+      "median_ns": 12658.328666666666,
+      "sd_ns": 954.3582138108701,
+      "min_ns": 11267.761333333334,
+      "max_ns": 14180.951333333333
+    },
+    {
+      "mode": "raw_hash",
+      "algorithm": "sha512_256",
+      "raw_input_bytes": 128,
+      "bytes_processed": 128,
+      "iterations_per_repetition": 1500,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        2933.7733333333335,
+        2455.4146666666666,
+        1745.9513333333334,
+        1743.6066666666666,
+        1810.4006666666667,
+        1802.084,
+        1734.89
+      ],
+      "mean_ns": 2032.3029523809523,
+      "median_ns": 1802.084,
+      "sd_ns": 473.939345679945,
+      "min_ns": 1734.89,
+      "max_ns": 2933.7733333333335
+    },
+    {
+      "mode": "framed_hash",
+      "algorithm": "sha512_256",
+      "raw_input_bytes": 128,
+      "bytes_processed": 128,
+      "iterations_per_repetition": 1500,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        6539.464666666667,
+        4988.665333333333,
+        7889.375333333333,
+        5171.0526666666665,
+        5410.688666666667,
+        5820.876666666667,
+        6620.239333333333
+      ],
+      "mean_ns": 6062.9089523809525,
+      "median_ns": 5820.876666666667,
+      "sd_ns": 1025.2706844989843,
+      "min_ns": 4988.665333333333,
+      "max_ns": 7889.375333333333
+    },
+    {
+      "mode": "framed_dual_hash",
+      "algorithm": "sha512+sha256",
+      "raw_input_bytes": 128,
+      "bytes_processed": 128,
+      "iterations_per_repetition": 1500,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        11444.022666666666,
+        11035.098666666667,
+        11095.252666666667,
+        11457.516,
+        9825.662666666667,
+        11530.521333333334,
+        11852.634666666667
+      ],
+      "mean_ns": 11177.244095238095,
+      "median_ns": 11444.022666666666,
+      "sd_ns": 656.3003190848517,
+      "min_ns": 9825.662666666667,
+      "max_ns": 11852.634666666667
+    },
+    {
+      "mode": "canonical_serialization",
+      "algorithm": "",
+      "raw_input_bytes": 4096,
+      "bytes_processed": 4143,
+      "iterations_per_repetition": 700,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        36492.37,
+        29451.09,
+        30201.091428571428,
+        29728.06142857143,
+        34457.95285714286,
+        30949.744285714285,
+        28436.772857142856
+      ],
+      "mean_ns": 31388.15469387755,
+      "median_ns": 30201.091428571428,
+      "sd_ns": 2952.309309683298,
+      "min_ns": 28436.772857142856,
+      "max_ns": 36492.37
+    },
+    {
+      "mode": "raw_hash",
+      "algorithm": "sha512",
+      "raw_input_bytes": 4096,
+      "bytes_processed": 4096,
+      "iterations_per_repetition": 700,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        9589.031428571428,
+        10324.228571428572,
+        9439.03,
+        9342.045714285714,
+        8831.587142857143,
+        10069.674285714285,
+        9341.3
+      ],
+      "mean_ns": 9562.41387755102,
+      "median_ns": 9439.03,
+      "sd_ns": 497.52186135040785,
+      "min_ns": 8831.587142857143,
+      "max_ns": 10324.228571428572
+    },
+    {
+      "mode": "framed_hash",
+      "algorithm": "sha512",
+      "raw_input_bytes": 4096,
+      "bytes_processed": 4096,
+      "iterations_per_repetition": 700,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        13155.234285714285,
+        14479.755714285715,
+        12396.002857142857,
+        12526.164285714285,
+        13082.624285714286,
+        13521.967142857144,
+        13841.982857142857
+      ],
+      "mean_ns": 13286.247346938775,
+      "median_ns": 13155.234285714285,
+      "sd_ns": 732.3200902227313,
+      "min_ns": 12396.002857142857,
+      "max_ns": 14479.755714285715
+    },
+    {
+      "mode": "raw_hash",
+      "algorithm": "sha256",
+      "raw_input_bytes": 4096,
+      "bytes_processed": 4096,
+      "iterations_per_repetition": 700,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        4807.84,
+        4668.16,
+        7887.9628571428575,
+        5067.691428571428,
+        5428.522857142857,
+        4681.5,
+        4875.14
+      ],
+      "mean_ns": 5345.259591836735,
+      "median_ns": 4875.14,
+      "sd_ns": 1151.6791837244848,
+      "min_ns": 4668.16,
+      "max_ns": 7887.9628571428575
+    },
+    {
+      "mode": "framed_hash",
+      "algorithm": "sha256",
+      "raw_input_bytes": 4096,
+      "bytes_processed": 4096,
+      "iterations_per_repetition": 700,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        11077.764285714286,
+        9916.167142857143,
+        8080.685714285714,
+        8768.367142857143,
+        8642.59857142857,
+        9117.604285714286,
+        8405.818571428572
+      ],
+      "mean_ns": 9144.143673469387,
+      "median_ns": 8768.367142857143,
+      "sd_ns": 1033.1533869728676,
+      "min_ns": 8080.685714285714,
+      "max_ns": 11077.764285714286
+    },
+    {
+      "mode": "raw_hash",
+      "algorithm": "sha3_256",
+      "raw_input_bytes": 4096,
+      "bytes_processed": 4096,
+      "iterations_per_repetition": 700,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        17881.245714285713,
+        17410.687142857143,
+        14386.091428571428,
+        16566.13,
+        15517.338571428572,
+        16149.592857142858,
+        20375.26142857143
+      ],
+      "mean_ns": 16898.049591836734,
+      "median_ns": 16566.13,
+      "sd_ns": 1923.8472248105802,
+      "min_ns": 14386.091428571428,
+      "max_ns": 20375.26142857143
+    },
+    {
+      "mode": "framed_hash",
+      "algorithm": "sha3_256",
+      "raw_input_bytes": 4096,
+      "bytes_processed": 4096,
+      "iterations_per_repetition": 700,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        20191.94714285714,
+        24963.158571428572,
+        18211.375714285714,
+        17992.37285714286,
+        21670.19,
+        18750.544285714284,
+        19046.20857142857
+      ],
+      "mean_ns": 20117.971020408164,
+      "median_ns": 19046.20857142857,
+      "sd_ns": 2485.373964707127,
+      "min_ns": 17992.37285714286,
+      "max_ns": 24963.158571428572
+    },
+    {
+      "mode": "raw_hash",
+      "algorithm": "keccak256",
+      "raw_input_bytes": 4096,
+      "bytes_processed": 4096,
+      "iterations_per_repetition": 700,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        26184.207142857143,
+        25772.535714285714,
+        24322.46857142857,
+        27931.11142857143,
+        23377.097142857143,
+        26559.17,
+        25481.56142857143
+      ],
+      "mean_ns": 25661.16448979592,
+      "median_ns": 25772.535714285714,
+      "sd_ns": 1488.084777747638,
+      "min_ns": 23377.097142857143,
+      "max_ns": 27931.11142857143
+    },
+    {
+      "mode": "framed_hash",
+      "algorithm": "keccak256",
+      "raw_input_bytes": 4096,
+      "bytes_processed": 4096,
+      "iterations_per_repetition": 700,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        34109.025714285715,
+        29430.91,
+        28424.207142857143,
+        27459.141428571427,
+        30167.268571428573,
+        31405.297142857144,
+        29663.15
+      ],
+      "mean_ns": 30094.14285714286,
+      "median_ns": 29663.15,
+      "sd_ns": 2167.9986074618373,
+      "min_ns": 27459.141428571427,
+      "max_ns": 34109.025714285715
+    },
+    {
+      "mode": "raw_hash",
+      "algorithm": "sha512_256",
+      "raw_input_bytes": 4096,
+      "bytes_processed": 4096,
+      "iterations_per_repetition": 700,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        12753.955714285714,
+        9622.592857142858,
+        8808.285714285714,
+        9581.1,
+        8736.907142857142,
+        8912.384285714286,
+        10686.42
+      ],
+      "mean_ns": 9871.663673469388,
+      "median_ns": 9581.1,
+      "sd_ns": 1440.86552759542,
+      "min_ns": 8736.907142857142,
+      "max_ns": 12753.955714285714
+    },
+    {
+      "mode": "framed_hash",
+      "algorithm": "sha512_256",
+      "raw_input_bytes": 4096,
+      "bytes_processed": 4096,
+      "iterations_per_repetition": 700,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        15544.42,
+        16699.755714285715,
+        13574.79,
+        13697.967142857144,
+        12532.29,
+        16292.807142857142,
+        12373.245714285715
+      ],
+      "mean_ns": 14387.896530612245,
+      "median_ns": 13697.967142857144,
+      "sd_ns": 1777.1776388144046,
+      "min_ns": 12373.245714285715,
+      "max_ns": 16699.755714285715
+    },
+    {
+      "mode": "framed_dual_hash",
+      "algorithm": "sha512+sha256",
+      "raw_input_bytes": 4096,
+      "bytes_processed": 4096,
+      "iterations_per_repetition": 700,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        24357.192857142858,
+        24164.997142857144,
+        22018.152857142857,
+        22211.318571428572,
+        22199.81142857143,
+        24908.391428571427,
+        24372.592857142856
+      ],
+      "mean_ns": 23461.779591836734,
+      "median_ns": 24164.997142857144,
+      "sd_ns": 1255.575632128293,
+      "min_ns": 22018.152857142857,
+      "max_ns": 24908.391428571427
+    },
+    {
+      "mode": "canonical_serialization",
+      "algorithm": "",
+      "raw_input_bytes": 65536,
+      "bytes_processed": 65583,
+      "iterations_per_repetition": 120,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        373652.5416666667,
+        407430.35,
+        340244.01666666666,
+        379944.3,
+        390900.925,
+        385207.2,
+        420191.1583333333
+      ],
+      "mean_ns": 385367.2130952381,
+      "median_ns": 385207.2,
+      "sd_ns": 25602.347264489268,
+      "min_ns": 340244.01666666666,
+      "max_ns": 420191.1583333333
+    },
+    {
+      "mode": "raw_hash",
+      "algorithm": "sha512",
+      "raw_input_bytes": 65536,
+      "bytes_processed": 65536,
+      "iterations_per_repetition": 120,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        122838.89166666666,
+        123066.91666666667,
+        118645.99166666667,
+        125155.05,
+        139142.225,
+        146620.425,
+        142123.39166666666
+      ],
+      "mean_ns": 131084.6988095238,
+      "median_ns": 125155.05,
+      "sd_ns": 11182.542889757224,
+      "min_ns": 118645.99166666667,
+      "max_ns": 146620.425
+    },
+    {
+      "mode": "framed_hash",
+      "algorithm": "sha512",
+      "raw_input_bytes": 65536,
+      "bytes_processed": 65536,
+      "iterations_per_repetition": 120,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        135331.68333333332,
+        141521.16666666666,
+        129322.075,
+        136445.55,
+        139882.50833333333,
+        139599.975,
+        148015.45
+      ],
+      "mean_ns": 138588.34404761903,
+      "median_ns": 139599.975,
+      "sd_ns": 5791.2459933908585,
+      "min_ns": 129322.075,
+      "max_ns": 148015.45
+    },
+    {
+      "mode": "raw_hash",
+      "algorithm": "sha256",
+      "raw_input_bytes": 65536,
+      "bytes_processed": 65536,
+      "iterations_per_repetition": 120,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        56333.85,
+        56802.74166666667,
+        61747.833333333336,
+        68688.325,
+        75581.36666666667,
+        60212.9,
+        56223.64166666667
+      ],
+      "mean_ns": 62227.23690476191,
+      "median_ns": 60212.9,
+      "sd_ns": 7354.886534391257,
+      "min_ns": 56223.64166666667,
+      "max_ns": 75581.36666666667
+    },
+    {
+      "mode": "framed_hash",
+      "algorithm": "sha256",
+      "raw_input_bytes": 65536,
+      "bytes_processed": 65536,
+      "iterations_per_repetition": 120,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        66201.725,
+        67843.35,
+        62716.75,
+        62820.28333333333,
+        63269.71666666667,
+        71243.74166666667,
+        72214.08333333333
+      ],
+      "mean_ns": 66615.66428571429,
+      "median_ns": 66201.725,
+      "sd_ns": 3984.172199102326,
+      "min_ns": 62716.75,
+      "max_ns": 72214.08333333333
+    },
+    {
+      "mode": "raw_hash",
+      "algorithm": "sha3_256",
+      "raw_input_bytes": 65536,
+      "bytes_processed": 65536,
+      "iterations_per_repetition": 120,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        245425.30833333332,
+        243999.80833333332,
+        234059.2,
+        226932.46666666667,
+        257710.65833333333,
+        226911.55,
+        244520.54166666666
+      ],
+      "mean_ns": 239937.0761904762,
+      "median_ns": 243999.80833333332,
+      "sd_ns": 11231.417930630427,
+      "min_ns": 226911.55,
+      "max_ns": 257710.65833333333
+    },
+    {
+      "mode": "framed_hash",
+      "algorithm": "sha3_256",
+      "raw_input_bytes": 65536,
+      "bytes_processed": 65536,
+      "iterations_per_repetition": 120,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        235928.34166666667,
+        228413.24166666667,
+        245754.85,
+        251101.10833333334,
+        243039.34166666667,
+        240456.01666666666,
+        279748.48333333334
+      ],
+      "mean_ns": 246348.76904761905,
+      "median_ns": 243039.34166666667,
+      "sd_ns": 16403.371972131354,
+      "min_ns": 228413.24166666667,
+      "max_ns": 279748.48333333334
+    },
+    {
+      "mode": "raw_hash",
+      "algorithm": "keccak256",
+      "raw_input_bytes": 65536,
+      "bytes_processed": 65536,
+      "iterations_per_repetition": 120,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        283231.4166666667,
+        304940.5,
+        268155.5833333333,
+        282758.85,
+        285266.50833333336,
+        289399.875,
+        302582.7166666667
+      ],
+      "mean_ns": 288047.92142857146,
+      "median_ns": 285266.50833333336,
+      "sd_ns": 12603.31722381154,
+      "min_ns": 268155.5833333333,
+      "max_ns": 304940.5
+    },
+    {
+      "mode": "framed_hash",
+      "algorithm": "keccak256",
+      "raw_input_bytes": 65536,
+      "bytes_processed": 65536,
+      "iterations_per_repetition": 120,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        308110.9583333333,
+        298134.675,
+        290118.74166666664,
+        289206.0833333333,
+        303045.15,
+        397457.6666666667,
+        319267.2
+      ],
+      "mean_ns": 315048.6392857143,
+      "median_ns": 303045.15,
+      "sd_ns": 37808.02141898489,
+      "min_ns": 289206.0833333333,
+      "max_ns": 397457.6666666667
+    },
+    {
+      "mode": "raw_hash",
+      "algorithm": "sha512_256",
+      "raw_input_bytes": 65536,
+      "bytes_processed": 65536,
+      "iterations_per_repetition": 120,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        128230.775,
+        144660.55833333332,
+        128781.15833333334,
+        125594.475,
+        125770.14166666666,
+        130573.2,
+        158785.41666666666
+      ],
+      "mean_ns": 134627.9607142857,
+      "median_ns": 128781.15833333334,
+      "sd_ns": 12488.999713765434,
+      "min_ns": 125594.475,
+      "max_ns": 158785.41666666666
+    },
+    {
+      "mode": "framed_hash",
+      "algorithm": "sha512_256",
+      "raw_input_bytes": 65536,
+      "bytes_processed": 65536,
+      "iterations_per_repetition": 120,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        150886.05,
+        128693.11666666667,
+        147584.89166666666,
+        134906.875,
+        140801.75833333333,
+        149214.525,
+        136834.53333333333
+      ],
+      "mean_ns": 141274.5357142857,
+      "median_ns": 140801.75833333333,
+      "sd_ns": 8306.840321750391,
+      "min_ns": 128693.11666666667,
+      "max_ns": 150886.05
+    },
+    {
+      "mode": "framed_dual_hash",
+      "algorithm": "sha512+sha256",
+      "raw_input_bytes": 65536,
+      "bytes_processed": 65536,
+      "iterations_per_repetition": 120,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        217185.325,
+        208689.10833333334,
+        197910.66666666666,
+        201153.1,
+        217604.0,
+        218114.925,
+        205868.99166666667
+      ],
+      "mean_ns": 209503.73095238095,
+      "median_ns": 208689.10833333334,
+      "sd_ns": 8334.476840251453,
+      "min_ns": 197910.66666666666,
+      "max_ns": 218114.925
+    },
+    {
+      "mode": "canonical_serialization",
+      "algorithm": "",
+      "raw_input_bytes": 524288,
+      "bytes_processed": 524335,
+      "iterations_per_repetition": 18,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        2918012.777777778,
+        2764454.222222222,
+        2833965.277777778,
+        3136418.5555555555,
+        2881099.1666666665,
+        3107058.5,
+        3055946.5
+      ],
+      "mean_ns": 2956707.8571428573,
+      "median_ns": 2918012.777777778,
+      "sd_ns": 143753.69174369477,
+      "min_ns": 2764454.222222222,
+      "max_ns": 3136418.5555555555
+    },
+    {
+      "mode": "raw_hash",
+      "algorithm": "sha512",
+      "raw_input_bytes": 524288,
+      "bytes_processed": 524288,
+      "iterations_per_repetition": 18,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        961668.8333333334,
+        1048355.0555555555,
+        1147297.2777777778,
+        1078953.888888889,
+        986034.1666666666,
+        980158.5,
+        1063394.7777777778
+      ],
+      "mean_ns": 1037980.3571428572,
+      "median_ns": 1048355.0555555555,
+      "sd_ns": 66140.97207074308,
+      "min_ns": 961668.8333333334,
+      "max_ns": 1147297.2777777778
+    },
+    {
+      "mode": "framed_hash",
+      "algorithm": "sha512",
+      "raw_input_bytes": 524288,
+      "bytes_processed": 524288,
+      "iterations_per_repetition": 18,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        1102331.9444444445,
+        1063339.388888889,
+        1002087.5,
+        1171118.2222222222,
+        975381.0555555555,
+        1090669.5,
+        1052942.611111111
+      ],
+      "mean_ns": 1065410.0317460317,
+      "median_ns": 1063339.388888889,
+      "sd_ns": 65128.30110289412,
+      "min_ns": 975381.0555555555,
+      "max_ns": 1171118.2222222222
+    },
+    {
+      "mode": "raw_hash",
+      "algorithm": "sha256",
+      "raw_input_bytes": 524288,
+      "bytes_processed": 524288,
+      "iterations_per_repetition": 18,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        454445.27777777775,
+        518437.44444444444,
+        443222.77777777775,
+        505908.0,
+        474837.3888888889,
+        440825.5,
+        452424.22222222225
+      ],
+      "mean_ns": 470014.373015873,
+      "median_ns": 454445.27777777775,
+      "sd_ns": 31032.235394769967,
+      "min_ns": 440825.5,
+      "max_ns": 518437.44444444444
+    },
+    {
+      "mode": "framed_hash",
+      "algorithm": "sha256",
+      "raw_input_bytes": 524288,
+      "bytes_processed": 524288,
+      "iterations_per_repetition": 18,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        479849.72222222225,
+        469045.27777777775,
+        493206.3333333333,
+        476388.72222222225,
+        484578.22222222225,
+        527229.7777777778,
+        536511.6111111111
+      ],
+      "mean_ns": 495258.5238095238,
+      "median_ns": 484578.22222222225,
+      "sd_ns": 26213.525344063215,
+      "min_ns": 469045.27777777775,
+      "max_ns": 536511.6111111111
+    },
+    {
+      "mode": "raw_hash",
+      "algorithm": "sha3_256",
+      "raw_input_bytes": 524288,
+      "bytes_processed": 524288,
+      "iterations_per_repetition": 18,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        1828929.0555555555,
+        1801774.3333333333,
+        2035034.2222222222,
+        2102065.777777778,
+        1739073.5,
+        2250576.888888889,
+        1976274.611111111
+      ],
+      "mean_ns": 1961961.1984126985,
+      "median_ns": 1976274.611111111,
+      "sd_ns": 183261.72514588913,
+      "min_ns": 1739073.5,
+      "max_ns": 2250576.888888889
+    },
+    {
+      "mode": "framed_hash",
+      "algorithm": "sha3_256",
+      "raw_input_bytes": 524288,
+      "bytes_processed": 524288,
+      "iterations_per_repetition": 18,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        1877608.611111111,
+        1896541.1666666667,
+        2039876.2222222222,
+        1889077.8333333333,
+        1808319.2777777778,
+        1949177.5,
+        2352809.0555555555
+      ],
+      "mean_ns": 1973344.238095238,
+      "median_ns": 1896541.1666666667,
+      "sd_ns": 181843.41725158846,
+      "min_ns": 1808319.2777777778,
+      "max_ns": 2352809.0555555555
+    },
+    {
+      "mode": "raw_hash",
+      "algorithm": "keccak256",
+      "raw_input_bytes": 524288,
+      "bytes_processed": 524288,
+      "iterations_per_repetition": 18,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        2333255.722222222,
+        2177955.0,
+        2406674.111111111,
+        2348603.777777778,
+        2131482.888888889,
+        2160023.111111111,
+        2215989.9444444445
+      ],
+      "mean_ns": 2253426.365079365,
+      "median_ns": 2215989.9444444445,
+      "sd_ns": 107709.58606966327,
+      "min_ns": 2131482.888888889,
+      "max_ns": 2406674.111111111
+    },
+    {
+      "mode": "framed_hash",
+      "algorithm": "keccak256",
+      "raw_input_bytes": 524288,
+      "bytes_processed": 524288,
+      "iterations_per_repetition": 18,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        2411334.111111111,
+        2470738.3333333335,
+        2624000.388888889,
+        2280348.6666666665,
+        2177599.611111111,
+        2151591.722222222,
+        2600350.6666666665
+      ],
+      "mean_ns": 2387994.7857142854,
+      "median_ns": 2411334.111111111,
+      "sd_ns": 191452.82646045467,
+      "min_ns": 2151591.722222222,
+      "max_ns": 2624000.388888889
+    },
+    {
+      "mode": "raw_hash",
+      "algorithm": "sha512_256",
+      "raw_input_bytes": 524288,
+      "bytes_processed": 524288,
+      "iterations_per_repetition": 18,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        1050087.7777777778,
+        988383.8888888889,
+        1043834.7777777778,
+        1152170.5,
+        1072841.6666666667,
+        1156523.7777777778,
+        1056738.7777777778
+      ],
+      "mean_ns": 1074368.738095238,
+      "median_ns": 1056738.7777777778,
+      "sd_ns": 60595.64644470901,
+      "min_ns": 988383.8888888889,
+      "max_ns": 1156523.7777777778
+    },
+    {
+      "mode": "framed_hash",
+      "algorithm": "sha512_256",
+      "raw_input_bytes": 524288,
+      "bytes_processed": 524288,
+      "iterations_per_repetition": 18,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        1171673.7222222222,
+        1059187.0555555555,
+        1281202.0,
+        1211697.4444444445,
+        1127963.7777777778,
+        1055242.2777777778,
+        1151767.4444444445
+      ],
+      "mean_ns": 1151247.6746031747,
+      "median_ns": 1151767.4444444445,
+      "sd_ns": 80822.98414399053,
+      "min_ns": 1055242.2777777778,
+      "max_ns": 1281202.0
+    },
+    {
+      "mode": "framed_dual_hash",
+      "algorithm": "sha512+sha256",
+      "raw_input_bytes": 524288,
+      "bytes_processed": 524288,
+      "iterations_per_repetition": 18,
+      "warm_up_iterations": 16,
+      "repetitions": 7,
+      "sample_ns_per_operation": [
+        1499190.6666666667,
+        1593374.388888889,
+        1636379.9444444445,
+        1616809.0555555555,
+        1630508.7222222222,
+        1550244.888888889,
+        1651776.5
+      ],
+      "mean_ns": 1596897.738095238,
+      "median_ns": 1616809.0555555555,
+      "sd_ns": 54516.444123522575,
+      "min_ns": 1499190.6666666667,
+      "max_ns": 1651776.5
+    }
+  ],
+  "algorithm_support": {
+    "sha512": "available",
+    "sha256": "available",
+    "sha3_256": "available",
+    "keccak256": "available",
+    "sha512_256": "available"
+  },
+  "anchors": [
+    {
+      "configuration": "per_event_sha512",
+      "algorithm": "sha512",
+      "operation": "event",
+      "ordinal": 1,
+      "head_transition": "initial",
+      "logical_digest_words": 2,
+      "gas_used": 123523,
+      "calldata_bytes": 196,
+      "receipt_hash": "2bc9d8b784f2fb9e7b5d981750eba2dc5570e7094bcae95035a8ee7c95cde62b",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "per_event_sha512",
+      "algorithm": "sha512",
+      "operation": "event",
+      "ordinal": 2,
+      "head_transition": "subsequent",
+      "logical_digest_words": 2,
+      "gas_used": 73071,
+      "calldata_bytes": 196,
+      "receipt_hash": "9c56432a3716f686439759247cfb0b10e810797fa6171d00c08da98ebe1b6288",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "per_event_sha512",
+      "algorithm": "sha512",
+      "operation": "event",
+      "ordinal": 3,
+      "head_transition": "subsequent",
+      "logical_digest_words": 2,
+      "gas_used": 73071,
+      "calldata_bytes": 196,
+      "receipt_hash": "9484675501b9cb40c74e5f2c09dae5460b1f493cc01da9911a9f0bc0b199a197",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "per_event_sha512",
+      "algorithm": "sha512",
+      "operation": "event",
+      "ordinal": 4,
+      "head_transition": "subsequent",
+      "logical_digest_words": 2,
+      "gas_used": 73071,
+      "calldata_bytes": 196,
+      "receipt_hash": "05de6eb5ad1c229f86da830f9463711c440fa3f9e8f6b23d33bf699d72c0c71b",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "per_event_sha512",
+      "algorithm": "sha512",
+      "operation": "event",
+      "ordinal": 5,
+      "head_transition": "subsequent",
+      "logical_digest_words": 2,
+      "gas_used": 73071,
+      "calldata_bytes": 196,
+      "receipt_hash": "f87493b168d0018d5e8424265f752420d269711df5ba0b7afd0a9b5507e05ea6",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "per_event_sha512",
+      "algorithm": "sha512",
+      "operation": "event",
+      "ordinal": 6,
+      "head_transition": "subsequent",
+      "logical_digest_words": 2,
+      "gas_used": 73071,
+      "calldata_bytes": 196,
+      "receipt_hash": "c7c420a9ccebc1344bf9ad62f4525ea96315b1e61efbb63ecc57a5a6e9ac9e4e",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "per_event_sha512",
+      "algorithm": "sha512",
+      "operation": "event",
+      "ordinal": 7,
+      "head_transition": "subsequent",
+      "logical_digest_words": 2,
+      "gas_used": 73071,
+      "calldata_bytes": 196,
+      "receipt_hash": "b91024081b06560fe659ae39185e8d6d6d16a2050f15ca9cb5130f87e61d7c30",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "per_event_sha512",
+      "algorithm": "sha512",
+      "operation": "event",
+      "ordinal": 8,
+      "head_transition": "subsequent",
+      "logical_digest_words": 2,
+      "gas_used": 73071,
+      "calldata_bytes": 196,
+      "receipt_hash": "2a44b03a8dd5c5eb6109c7ed35d5d6cbcd0849ef39266cd905ea69fb477a9685",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "per_event_sha256",
+      "algorithm": "sha256",
+      "operation": "event",
+      "ordinal": 1,
+      "head_transition": "initial",
+      "logical_digest_words": 1,
+      "gas_used": 103268,
+      "calldata_bytes": 196,
+      "receipt_hash": "54d374a738cbb82d7ae731c852572980dd7880900e7c00543afec34c6defbac3",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "per_event_sha256",
+      "algorithm": "sha256",
+      "operation": "event",
+      "ordinal": 2,
+      "head_transition": "subsequent",
+      "logical_digest_words": 1,
+      "gas_used": 69561,
+      "calldata_bytes": 196,
+      "receipt_hash": "472bdad4ffc4423d4293ea384051370818a3effeda24714d8c6fac32dfce7f76",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "per_event_sha256",
+      "algorithm": "sha256",
+      "operation": "event",
+      "ordinal": 3,
+      "head_transition": "subsequent",
+      "logical_digest_words": 1,
+      "gas_used": 69561,
+      "calldata_bytes": 196,
+      "receipt_hash": "521bda06c362b7b9c42700ad3e7499b910c99f3ccd5ae15f3afbae41b7bbc0be",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "per_event_sha256",
+      "algorithm": "sha256",
+      "operation": "event",
+      "ordinal": 4,
+      "head_transition": "subsequent",
+      "logical_digest_words": 1,
+      "gas_used": 69561,
+      "calldata_bytes": 196,
+      "receipt_hash": "1cc30ab97c95fdcb7542b37b8ca2bef92c4709a1a30b44457c1cd501f82dff54",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "per_event_sha256",
+      "algorithm": "sha256",
+      "operation": "event",
+      "ordinal": 5,
+      "head_transition": "subsequent",
+      "logical_digest_words": 1,
+      "gas_used": 69561,
+      "calldata_bytes": 196,
+      "receipt_hash": "ff17ec35d6beeb1fc19ca7590147f3a2e2ad11519064f1d09ab46753fdc79692",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "per_event_sha256",
+      "algorithm": "sha256",
+      "operation": "event",
+      "ordinal": 6,
+      "head_transition": "subsequent",
+      "logical_digest_words": 1,
+      "gas_used": 69561,
+      "calldata_bytes": 196,
+      "receipt_hash": "334e30b1bd08d73626d6ef6eaca7cfdc7e612c240c2805ebd1e9354ad851bab2",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "per_event_sha256",
+      "algorithm": "sha256",
+      "operation": "event",
+      "ordinal": 7,
+      "head_transition": "subsequent",
+      "logical_digest_words": 1,
+      "gas_used": 69561,
+      "calldata_bytes": 196,
+      "receipt_hash": "241320464a8e4b5590437b11361e7d047d0abc6828029362a7b5c9805bc4d934",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "per_event_sha256",
+      "algorithm": "sha256",
+      "operation": "event",
+      "ordinal": 8,
+      "head_transition": "subsequent",
+      "logical_digest_words": 1,
+      "gas_used": 69561,
+      "calldata_bytes": 196,
+      "receipt_hash": "086286806a724c8f16864a1d4f29e0603f60b367450a20a7dfbbc932fce3461b",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "merkle_sha512",
+      "algorithm": "sha512",
+      "operation": "event",
+      "ordinal": 1,
+      "head_transition": "initial",
+      "logical_digest_words": 2,
+      "gas_used": 123523,
+      "calldata_bytes": 196,
+      "receipt_hash": "00fad9295cac68b8de87955ec36dde1d169f88ce0f47e8e869be4b2a2983bfc7",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "merkle_sha512",
+      "algorithm": "sha512",
+      "operation": "event",
+      "ordinal": 2,
+      "head_transition": "subsequent",
+      "logical_digest_words": 2,
+      "gas_used": 73071,
+      "calldata_bytes": 196,
+      "receipt_hash": "0b5372392e79b8277c437d473bc74932a13af6a94e06a1ee9747f5f7d9182444",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "merkle_sha512",
+      "algorithm": "sha512",
+      "operation": "event",
+      "ordinal": 3,
+      "head_transition": "subsequent",
+      "logical_digest_words": 2,
+      "gas_used": 73071,
+      "calldata_bytes": 196,
+      "receipt_hash": "13114c4740b6c355cfef2b03468e1e4ccf191c1e3d667186008c3f9eae09d004",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "merkle_sha512",
+      "algorithm": "sha512",
+      "operation": "event",
+      "ordinal": 4,
+      "head_transition": "subsequent",
+      "logical_digest_words": 2,
+      "gas_used": 73071,
+      "calldata_bytes": 196,
+      "receipt_hash": "cb2f59dcdbe7bc4fa9f60125e7484d6b62ccca48f5ab95d158c68f967c6b4b44",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "merkle_sha512",
+      "algorithm": "sha512",
+      "operation": "event",
+      "ordinal": 5,
+      "head_transition": "subsequent",
+      "logical_digest_words": 2,
+      "gas_used": 73071,
+      "calldata_bytes": 196,
+      "receipt_hash": "7676c43dfa446958ba98b517fc8bb2b05011d203920805d606cac036ed0bcf2a",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "merkle_sha512",
+      "algorithm": "sha512",
+      "operation": "event",
+      "ordinal": 6,
+      "head_transition": "subsequent",
+      "logical_digest_words": 2,
+      "gas_used": 73071,
+      "calldata_bytes": 196,
+      "receipt_hash": "918f7f5f7d6c7b5b744f7b6aa2f1923448deff0da86b1dd202b38d2904ddeaf3",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "merkle_sha512",
+      "algorithm": "sha512",
+      "operation": "event",
+      "ordinal": 7,
+      "head_transition": "subsequent",
+      "logical_digest_words": 2,
+      "gas_used": 73071,
+      "calldata_bytes": 196,
+      "receipt_hash": "e6c78e03cdfbe3791f8cc8d883b0ebf6dc868c0bc2c39b6b8d4810acf91c5474",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "merkle_sha512",
+      "algorithm": "sha512",
+      "operation": "event",
+      "ordinal": 8,
+      "head_transition": "subsequent",
+      "logical_digest_words": 2,
+      "gas_used": 73071,
+      "calldata_bytes": 196,
+      "receipt_hash": "0040925864a829ba6bd0fa641e8e01ee3dd80b42d3f2fa4c7e221b047eec798b",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "merkle_sha512",
+      "algorithm": "sha512",
+      "operation": "batch",
+      "ordinal": 1,
+      "head_transition": "initial",
+      "logical_digest_words": 2,
+      "gas_used": 110168,
+      "calldata_bytes": 228,
+      "receipt_hash": "213d2bd09e4690ffd227d36ad483b71b62f318c2f431504f1ea9ea21ddf1a704",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "merkle_sha512",
+      "algorithm": "sha512",
+      "operation": "batch",
+      "ordinal": 2,
+      "head_transition": "subsequent",
+      "logical_digest_words": 2,
+      "gas_used": 76816,
+      "calldata_bytes": 228,
+      "receipt_hash": "de1d97a726d07bd89394d2b92a2226483684ffddc957d1380b4c601abff8463f",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "merkle_sha256",
+      "algorithm": "sha256",
+      "operation": "event",
+      "ordinal": 1,
+      "head_transition": "initial",
+      "logical_digest_words": 1,
+      "gas_used": 103268,
+      "calldata_bytes": 196,
+      "receipt_hash": "b9975b0f54315a71d0a102de899cff3ef72278e29df0aca953119772ed53ecfe",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "merkle_sha256",
+      "algorithm": "sha256",
+      "operation": "event",
+      "ordinal": 2,
+      "head_transition": "subsequent",
+      "logical_digest_words": 1,
+      "gas_used": 69561,
+      "calldata_bytes": 196,
+      "receipt_hash": "f23704ea320f704f5726f29aa1221885de309849b0481f8b3d7e009f0a6252e3",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "merkle_sha256",
+      "algorithm": "sha256",
+      "operation": "event",
+      "ordinal": 3,
+      "head_transition": "subsequent",
+      "logical_digest_words": 1,
+      "gas_used": 69561,
+      "calldata_bytes": 196,
+      "receipt_hash": "71a4398d9e08b988228bf17d090feaebf1219fe3615ce6d7a7f1e830469da8df",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "merkle_sha256",
+      "algorithm": "sha256",
+      "operation": "event",
+      "ordinal": 4,
+      "head_transition": "subsequent",
+      "logical_digest_words": 1,
+      "gas_used": 69561,
+      "calldata_bytes": 196,
+      "receipt_hash": "e07457fee109da412c53b1ce020f2258fec21d651aaa18a4cc39d23210661980",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "merkle_sha256",
+      "algorithm": "sha256",
+      "operation": "event",
+      "ordinal": 5,
+      "head_transition": "subsequent",
+      "logical_digest_words": 1,
+      "gas_used": 69561,
+      "calldata_bytes": 196,
+      "receipt_hash": "5faf958ce78d937d2ab94c4b08ef7468ffbee78f8b238385a6587e96025752a8",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "merkle_sha256",
+      "algorithm": "sha256",
+      "operation": "event",
+      "ordinal": 6,
+      "head_transition": "subsequent",
+      "logical_digest_words": 1,
+      "gas_used": 69561,
+      "calldata_bytes": 196,
+      "receipt_hash": "495b40f09ba6418f945f9cde560f0c246cfa4ed8a47034e7ff7ac2c92c3231e6",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "merkle_sha256",
+      "algorithm": "sha256",
+      "operation": "event",
+      "ordinal": 7,
+      "head_transition": "subsequent",
+      "logical_digest_words": 1,
+      "gas_used": 69561,
+      "calldata_bytes": 196,
+      "receipt_hash": "b9de5cc14147d86f5fc5e7b54405d5df015ac421dd216c982393c8bbb0b0a67d",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "merkle_sha256",
+      "algorithm": "sha256",
+      "operation": "event",
+      "ordinal": 8,
+      "head_transition": "subsequent",
+      "logical_digest_words": 1,
+      "gas_used": 69561,
+      "calldata_bytes": 196,
+      "receipt_hash": "318cd94806e48e3d69a82990ce652cca91fdb5050d18ebd0e15229b2579e2e29",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "merkle_sha256",
+      "algorithm": "sha256",
+      "operation": "batch",
+      "ordinal": 1,
+      "head_transition": "initial",
+      "logical_digest_words": 1,
+      "gas_used": 89913,
+      "calldata_bytes": 228,
+      "receipt_hash": "2ba50c3fa662005402d9fcb3a9e164a6feef3ea084ce44b3f821a8fb0849dca0",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "merkle_sha256",
+      "algorithm": "sha256",
+      "operation": "batch",
+      "ordinal": 2,
+      "head_transition": "subsequent",
+      "logical_digest_words": 1,
+      "gas_used": 73306,
+      "calldata_bytes": 228,
+      "receipt_hash": "572eeba53f2578e72e4bd52b0f8479cc4368647614843ed870ccc90e1a4a5b11",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "dual_hash",
+      "algorithm": "sha512",
+      "operation": "event",
+      "ordinal": 1,
+      "head_transition": "initial",
+      "logical_digest_words": 2,
+      "gas_used": 123523,
+      "calldata_bytes": 196,
+      "receipt_hash": "c93a4497aebcb16e4069c65e83781a1f253286dd185df7a333e8cb61a6aa0051",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "dual_hash",
+      "algorithm": "sha512",
+      "operation": "event",
+      "ordinal": 2,
+      "head_transition": "subsequent",
+      "logical_digest_words": 2,
+      "gas_used": 73071,
+      "calldata_bytes": 196,
+      "receipt_hash": "2bb2f09e6518ab28edfdfa501d38f54a96f15513d0498c4783e2c8c3dc28aad1",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "dual_hash",
+      "algorithm": "sha512",
+      "operation": "event",
+      "ordinal": 3,
+      "head_transition": "subsequent",
+      "logical_digest_words": 2,
+      "gas_used": 73071,
+      "calldata_bytes": 196,
+      "receipt_hash": "f992abe6acdb07ea6f1abb31b83ef1bc4582e11ec776f42d67d7725f31438337",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "dual_hash",
+      "algorithm": "sha512",
+      "operation": "event",
+      "ordinal": 4,
+      "head_transition": "subsequent",
+      "logical_digest_words": 2,
+      "gas_used": 73059,
+      "calldata_bytes": 196,
+      "receipt_hash": "aea7d82336629ea416135b049385ca17b207cee1bda4864e75512e50c3ed3665",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "dual_hash",
+      "algorithm": "sha512",
+      "operation": "event",
+      "ordinal": 5,
+      "head_transition": "subsequent",
+      "logical_digest_words": 2,
+      "gas_used": 73059,
+      "calldata_bytes": 196,
+      "receipt_hash": "b56706efc0aa8fea39632c25a153e8ae863ab5fca9fbadda0a3a1c4abb0cfb1e",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "dual_hash",
+      "algorithm": "sha512",
+      "operation": "event",
+      "ordinal": 6,
+      "head_transition": "subsequent",
+      "logical_digest_words": 2,
+      "gas_used": 73059,
+      "calldata_bytes": 196,
+      "receipt_hash": "3d301b3bfb6a1a8545a4d486b8c6dfa2e64687de20b9abcdced675614dba63b3",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "dual_hash",
+      "algorithm": "sha512",
+      "operation": "event",
+      "ordinal": 7,
+      "head_transition": "subsequent",
+      "logical_digest_words": 2,
+      "gas_used": 73047,
+      "calldata_bytes": 196,
+      "receipt_hash": "f94ba8f57f459949acc24f694f8f9916f7437dc351f982a3715195da143059c7",
+      "measurement": "actual local V2 receipt"
+    },
+    {
+      "configuration": "dual_hash",
+      "algorithm": "sha512",
+      "operation": "event",
+      "ordinal": 8,
+      "head_transition": "subsequent",
+      "logical_digest_words": 2,
+      "gas_used": 73059,
+      "calldata_bytes": 196,
+      "receipt_hash": "2b0f9e1aa2c5cdcac5d59b0ad400ba45290c73c70bf76dd0e670142986e79353",
+      "measurement": "actual local V2 receipt"
+    }
+  ],
+  "anchor_traces": {
+    "per_event_sha512": {
+      "schema_version": 1,
+      "configuration": {
+        "seed": 173,
+        "workload": "steady",
+        "events": 8,
+        "payload_bytes": 512,
+        "injected_faults": 0,
+        "strategy": "synchronous",
+        "execution": "measured",
+        "gas_price_gwei": 20.0,
+        "batch_size": null,
+        "interval_ms": null,
+        "algorithm": "sha512",
+        "dual_hash": false
+      },
+      "arrival_schedule": [
+        {
+          "at_ns": 0,
+          "event_id": "173-1",
+          "payload": "bospidvepc0qygm76lq0yb3db9d0mg26o7veiwp9arphg3cp4tyshww9kzfj2ayxalkizn6r0o4xqlngdk2c4ntp76aaqxzfq5stkl8aegp5wvt7zq3fhl9j99v7fqscwhtqhvfo1fgv3vl6tjw8wqvvc52b384a8uy0jp6lo4yrd85zegc5bjedg62g3s00fn0cdn8a6wt7v0a63b61mjpd7df9wc0x5fqvlf26uz991aehklgjxns28z5ez89efil2h65gpum1wxixaedf983cli0wtp4ycwloo2jm7ecf6i9foy50frdltn0gu1s0uxsmxt3u8stftbe1axoou5tqt23rkni2qm68mlonc2ratsqb4ldoq1swziu9r94lqvgvicpbzzovho4ecgg1ntr4eo1o9thnrrql1uwlums83spwbc195a1v2okwmu70v8c18f5x7mizxohiropbwmmt2d5ptgcy4wj5oho3ufdtnzbak6c1jfb2wt6rim1u"
+        },
+        {
+          "at_ns": 22000000,
+          "event_id": "173-2",
+          "payload": "jv4ztcbtwyp80f4nq5ln7tm9v39uxr46lcloub2svc57a9wvh71w7ld5hmfo3u2dq9y5mppotmy2cry5stoa8sq77exlfostg2x5nc1b6oi6fy6yxjqfk0i6w7lbxggy30pjldf7ayuq3c73vbk3jo9hm250ptp736wsouzwpux9xpq4om99j387a6is5rae2cf1vv1uc7210q46u5vpgz7ss7p63eyel6lwj2dnopx1yfrd9n5revvmbwajew27eugd34bc6mjzclxcs3opua5v0rjjn33zrgmj64sgxy2botk502fm0xrwh997x1wcbu9clh671drbbkfhxso0h6q52my4td26ja4au8szsw3l4hhhzb7z406i1g9pl399pob56yvedycpkaujjljdqzibq14lidrtce4xzjurc0t5cxr2mwdbkq4ad18g21xyudcdz3pkn0xtcbfq0l7y2dckk9cgcexwu526egbr05mppjwvpb6cnb50vraq1bjt"
+        },
+        {
+          "at_ns": 38000000,
+          "event_id": "173-3",
+          "payload": "ii7x6j8wq2t59zwhas34hqv7x6z7heh69311ctlcg120mx7eo9lpl0letgow17j44eqggbbspi4qf3hs9kfw09qzrsd8yf3bzpzdlxka4me4zgbzxa99eefyumtkzjefi4rbyk7z3jl8tjnqot6yezi3pobrxkcgzves496fsz4ckdxgtywn1rwd492ds83n5w5w4ynkde8u72htehzykcdqcgebf6x0fjay9n6lbjruf9ixsidbp7is0y0h78yakqstulo5lhh09h00o7wifkw57fr7dazf5a86goyb24cpzh3vkzwtxsg4cq4lbxamummj3imztk2k3qrtmheeqyfuyzry351tsmydceay28mv7how9vnrnu37qyvod3uqru8eyij7uncpd6e277215ujoad33nivv0a97kz7rtucold2u9gpowomgv7uefirmsyigea42xjrzat1j8ruga6ozr9slsi7qpks6ge0v5yj8asl4e6h53sp9ag7smwrl"
+        },
+        {
+          "at_ns": 55000000,
+          "event_id": "173-4",
+          "payload": "0qbwhveqk7hc88q0nxu1piez1u62lvgztm98564hmdd8g1bg0p1gwj8fqtcfr5awvt5uval6q1cwpkzkvn8tgnq0470n4y376td8htd3d1qcfwpbzdk7obl927s0g8llegc1e3668tuvekkjwjgqthk6kp70siavzqsusccbm9kzheruzoyqlsmbap8sidz52dipbkn4ohz009nw3oziyrk7l617didtrnk8j77xyhzlyk29s9oldtgte88zkvidlphfa66ed5jbfpecuq2v0ikxc8a3q5a7msz4ugvftd5lyvu8ynr5qbqvl06i8mg7xj6rn5ugtyta5bq4ksso79gykfyikb7q8o2wdtgx8kxslcgvdsrcn34vum7768fmcl0l6xv67go6l9e7odtmnquk1v21tkkgo0oxu1bh0c8xvscf909vx315999faszgvjqg8vsa6qv2u4smoichqin5b3523fggqr7l0arysuxbb5qaw47slvm7liow0l6n"
+        },
+        {
+          "at_ns": 79000000,
+          "event_id": "173-5",
+          "payload": "1bzo4n68ih7gdosp3g2pf7qycdt49jn77nh71bxx9vnk0w7w61g754sigvuk35ho5nnjysx8hn5bc4t9ri94xdtpakh23nujnlxynmzbgnaq719g8djgyvn0m7osrmra7vmn459kylslru1upoqp1f9c28xjfgsbochtb2ajpv2b3oxoje5p3adv6kk74er6haciav0xnob4a3mjz6g9h6cvxrtnk4vtkgfxxyfqid07r91jbp99goyb2zwv0q1hxxbqbhdgnph207aak8rb7owrmmzjfdpgfz040dwz4r5oilm1lvucgvloajnvmcigjd4wnq6dthegdyy9vykizoio5hc75ajjh36h2cor93qi9i3fw2cr445yks21hsv027hxfun18jo296r075aqrva5h4a41xx774lddvz03c4xex1k03dbhgdiwea6cacmguq43nios69hcq2dpw00rgewpnj5vwgwqskqkkaq2oyyaw6r82zrkuw3jgavouae"
+        },
+        {
+          "at_ns": 95000000,
+          "event_id": "173-6",
+          "payload": "yzzqks1hqru5dsiwd4jvzzb5lkzr91vwocm3ptsjj4p3sd0h4piz5tlrbkgva3091m6wmwte25vghwp3mf76abeov9fuykdvaws588ya6r46tjyhje792h6qqc6afm0s7nqiip8q8lse1x6y6s3if4275has7so2d6fqp1ed5r30iln33zu550j297ni85d1ui8whp14rqn907iyxz2ynfuh2h0z56jwh4ajm3yap9s67ywflzj8n1pz7na2gwaol2bb0tz5p8xbqqfkzm0gjqgtnd4qvudci55niowjr6n5fh69fac59ou11ml61f0re6qml5tpf64hxjvmm940bvxrk1veh6qhs6c79swwnhwlkjzaw8hbrdzv4yfxj7h1hxnkcfa1s59q7fa8z7rmzpbkiuhifuyixb462w0mfx51x07xhj3ctmxa9o9zitpgcm4r0bm0s983pc7hxwtpb7f92jrwadsi2nyejo0n8zd6h64z4l3rcwu3m1xlt3wd"
+        },
+        {
+          "at_ns": 113000000,
+          "event_id": "173-7",
+          "payload": "c7hvegi716gt3mhjucl0toawfl3gy7hks58xe7wvxp9vnq6x3hfjp507fta2njs4vn8gbk1imtmexix3wsi2qvgkgzk1z1bvnda2p38am1gf2f4skmgeedr0bte0xnslo3etdxhq8wl1a9pv7wb9tgxk8qwgd05z86g70q7jy6l0sk5moc266vutysvl6tnhoidko2xyjh07dj0wu66pnylnulimyhm9y52p80mcenepk25sh8uz90k35l15iebdceerj9zk3mg3huh4j0xljr0zbz58bgwnr7trftxx316bnc3su3jd01y0u36sb1qualezazjl5xlqcazrfbht07p16ul7idjf2639iyrk4w71rgfagwj3qmixa85qicqnanxb1yz8kbr3lkk8lygzh2bhubh031ijk2ioahgwdyh1g4uuv2kgzmdwa6vye5v99o7973zwc8xtlfshgl9y4st6wz79tdj49p08wubzoc45d89jyt6iehbis6wtta9t"
+        },
+        {
+          "at_ns": 132000000,
+          "event_id": "173-8",
+          "payload": "1dl8zxrpimvkif27qnje4o1h4192ziaiip7e5pvgcz5qs08ywk41clvcwvluj7erlki90wduahlo6elon8zhq17oaz68ya1cx5ajm3dqfvokd9ana2yik1e8wkhrfyvsv23fdpvdu85pw2zdwgobzpvqkkpz072tlabcxaaj0xcd62ji9yb06em0vzfioneg89iav66gqdy44fs0tp4vvsv15znlz0vjzv5x1t5st57r2czcwbrw6efys93fl9pytd0ii3xqckchl25i6rscyg8yph4094k5q4awl6wzqe79lmglio4ecu6jwtakz5m37591w63o24xlyt73sskib7p1prhc3udcyyh4wcbmmih9tilylf6391k00kdcezk37xjdmjass7a0bhh9ik5fqf2gx02vmvb83n3fw3dn80ir4mifc7exvh4x5omhqzng82imgzrmdxwo4ykesnaq4swsdgseve0yyzb1uwihpgy4fk91lz0nzltquwol1e1m"
+        }
+      ],
+      "integrity_fault_schedule": [],
+      "gas_source": "local_chain_receipts",
+      "confirmation_depth": 1,
+      "baseline_label": null,
+      "status": "complete",
+      "error": null,
+      "origin_ns": 2047146,
+      "observation_deadline_ns": 937482563,
+      "event_timings": [
+        {
+          "position": 1,
+          "occurrence_ns": 2047146,
+          "accepted_ns": 2464984,
+          "wal_ack_ns": 3601533,
+          "digest": "0e29ec715be193fc902453cdd4a58d044d94a62289a4fa2b70f8fd2575fbd8909707250ab66416a54ef2c480ee0384f5f9fde2499f0ae469c3bda4c7046ee6a0",
+          "flush_ns": 2752630,
+          "queue_entry_ns": 2752630,
+          "batch": 1,
+          "submission_ns": 55682658,
+          "event_confirm_ns": 80429131,
+          "commit_submission_ns": 55682658,
+          "commit_ns": 80429131
+        },
+        {
+          "position": 2,
+          "occurrence_ns": 24047146,
+          "accepted_ns": 92221905,
+          "wal_ack_ns": 93525886,
+          "digest": "a00516e2102059da0fb11c3522a3da8b0c788873d0d147983034ee09380d5999df77c6c828a89c675893b74c7a383c4b719de27151eea7c1535a76cbe40247f9",
+          "flush_ns": 92584661,
+          "queue_entry_ns": 92584661,
+          "batch": 2,
+          "submission_ns": 146698616,
+          "event_confirm_ns": 167541739,
+          "commit_submission_ns": 146698616,
+          "commit_ns": 167541739
+        },
+        {
+          "position": 3,
+          "occurrence_ns": 40047146,
+          "accepted_ns": 180171373,
+          "wal_ack_ns": 181220909,
+          "digest": "e0e4a959e253299c1e72aca21d8be2f7d90710931b36a580d5d7bedb71d97a1119cedbcc6a6fe40fba8b89b8370ddf31f382bbf77ed2441a5ea43b2740934712",
+          "flush_ns": 180506778,
+          "queue_entry_ns": 180506778,
+          "batch": 3,
+          "submission_ns": 232673497,
+          "event_confirm_ns": 252500692,
+          "commit_submission_ns": 232673497,
+          "commit_ns": 252500692
+        },
+        {
+          "position": 4,
+          "occurrence_ns": 57047146,
+          "accepted_ns": 262184757,
+          "wal_ack_ns": 263031425,
+          "digest": "16cd12a449b12eb585724a53ef99e3cb67072cb7cdc5a77cc69a31c14bf7482495223b0ea8d93f3637a0a026a81ed2ac21baa215ffd39cbf90b3bf3fc302a524",
+          "flush_ns": 262506226,
+          "queue_entry_ns": 262506226,
+          "batch": 4,
+          "submission_ns": 304213852,
+          "event_confirm_ns": 324790172,
+          "commit_submission_ns": 304213852,
+          "commit_ns": 324790172
+        },
+        {
+          "position": 5,
+          "occurrence_ns": 81047146,
+          "accepted_ns": 334895777,
+          "wal_ack_ns": 335948560,
+          "digest": "16d720259a36da4aa05ba21723ecbf4d74689a8b77a6c841689314e05164e4501c0953697f665342e390d7d1ea6fbcaa54d884ec75f1452ecf585f6e91232468",
+          "flush_ns": 335355955,
+          "queue_entry_ns": 335355955,
+          "batch": 5,
+          "submission_ns": 384376801,
+          "event_confirm_ns": 403030949,
+          "commit_submission_ns": 384376801,
+          "commit_ns": 403030949
+        },
+        {
+          "position": 6,
+          "occurrence_ns": 97047146,
+          "accepted_ns": 415032959,
+          "wal_ack_ns": 416290372,
+          "digest": "ee96b564db057cda8b217c4a480efbc7e8160d7b964df3f18c24e1f1535a730bfac82077b8fe8309c3e27fff507d4bcca2fc46b750d42d4edf8bfeea5f8ef1c5",
+          "flush_ns": 415582523,
+          "queue_entry_ns": 415582523,
+          "batch": 6,
+          "submission_ns": 479385972,
+          "event_confirm_ns": 503008204,
+          "commit_submission_ns": 479385972,
+          "commit_ns": 503008204
+        },
+        {
+          "position": 7,
+          "occurrence_ns": 115047146,
+          "accepted_ns": 520657900,
+          "wal_ack_ns": 521740608,
+          "digest": "bb149d3af3d1e25a74cb40bf9561acd445cea083ee68f9b2e1096e05cb33ec317743a34269abf93823cf73e49fdaa0bc17a8a2d6676822d4d21d0f24d2dfae0f",
+          "flush_ns": 521071902,
+          "queue_entry_ns": 521071902,
+          "batch": 7,
+          "submission_ns": 620668913,
+          "event_confirm_ns": 652872705,
+          "commit_submission_ns": 620668913,
+          "commit_ns": 652872705
+        },
+        {
+          "position": 8,
+          "occurrence_ns": 134047146,
+          "accepted_ns": 672888667,
+          "wal_ack_ns": 674032278,
+          "digest": "6ddc364bc554e16dfdcc77422af752955dedc89f77f389b97d591afd5629b47ce870734f75de06117a4e0f15d4d434c541138067d2e5d9116d4d143d2ae4487f",
+          "flush_ns": 673271310,
+          "queue_entry_ns": 673271310,
+          "batch": 8,
+          "submission_ns": 786876108,
+          "event_confirm_ns": 831164385,
+          "commit_submission_ns": 786876108,
+          "commit_ns": 831164385
+        }
+      ],
+      "transactions": [
+        {
+          "kind": "event",
+          "transaction_hash": "2bc9d8b784f2fb9e7b5d981750eba2dc5570e7094bcae95035a8ee7c95cde62b",
+          "prepared_ns": 50852420,
+          "digest_words": 2,
+          "submission_ns": [
+            55682658
+          ],
+          "confirmed_ns": 80429131,
+          "gas_used": 123523,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "9c56432a3716f686439759247cfb0b10e810797fa6171d00c08da98ebe1b6288",
+          "prepared_ns": 141164517,
+          "digest_words": 2,
+          "submission_ns": [
+            146698616
+          ],
+          "confirmed_ns": 167541739,
+          "gas_used": 73071,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "9484675501b9cb40c74e5f2c09dae5460b1f493cc01da9911a9f0bc0b199a197",
+          "prepared_ns": 227780704,
+          "digest_words": 2,
+          "submission_ns": [
+            232673497
+          ],
+          "confirmed_ns": 252500692,
+          "gas_used": 73071,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "05de6eb5ad1c229f86da830f9463711c440fa3f9e8f6b23d33bf699d72c0c71b",
+          "prepared_ns": 299901875,
+          "digest_words": 2,
+          "submission_ns": [
+            304213852
+          ],
+          "confirmed_ns": 324790172,
+          "gas_used": 73071,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "f87493b168d0018d5e8424265f752420d269711df5ba0b7afd0a9b5507e05ea6",
+          "prepared_ns": 379211464,
+          "digest_words": 2,
+          "submission_ns": [
+            384376801
+          ],
+          "confirmed_ns": 403030949,
+          "gas_used": 73071,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "c7c420a9ccebc1344bf9ad62f4525ea96315b1e61efbb63ecc57a5a6e9ac9e4e",
+          "prepared_ns": 470290804,
+          "digest_words": 2,
+          "submission_ns": [
+            479385972
+          ],
+          "confirmed_ns": 503008204,
+          "gas_used": 73071,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "b91024081b06560fe659ae39185e8d6d6d16a2050f15ca9cb5130f87e61d7c30",
+          "prepared_ns": 607155221,
+          "digest_words": 2,
+          "submission_ns": [
+            620668913
+          ],
+          "confirmed_ns": 652872705,
+          "gas_used": 73071,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "2a44b03a8dd5c5eb6109c7ed35d5d6cbcd0849ef39266cd905ea69fb477a9685",
+          "prepared_ns": 781731114,
+          "digest_words": 2,
+          "submission_ns": [
+            786876108
+          ],
+          "confirmed_ns": 831164385,
+          "gas_used": 73071,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        }
+      ],
+      "fault_results": [],
+      "preparation_failures": 0,
+      "submission_errors": 0,
+      "metrics": {
+        "committed_events": 8,
+        "tamper_mean_ms": 333.120101125,
+        "tamper_p95_ms": 641.3651510000001,
+        "tamper_max_ms": 697.117239,
+        "commit_latency_ms": 91.852456875,
+        "throughput_events_s": 9.648816384096435,
+        "gas_per_event": 79377.5,
+        "transaction_count": 8,
+        "confirmed_transactions": 8,
+        "failed_transactions": 0,
+        "submission_attempts": 8,
+        "retries": 0,
+        "total_gas": 635020,
+        "estimated_cost_eth": 0.0127004,
+        "eligible_pre_commit": 0,
+        "eligible_post_commit": 0,
+        "ineligible_faults": 0,
+        "ingestion_delay_ms": 241.26764425,
+        "wal_ack_latency_ms": 1.109156125,
+        "batching_delay_ms": 0.389207875,
+        "queue_to_submission_ms": 65.868054,
+        "submission_to_confirmation_ms": 25.595195,
+        "eligible_modification": 0,
+        "undetected_modification_rate": null,
+        "immediately_undetected_modification_rate": null,
+        "pre_commit_eligible_modification": 0,
+        "pre_commit_undetected_modification_rate": null,
+        "pre_commit_immediately_undetected_modification_rate": null,
+        "post_commit_eligible_modification": 0,
+        "post_commit_undetected_modification_rate": null,
+        "post_commit_immediately_undetected_modification_rate": null,
+        "eligible_deletion": 0,
+        "undetected_deletion_rate": null,
+        "immediately_undetected_deletion_rate": null,
+        "pre_commit_eligible_deletion": 0,
+        "pre_commit_undetected_deletion_rate": null,
+        "pre_commit_immediately_undetected_deletion_rate": null,
+        "post_commit_eligible_deletion": 0,
+        "post_commit_undetected_deletion_rate": null,
+        "post_commit_immediately_undetected_deletion_rate": null
+      },
+      "fixed_storage_slots": [
+        {
+          "slot": 0,
+          "field": "event_hi",
+          "deployment": "0000000000000000000000000000000000000000000000000000000000000000",
+          "after_stream": "6ddc364bc554e16dfdcc77422af752955dedc89f77f389b97d591afd5629b47c"
+        },
+        {
+          "slot": 1,
+          "field": "event_lo",
+          "deployment": "0000000000000000000000000000000000000000000000000000000000000000",
+          "after_stream": "e870734f75de06117a4e0f15d4d434c541138067d2e5d9116d4d143d2ae4487f"
+        },
+        {
+          "slot": 2,
+          "field": "batch_hi",
+          "deployment": "0000000000000000000000000000000000000000000000000000000000000000",
+          "after_stream": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "slot": 3,
+          "field": "batch_lo",
+          "deployment": "0000000000000000000000000000000000000000000000000000000000000000",
+          "after_stream": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "slot": 4,
+          "field": "packed_counters_and_pause",
+          "deployment": "0000000000000000000000000000000000000000000000000000000000000000",
+          "after_stream": "0000000000000000000000000000000000000000000000000000000000000008"
+        }
+      ]
+    },
+    "per_event_sha256": {
+      "schema_version": 1,
+      "configuration": {
+        "seed": 173,
+        "workload": "steady",
+        "events": 8,
+        "payload_bytes": 512,
+        "injected_faults": 0,
+        "strategy": "synchronous",
+        "execution": "measured",
+        "gas_price_gwei": 20.0,
+        "batch_size": null,
+        "interval_ms": null,
+        "algorithm": "sha256",
+        "dual_hash": false
+      },
+      "arrival_schedule": [
+        {
+          "at_ns": 0,
+          "event_id": "173-1",
+          "payload": "bospidvepc0qygm76lq0yb3db9d0mg26o7veiwp9arphg3cp4tyshww9kzfj2ayxalkizn6r0o4xqlngdk2c4ntp76aaqxzfq5stkl8aegp5wvt7zq3fhl9j99v7fqscwhtqhvfo1fgv3vl6tjw8wqvvc52b384a8uy0jp6lo4yrd85zegc5bjedg62g3s00fn0cdn8a6wt7v0a63b61mjpd7df9wc0x5fqvlf26uz991aehklgjxns28z5ez89efil2h65gpum1wxixaedf983cli0wtp4ycwloo2jm7ecf6i9foy50frdltn0gu1s0uxsmxt3u8stftbe1axoou5tqt23rkni2qm68mlonc2ratsqb4ldoq1swziu9r94lqvgvicpbzzovho4ecgg1ntr4eo1o9thnrrql1uwlums83spwbc195a1v2okwmu70v8c18f5x7mizxohiropbwmmt2d5ptgcy4wj5oho3ufdtnzbak6c1jfb2wt6rim1u"
+        },
+        {
+          "at_ns": 22000000,
+          "event_id": "173-2",
+          "payload": "jv4ztcbtwyp80f4nq5ln7tm9v39uxr46lcloub2svc57a9wvh71w7ld5hmfo3u2dq9y5mppotmy2cry5stoa8sq77exlfostg2x5nc1b6oi6fy6yxjqfk0i6w7lbxggy30pjldf7ayuq3c73vbk3jo9hm250ptp736wsouzwpux9xpq4om99j387a6is5rae2cf1vv1uc7210q46u5vpgz7ss7p63eyel6lwj2dnopx1yfrd9n5revvmbwajew27eugd34bc6mjzclxcs3opua5v0rjjn33zrgmj64sgxy2botk502fm0xrwh997x1wcbu9clh671drbbkfhxso0h6q52my4td26ja4au8szsw3l4hhhzb7z406i1g9pl399pob56yvedycpkaujjljdqzibq14lidrtce4xzjurc0t5cxr2mwdbkq4ad18g21xyudcdz3pkn0xtcbfq0l7y2dckk9cgcexwu526egbr05mppjwvpb6cnb50vraq1bjt"
+        },
+        {
+          "at_ns": 38000000,
+          "event_id": "173-3",
+          "payload": "ii7x6j8wq2t59zwhas34hqv7x6z7heh69311ctlcg120mx7eo9lpl0letgow17j44eqggbbspi4qf3hs9kfw09qzrsd8yf3bzpzdlxka4me4zgbzxa99eefyumtkzjefi4rbyk7z3jl8tjnqot6yezi3pobrxkcgzves496fsz4ckdxgtywn1rwd492ds83n5w5w4ynkde8u72htehzykcdqcgebf6x0fjay9n6lbjruf9ixsidbp7is0y0h78yakqstulo5lhh09h00o7wifkw57fr7dazf5a86goyb24cpzh3vkzwtxsg4cq4lbxamummj3imztk2k3qrtmheeqyfuyzry351tsmydceay28mv7how9vnrnu37qyvod3uqru8eyij7uncpd6e277215ujoad33nivv0a97kz7rtucold2u9gpowomgv7uefirmsyigea42xjrzat1j8ruga6ozr9slsi7qpks6ge0v5yj8asl4e6h53sp9ag7smwrl"
+        },
+        {
+          "at_ns": 55000000,
+          "event_id": "173-4",
+          "payload": "0qbwhveqk7hc88q0nxu1piez1u62lvgztm98564hmdd8g1bg0p1gwj8fqtcfr5awvt5uval6q1cwpkzkvn8tgnq0470n4y376td8htd3d1qcfwpbzdk7obl927s0g8llegc1e3668tuvekkjwjgqthk6kp70siavzqsusccbm9kzheruzoyqlsmbap8sidz52dipbkn4ohz009nw3oziyrk7l617didtrnk8j77xyhzlyk29s9oldtgte88zkvidlphfa66ed5jbfpecuq2v0ikxc8a3q5a7msz4ugvftd5lyvu8ynr5qbqvl06i8mg7xj6rn5ugtyta5bq4ksso79gykfyikb7q8o2wdtgx8kxslcgvdsrcn34vum7768fmcl0l6xv67go6l9e7odtmnquk1v21tkkgo0oxu1bh0c8xvscf909vx315999faszgvjqg8vsa6qv2u4smoichqin5b3523fggqr7l0arysuxbb5qaw47slvm7liow0l6n"
+        },
+        {
+          "at_ns": 79000000,
+          "event_id": "173-5",
+          "payload": "1bzo4n68ih7gdosp3g2pf7qycdt49jn77nh71bxx9vnk0w7w61g754sigvuk35ho5nnjysx8hn5bc4t9ri94xdtpakh23nujnlxynmzbgnaq719g8djgyvn0m7osrmra7vmn459kylslru1upoqp1f9c28xjfgsbochtb2ajpv2b3oxoje5p3adv6kk74er6haciav0xnob4a3mjz6g9h6cvxrtnk4vtkgfxxyfqid07r91jbp99goyb2zwv0q1hxxbqbhdgnph207aak8rb7owrmmzjfdpgfz040dwz4r5oilm1lvucgvloajnvmcigjd4wnq6dthegdyy9vykizoio5hc75ajjh36h2cor93qi9i3fw2cr445yks21hsv027hxfun18jo296r075aqrva5h4a41xx774lddvz03c4xex1k03dbhgdiwea6cacmguq43nios69hcq2dpw00rgewpnj5vwgwqskqkkaq2oyyaw6r82zrkuw3jgavouae"
+        },
+        {
+          "at_ns": 95000000,
+          "event_id": "173-6",
+          "payload": "yzzqks1hqru5dsiwd4jvzzb5lkzr91vwocm3ptsjj4p3sd0h4piz5tlrbkgva3091m6wmwte25vghwp3mf76abeov9fuykdvaws588ya6r46tjyhje792h6qqc6afm0s7nqiip8q8lse1x6y6s3if4275has7so2d6fqp1ed5r30iln33zu550j297ni85d1ui8whp14rqn907iyxz2ynfuh2h0z56jwh4ajm3yap9s67ywflzj8n1pz7na2gwaol2bb0tz5p8xbqqfkzm0gjqgtnd4qvudci55niowjr6n5fh69fac59ou11ml61f0re6qml5tpf64hxjvmm940bvxrk1veh6qhs6c79swwnhwlkjzaw8hbrdzv4yfxj7h1hxnkcfa1s59q7fa8z7rmzpbkiuhifuyixb462w0mfx51x07xhj3ctmxa9o9zitpgcm4r0bm0s983pc7hxwtpb7f92jrwadsi2nyejo0n8zd6h64z4l3rcwu3m1xlt3wd"
+        },
+        {
+          "at_ns": 113000000,
+          "event_id": "173-7",
+          "payload": "c7hvegi716gt3mhjucl0toawfl3gy7hks58xe7wvxp9vnq6x3hfjp507fta2njs4vn8gbk1imtmexix3wsi2qvgkgzk1z1bvnda2p38am1gf2f4skmgeedr0bte0xnslo3etdxhq8wl1a9pv7wb9tgxk8qwgd05z86g70q7jy6l0sk5moc266vutysvl6tnhoidko2xyjh07dj0wu66pnylnulimyhm9y52p80mcenepk25sh8uz90k35l15iebdceerj9zk3mg3huh4j0xljr0zbz58bgwnr7trftxx316bnc3su3jd01y0u36sb1qualezazjl5xlqcazrfbht07p16ul7idjf2639iyrk4w71rgfagwj3qmixa85qicqnanxb1yz8kbr3lkk8lygzh2bhubh031ijk2ioahgwdyh1g4uuv2kgzmdwa6vye5v99o7973zwc8xtlfshgl9y4st6wz79tdj49p08wubzoc45d89jyt6iehbis6wtta9t"
+        },
+        {
+          "at_ns": 132000000,
+          "event_id": "173-8",
+          "payload": "1dl8zxrpimvkif27qnje4o1h4192ziaiip7e5pvgcz5qs08ywk41clvcwvluj7erlki90wduahlo6elon8zhq17oaz68ya1cx5ajm3dqfvokd9ana2yik1e8wkhrfyvsv23fdpvdu85pw2zdwgobzpvqkkpz072tlabcxaaj0xcd62ji9yb06em0vzfioneg89iav66gqdy44fs0tp4vvsv15znlz0vjzv5x1t5st57r2czcwbrw6efys93fl9pytd0ii3xqckchl25i6rscyg8yph4094k5q4awl6wzqe79lmglio4ecu6jwtakz5m37591w63o24xlyt73sskib7p1prhc3udcyyh4wcbmmih9tilylf6391k00kdcezk37xjdmjass7a0bhh9ik5fqf2gx02vmvb83n3fw3dn80ir4mifc7exvh4x5omhqzng82imgzrmdxwo4ykesnaq4swsdgseve0yyzb1uwihpgy4fk91lz0nzltquwol1e1m"
+        }
+      ],
+      "integrity_fault_schedule": [],
+      "gas_source": "local_chain_receipts",
+      "confirmation_depth": 1,
+      "baseline_label": null,
+      "status": "complete",
+      "error": null,
+      "origin_ns": 3022814,
+      "observation_deadline_ns": 869592611,
+      "event_timings": [
+        {
+          "position": 1,
+          "occurrence_ns": 3022814,
+          "accepted_ns": 3546240,
+          "wal_ack_ns": 14539811,
+          "digest": "74d9ec6762a50ef71d605ef27c0bc23ed2cdc43d7027f4a67d04db19418e5c89",
+          "flush_ns": 3883629,
+          "queue_entry_ns": 3883629,
+          "batch": 1,
+          "submission_ns": 105365508,
+          "event_confirm_ns": 135256640,
+          "commit_submission_ns": 105365508,
+          "commit_ns": 135256640
+        },
+        {
+          "position": 2,
+          "occurrence_ns": 25022814,
+          "accepted_ns": 154542205,
+          "wal_ack_ns": 155593815,
+          "digest": "2af773e0eb88c9105fe68ad7a268d856a26a16462a569747328c1fb13cd7a49f",
+          "flush_ns": 154964442,
+          "queue_entry_ns": 154964442,
+          "batch": 2,
+          "submission_ns": 224648260,
+          "event_confirm_ns": 242255051,
+          "commit_submission_ns": 224648260,
+          "commit_ns": 242255051
+        },
+        {
+          "position": 3,
+          "occurrence_ns": 41022814,
+          "accepted_ns": 250459643,
+          "wal_ack_ns": 251289229,
+          "digest": "ccc0ac36e05cd5e7b3cb57985262411abb39c8ab525e81dfd8ad301782a8981c",
+          "flush_ns": 250744854,
+          "queue_entry_ns": 250744854,
+          "batch": 3,
+          "submission_ns": 290166684,
+          "event_confirm_ns": 305961092,
+          "commit_submission_ns": 290166684,
+          "commit_ns": 305961092
+        },
+        {
+          "position": 4,
+          "occurrence_ns": 58022814,
+          "accepted_ns": 313681512,
+          "wal_ack_ns": 314575007,
+          "digest": "5a95129636fc1ac321cf415b6f66acdd1f07aee3cabf344e0f2f05a2e77e86ef",
+          "flush_ns": 314031644,
+          "queue_entry_ns": 314031644,
+          "batch": 4,
+          "submission_ns": 353695957,
+          "event_confirm_ns": 371212740,
+          "commit_submission_ns": 353695957,
+          "commit_ns": 371212740
+        },
+        {
+          "position": 5,
+          "occurrence_ns": 82022814,
+          "accepted_ns": 379124401,
+          "wal_ack_ns": 379918230,
+          "digest": "8267fca36cdf71d83c02f1e37edc2929f8727df76ddfc21df0552c5547491462",
+          "flush_ns": 379415153,
+          "queue_entry_ns": 379415153,
+          "batch": 5,
+          "submission_ns": 417415363,
+          "event_confirm_ns": 433184053,
+          "commit_submission_ns": 417415363,
+          "commit_ns": 433184053
+        },
+        {
+          "position": 6,
+          "occurrence_ns": 98022814,
+          "accepted_ns": 442128283,
+          "wal_ack_ns": 443131393,
+          "digest": "ead9cc9226e272f8fd58cd6e5facfb298571e1c47ebce504a441f17b9ee7063c",
+          "flush_ns": 442482203,
+          "queue_entry_ns": 442482203,
+          "batch": 6,
+          "submission_ns": 530652127,
+          "event_confirm_ns": 560227389,
+          "commit_submission_ns": 530652127,
+          "commit_ns": 560227389
+        },
+        {
+          "position": 7,
+          "occurrence_ns": 116022814,
+          "accepted_ns": 580513561,
+          "wal_ack_ns": 589594591,
+          "digest": "da64a83881361b063d7a77070ba45ea62baa59a164f8416ccc343059c4444881",
+          "flush_ns": 580949453,
+          "queue_entry_ns": 580949453,
+          "batch": 7,
+          "submission_ns": 677109537,
+          "event_confirm_ns": 702341780,
+          "commit_submission_ns": 677109537,
+          "commit_ns": 702341780
+        },
+        {
+          "position": 8,
+          "occurrence_ns": 135022814,
+          "accepted_ns": 720424809,
+          "wal_ack_ns": 721664951,
+          "digest": "33122ee1ae81b95046d55a91a31821293035908309eb6eb8c0a5e9a8f3d8b21b",
+          "flush_ns": 720834813,
+          "queue_entry_ns": 720834813,
+          "batch": 8,
+          "submission_ns": 785071589,
+          "event_confirm_ns": 804583186,
+          "commit_submission_ns": 785071589,
+          "commit_ns": 804583186
+        }
+      ],
+      "transactions": [
+        {
+          "kind": "event",
+          "transaction_hash": "54d374a738cbb82d7ae731c852572980dd7880900e7c00543afec34c6defbac3",
+          "prepared_ns": 89998096,
+          "digest_words": 1,
+          "submission_ns": [
+            105365508
+          ],
+          "confirmed_ns": 135256640,
+          "gas_used": 103268,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "472bdad4ffc4423d4293ea384051370818a3effeda24714d8c6fac32dfce7f76",
+          "prepared_ns": 219889891,
+          "digest_words": 1,
+          "submission_ns": [
+            224648260
+          ],
+          "confirmed_ns": 242255051,
+          "gas_used": 69561,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "521bda06c362b7b9c42700ad3e7499b910c99f3ccd5ae15f3afbae41b7bbc0be",
+          "prepared_ns": 286077904,
+          "digest_words": 1,
+          "submission_ns": [
+            290166684
+          ],
+          "confirmed_ns": 305961092,
+          "gas_used": 69561,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "1cc30ab97c95fdcb7542b37b8ca2bef92c4709a1a30b44457c1cd501f82dff54",
+          "prepared_ns": 349208829,
+          "digest_words": 1,
+          "submission_ns": [
+            353695957
+          ],
+          "confirmed_ns": 371212740,
+          "gas_used": 69561,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "ff17ec35d6beeb1fc19ca7590147f3a2e2ad11519064f1d09ab46753fdc79692",
+          "prepared_ns": 413029619,
+          "digest_words": 1,
+          "submission_ns": [
+            417415363
+          ],
+          "confirmed_ns": 433184053,
+          "gas_used": 69561,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "334e30b1bd08d73626d6ef6eaca7cfdc7e612c240c2805ebd1e9354ad851bab2",
+          "prepared_ns": 515155108,
+          "digest_words": 1,
+          "submission_ns": [
+            530652127
+          ],
+          "confirmed_ns": 560227389,
+          "gas_used": 69561,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "241320464a8e4b5590437b11361e7d047d0abc6828029362a7b5c9805bc4d934",
+          "prepared_ns": 671975870,
+          "digest_words": 1,
+          "submission_ns": [
+            677109537
+          ],
+          "confirmed_ns": 702341780,
+          "gas_used": 69561,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "086286806a724c8f16864a1d4f29e0603f60b367450a20a7dfbbc932fce3461b",
+          "prepared_ns": 780059998,
+          "digest_words": 1,
+          "submission_ns": [
+            785071589
+          ],
+          "confirmed_ns": 804583186,
+          "gas_used": 69561,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        }
+      ],
+      "fault_results": [],
+      "preparation_failures": 0,
+      "submission_errors": 0,
+      "metrics": {
+        "committed_events": 8,
+        "tamper_mean_ms": 374.604927375,
+        "tamper_p95_ms": 640.4258799,
+        "tamper_max_ms": 669.560372,
+        "commit_latency_ms": 88.825159625,
+        "throughput_events_s": 9.980533319079802,
+        "gas_per_event": 73774.375,
+        "transaction_count": 8,
+        "confirmed_transactions": 8,
+        "failed_transactions": 0,
+        "submission_attempts": 8,
+        "retries": 0,
+        "total_gas": 590195,
+        "estimated_cost_eth": 0.0118039,
+        "eligible_pre_commit": 0,
+        "eligible_post_commit": 0,
+        "ineligible_faults": 0,
+        "ingestion_delay_ms": 285.77976775,
+        "wal_ack_latency_ms": 3.235796625,
+        "batching_delay_ms": 0.360692125,
+        "queue_to_submission_ms": 67.10235425,
+        "submission_to_confirmation_ms": 21.36211325,
+        "eligible_modification": 0,
+        "undetected_modification_rate": null,
+        "immediately_undetected_modification_rate": null,
+        "pre_commit_eligible_modification": 0,
+        "pre_commit_undetected_modification_rate": null,
+        "pre_commit_immediately_undetected_modification_rate": null,
+        "post_commit_eligible_modification": 0,
+        "post_commit_undetected_modification_rate": null,
+        "post_commit_immediately_undetected_modification_rate": null,
+        "eligible_deletion": 0,
+        "undetected_deletion_rate": null,
+        "immediately_undetected_deletion_rate": null,
+        "pre_commit_eligible_deletion": 0,
+        "pre_commit_undetected_deletion_rate": null,
+        "pre_commit_immediately_undetected_deletion_rate": null,
+        "post_commit_eligible_deletion": 0,
+        "post_commit_undetected_deletion_rate": null,
+        "post_commit_immediately_undetected_deletion_rate": null
+      },
+      "fixed_storage_slots": [
+        {
+          "slot": 0,
+          "field": "event_hi",
+          "deployment": "0000000000000000000000000000000000000000000000000000000000000000",
+          "after_stream": "33122ee1ae81b95046d55a91a31821293035908309eb6eb8c0a5e9a8f3d8b21b"
+        },
+        {
+          "slot": 1,
+          "field": "event_lo",
+          "deployment": "0000000000000000000000000000000000000000000000000000000000000000",
+          "after_stream": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "slot": 2,
+          "field": "batch_hi",
+          "deployment": "0000000000000000000000000000000000000000000000000000000000000000",
+          "after_stream": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "slot": 3,
+          "field": "batch_lo",
+          "deployment": "0000000000000000000000000000000000000000000000000000000000000000",
+          "after_stream": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "slot": 4,
+          "field": "packed_counters_and_pause",
+          "deployment": "0000000000000000000000000000000000000000000000000000000000000000",
+          "after_stream": "0000000000000000000000000000000000000000000000000000000000000008"
+        }
+      ]
+    },
+    "merkle_sha512": {
+      "schema_version": 1,
+      "configuration": {
+        "seed": 173,
+        "workload": "steady",
+        "events": 8,
+        "payload_bytes": 512,
+        "injected_faults": 0,
+        "strategy": "merkle_batched",
+        "execution": "measured",
+        "gas_price_gwei": 20.0,
+        "batch_size": 4,
+        "interval_ms": null,
+        "algorithm": "sha512",
+        "dual_hash": false
+      },
+      "arrival_schedule": [
+        {
+          "at_ns": 0,
+          "event_id": "173-1",
+          "payload": "bospidvepc0qygm76lq0yb3db9d0mg26o7veiwp9arphg3cp4tyshww9kzfj2ayxalkizn6r0o4xqlngdk2c4ntp76aaqxzfq5stkl8aegp5wvt7zq3fhl9j99v7fqscwhtqhvfo1fgv3vl6tjw8wqvvc52b384a8uy0jp6lo4yrd85zegc5bjedg62g3s00fn0cdn8a6wt7v0a63b61mjpd7df9wc0x5fqvlf26uz991aehklgjxns28z5ez89efil2h65gpum1wxixaedf983cli0wtp4ycwloo2jm7ecf6i9foy50frdltn0gu1s0uxsmxt3u8stftbe1axoou5tqt23rkni2qm68mlonc2ratsqb4ldoq1swziu9r94lqvgvicpbzzovho4ecgg1ntr4eo1o9thnrrql1uwlums83spwbc195a1v2okwmu70v8c18f5x7mizxohiropbwmmt2d5ptgcy4wj5oho3ufdtnzbak6c1jfb2wt6rim1u"
+        },
+        {
+          "at_ns": 22000000,
+          "event_id": "173-2",
+          "payload": "jv4ztcbtwyp80f4nq5ln7tm9v39uxr46lcloub2svc57a9wvh71w7ld5hmfo3u2dq9y5mppotmy2cry5stoa8sq77exlfostg2x5nc1b6oi6fy6yxjqfk0i6w7lbxggy30pjldf7ayuq3c73vbk3jo9hm250ptp736wsouzwpux9xpq4om99j387a6is5rae2cf1vv1uc7210q46u5vpgz7ss7p63eyel6lwj2dnopx1yfrd9n5revvmbwajew27eugd34bc6mjzclxcs3opua5v0rjjn33zrgmj64sgxy2botk502fm0xrwh997x1wcbu9clh671drbbkfhxso0h6q52my4td26ja4au8szsw3l4hhhzb7z406i1g9pl399pob56yvedycpkaujjljdqzibq14lidrtce4xzjurc0t5cxr2mwdbkq4ad18g21xyudcdz3pkn0xtcbfq0l7y2dckk9cgcexwu526egbr05mppjwvpb6cnb50vraq1bjt"
+        },
+        {
+          "at_ns": 38000000,
+          "event_id": "173-3",
+          "payload": "ii7x6j8wq2t59zwhas34hqv7x6z7heh69311ctlcg120mx7eo9lpl0letgow17j44eqggbbspi4qf3hs9kfw09qzrsd8yf3bzpzdlxka4me4zgbzxa99eefyumtkzjefi4rbyk7z3jl8tjnqot6yezi3pobrxkcgzves496fsz4ckdxgtywn1rwd492ds83n5w5w4ynkde8u72htehzykcdqcgebf6x0fjay9n6lbjruf9ixsidbp7is0y0h78yakqstulo5lhh09h00o7wifkw57fr7dazf5a86goyb24cpzh3vkzwtxsg4cq4lbxamummj3imztk2k3qrtmheeqyfuyzry351tsmydceay28mv7how9vnrnu37qyvod3uqru8eyij7uncpd6e277215ujoad33nivv0a97kz7rtucold2u9gpowomgv7uefirmsyigea42xjrzat1j8ruga6ozr9slsi7qpks6ge0v5yj8asl4e6h53sp9ag7smwrl"
+        },
+        {
+          "at_ns": 55000000,
+          "event_id": "173-4",
+          "payload": "0qbwhveqk7hc88q0nxu1piez1u62lvgztm98564hmdd8g1bg0p1gwj8fqtcfr5awvt5uval6q1cwpkzkvn8tgnq0470n4y376td8htd3d1qcfwpbzdk7obl927s0g8llegc1e3668tuvekkjwjgqthk6kp70siavzqsusccbm9kzheruzoyqlsmbap8sidz52dipbkn4ohz009nw3oziyrk7l617didtrnk8j77xyhzlyk29s9oldtgte88zkvidlphfa66ed5jbfpecuq2v0ikxc8a3q5a7msz4ugvftd5lyvu8ynr5qbqvl06i8mg7xj6rn5ugtyta5bq4ksso79gykfyikb7q8o2wdtgx8kxslcgvdsrcn34vum7768fmcl0l6xv67go6l9e7odtmnquk1v21tkkgo0oxu1bh0c8xvscf909vx315999faszgvjqg8vsa6qv2u4smoichqin5b3523fggqr7l0arysuxbb5qaw47slvm7liow0l6n"
+        },
+        {
+          "at_ns": 79000000,
+          "event_id": "173-5",
+          "payload": "1bzo4n68ih7gdosp3g2pf7qycdt49jn77nh71bxx9vnk0w7w61g754sigvuk35ho5nnjysx8hn5bc4t9ri94xdtpakh23nujnlxynmzbgnaq719g8djgyvn0m7osrmra7vmn459kylslru1upoqp1f9c28xjfgsbochtb2ajpv2b3oxoje5p3adv6kk74er6haciav0xnob4a3mjz6g9h6cvxrtnk4vtkgfxxyfqid07r91jbp99goyb2zwv0q1hxxbqbhdgnph207aak8rb7owrmmzjfdpgfz040dwz4r5oilm1lvucgvloajnvmcigjd4wnq6dthegdyy9vykizoio5hc75ajjh36h2cor93qi9i3fw2cr445yks21hsv027hxfun18jo296r075aqrva5h4a41xx774lddvz03c4xex1k03dbhgdiwea6cacmguq43nios69hcq2dpw00rgewpnj5vwgwqskqkkaq2oyyaw6r82zrkuw3jgavouae"
+        },
+        {
+          "at_ns": 95000000,
+          "event_id": "173-6",
+          "payload": "yzzqks1hqru5dsiwd4jvzzb5lkzr91vwocm3ptsjj4p3sd0h4piz5tlrbkgva3091m6wmwte25vghwp3mf76abeov9fuykdvaws588ya6r46tjyhje792h6qqc6afm0s7nqiip8q8lse1x6y6s3if4275has7so2d6fqp1ed5r30iln33zu550j297ni85d1ui8whp14rqn907iyxz2ynfuh2h0z56jwh4ajm3yap9s67ywflzj8n1pz7na2gwaol2bb0tz5p8xbqqfkzm0gjqgtnd4qvudci55niowjr6n5fh69fac59ou11ml61f0re6qml5tpf64hxjvmm940bvxrk1veh6qhs6c79swwnhwlkjzaw8hbrdzv4yfxj7h1hxnkcfa1s59q7fa8z7rmzpbkiuhifuyixb462w0mfx51x07xhj3ctmxa9o9zitpgcm4r0bm0s983pc7hxwtpb7f92jrwadsi2nyejo0n8zd6h64z4l3rcwu3m1xlt3wd"
+        },
+        {
+          "at_ns": 113000000,
+          "event_id": "173-7",
+          "payload": "c7hvegi716gt3mhjucl0toawfl3gy7hks58xe7wvxp9vnq6x3hfjp507fta2njs4vn8gbk1imtmexix3wsi2qvgkgzk1z1bvnda2p38am1gf2f4skmgeedr0bte0xnslo3etdxhq8wl1a9pv7wb9tgxk8qwgd05z86g70q7jy6l0sk5moc266vutysvl6tnhoidko2xyjh07dj0wu66pnylnulimyhm9y52p80mcenepk25sh8uz90k35l15iebdceerj9zk3mg3huh4j0xljr0zbz58bgwnr7trftxx316bnc3su3jd01y0u36sb1qualezazjl5xlqcazrfbht07p16ul7idjf2639iyrk4w71rgfagwj3qmixa85qicqnanxb1yz8kbr3lkk8lygzh2bhubh031ijk2ioahgwdyh1g4uuv2kgzmdwa6vye5v99o7973zwc8xtlfshgl9y4st6wz79tdj49p08wubzoc45d89jyt6iehbis6wtta9t"
+        },
+        {
+          "at_ns": 132000000,
+          "event_id": "173-8",
+          "payload": "1dl8zxrpimvkif27qnje4o1h4192ziaiip7e5pvgcz5qs08ywk41clvcwvluj7erlki90wduahlo6elon8zhq17oaz68ya1cx5ajm3dqfvokd9ana2yik1e8wkhrfyvsv23fdpvdu85pw2zdwgobzpvqkkpz072tlabcxaaj0xcd62ji9yb06em0vzfioneg89iav66gqdy44fs0tp4vvsv15znlz0vjzv5x1t5st57r2czcwbrw6efys93fl9pytd0ii3xqckchl25i6rscyg8yph4094k5q4awl6wzqe79lmglio4ecu6jwtakz5m37591w63o24xlyt73sskib7p1prhc3udcyyh4wcbmmih9tilylf6391k00kdcezk37xjdmjass7a0bhh9ik5fqf2gx02vmvb83n3fw3dn80ir4mifc7exvh4x5omhqzng82imgzrmdxwo4ykesnaq4swsdgseve0yyzb1uwihpgy4fk91lz0nzltquwol1e1m"
+        }
+      ],
+      "integrity_fault_schedule": [],
+      "gas_source": "local_chain_receipts",
+      "confirmation_depth": 1,
+      "baseline_label": null,
+      "status": "complete",
+      "error": null,
+      "origin_ns": 11515006,
+      "observation_deadline_ns": 1045124600,
+      "event_timings": [
+        {
+          "position": 1,
+          "occurrence_ns": 11515006,
+          "accepted_ns": 12065342,
+          "wal_ack_ns": 12727246,
+          "digest": "0e29ec715be193fc902453cdd4a58d044d94a62289a4fa2b70f8fd2575fbd8909707250ab66416a54ef2c480ee0384f5f9fde2499f0ae469c3bda4c7046ee6a0",
+          "flush_ns": 68072600,
+          "queue_entry_ns": 68072600,
+          "batch": 1,
+          "submission_ns": 159043624,
+          "event_confirm_ns": 190005937,
+          "commit_submission_ns": 500746361,
+          "commit_ns": 518737092
+        },
+        {
+          "position": 2,
+          "occurrence_ns": 33515006,
+          "accepted_ns": 34870633,
+          "wal_ack_ns": 35798542,
+          "digest": "a00516e2102059da0fb11c3522a3da8b0c788873d0d147983034ee09380d5999df77c6c828a89c675893b74c7a383c4b719de27151eea7c1535a76cbe40247f9",
+          "flush_ns": 68072600,
+          "queue_entry_ns": 68072600,
+          "batch": 1,
+          "submission_ns": 293911804,
+          "event_confirm_ns": 313620707,
+          "commit_submission_ns": 500746361,
+          "commit_ns": 518737092
+        },
+        {
+          "position": 3,
+          "occurrence_ns": 49515006,
+          "accepted_ns": 50594174,
+          "wal_ack_ns": 51410175,
+          "digest": "e0e4a959e253299c1e72aca21d8be2f7d90710931b36a580d5d7bedb71d97a1119cedbcc6a6fe40fba8b89b8370ddf31f382bbf77ed2441a5ea43b2740934712",
+          "flush_ns": 68072600,
+          "queue_entry_ns": 68072600,
+          "batch": 1,
+          "submission_ns": 373583298,
+          "event_confirm_ns": 388269309,
+          "commit_submission_ns": 500746361,
+          "commit_ns": 518737092
+        },
+        {
+          "position": 4,
+          "occurrence_ns": 66515006,
+          "accepted_ns": 67613534,
+          "wal_ack_ns": 69948015,
+          "digest": "16cd12a449b12eb585724a53ef99e3cb67072cb7cdc5a77cc69a31c14bf7482495223b0ea8d93f3637a0a026a81ed2ac21baa215ffd39cbf90b3bf3fc302a524",
+          "flush_ns": 68072600,
+          "queue_entry_ns": 68072600,
+          "batch": 1,
+          "submission_ns": 435910825,
+          "event_confirm_ns": 453674402,
+          "commit_submission_ns": 500746361,
+          "commit_ns": 518737092
+        },
+        {
+          "position": 5,
+          "occurrence_ns": 90515006,
+          "accepted_ns": 528970862,
+          "wal_ack_ns": 529838419,
+          "digest": "16d720259a36da4aa05ba21723ecbf4d74689a8b77a6c841689314e05164e4501c0953697f665342e390d7d1ea6fbcaa54d884ec75f1452ecf585f6e91232468",
+          "flush_ns": 545274052,
+          "queue_entry_ns": 545274052,
+          "batch": 2,
+          "submission_ns": 626407326,
+          "event_confirm_ns": 651869844,
+          "commit_submission_ns": 965195547,
+          "commit_ns": 980004507
+        },
+        {
+          "position": 6,
+          "occurrence_ns": 106515006,
+          "accepted_ns": 531642241,
+          "wal_ack_ns": 540541452,
+          "digest": "ee96b564db057cda8b217c4a480efbc7e8160d7b964df3f18c24e1f1535a730bfac82077b8fe8309c3e27fff507d4bcca2fc46b750d42d4edf8bfeea5f8ef1c5",
+          "flush_ns": 545274052,
+          "queue_entry_ns": 545274052,
+          "batch": 2,
+          "submission_ns": 737848617,
+          "event_confirm_ns": 763944451,
+          "commit_submission_ns": 965195547,
+          "commit_ns": 980004507
+        },
+        {
+          "position": 7,
+          "occurrence_ns": 124515006,
+          "accepted_ns": 542389236,
+          "wal_ack_ns": 543069083,
+          "digest": "bb149d3af3d1e25a74cb40bf9561acd445cea083ee68f9b2e1096e05cb33ec317743a34269abf93823cf73e49fdaa0bc17a8a2d6676822d4d21d0f24d2dfae0f",
+          "flush_ns": 545274052,
+          "queue_entry_ns": 545274052,
+          "batch": 2,
+          "submission_ns": 835779509,
+          "event_confirm_ns": 854952057,
+          "commit_submission_ns": 965195547,
+          "commit_ns": 980004507
+        },
+        {
+          "position": 8,
+          "occurrence_ns": 143515006,
+          "accepted_ns": 544802343,
+          "wal_ack_ns": 546923807,
+          "digest": "6ddc364bc554e16dfdcc77422af752955dedc89f77f389b97d591afd5629b47ce870734f75de06117a4e0f15d4d434c541138067d2e5d9116d4d143d2ae4487f",
+          "flush_ns": 545274052,
+          "queue_entry_ns": 545274052,
+          "batch": 2,
+          "submission_ns": 901434958,
+          "event_confirm_ns": 916751506,
+          "commit_submission_ns": 965195547,
+          "commit_ns": 980004507
+        }
+      ],
+      "transactions": [
+        {
+          "kind": "event",
+          "transaction_hash": "00fad9295cac68b8de87955ec36dde1d169f88ce0f47e8e869be4b2a2983bfc7",
+          "prepared_ns": 154125833,
+          "digest_words": 2,
+          "submission_ns": [
+            159043624
+          ],
+          "confirmed_ns": 190005937,
+          "gas_used": 123523,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "0b5372392e79b8277c437d473bc74932a13af6a94e06a1ee9747f5f7d9182444",
+          "prepared_ns": 286833215,
+          "digest_words": 2,
+          "submission_ns": [
+            293911804
+          ],
+          "confirmed_ns": 313620707,
+          "gas_used": 73071,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "13114c4740b6c355cfef2b03468e1e4ccf191c1e3d667186008c3f9eae09d004",
+          "prepared_ns": 369319000,
+          "digest_words": 2,
+          "submission_ns": [
+            373583298
+          ],
+          "confirmed_ns": 388269309,
+          "gas_used": 73071,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "cb2f59dcdbe7bc4fa9f60125e7484d6b62ccca48f5ab95d158c68f967c6b4b44",
+          "prepared_ns": 430315054,
+          "digest_words": 2,
+          "submission_ns": [
+            435910825
+          ],
+          "confirmed_ns": 453674402,
+          "gas_used": 73071,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "batch",
+          "transaction_hash": "213d2bd09e4690ffd227d36ad483b71b62f318c2f431504f1ea9ea21ddf1a704",
+          "prepared_ns": 496103503,
+          "digest_words": 2,
+          "submission_ns": [
+            500746361
+          ],
+          "confirmed_ns": 518737092,
+          "gas_used": 110168,
+          "status": "confirmed",
+          "calldata_bytes": 228
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "7676c43dfa446958ba98b517fc8bb2b05011d203920805d606cac036ed0bcf2a",
+          "prepared_ns": 621026437,
+          "digest_words": 2,
+          "submission_ns": [
+            626407326
+          ],
+          "confirmed_ns": 651869844,
+          "gas_used": 73071,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "918f7f5f7d6c7b5b744f7b6aa2f1923448deff0da86b1dd202b38d2904ddeaf3",
+          "prepared_ns": 724174657,
+          "digest_words": 2,
+          "submission_ns": [
+            737848617
+          ],
+          "confirmed_ns": 763944451,
+          "gas_used": 73071,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "e6c78e03cdfbe3791f8cc8d883b0ebf6dc868c0bc2c39b6b8d4810acf91c5474",
+          "prepared_ns": 829638102,
+          "digest_words": 2,
+          "submission_ns": [
+            835779509
+          ],
+          "confirmed_ns": 854952057,
+          "gas_used": 73071,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "0040925864a829ba6bd0fa641e8e01ee3dd80b42d3f2fa4c7e221b047eec798b",
+          "prepared_ns": 896172109,
+          "digest_words": 2,
+          "submission_ns": [
+            901434958
+          ],
+          "confirmed_ns": 916751506,
+          "gas_used": 73071,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "batch",
+          "transaction_hash": "de1d97a726d07bd89394d2b92a2226483684ffddc957d1380b4c601abff8463f",
+          "prepared_ns": 960637061,
+          "digest_words": 2,
+          "submission_ns": [
+            965195547
+          ],
+          "confirmed_ns": 980004507,
+          "gas_used": 76816,
+          "status": "confirmed",
+          "calldata_bytes": 228
+        }
+      ],
+      "fault_results": [],
+      "preparation_failures": 0,
+      "submission_errors": 0,
+      "metrics": {
+        "committed_events": 8,
+        "tamper_mean_ms": 671.1057935,
+        "tamper_p95_ms": 883.889501,
+        "tamper_max_ms": 889.489501,
+        "commit_latency_ms": 460.252253875,
+        "throughput_events_s": 8.260285725079843,
+        "gas_per_event": 102750.5,
+        "transaction_count": 10,
+        "confirmed_transactions": 10,
+        "failed_transactions": 0,
+        "submission_attempts": 10,
+        "retries": 0,
+        "total_gas": 822004,
+        "estimated_cost_eth": 0.01644008,
+        "eligible_pre_commit": 0,
+        "eligible_post_commit": 0,
+        "ineligible_faults": 0,
+        "ingestion_delay_ms": 210.853539625,
+        "wal_ack_latency_ms": 2.16354675,
+        "batching_delay_ms": 17.554780375,
+        "queue_to_submission_ms": 238.816669125,
+        "submission_to_confirmation_ms": 16.3998455,
+        "eligible_modification": 0,
+        "undetected_modification_rate": null,
+        "immediately_undetected_modification_rate": null,
+        "pre_commit_eligible_modification": 0,
+        "pre_commit_undetected_modification_rate": null,
+        "pre_commit_immediately_undetected_modification_rate": null,
+        "post_commit_eligible_modification": 0,
+        "post_commit_undetected_modification_rate": null,
+        "post_commit_immediately_undetected_modification_rate": null,
+        "eligible_deletion": 0,
+        "undetected_deletion_rate": null,
+        "immediately_undetected_deletion_rate": null,
+        "pre_commit_eligible_deletion": 0,
+        "pre_commit_undetected_deletion_rate": null,
+        "pre_commit_immediately_undetected_deletion_rate": null,
+        "post_commit_eligible_deletion": 0,
+        "post_commit_undetected_deletion_rate": null,
+        "post_commit_immediately_undetected_deletion_rate": null
+      },
+      "fixed_storage_slots": [
+        {
+          "slot": 0,
+          "field": "event_hi",
+          "deployment": "0000000000000000000000000000000000000000000000000000000000000000",
+          "after_stream": "6ddc364bc554e16dfdcc77422af752955dedc89f77f389b97d591afd5629b47c"
+        },
+        {
+          "slot": 1,
+          "field": "event_lo",
+          "deployment": "0000000000000000000000000000000000000000000000000000000000000000",
+          "after_stream": "e870734f75de06117a4e0f15d4d434c541138067d2e5d9116d4d143d2ae4487f"
+        },
+        {
+          "slot": 2,
+          "field": "batch_hi",
+          "deployment": "0000000000000000000000000000000000000000000000000000000000000000",
+          "after_stream": "5d1cfe2ef03e0c4b12a6cf769f3e1bd7f46bd1a18b4ef9a52fe7df84dd8e4714"
+        },
+        {
+          "slot": 3,
+          "field": "batch_lo",
+          "deployment": "0000000000000000000000000000000000000000000000000000000000000000",
+          "after_stream": "db7dd65284be90e6f12f8f9d79377537e257ea1d51e880d4b7e3dce229e3c1e0"
+        },
+        {
+          "slot": 4,
+          "field": "packed_counters_and_pause",
+          "deployment": "0000000000000000000000000000000000000000000000000000000000000000",
+          "after_stream": "0000000000000000000000000000000800000000000000020000000000000008"
+        }
+      ]
+    },
+    "merkle_sha256": {
+      "schema_version": 1,
+      "configuration": {
+        "seed": 173,
+        "workload": "steady",
+        "events": 8,
+        "payload_bytes": 512,
+        "injected_faults": 0,
+        "strategy": "merkle_batched",
+        "execution": "measured",
+        "gas_price_gwei": 20.0,
+        "batch_size": 4,
+        "interval_ms": null,
+        "algorithm": "sha256",
+        "dual_hash": false
+      },
+      "arrival_schedule": [
+        {
+          "at_ns": 0,
+          "event_id": "173-1",
+          "payload": "bospidvepc0qygm76lq0yb3db9d0mg26o7veiwp9arphg3cp4tyshww9kzfj2ayxalkizn6r0o4xqlngdk2c4ntp76aaqxzfq5stkl8aegp5wvt7zq3fhl9j99v7fqscwhtqhvfo1fgv3vl6tjw8wqvvc52b384a8uy0jp6lo4yrd85zegc5bjedg62g3s00fn0cdn8a6wt7v0a63b61mjpd7df9wc0x5fqvlf26uz991aehklgjxns28z5ez89efil2h65gpum1wxixaedf983cli0wtp4ycwloo2jm7ecf6i9foy50frdltn0gu1s0uxsmxt3u8stftbe1axoou5tqt23rkni2qm68mlonc2ratsqb4ldoq1swziu9r94lqvgvicpbzzovho4ecgg1ntr4eo1o9thnrrql1uwlums83spwbc195a1v2okwmu70v8c18f5x7mizxohiropbwmmt2d5ptgcy4wj5oho3ufdtnzbak6c1jfb2wt6rim1u"
+        },
+        {
+          "at_ns": 22000000,
+          "event_id": "173-2",
+          "payload": "jv4ztcbtwyp80f4nq5ln7tm9v39uxr46lcloub2svc57a9wvh71w7ld5hmfo3u2dq9y5mppotmy2cry5stoa8sq77exlfostg2x5nc1b6oi6fy6yxjqfk0i6w7lbxggy30pjldf7ayuq3c73vbk3jo9hm250ptp736wsouzwpux9xpq4om99j387a6is5rae2cf1vv1uc7210q46u5vpgz7ss7p63eyel6lwj2dnopx1yfrd9n5revvmbwajew27eugd34bc6mjzclxcs3opua5v0rjjn33zrgmj64sgxy2botk502fm0xrwh997x1wcbu9clh671drbbkfhxso0h6q52my4td26ja4au8szsw3l4hhhzb7z406i1g9pl399pob56yvedycpkaujjljdqzibq14lidrtce4xzjurc0t5cxr2mwdbkq4ad18g21xyudcdz3pkn0xtcbfq0l7y2dckk9cgcexwu526egbr05mppjwvpb6cnb50vraq1bjt"
+        },
+        {
+          "at_ns": 38000000,
+          "event_id": "173-3",
+          "payload": "ii7x6j8wq2t59zwhas34hqv7x6z7heh69311ctlcg120mx7eo9lpl0letgow17j44eqggbbspi4qf3hs9kfw09qzrsd8yf3bzpzdlxka4me4zgbzxa99eefyumtkzjefi4rbyk7z3jl8tjnqot6yezi3pobrxkcgzves496fsz4ckdxgtywn1rwd492ds83n5w5w4ynkde8u72htehzykcdqcgebf6x0fjay9n6lbjruf9ixsidbp7is0y0h78yakqstulo5lhh09h00o7wifkw57fr7dazf5a86goyb24cpzh3vkzwtxsg4cq4lbxamummj3imztk2k3qrtmheeqyfuyzry351tsmydceay28mv7how9vnrnu37qyvod3uqru8eyij7uncpd6e277215ujoad33nivv0a97kz7rtucold2u9gpowomgv7uefirmsyigea42xjrzat1j8ruga6ozr9slsi7qpks6ge0v5yj8asl4e6h53sp9ag7smwrl"
+        },
+        {
+          "at_ns": 55000000,
+          "event_id": "173-4",
+          "payload": "0qbwhveqk7hc88q0nxu1piez1u62lvgztm98564hmdd8g1bg0p1gwj8fqtcfr5awvt5uval6q1cwpkzkvn8tgnq0470n4y376td8htd3d1qcfwpbzdk7obl927s0g8llegc1e3668tuvekkjwjgqthk6kp70siavzqsusccbm9kzheruzoyqlsmbap8sidz52dipbkn4ohz009nw3oziyrk7l617didtrnk8j77xyhzlyk29s9oldtgte88zkvidlphfa66ed5jbfpecuq2v0ikxc8a3q5a7msz4ugvftd5lyvu8ynr5qbqvl06i8mg7xj6rn5ugtyta5bq4ksso79gykfyikb7q8o2wdtgx8kxslcgvdsrcn34vum7768fmcl0l6xv67go6l9e7odtmnquk1v21tkkgo0oxu1bh0c8xvscf909vx315999faszgvjqg8vsa6qv2u4smoichqin5b3523fggqr7l0arysuxbb5qaw47slvm7liow0l6n"
+        },
+        {
+          "at_ns": 79000000,
+          "event_id": "173-5",
+          "payload": "1bzo4n68ih7gdosp3g2pf7qycdt49jn77nh71bxx9vnk0w7w61g754sigvuk35ho5nnjysx8hn5bc4t9ri94xdtpakh23nujnlxynmzbgnaq719g8djgyvn0m7osrmra7vmn459kylslru1upoqp1f9c28xjfgsbochtb2ajpv2b3oxoje5p3adv6kk74er6haciav0xnob4a3mjz6g9h6cvxrtnk4vtkgfxxyfqid07r91jbp99goyb2zwv0q1hxxbqbhdgnph207aak8rb7owrmmzjfdpgfz040dwz4r5oilm1lvucgvloajnvmcigjd4wnq6dthegdyy9vykizoio5hc75ajjh36h2cor93qi9i3fw2cr445yks21hsv027hxfun18jo296r075aqrva5h4a41xx774lddvz03c4xex1k03dbhgdiwea6cacmguq43nios69hcq2dpw00rgewpnj5vwgwqskqkkaq2oyyaw6r82zrkuw3jgavouae"
+        },
+        {
+          "at_ns": 95000000,
+          "event_id": "173-6",
+          "payload": "yzzqks1hqru5dsiwd4jvzzb5lkzr91vwocm3ptsjj4p3sd0h4piz5tlrbkgva3091m6wmwte25vghwp3mf76abeov9fuykdvaws588ya6r46tjyhje792h6qqc6afm0s7nqiip8q8lse1x6y6s3if4275has7so2d6fqp1ed5r30iln33zu550j297ni85d1ui8whp14rqn907iyxz2ynfuh2h0z56jwh4ajm3yap9s67ywflzj8n1pz7na2gwaol2bb0tz5p8xbqqfkzm0gjqgtnd4qvudci55niowjr6n5fh69fac59ou11ml61f0re6qml5tpf64hxjvmm940bvxrk1veh6qhs6c79swwnhwlkjzaw8hbrdzv4yfxj7h1hxnkcfa1s59q7fa8z7rmzpbkiuhifuyixb462w0mfx51x07xhj3ctmxa9o9zitpgcm4r0bm0s983pc7hxwtpb7f92jrwadsi2nyejo0n8zd6h64z4l3rcwu3m1xlt3wd"
+        },
+        {
+          "at_ns": 113000000,
+          "event_id": "173-7",
+          "payload": "c7hvegi716gt3mhjucl0toawfl3gy7hks58xe7wvxp9vnq6x3hfjp507fta2njs4vn8gbk1imtmexix3wsi2qvgkgzk1z1bvnda2p38am1gf2f4skmgeedr0bte0xnslo3etdxhq8wl1a9pv7wb9tgxk8qwgd05z86g70q7jy6l0sk5moc266vutysvl6tnhoidko2xyjh07dj0wu66pnylnulimyhm9y52p80mcenepk25sh8uz90k35l15iebdceerj9zk3mg3huh4j0xljr0zbz58bgwnr7trftxx316bnc3su3jd01y0u36sb1qualezazjl5xlqcazrfbht07p16ul7idjf2639iyrk4w71rgfagwj3qmixa85qicqnanxb1yz8kbr3lkk8lygzh2bhubh031ijk2ioahgwdyh1g4uuv2kgzmdwa6vye5v99o7973zwc8xtlfshgl9y4st6wz79tdj49p08wubzoc45d89jyt6iehbis6wtta9t"
+        },
+        {
+          "at_ns": 132000000,
+          "event_id": "173-8",
+          "payload": "1dl8zxrpimvkif27qnje4o1h4192ziaiip7e5pvgcz5qs08ywk41clvcwvluj7erlki90wduahlo6elon8zhq17oaz68ya1cx5ajm3dqfvokd9ana2yik1e8wkhrfyvsv23fdpvdu85pw2zdwgobzpvqkkpz072tlabcxaaj0xcd62ji9yb06em0vzfioneg89iav66gqdy44fs0tp4vvsv15znlz0vjzv5x1t5st57r2czcwbrw6efys93fl9pytd0ii3xqckchl25i6rscyg8yph4094k5q4awl6wzqe79lmglio4ecu6jwtakz5m37591w63o24xlyt73sskib7p1prhc3udcyyh4wcbmmih9tilylf6391k00kdcezk37xjdmjass7a0bhh9ik5fqf2gx02vmvb83n3fw3dn80ir4mifc7exvh4x5omhqzng82imgzrmdxwo4ykesnaq4swsdgseve0yyzb1uwihpgy4fk91lz0nzltquwol1e1m"
+        }
+      ],
+      "integrity_fault_schedule": [],
+      "gas_source": "local_chain_receipts",
+      "confirmation_depth": 1,
+      "baseline_label": null,
+      "status": "complete",
+      "error": null,
+      "origin_ns": 2124750,
+      "observation_deadline_ns": 903827347,
+      "event_timings": [
+        {
+          "position": 1,
+          "occurrence_ns": 2124750,
+          "accepted_ns": 2555032,
+          "wal_ack_ns": 3121117,
+          "digest": "74d9ec6762a50ef71d605ef27c0bc23ed2cdc43d7027f4a67d04db19418e5c89",
+          "flush_ns": 58977323,
+          "queue_entry_ns": 58977323,
+          "batch": 1,
+          "submission_ns": 119576329,
+          "event_confirm_ns": 142855777,
+          "commit_submission_ns": 485842909,
+          "commit_ns": 502509007
+        },
+        {
+          "position": 2,
+          "occurrence_ns": 24124750,
+          "accepted_ns": 25234503,
+          "wal_ack_ns": 26033392,
+          "digest": "2af773e0eb88c9105fe68ad7a268d856a26a16462a569747328c1fb13cd7a49f",
+          "flush_ns": 58977323,
+          "queue_entry_ns": 58977323,
+          "batch": 1,
+          "submission_ns": 225030767,
+          "event_confirm_ns": 247590434,
+          "commit_submission_ns": 485842909,
+          "commit_ns": 502509007
+        },
+        {
+          "position": 3,
+          "occurrence_ns": 40124750,
+          "accepted_ns": 41230547,
+          "wal_ack_ns": 42194734,
+          "digest": "ccc0ac36e05cd5e7b3cb57985262411abb39c8ab525e81dfd8ad301782a8981c",
+          "flush_ns": 58977323,
+          "queue_entry_ns": 58977323,
+          "batch": 1,
+          "submission_ns": 327172141,
+          "event_confirm_ns": 352113276,
+          "commit_submission_ns": 485842909,
+          "commit_ns": 502509007
+        },
+        {
+          "position": 4,
+          "occurrence_ns": 57124750,
+          "accepted_ns": 58434171,
+          "wal_ack_ns": 60846587,
+          "digest": "5a95129636fc1ac321cf415b6f66acdd1f07aee3cabf344e0f2f05a2e77e86ef",
+          "flush_ns": 58977323,
+          "queue_entry_ns": 58977323,
+          "batch": 1,
+          "submission_ns": 416129942,
+          "event_confirm_ns": 434032082,
+          "commit_submission_ns": 485842909,
+          "commit_ns": 502509007
+        },
+        {
+          "position": 5,
+          "occurrence_ns": 81124750,
+          "accepted_ns": 515547288,
+          "wal_ack_ns": 516507017,
+          "digest": "8267fca36cdf71d83c02f1e37edc2929f8727df76ddfc21df0552c5547491462",
+          "flush_ns": 526388083,
+          "queue_entry_ns": 526388083,
+          "batch": 2,
+          "submission_ns": 570589106,
+          "event_confirm_ns": 585230185,
+          "commit_submission_ns": 822953378,
+          "commit_ns": 837397940
+        },
+        {
+          "position": 6,
+          "occurrence_ns": 97124750,
+          "accepted_ns": 518166931,
+          "wal_ack_ns": 518783520,
+          "digest": "ead9cc9226e272f8fd58cd6e5facfb298571e1c47ebce504a441f17b9ee7063c",
+          "flush_ns": 526388083,
+          "queue_entry_ns": 526388083,
+          "batch": 2,
+          "submission_ns": 630489820,
+          "event_confirm_ns": 646062124,
+          "commit_submission_ns": 822953378,
+          "commit_ns": 837397940
+        },
+        {
+          "position": 7,
+          "occurrence_ns": 115124750,
+          "accepted_ns": 520468580,
+          "wal_ack_ns": 522171064,
+          "digest": "da64a83881361b063d7a77070ba45ea62baa59a164f8416ccc343059c4444881",
+          "flush_ns": 526388083,
+          "queue_entry_ns": 526388083,
+          "batch": 2,
+          "submission_ns": 693714299,
+          "event_confirm_ns": 710559325,
+          "commit_submission_ns": 822953378,
+          "commit_ns": 837397940
+        },
+        {
+          "position": 8,
+          "occurrence_ns": 134124750,
+          "accepted_ns": 525771093,
+          "wal_ack_ns": 527450193,
+          "digest": "33122ee1ae81b95046d55a91a31821293035908309eb6eb8c0a5e9a8f3d8b21b",
+          "flush_ns": 526388083,
+          "queue_entry_ns": 526388083,
+          "batch": 2,
+          "submission_ns": 759201690,
+          "event_confirm_ns": 775701048,
+          "commit_submission_ns": 822953378,
+          "commit_ns": 837397940
+        }
+      ],
+      "transactions": [
+        {
+          "kind": "event",
+          "transaction_hash": "b9975b0f54315a71d0a102de899cff3ef72278e29df0aca953119772ed53ecfe",
+          "prepared_ns": 114088982,
+          "digest_words": 1,
+          "submission_ns": [
+            119576329
+          ],
+          "confirmed_ns": 142855777,
+          "gas_used": 103268,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "f23704ea320f704f5726f29aa1221885de309849b0481f8b3d7e009f0a6252e3",
+          "prepared_ns": 219949457,
+          "digest_words": 1,
+          "submission_ns": [
+            225030767
+          ],
+          "confirmed_ns": 247590434,
+          "gas_used": 69561,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "71a4398d9e08b988228bf17d090feaebf1219fe3615ce6d7a7f1e830469da8df",
+          "prepared_ns": 317666463,
+          "digest_words": 1,
+          "submission_ns": [
+            327172141
+          ],
+          "confirmed_ns": 352113276,
+          "gas_used": 69561,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "e07457fee109da412c53b1ce020f2258fec21d651aaa18a4cc39d23210661980",
+          "prepared_ns": 411081432,
+          "digest_words": 1,
+          "submission_ns": [
+            416129942
+          ],
+          "confirmed_ns": 434032082,
+          "gas_used": 69561,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "batch",
+          "transaction_hash": "2ba50c3fa662005402d9fcb3a9e164a6feef3ea084ce44b3f821a8fb0849dca0",
+          "prepared_ns": 481396707,
+          "digest_words": 1,
+          "submission_ns": [
+            485842909
+          ],
+          "confirmed_ns": 502509007,
+          "gas_used": 89913,
+          "status": "confirmed",
+          "calldata_bytes": 228
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "5faf958ce78d937d2ab94c4b08ef7468ffbee78f8b238385a6587e96025752a8",
+          "prepared_ns": 565878777,
+          "digest_words": 1,
+          "submission_ns": [
+            570589106
+          ],
+          "confirmed_ns": 585230185,
+          "gas_used": 69561,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "495b40f09ba6418f945f9cde560f0c246cfa4ed8a47034e7ff7ac2c92c3231e6",
+          "prepared_ns": 626177122,
+          "digest_words": 1,
+          "submission_ns": [
+            630489820
+          ],
+          "confirmed_ns": 646062124,
+          "gas_used": 69561,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "b9de5cc14147d86f5fc5e7b54405d5df015ac421dd216c982393c8bbb0b0a67d",
+          "prepared_ns": 687506029,
+          "digest_words": 1,
+          "submission_ns": [
+            693714299
+          ],
+          "confirmed_ns": 710559325,
+          "gas_used": 69561,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "318cd94806e48e3d69a82990ce652cca91fdb5050d18ebd0e15229b2579e2e29",
+          "prepared_ns": 754441083,
+          "digest_words": 1,
+          "submission_ns": [
+            759201690
+          ],
+          "confirmed_ns": 775701048,
+          "gas_used": 69561,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "batch",
+          "transaction_hash": "572eeba53f2578e72e4bd52b0f8479cc4368647614843ed870ccc90e1a4a5b11",
+          "prepared_ns": 818236797,
+          "digest_words": 1,
+          "submission_ns": [
+            822953378
+          ],
+          "confirmed_ns": 837397940,
+          "gas_used": 73306,
+          "status": "confirmed",
+          "calldata_bytes": 228
+        }
+      ],
+      "fault_results": [],
+      "preparation_failures": 0,
+      "submission_errors": 0,
+      "metrics": {
+        "committed_events": 8,
+        "tamper_mean_ms": 601.0787235,
+        "tamper_p95_ms": 750.67319,
+        "tamper_max_ms": 756.27319,
+        "commit_latency_ms": 394.027455375,
+        "throughput_events_s": 9.577704750705575,
+        "gas_per_event": 94176.75,
+        "transaction_count": 10,
+        "confirmed_transactions": 10,
+        "failed_transactions": 0,
+        "submission_attempts": 10,
+        "retries": 0,
+        "total_gas": 753414,
+        "estimated_cost_eth": 0.01506828,
+        "eligible_pre_commit": 0,
+        "eligible_post_commit": 0,
+        "ineligible_faults": 0,
+        "ingestion_delay_ms": 207.051268125,
+        "wal_ack_latency_ms": 1.212434875,
+        "batching_delay_ms": 16.756684875,
+        "queue_to_submission_ms": 175.05530875,
+        "submission_to_confirmation_ms": 15.555330000000001,
+        "eligible_modification": 0,
+        "undetected_modification_rate": null,
+        "immediately_undetected_modification_rate": null,
+        "pre_commit_eligible_modification": 0,
+        "pre_commit_undetected_modification_rate": null,
+        "pre_commit_immediately_undetected_modification_rate": null,
+        "post_commit_eligible_modification": 0,
+        "post_commit_undetected_modification_rate": null,
+        "post_commit_immediately_undetected_modification_rate": null,
+        "eligible_deletion": 0,
+        "undetected_deletion_rate": null,
+        "immediately_undetected_deletion_rate": null,
+        "pre_commit_eligible_deletion": 0,
+        "pre_commit_undetected_deletion_rate": null,
+        "pre_commit_immediately_undetected_deletion_rate": null,
+        "post_commit_eligible_deletion": 0,
+        "post_commit_undetected_deletion_rate": null,
+        "post_commit_immediately_undetected_deletion_rate": null
+      },
+      "fixed_storage_slots": [
+        {
+          "slot": 0,
+          "field": "event_hi",
+          "deployment": "0000000000000000000000000000000000000000000000000000000000000000",
+          "after_stream": "33122ee1ae81b95046d55a91a31821293035908309eb6eb8c0a5e9a8f3d8b21b"
+        },
+        {
+          "slot": 1,
+          "field": "event_lo",
+          "deployment": "0000000000000000000000000000000000000000000000000000000000000000",
+          "after_stream": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "slot": 2,
+          "field": "batch_hi",
+          "deployment": "0000000000000000000000000000000000000000000000000000000000000000",
+          "after_stream": "4659e0aa1e3066ac19282c5402121d2ca0e45d7859cde6e2b7797c49e21ce820"
+        },
+        {
+          "slot": 3,
+          "field": "batch_lo",
+          "deployment": "0000000000000000000000000000000000000000000000000000000000000000",
+          "after_stream": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "slot": 4,
+          "field": "packed_counters_and_pause",
+          "deployment": "0000000000000000000000000000000000000000000000000000000000000000",
+          "after_stream": "0000000000000000000000000000000800000000000000020000000000000008"
+        }
+      ]
+    },
+    "dual_hash": {
+      "schema_version": 1,
+      "configuration": {
+        "seed": 173,
+        "workload": "steady",
+        "events": 8,
+        "payload_bytes": 512,
+        "injected_faults": 0,
+        "strategy": "synchronous",
+        "execution": "measured",
+        "gas_price_gwei": 20.0,
+        "batch_size": null,
+        "interval_ms": null,
+        "algorithm": "sha512",
+        "dual_hash": true
+      },
+      "arrival_schedule": [
+        {
+          "at_ns": 0,
+          "event_id": "173-1",
+          "payload": "bospidvepc0qygm76lq0yb3db9d0mg26o7veiwp9arphg3cp4tyshww9kzfj2ayxalkizn6r0o4xqlngdk2c4ntp76aaqxzfq5stkl8aegp5wvt7zq3fhl9j99v7fqscwhtqhvfo1fgv3vl6tjw8wqvvc52b384a8uy0jp6lo4yrd85zegc5bjedg62g3s00fn0cdn8a6wt7v0a63b61mjpd7df9wc0x5fqvlf26uz991aehklgjxns28z5ez89efil2h65gpum1wxixaedf983cli0wtp4ycwloo2jm7ecf6i9foy50frdltn0gu1s0uxsmxt3u8stftbe1axoou5tqt23rkni2qm68mlonc2ratsqb4ldoq1swziu9r94lqvgvicpbzzovho4ecgg1ntr4eo1o9thnrrql1uwlums83spwbc195a1v2okwmu70v8c18f5x7mizxohiropbwmmt2d5ptgcy4wj5oho3ufdtnzbak6c1jfb2wt6rim1u"
+        },
+        {
+          "at_ns": 22000000,
+          "event_id": "173-2",
+          "payload": "jv4ztcbtwyp80f4nq5ln7tm9v39uxr46lcloub2svc57a9wvh71w7ld5hmfo3u2dq9y5mppotmy2cry5stoa8sq77exlfostg2x5nc1b6oi6fy6yxjqfk0i6w7lbxggy30pjldf7ayuq3c73vbk3jo9hm250ptp736wsouzwpux9xpq4om99j387a6is5rae2cf1vv1uc7210q46u5vpgz7ss7p63eyel6lwj2dnopx1yfrd9n5revvmbwajew27eugd34bc6mjzclxcs3opua5v0rjjn33zrgmj64sgxy2botk502fm0xrwh997x1wcbu9clh671drbbkfhxso0h6q52my4td26ja4au8szsw3l4hhhzb7z406i1g9pl399pob56yvedycpkaujjljdqzibq14lidrtce4xzjurc0t5cxr2mwdbkq4ad18g21xyudcdz3pkn0xtcbfq0l7y2dckk9cgcexwu526egbr05mppjwvpb6cnb50vraq1bjt"
+        },
+        {
+          "at_ns": 38000000,
+          "event_id": "173-3",
+          "payload": "ii7x6j8wq2t59zwhas34hqv7x6z7heh69311ctlcg120mx7eo9lpl0letgow17j44eqggbbspi4qf3hs9kfw09qzrsd8yf3bzpzdlxka4me4zgbzxa99eefyumtkzjefi4rbyk7z3jl8tjnqot6yezi3pobrxkcgzves496fsz4ckdxgtywn1rwd492ds83n5w5w4ynkde8u72htehzykcdqcgebf6x0fjay9n6lbjruf9ixsidbp7is0y0h78yakqstulo5lhh09h00o7wifkw57fr7dazf5a86goyb24cpzh3vkzwtxsg4cq4lbxamummj3imztk2k3qrtmheeqyfuyzry351tsmydceay28mv7how9vnrnu37qyvod3uqru8eyij7uncpd6e277215ujoad33nivv0a97kz7rtucold2u9gpowomgv7uefirmsyigea42xjrzat1j8ruga6ozr9slsi7qpks6ge0v5yj8asl4e6h53sp9ag7smwrl"
+        },
+        {
+          "at_ns": 55000000,
+          "event_id": "173-4",
+          "payload": "0qbwhveqk7hc88q0nxu1piez1u62lvgztm98564hmdd8g1bg0p1gwj8fqtcfr5awvt5uval6q1cwpkzkvn8tgnq0470n4y376td8htd3d1qcfwpbzdk7obl927s0g8llegc1e3668tuvekkjwjgqthk6kp70siavzqsusccbm9kzheruzoyqlsmbap8sidz52dipbkn4ohz009nw3oziyrk7l617didtrnk8j77xyhzlyk29s9oldtgte88zkvidlphfa66ed5jbfpecuq2v0ikxc8a3q5a7msz4ugvftd5lyvu8ynr5qbqvl06i8mg7xj6rn5ugtyta5bq4ksso79gykfyikb7q8o2wdtgx8kxslcgvdsrcn34vum7768fmcl0l6xv67go6l9e7odtmnquk1v21tkkgo0oxu1bh0c8xvscf909vx315999faszgvjqg8vsa6qv2u4smoichqin5b3523fggqr7l0arysuxbb5qaw47slvm7liow0l6n"
+        },
+        {
+          "at_ns": 79000000,
+          "event_id": "173-5",
+          "payload": "1bzo4n68ih7gdosp3g2pf7qycdt49jn77nh71bxx9vnk0w7w61g754sigvuk35ho5nnjysx8hn5bc4t9ri94xdtpakh23nujnlxynmzbgnaq719g8djgyvn0m7osrmra7vmn459kylslru1upoqp1f9c28xjfgsbochtb2ajpv2b3oxoje5p3adv6kk74er6haciav0xnob4a3mjz6g9h6cvxrtnk4vtkgfxxyfqid07r91jbp99goyb2zwv0q1hxxbqbhdgnph207aak8rb7owrmmzjfdpgfz040dwz4r5oilm1lvucgvloajnvmcigjd4wnq6dthegdyy9vykizoio5hc75ajjh36h2cor93qi9i3fw2cr445yks21hsv027hxfun18jo296r075aqrva5h4a41xx774lddvz03c4xex1k03dbhgdiwea6cacmguq43nios69hcq2dpw00rgewpnj5vwgwqskqkkaq2oyyaw6r82zrkuw3jgavouae"
+        },
+        {
+          "at_ns": 95000000,
+          "event_id": "173-6",
+          "payload": "yzzqks1hqru5dsiwd4jvzzb5lkzr91vwocm3ptsjj4p3sd0h4piz5tlrbkgva3091m6wmwte25vghwp3mf76abeov9fuykdvaws588ya6r46tjyhje792h6qqc6afm0s7nqiip8q8lse1x6y6s3if4275has7so2d6fqp1ed5r30iln33zu550j297ni85d1ui8whp14rqn907iyxz2ynfuh2h0z56jwh4ajm3yap9s67ywflzj8n1pz7na2gwaol2bb0tz5p8xbqqfkzm0gjqgtnd4qvudci55niowjr6n5fh69fac59ou11ml61f0re6qml5tpf64hxjvmm940bvxrk1veh6qhs6c79swwnhwlkjzaw8hbrdzv4yfxj7h1hxnkcfa1s59q7fa8z7rmzpbkiuhifuyixb462w0mfx51x07xhj3ctmxa9o9zitpgcm4r0bm0s983pc7hxwtpb7f92jrwadsi2nyejo0n8zd6h64z4l3rcwu3m1xlt3wd"
+        },
+        {
+          "at_ns": 113000000,
+          "event_id": "173-7",
+          "payload": "c7hvegi716gt3mhjucl0toawfl3gy7hks58xe7wvxp9vnq6x3hfjp507fta2njs4vn8gbk1imtmexix3wsi2qvgkgzk1z1bvnda2p38am1gf2f4skmgeedr0bte0xnslo3etdxhq8wl1a9pv7wb9tgxk8qwgd05z86g70q7jy6l0sk5moc266vutysvl6tnhoidko2xyjh07dj0wu66pnylnulimyhm9y52p80mcenepk25sh8uz90k35l15iebdceerj9zk3mg3huh4j0xljr0zbz58bgwnr7trftxx316bnc3su3jd01y0u36sb1qualezazjl5xlqcazrfbht07p16ul7idjf2639iyrk4w71rgfagwj3qmixa85qicqnanxb1yz8kbr3lkk8lygzh2bhubh031ijk2ioahgwdyh1g4uuv2kgzmdwa6vye5v99o7973zwc8xtlfshgl9y4st6wz79tdj49p08wubzoc45d89jyt6iehbis6wtta9t"
+        },
+        {
+          "at_ns": 132000000,
+          "event_id": "173-8",
+          "payload": "1dl8zxrpimvkif27qnje4o1h4192ziaiip7e5pvgcz5qs08ywk41clvcwvluj7erlki90wduahlo6elon8zhq17oaz68ya1cx5ajm3dqfvokd9ana2yik1e8wkhrfyvsv23fdpvdu85pw2zdwgobzpvqkkpz072tlabcxaaj0xcd62ji9yb06em0vzfioneg89iav66gqdy44fs0tp4vvsv15znlz0vjzv5x1t5st57r2czcwbrw6efys93fl9pytd0ii3xqckchl25i6rscyg8yph4094k5q4awl6wzqe79lmglio4ecu6jwtakz5m37591w63o24xlyt73sskib7p1prhc3udcyyh4wcbmmih9tilylf6391k00kdcezk37xjdmjass7a0bhh9ik5fqf2gx02vmvb83n3fw3dn80ir4mifc7exvh4x5omhqzng82imgzrmdxwo4ykesnaq4swsdgseve0yyzb1uwihpgy4fk91lz0nzltquwol1e1m"
+        }
+      ],
+      "integrity_fault_schedule": [],
+      "gas_source": "local_chain_receipts",
+      "confirmation_depth": 1,
+      "baseline_label": null,
+      "status": "complete",
+      "error": null,
+      "origin_ns": 1950095,
+      "observation_deadline_ns": 650381956,
+      "event_timings": [
+        {
+          "position": 1,
+          "occurrence_ns": 1950095,
+          "accepted_ns": 2408098,
+          "wal_ack_ns": 3375892,
+          "digest": "02df01a9f390e011b8994971c0425d4483eca899fe77bc0c6b631ffb4839c1b365c7c2a44fda13fab2358ef84123ca1933ade659d5831b70f015ebbaa9ed2a27",
+          "flush_ns": 2708648,
+          "queue_entry_ns": 2708648,
+          "batch": 1,
+          "submission_ns": 41302001,
+          "event_confirm_ns": 57240267,
+          "commit_submission_ns": 41302001,
+          "commit_ns": 57240267
+        },
+        {
+          "position": 2,
+          "occurrence_ns": 23950095,
+          "accepted_ns": 66343818,
+          "wal_ack_ns": 67439320,
+          "digest": "13bd0aa016b5c47ae3bd10f864cff76c3b628ccbdf8b9854058c29cebee40c29b07a3a2ac86e6d8d5fcb234c272db43f41b8ffd0de565a41f7e8c88ed9800fb1",
+          "flush_ns": 66754955,
+          "queue_entry_ns": 66754955,
+          "batch": 2,
+          "submission_ns": 104989677,
+          "event_confirm_ns": 119494316,
+          "commit_submission_ns": 104989677,
+          "commit_ns": 119494316
+        },
+        {
+          "position": 3,
+          "occurrence_ns": 39950095,
+          "accepted_ns": 127780525,
+          "wal_ack_ns": 128721309,
+          "digest": "7f7c3541f190dfe039ba1785f33f76341c7170e4f79046b1af412c34e4e5495454acdf67a95c299070ae6a754ee5f72c429430476b45bdcedc9ad37eb46a627e",
+          "flush_ns": 128152849,
+          "queue_entry_ns": 128152849,
+          "batch": 3,
+          "submission_ns": 167522733,
+          "event_confirm_ns": 181706549,
+          "commit_submission_ns": 167522733,
+          "commit_ns": 181706549
+        },
+        {
+          "position": 4,
+          "occurrence_ns": 56950095,
+          "accepted_ns": 188903798,
+          "wal_ack_ns": 189765404,
+          "digest": "3cf8ec5851ac6c46e1002f6d1345d6d837d8efbe984bfc95d7664ed07d4b0c0e422b546cb45b7dc9d393947b8fdf2942a781557f7d08ae7c7172b6703db79f2c",
+          "flush_ns": 189202084,
+          "queue_entry_ns": 189202084,
+          "batch": 4,
+          "submission_ns": 228545779,
+          "event_confirm_ns": 245147382,
+          "commit_submission_ns": 228545779,
+          "commit_ns": 245147382
+        },
+        {
+          "position": 5,
+          "occurrence_ns": 80950095,
+          "accepted_ns": 253820587,
+          "wal_ack_ns": 254769356,
+          "digest": "4522f2396adefc066060b77d75f16e86ac47400552f346881166c4ea69b5fe23d435a1469340318f9bf2e5446b67ac6b408f2732141a1d33e2ca66c05c6a1315",
+          "flush_ns": 254185077,
+          "queue_entry_ns": 254185077,
+          "batch": 5,
+          "submission_ns": 300945208,
+          "event_confirm_ns": 317739420,
+          "commit_submission_ns": 300945208,
+          "commit_ns": 317739420
+        },
+        {
+          "position": 6,
+          "occurrence_ns": 96950095,
+          "accepted_ns": 325663359,
+          "wal_ack_ns": 326551384,
+          "digest": "efad6edf1350541a6726b48ea2ab63a39c004e71fd5dc6e74c24648a5e5bcd9cf38b1ded7f94b91eb3d7da8726bdbef3800aad207ed16fd7280c345c5a3403f4",
+          "flush_ns": 325973246,
+          "queue_entry_ns": 325973246,
+          "batch": 6,
+          "submission_ns": 369538218,
+          "event_confirm_ns": 386733543,
+          "commit_submission_ns": 369538218,
+          "commit_ns": 386733543
+        },
+        {
+          "position": 7,
+          "occurrence_ns": 114950095,
+          "accepted_ns": 395521192,
+          "wal_ack_ns": 396831203,
+          "digest": "cb69193c951b0b23608937dea042f84b972ee05aa4ac405aaee8aaec40df86e6c3652a695d9e12370046af8d2f014d891d32f26f835af5a279ed6b44d3bf5f6c",
+          "flush_ns": 395980598,
+          "queue_entry_ns": 395980598,
+          "batch": 7,
+          "submission_ns": 451423603,
+          "event_confirm_ns": 474511395,
+          "commit_submission_ns": 451423603,
+          "commit_ns": 474511395
+        },
+        {
+          "position": 8,
+          "occurrence_ns": 133950095,
+          "accepted_ns": 485372478,
+          "wal_ack_ns": 486423537,
+          "digest": "ab47642d48acc123609235733e67a13880845b91a3e4b0d934e8a857a7f076fc3e0e0f74f93571bb9494b0ca16f2640a2622e9f4ef46279147597358cb921ad6",
+          "flush_ns": 485736677,
+          "queue_entry_ns": 485736677,
+          "batch": 8,
+          "submission_ns": 545400560,
+          "event_confirm_ns": 566592808,
+          "commit_submission_ns": 545400560,
+          "commit_ns": 566592808
+        }
+      ],
+      "transactions": [
+        {
+          "kind": "event",
+          "transaction_hash": "c93a4497aebcb16e4069c65e83781a1f253286dd185df7a333e8cb61a6aa0051",
+          "prepared_ns": 37220924,
+          "digest_words": 2,
+          "submission_ns": [
+            41302001
+          ],
+          "confirmed_ns": 57240267,
+          "gas_used": 123523,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "2bb2f09e6518ab28edfdfa501d38f54a96f15513d0498c4783e2c8c3dc28aad1",
+          "prepared_ns": 100867739,
+          "digest_words": 2,
+          "submission_ns": [
+            104989677
+          ],
+          "confirmed_ns": 119494316,
+          "gas_used": 73071,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "f992abe6acdb07ea6f1abb31b83ef1bc4582e11ec776f42d67d7725f31438337",
+          "prepared_ns": 163006897,
+          "digest_words": 2,
+          "submission_ns": [
+            167522733
+          ],
+          "confirmed_ns": 181706549,
+          "gas_used": 73071,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "aea7d82336629ea416135b049385ca17b207cee1bda4864e75512e50c3ed3665",
+          "prepared_ns": 224612337,
+          "digest_words": 2,
+          "submission_ns": [
+            228545779
+          ],
+          "confirmed_ns": 245147382,
+          "gas_used": 73059,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "b56706efc0aa8fea39632c25a153e8ae863ab5fca9fbadda0a3a1c4abb0cfb1e",
+          "prepared_ns": 295299981,
+          "digest_words": 2,
+          "submission_ns": [
+            300945208
+          ],
+          "confirmed_ns": 317739420,
+          "gas_used": 73059,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "3d301b3bfb6a1a8545a4d486b8c6dfa2e64687de20b9abcdced675614dba63b3",
+          "prepared_ns": 364002487,
+          "digest_words": 2,
+          "submission_ns": [
+            369538218
+          ],
+          "confirmed_ns": 386733543,
+          "gas_used": 73059,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "f94ba8f57f459949acc24f694f8f9916f7437dc351f982a3715195da143059c7",
+          "prepared_ns": 441278464,
+          "digest_words": 2,
+          "submission_ns": [
+            451423603
+          ],
+          "confirmed_ns": 474511395,
+          "gas_used": 73047,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        },
+        {
+          "kind": "event",
+          "transaction_hash": "2b0f9e1aa2c5cdcac5d59b0ad400ba45290c73c70bf76dd0e670142986e79353",
+          "prepared_ns": 540300614,
+          "digest_words": 2,
+          "submission_ns": [
+            545400560
+          ],
+          "confirmed_ns": 566592808,
+          "gas_used": 73059,
+          "status": "confirmed",
+          "calldata_bytes": 196
+        }
+      ],
+      "fault_results": [],
+      "preparation_failures": 0,
+      "submission_errors": 0,
+      "metrics": {
+        "committed_events": 8,
+        "tamper_mean_ms": 224.945615,
+        "tamper_p95_ms": 407.06421845000006,
+        "tamper_max_ms": 432.642713,
+        "commit_latency_ms": 62.918978124999995,
+        "throughput_events_s": 14.168251561231076,
+        "gas_per_event": 79368.5,
+        "transaction_count": 8,
+        "confirmed_transactions": 8,
+        "failed_transactions": 0,
+        "submission_attempts": 8,
+        "retries": 0,
+        "total_gas": 634948,
+        "estimated_cost_eth": 0.01269896,
+        "eligible_pre_commit": 0,
+        "eligible_post_commit": 0,
+        "ineligible_faults": 0,
+        "ingestion_delay_ms": 162.026636875,
+        "wal_ack_latency_ms": 1.00794375,
+        "batching_delay_ms": 0.360034875,
+        "queue_to_submission_ms": 45.121705625,
+        "submission_to_confirmation_ms": 17.437237625,
+        "eligible_modification": 0,
+        "undetected_modification_rate": null,
+        "immediately_undetected_modification_rate": null,
+        "pre_commit_eligible_modification": 0,
+        "pre_commit_undetected_modification_rate": null,
+        "pre_commit_immediately_undetected_modification_rate": null,
+        "post_commit_eligible_modification": 0,
+        "post_commit_undetected_modification_rate": null,
+        "post_commit_immediately_undetected_modification_rate": null,
+        "eligible_deletion": 0,
+        "undetected_deletion_rate": null,
+        "immediately_undetected_deletion_rate": null,
+        "pre_commit_eligible_deletion": 0,
+        "pre_commit_undetected_deletion_rate": null,
+        "pre_commit_immediately_undetected_deletion_rate": null,
+        "post_commit_eligible_deletion": 0,
+        "post_commit_undetected_deletion_rate": null,
+        "post_commit_immediately_undetected_deletion_rate": null
+      },
+      "fixed_storage_slots": [
+        {
+          "slot": 0,
+          "field": "event_hi",
+          "deployment": "0000000000000000000000000000000000000000000000000000000000000000",
+          "after_stream": "ab47642d48acc123609235733e67a13880845b91a3e4b0d934e8a857a7f076fc"
+        },
+        {
+          "slot": 1,
+          "field": "event_lo",
+          "deployment": "0000000000000000000000000000000000000000000000000000000000000000",
+          "after_stream": "3e0e0f74f93571bb9494b0ca16f2640a2622e9f4ef46279147597358cb921ad6"
+        },
+        {
+          "slot": 2,
+          "field": "batch_hi",
+          "deployment": "0000000000000000000000000000000000000000000000000000000000000000",
+          "after_stream": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "slot": 3,
+          "field": "batch_lo",
+          "deployment": "0000000000000000000000000000000000000000000000000000000000000000",
+          "after_stream": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "slot": 4,
+          "field": "packed_counters_and_pause",
+          "deployment": "0000000000000000000000000000000000000000000000000000000000000000",
+          "after_stream": "0000000000000000000000000000000000000000000000000000000000000008"
+        }
+      ]
+    }
+  },
+  "mitigations": [
+    {
+      "approach": "per_event_sha512",
+      "gas_source": "actual local V2 receipts",
+      "storage": "Two-word head and one duplicate-map entry per event",
+      "verification": "Confirm each event and reconcile the ordered chain",
+      "operational_tradeoff": "One transaction for each evidence record",
+      "security_limit": "Evidence provenance depends on capture",
+      "transaction_count": 8,
+      "total_gas": 635020,
+      "gas_per_event": 79377.5,
+      "tamper_mean_ms": 333.120101125,
+      "tamper_p95_ms": 641.3651510000001,
+      "estimated_cost_eth": 0.0127004
+    },
+    {
+      "approach": "merkle_sha512",
+      "gas_source": "actual local V2 receipts",
+      "storage": "Two-word event/batch heads, event duplicate entries and one batch entry per root",
+      "verification": "Check contiguous event anchors and verify the inclusion proof against the confirmed root",
+      "operational_tradeoff": "Adds a root transaction per batch and fills batches before submission",
+      "security_limit": "Root confirmation comes after event confirmation",
+      "transaction_count": 10,
+      "total_gas": 822004,
+      "gas_per_event": 102750.5,
+      "tamper_mean_ms": 671.1057935,
+      "tamper_p95_ms": 883.889501,
+      "estimated_cost_eth": 0.01644008
+    },
+    {
+      "approach": "dual_hash",
+      "gas_source": "actual local V2 receipts",
+      "storage": "Same on-chain layout as per-event SHA-512, plus a local secondary digest per record",
+      "verification": "Recompute both local digests and check the primary against the ledger",
+      "operational_tradeoff": "Adds off-chain SHA-256 computation with the same count of primary anchors",
+      "security_limit": "The secondary digest has no independent V2 chain anchor",
+      "transaction_count": 8,
+      "total_gas": 634948,
+      "gas_per_event": 79368.5,
+      "tamper_mean_ms": 224.945615,
+      "tamper_p95_ms": 407.06421845000006,
+      "estimated_cost_eth": 0.01269896
+    },
+    {
+      "approach": "event_log_only_sha512",
+      "gas_source": "analytical component subtotal",
+      "storage": "64 digest bytes in a one-topic log, zero digest words in contract state",
+      "verification": "Retain or retrieve historical receipts and verify inclusion and log ordering",
+      "operational_tradeoff": "Model covers transaction intrinsic gas and a one-topic log with 64 data bytes",
+      "security_limit": "A log-only design needs separate controls for duplicate checks and head continuity",
+      "transaction_count": 8,
+      "total_gas": 186800,
+      "gas_per_event": 23350,
+      "tamper_mean_ms": null,
+      "tamper_p95_ms": null,
+      "estimated_cost_eth": 0.003736
+    }
+  ],
+  "margin_source_status": [
+    {
+      "algorithm": "sha512",
+      "digest_bits": 512,
+      "runtime": "available",
+      "classical_preimage": "TODO-VERIFY",
+      "classical_collision": "TODO-VERIFY",
+      "theoretical_quantum_preimage": "TODO-VERIFY",
+      "theoretical_quantum_collision": "TODO-VERIFY",
+      "source_status": "No supplied or verified source for hardness estimates"
+    },
+    {
+      "algorithm": "sha256",
+      "digest_bits": 256,
+      "runtime": "available",
+      "classical_preimage": "TODO-VERIFY",
+      "classical_collision": "TODO-VERIFY",
+      "theoretical_quantum_preimage": "TODO-VERIFY",
+      "theoretical_quantum_collision": "TODO-VERIFY",
+      "source_status": "No supplied or verified source for hardness estimates"
+    },
+    {
+      "algorithm": "sha3_256",
+      "digest_bits": 256,
+      "runtime": "available",
+      "classical_preimage": "TODO-VERIFY",
+      "classical_collision": "TODO-VERIFY",
+      "theoretical_quantum_preimage": "TODO-VERIFY",
+      "theoretical_quantum_collision": "TODO-VERIFY",
+      "source_status": "No supplied or verified source for hardness estimates"
+    },
+    {
+      "algorithm": "keccak256",
+      "digest_bits": 256,
+      "runtime": "available",
+      "classical_preimage": "TODO-VERIFY",
+      "classical_collision": "TODO-VERIFY",
+      "theoretical_quantum_preimage": "TODO-VERIFY",
+      "theoretical_quantum_collision": "TODO-VERIFY",
+      "source_status": "No supplied or verified source for hardness estimates"
+    },
+    {
+      "algorithm": "sha512_256",
+      "digest_bits": 256,
+      "runtime": "available",
+      "classical_preimage": "TODO-VERIFY",
+      "classical_collision": "TODO-VERIFY",
+      "theoretical_quantum_preimage": "TODO-VERIFY",
+      "theoretical_quantum_collision": "TODO-VERIFY",
+      "source_status": "No supplied or verified source for hardness estimates"
+    }
+  ]
+}

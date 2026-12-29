@@ -1,0 +1,2 @@
+dependency-check=0
+properties=0

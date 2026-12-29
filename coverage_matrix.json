@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "rows": [
+    {
+      "entry_point": "Host network and port publishing",
+      "example_attacks": "Unauthorized inbound connection, listener flooding, unintended Windows/WSL or container forwarding",
+      "prevent_control": "Bind development services to loopback and restrict inbound rules and port publishing",
+      "detect_control": "Compare listeners and forwarding rules with the approved list and collect denied connection counts",
+      "owning_sprint": "V9",
+      "test_id": "AS-HOST-NET",
+      "status": "Local config"
+    },
+    {
+      "entry_point": "Windows editor tooling listeners",
+      "example_attacks": "Unauthorized connection to a developer tool, exposure of workspace data",
+      "prevent_control": "Limit developer-tool listeners to loopback where supported and restrict inbound access at the host boundary",
+      "detect_control": "Attribute listeners to executables and flag wildcard bindings or unexpected listener changes",
+      "owning_sprint": "V9",
+      "test_id": "AS-EDITOR-LISTENERS",
+      "status": "Host observed"
+    },
+    {
+      "entry_point": "Blockchain JSON-RPC port and provider responses",
+      "example_attacks": "Unapproved RPC method use, forged chain responses, request flooding",
+      "prevent_control": "Bind lab RPC to loopback, authenticate provider connections, and enforce chain and method policy",
+      "detect_control": "Log denied methods, chain mismatches, and RPC rate anomalies",
+      "owning_sprint": "V4",
+      "test_id": "AS-RPC",
+      "status": "Local config"
+    },
+    {
+      "entry_point": "Wallet signing, transaction submission, and public ledger contract",
+      "example_attacks": "Unauthorized operator transactions, rejected role calls, unexpected writer changes, divergent evidence head",
+      "prevent_control": "Isolate signing credentials and enforce ledger roles, with automated prevention assigned to V9",
+      "detect_control": "Reconcile confirmed sender, nonce and transaction hash with durable intents, track writer changes and compare confirmed full-width evidence head",
+      "owning_sprint": "V6",
+      "test_id": "AS-WALLET",
+      "status": "Implemented, V6 gate pending"
+    },
+    {
+      "entry_point": "Canonical EVM blockchain ingestion",
+      "example_attacks": "RPC outages, stale blocks, canonical chain reorganization",
+      "prevent_control": "Use a trusted RPC source",
+      "detect_control": "Confirmation depth, transactionally persisted checkpoints, bounded reorg replay and forensic corrections",
+      "owning_sprint": "V6",
+      "test_id": "AS-WALLET-REORG",
+      "status": "Implemented, V6 gate pending"
+    },
+    {
+      "entry_point": "Registered user wallets and token operators",
+      "example_attacks": "Unusual outflows, broad approvals, rapid drain patterns, denylisted interactions",
+      "prevent_control": "User verification of recipients and spenders, with automated prevention assigned to V9",
+      "detect_control": "Threshold-based native and configured token monitoring, distinct approval and operator rules, and chain-scoped denylist matching",
+      "owning_sprint": "V6",
+      "test_id": "AS-WALLET-USER",
+      "status": "Implemented, V6 gate pending"
+    },
+    {
+      "entry_point": "Watched address counterparties",
+      "example_attacks": "Small unsolicited transfers from lookalikes resembling known recipients",
+      "prevent_control": "Independently verify the complete recipient address",
+      "detect_control": "Compare both ends against an explicit address book and bounded outbound history and corroborate with dust transfer context",
+      "owning_sprint": "V6",
+      "test_id": "AS-WALLET-POISON",
+      "status": "Implemented, V6 gate pending"
+    },
+    {
+      "entry_point": "API and dashboard gateway",
+      "example_attacks": "Unauthorized dashboard actions, forged browser requests, resource exhaustion, sensitive response enumeration",
+      "prevent_control": "Apply route-level authorization and validation, browser origin controls, and request budgets. Existing API-key dependencies cover the protected probes, metrics, detect, and incident routes",
+      "detect_control": "Record route decisions, request IDs, denied writes, and rate thresholds without raw credentials",
+      "owning_sprint": "V4",
+      "test_id": "AS-GATEWAY",
+      "status": "Flagged gateway and isolated loopback tests"
+    },
+    {
+      "entry_point": "V5 flow and RPC ingestion",
+      "example_attacks": "Resource exhaustion, invalid telemetry, duplicate observations",
+      "prevent_control": "Require bounded queues, validated telemetry and authorized inputs",
+      "detect_control": "Track drops, invalid records and RPC rule crossings",
+      "owning_sprint": "V5",
+      "test_id": "V5-INGESTION",
+      "status": "Flagged replay and defensive RPC monitoring"
+    },
+    {
+      "entry_point": "V5 notification and alert stream",
+      "example_attacks": "Alert flooding, unauthorized chat commands, channel outage",
+      "prevent_control": "Persist grouped alerts, bound delivery work and use the V4 authenticated SSE relay",
+      "detect_control": "Track rejections, delivery failures and suppression",
+      "owning_sprint": "V5",
+      "test_id": "V5-ALERTS",
+      "status": "Flagged channels and authenticated dashboard stream"
+    },
+    {
+      "entry_point": "WebSocket and SSE feeds",
+      "example_attacks": "Cross-client subscription, resume cursor abuse, event leakage, slow consumers",
+      "prevent_control": "Authenticate connection handshakes and bound relay concurrency, buffers and credential lifetime",
+      "detect_control": "Track rejected handshakes, expired credentials, upstream failures and stream budget denials",
+      "owning_sprint": "V4",
+      "test_id": "AS-FEEDS",
+      "status": "Loopback relay tests. Production subscriptions are planned for V5"
+    },
+    {
+      "entry_point": "Telegram bot delivery and potential inbound control channel",
+      "example_attacks": "Chat impersonation, command replay, token leakage, alert flooding",
+      "prevent_control": "Scope the bot token and chat allowlist, authenticate callbacks if enabled, and require authorization for actions",
+      "detect_control": "Log rejected chat IDs and callbacks, replay attempts, delivery failures, and volume spikes",
+      "owning_sprint": "V7",
+      "test_id": "AS-TELEGRAM",
+      "status": "Planned"
+    },
+    {
+      "entry_point": "Email delivery and potential inbound control channel",
+      "example_attacks": "Spoofed senders, recipient injection, unauthorized forwarding, alert flooding",
+      "prevent_control": "Restrict validated recipients and message templates, use authenticated TLS delivery, and require sender authorization if inbound is enabled",
+      "detect_control": "Record rejected recipients, delivery failures, and unexpected volume without storing credentials or message bodies",
+      "owning_sprint": "V7",
+      "test_id": "AS-EMAIL",
+      "status": "Planned"
+    },
+    {
+      "entry_point": "Desktop notification and local action channel",
+      "example_attacks": "Fake prompts, untrusted action parameters, sensitive data exposed on screen",
+      "prevent_control": "Use OS notification APIs with least privilege, redact displayed data, and confirm privileged actions in the application",
+      "detect_control": "Track notification failures, unexpected action IDs, and denied actions",
+      "owning_sprint": "V7",
+      "test_id": "AS-DESKTOP",
+      "status": "Planned"
+    },
+    {
+      "entry_point": "LLM recovery provider and planned assistant channel",
+      "example_attacks": "Prompt injection through user or case content, data disclosure, unauthorized tool requests",
+      "prevent_control": "Redact inputs, treat case and model output as untrusted, scope tools, and require authorization before side effects",
+      "detect_control": "Record policy denials, redaction counters, provider errors, and tool decisions without raw sensitive prompts",
+      "owning_sprint": "V12",
+      "test_id": "AS-LLM",
+      "status": "Present and planned"
+    },
+    {
+      "entry_point": "Host files, runtime configuration, SQLite, and local artifacts",
+      "example_attacks": "Configuration replacement, credential disclosure, evidence edits, malicious model artifacts",
+      "prevent_control": "Restrict file permissions, load trusted artifacts only, separate secrets from data, and validate runtime settings",
+      "detect_control": "Compare protected file integrity and alert on permission, configuration, and evidence drift",
+      "owning_sprint": "V10",
+      "test_id": "AS-HOST-FILES",
+      "status": "Present"
+    },
+    {
+      "entry_point": "V2 evidence digests and legacy verifier",
+      "example_attacks": "Ambiguous serialization, digest substitution, and algorithm downgrade",
+      "prevent_control": "Enforce canonical JSON, bind payload type and algorithm and require the configured digest policy",
+      "detect_control": "Compare to trusted V2 digests or the captured V1 digest under the legacy verifier",
+      "owning_sprint": "V2",
+      "test_id": "V2-DIGEST",
+      "status": "Library"
+    },
+    {
+      "entry_point": "V2 Merkle inclusion proofs",
+      "example_attacks": "Wrong leaf, out-of-range index, malformed siblings and substituted tree shape",
+      "prevent_control": "Bind expected position and size and separate leaf, node and root frames",
+      "detect_control": "Recompute the trusted root and reject proof mismatches",
+      "owning_sprint": "V2",
+      "test_id": "V2-MERKLE",
+      "status": "Library"
+    },
+    {
+      "entry_point": "V2 persistent forensic event chain",
+      "example_attacks": "Modified, deleted, added or reordered events and concurrent head updates",
+      "prevent_control": "Use a transactional compare-and-set head and bind each previous digest and position",
+      "detect_control": "Compare recomputed order and head to an independently trusted checkpoint",
+      "owning_sprint": "V2",
+      "test_id": "V2-CHAIN",
+      "status": "SQLite component"
+    },
+    {
+      "entry_point": "V2 public verification API and CLI",
+      "example_attacks": "Oversized requests, malformed proof paths and substituted references",
+      "prevent_control": "Bound raw JSON and proofs, pin expected algorithms and distinguish caller-supplied references from ledger anchors",
+      "detect_control": "Return structured outcomes using the shared verifier",
+      "owning_sprint": "V2",
+      "test_id": "V2-VERIFY",
+      "status": "Flagged API and CLI"
+    },
+    {
+      "entry_point": "V2 forensic ledger and anchoring queue",
+      "example_attacks": "Stale or duplicate writes, nonce races and ambiguous submission failures",
+      "prevent_control": "Enforce contract compare-and-set and role separation, and persist signed transactions before submission",
+      "detect_control": "Check confirmed receipts and replay the exact signed transaction in FIFO order",
+      "owning_sprint": "V2",
+      "test_id": "V2-ANCHOR",
+      "status": "Contract and Python adapter"
+    },
+    {
+      "entry_point": "V2 ledger reconciliation",
+      "example_attacks": "Missing, altered, inserted or reordered evidence and inconsistent batch windows",
+      "prevent_control": "Read from a network- and ledger-pinned confirmation source and open the database read-only",
+      "detect_control": "Compare event sequences, heads and reconstructed roots and report provisional records",
+      "owning_sprint": "V2",
+      "test_id": "V2-RECONCILE",
+      "status": "Python library and CLI"
+    },
+    {
+      "entry_point": "V2 logging WAL and batch scheduler",
+      "example_attacks": "Stale restart state, interrupted flushing, duplicate evidence IDs and uncertain transaction outcomes",
+      "prevent_control": "Atomically persist canonical evidence, stable IDs, batch membership and FIFO operations with a dedicated writer",
+      "detect_control": "Recover the original signed transaction by hash and reconcile evidence against confirmed ledger history",
+      "owning_sprint": "V3",
+      "test_id": "V3-LOGGING",
+      "status": "Python unit, crash recovery and local ledger integration tests"
+    },
+    {
+      "entry_point": "V3 isolated evidence research",
+      "example_attacks": "Corrupted or missing verification replica records and biased experiment denominators",
+      "prevent_control": "Use seeded synthetic workloads, disposable copies and isolated ledger deployments",
+      "detect_control": "Compare records with trusted confirmation history and report pre-commit, post-commit and ineligible injections",
+      "owning_sprint": "V3",
+      "test_id": "V3-FAULTS",
+      "status": "Deterministic integrity-fault and denominator tests"
+    },
+    {
+      "entry_point": "Local ingestion, CLI, and training inputs",
+      "example_attacks": "Malformed or oversized input, mislabeled training data, unintended path access",
+      "prevent_control": "Limit input paths and size, validate the data schema, and track approved dataset provenance",
+      "detect_control": "Record rejected files, schema validation failures, and dataset drift",
+      "owning_sprint": "V3",
+      "test_id": "AS-INGEST",
+      "status": "Present"
+    },
+    {
+      "entry_point": "Python and npm dependencies, CI, and build inputs",
+      "example_attacks": "Dependency substitution, vulnerable transitive packages, compromised build input",
+      "prevent_control": "Use reviewed lockfiles and constrained CI permissions, and make lock changes reviewable",
+      "detect_control": "Audit Python and npm locks and block unresolved high or critical findings",
+      "owning_sprint": "V1",
+      "test_id": "AS-DEPS",
+      "status": "Present"
+    },
+    {
+      "entry_point": "Outbound traffic and remote integration responses",
+      "example_attacks": "Unexpected destination, data exfiltration, malicious redirect, resource exhaustion",
+      "prevent_control": "Allow approved destinations and schemes, bound timeouts and response size, and redact data before transmission",
+      "detect_control": "Record blocked destinations, resolution changes, unusual volumes, and clustered request failures",
+      "owning_sprint": "V11",
+      "test_id": "AS-EGRESS",
+      "status": "Present"
+    }
+  ]
+}

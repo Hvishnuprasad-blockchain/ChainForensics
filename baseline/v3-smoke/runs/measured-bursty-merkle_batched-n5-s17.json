@@ -1,0 +1,608 @@
+{
+  "schema_version": 1,
+  "configuration": {
+    "seed": 17,
+    "workload": "bursty",
+    "events": 8,
+    "payload_bytes": 128,
+    "injected_faults": 12,
+    "strategy": "merkle_batched",
+    "execution": "measured",
+    "gas_price_gwei": 20.0,
+    "batch_size": 5,
+    "interval_ms": null,
+    "algorithm": "sha512",
+    "dual_hash": false
+  },
+  "arrival_schedule": [
+    {
+      "at_ns": 0,
+      "event_id": "17-1",
+      "payload": "ityarpn30dq9ibuyez2tv5pky7jvmb2xhz5ttx0d1rcydrv8kyic9s6ljj4nwbbwk90rcg9mqb2zw0koeqyle79537ujsxt1x3rune23m8j95aqhehjigyr8b6d1qkfw"
+    },
+    {
+      "at_ns": 2000000,
+      "event_id": "17-2",
+      "payload": "bkxkmdzraclii6kprggijh09ztgr79ip0gwmz3wu0jr7nusf2j6j9cjtze0rcrt1qabcj8ha48ob7d7zs5afjdir5k5jbsvyem6psfbrrsa89604hfwd6x2crbyqbvxi"
+    },
+    {
+      "at_ns": 5000000,
+      "event_id": "17-3",
+      "payload": "53tvnrs87vuf92ew7b1k2ohf9awxr77dvx8mdg7psxhfn4vr8ehuo8yxuhhezhy61g7914f3am9bd9kr1jjxp9mwyr3dhbrhz0t4i5dmy1e3q57t1v9z33hbnab030gv"
+    },
+    {
+      "at_ns": 7000000,
+      "event_id": "17-4",
+      "payload": "jbgrv3naxqlnr2b15xk7af3td2ier98ie4qvtngs737j7ftm74019ptd1ky0mzbltn6slnltkx304ipx00dnea7plybhyp9qg33hb9q9gi0s95i7141cb76ukl0x1rne"
+    },
+    {
+      "at_ns": 9000000,
+      "event_id": "17-5",
+      "payload": "cjku23makd1t6cqwuxb8gtnmp7kfvbjmpsq4y1qa3d47ytdhlb4fuylsfstw6i2khljc5bs9yu9gs0reo0n2ammd9da88hrteycutrwlv9ikj29mdpqj4gxb3rd7iwk7"
+    },
+    {
+      "at_ns": 11000000,
+      "event_id": "17-6",
+      "payload": "0f9yvzwamjjj751o6vnbw37sdwh0xzgpo3rho0e7x10bt6osldq49v794jx5iw3hajxxb7ix89dxa6ej8r7jcvzgeem519kc5jyx86ou4ibyy8y59xcykmxqbfc8bpf1"
+    },
+    {
+      "at_ns": 15000000,
+      "event_id": "17-7",
+      "payload": "tnxkcspklda1fi6xwb42mrfs8b800v53nbj12hy65rriqc8bakrtn6p84fzeosm6no942pw0esur5c2dq9z9hjipitkyuwxnf68hrh1aj6vb4wg73ixbdvnr0uzdt49x"
+    },
+    {
+      "at_ns": 16000000,
+      "event_id": "17-8",
+      "payload": "7db5w3ycncalxm7mozewgzj9px5dhxw8nnk1fw9xre87vmtfnb5g7hc6bwvv7go6ery5ihfv0ttdrre48xcs3s9naqpz7fwm33l42gahhn5x2segkegzlj9xnby9yyta"
+    }
+  ],
+  "integrity_fault_schedule": [
+    {
+      "at_ns": 3409541,
+      "position": 8,
+      "kind": "delete"
+    },
+    {
+      "at_ns": 7864490,
+      "position": 3,
+      "kind": "delete"
+    },
+    {
+      "at_ns": 21445940,
+      "position": 7,
+      "kind": "modify"
+    },
+    {
+      "at_ns": 48288658,
+      "position": 2,
+      "kind": "delete"
+    },
+    {
+      "at_ns": 52407740,
+      "position": 5,
+      "kind": "modify"
+    },
+    {
+      "at_ns": 60827884,
+      "position": 8,
+      "kind": "delete"
+    },
+    {
+      "at_ns": 136393618,
+      "position": 5,
+      "kind": "delete"
+    },
+    {
+      "at_ns": 155790860,
+      "position": 5,
+      "kind": "modify"
+    },
+    {
+      "at_ns": 216866698,
+      "position": 2,
+      "kind": "modify"
+    },
+    {
+      "at_ns": 221795091,
+      "position": 2,
+      "kind": "delete"
+    },
+    {
+      "at_ns": 233307410,
+      "position": 3,
+      "kind": "modify"
+    },
+    {
+      "at_ns": 242824666,
+      "position": 1,
+      "kind": "modify"
+    }
+  ],
+  "gas_source": "local_chain_receipts",
+  "confirmation_depth": 1,
+  "baseline_label": null,
+  "status": "complete",
+  "error": null,
+  "origin_ns": 2072643,
+  "observation_deadline_ns": 693785511,
+  "event_timings": [
+    {
+      "position": 1,
+      "occurrence_ns": 2072643,
+      "accepted_ns": 2602711,
+      "wal_ack_ns": 3193161,
+      "digest": "44458e189f7e60313ec1eaa48f73c89390c1a4f7ffcab69a7ca865bb2b709b5e24837a0c15c6ceb392a86bc29d5dfb0b048e756afcbf599f2830252b6e238279",
+      "flush_ns": 12059826,
+      "queue_entry_ns": 12059826,
+      "batch": 1,
+      "submission_ns": 50246161,
+      "event_confirm_ns": 64958261,
+      "commit_submission_ns": 356308603,
+      "commit_ns": 371191261
+    },
+    {
+      "position": 2,
+      "occurrence_ns": 4072643,
+      "accepted_ns": 5241739,
+      "wal_ack_ns": 5905967,
+      "digest": "b7a4934f3b89bc250bb58f572971485f0cba413fcdb4e5e35f878bdd6c644557af0c5a4ce5f086b925b87f868c02363f5d1c1a487a2354abdd05a8a096418c4f",
+      "flush_ns": 12059826,
+      "queue_entry_ns": 12059826,
+      "batch": 1,
+      "submission_ns": 109086850,
+      "event_confirm_ns": 123217191,
+      "commit_submission_ns": 356308603,
+      "commit_ns": 371191261
+    },
+    {
+      "position": 3,
+      "occurrence_ns": 7072643,
+      "accepted_ns": 7921513,
+      "wal_ack_ns": 8608263,
+      "digest": "8aad47a4d53f576a36deeab3df3e530347069adb801b21c62c0057f129628bcda2f0ae9e8478dc9291f9b6ac0eec8c9e2382b0fb4305f190a05a0c6f3caf8f2b",
+      "flush_ns": 12059826,
+      "queue_entry_ns": 12059826,
+      "batch": 1,
+      "submission_ns": 167920276,
+      "event_confirm_ns": 182945130,
+      "commit_submission_ns": 356308603,
+      "commit_ns": 371191261
+    },
+    {
+      "position": 4,
+      "occurrence_ns": 9072643,
+      "accepted_ns": 10030554,
+      "wal_ack_ns": 10608201,
+      "digest": "1388702ecdf894d6ab83243581600d2091f3a19c5743ffe556975ebef09e1c6709d120c6c9a3b0c4dfb0fc7a99b787276f5d89a9ef6c34f344e1da7f195bc8b5",
+      "flush_ns": 12059826,
+      "queue_entry_ns": 12059826,
+      "batch": 1,
+      "submission_ns": 236050891,
+      "event_confirm_ns": 250695987,
+      "commit_submission_ns": 356308603,
+      "commit_ns": 371191261
+    },
+    {
+      "position": 5,
+      "occurrence_ns": 11072643,
+      "accepted_ns": 11842351,
+      "wal_ack_ns": 13059439,
+      "digest": "4f7d66f9ad6529420071626939ee9b6bc959c6250c8941d59d61d4ca60bb9ef89936bd83f3c3a1daf2bdf649e69c6616d360a29b0e651b1b94a0e9d644be63fb",
+      "flush_ns": 12059826,
+      "queue_entry_ns": 12059826,
+      "batch": 1,
+      "submission_ns": 296414830,
+      "event_confirm_ns": 311608539,
+      "commit_submission_ns": 356308603,
+      "commit_ns": 371191261
+    },
+    {
+      "position": 6,
+      "occurrence_ns": 13072643,
+      "accepted_ns": 380361307,
+      "wal_ack_ns": 380894922,
+      "digest": "6880ffedfa54da6958ee4b6b6dc8f8987d09f4689a7e7693ed67966b70367b58ee17f7ae0781dda38ba3062199d7166486f0a39ee5a3078ad2e9adc7af079424",
+      "flush_ns": 386691336,
+      "queue_entry_ns": 386691336,
+      "batch": 2,
+      "submission_ns": 426096867,
+      "event_confirm_ns": 442255564,
+      "commit_submission_ns": 616434466,
+      "commit_ns": 633464958
+    },
+    {
+      "position": 7,
+      "occurrence_ns": 17072643,
+      "accepted_ns": 382412000,
+      "wal_ack_ns": 382872708,
+      "digest": "a14f564a68e768cf5d57ea47f5d413e4775b06a3fd8f77ff8715b7783b81d4601631d62e6d1b68311dca48f355488818245df2e6516c52b58c4becc1882969df",
+      "flush_ns": 386691336,
+      "queue_entry_ns": 386691336,
+      "batch": 2,
+      "submission_ns": 488055447,
+      "event_confirm_ns": 507451690,
+      "commit_submission_ns": 616434466,
+      "commit_ns": 633464958
+    },
+    {
+      "position": 8,
+      "occurrence_ns": 18072643,
+      "accepted_ns": 384163013,
+      "wal_ack_ns": 384614134,
+      "digest": "07e6d43521af33ca0a7e04505addb9ee1a4e7680d99f605e9ac32cdf371f0b52f3c68fba5b3db4167b74cf9f594ea1d758cc24648834243a64756c68422ffecc",
+      "flush_ns": 386691336,
+      "queue_entry_ns": 386691336,
+      "batch": 2,
+      "submission_ns": 554654348,
+      "event_confirm_ns": 568997161,
+      "commit_submission_ns": 616434466,
+      "commit_ns": 633464958
+    }
+  ],
+  "transactions": [
+    {
+      "kind": "event",
+      "transaction_hash": "d041f1b2814745f3bb4a48526f4e8f3bc5d5fa671a030ad0107c07d88ae9a53c",
+      "prepared_ns": 46203295,
+      "digest_words": 2,
+      "submission_ns": [
+        50246161
+      ],
+      "confirmed_ns": 64958261,
+      "gas_used": 123523,
+      "status": "confirmed",
+      "calldata_bytes": 196
+    },
+    {
+      "kind": "event",
+      "transaction_hash": "9a0ceafb94ed38c482ddb974dc89a39741a6b5067c0e14a920e1c120ba7c0929",
+      "prepared_ns": 105077397,
+      "digest_words": 2,
+      "submission_ns": [
+        109086850
+      ],
+      "confirmed_ns": 123217191,
+      "gas_used": 73071,
+      "status": "confirmed",
+      "calldata_bytes": 196
+    },
+    {
+      "kind": "event",
+      "transaction_hash": "ae319357cd6f51f7af7e21aa25b50c74982a6d74c999ddf244d6295fbf7515fe",
+      "prepared_ns": 163751046,
+      "digest_words": 2,
+      "submission_ns": [
+        167920276
+      ],
+      "confirmed_ns": 182945130,
+      "gas_used": 73059,
+      "status": "confirmed",
+      "calldata_bytes": 196
+    },
+    {
+      "kind": "event",
+      "transaction_hash": "c90aea10dc41d1030b699c6d68e364cf9fb094573abee499756d521ce7d5b120",
+      "prepared_ns": 231309373,
+      "digest_words": 2,
+      "submission_ns": [
+        236050891
+      ],
+      "confirmed_ns": 250695987,
+      "gas_used": 73059,
+      "status": "confirmed",
+      "calldata_bytes": 196
+    },
+    {
+      "kind": "event",
+      "transaction_hash": "b2f7255d0163372ea0460484bce5e717814e82a974b152e7297275ec97d6963e",
+      "prepared_ns": 292527635,
+      "digest_words": 2,
+      "submission_ns": [
+        296414830
+      ],
+      "confirmed_ns": 311608539,
+      "gas_used": 73059,
+      "status": "confirmed",
+      "calldata_bytes": 196
+    },
+    {
+      "kind": "batch",
+      "transaction_hash": "29b7a4e83fe825e0da5f2235a566c79a3a375b389c1f96fb9f9866c26766f51c",
+      "prepared_ns": 351577294,
+      "digest_words": 2,
+      "submission_ns": [
+        356308603
+      ],
+      "confirmed_ns": 371191261,
+      "gas_used": 110168,
+      "status": "confirmed",
+      "calldata_bytes": 228
+    },
+    {
+      "kind": "event",
+      "transaction_hash": "6129785502aab32761f5d3380c2e3905385ffdc2e8e56802a12fb8f228c824ab",
+      "prepared_ns": 421635256,
+      "digest_words": 2,
+      "submission_ns": [
+        426096867
+      ],
+      "confirmed_ns": 442255564,
+      "gas_used": 73059,
+      "status": "confirmed",
+      "calldata_bytes": 196
+    },
+    {
+      "kind": "event",
+      "transaction_hash": "4083b04b8ff41e0be7f4423b1fe667ee9a5a9d3227e6fc3c31ac946bf6e95a93",
+      "prepared_ns": 483233511,
+      "digest_words": 2,
+      "submission_ns": [
+        488055447
+      ],
+      "confirmed_ns": 507451690,
+      "gas_used": 73071,
+      "status": "confirmed",
+      "calldata_bytes": 196
+    },
+    {
+      "kind": "event",
+      "transaction_hash": "1a90f166a16d85aedd9197ab1cffcff12d0d243c90681f66609e69676de30b26",
+      "prepared_ns": 550129674,
+      "digest_words": 2,
+      "submission_ns": [
+        554654348
+      ],
+      "confirmed_ns": 568997161,
+      "gas_used": 73071,
+      "status": "confirmed",
+      "calldata_bytes": 196
+    },
+    {
+      "kind": "batch",
+      "transaction_hash": "1f42368ba7e9cbbbfaea109c526080fe88608393861a4e8d43995da21ea931eb",
+      "prepared_ns": 611710331,
+      "digest_words": 2,
+      "submission_ns": [
+        616434466
+      ],
+      "confirmed_ns": 633464958,
+      "gas_used": 76816,
+      "status": "confirmed",
+      "calldata_bytes": 228
+    }
+  ],
+  "fault_results": [
+    {
+      "at_ns": 5482184,
+      "position": 8,
+      "kind": "delete",
+      "phase": "ineligible",
+      "reason": "evidence_not_yet_visible"
+    },
+    {
+      "at_ns": 9937133,
+      "position": 3,
+      "kind": "delete",
+      "phase": "pre_commit",
+      "event_anchor_confirmed_at_injection": false,
+      "detected_at_injection": true,
+      "detected_by_deadline": true,
+      "observation_deadline_ns": 693785511,
+      "first_findings": [
+        "chain_head_mismatch"
+      ],
+      "deadline_findings": [
+        "record_missing"
+      ]
+    },
+    {
+      "at_ns": 23518583,
+      "position": 7,
+      "kind": "modify",
+      "phase": "ineligible",
+      "reason": "evidence_not_yet_visible"
+    },
+    {
+      "at_ns": 50361301,
+      "position": 2,
+      "kind": "delete",
+      "phase": "pre_commit",
+      "event_anchor_confirmed_at_injection": false,
+      "detected_at_injection": true,
+      "detected_by_deadline": true,
+      "observation_deadline_ns": 693785511,
+      "first_findings": [
+        "local_chain_discontinuity"
+      ],
+      "deadline_findings": [
+        "record_missing"
+      ]
+    },
+    {
+      "at_ns": 54480383,
+      "position": 5,
+      "kind": "modify",
+      "phase": "pre_commit",
+      "event_anchor_confirmed_at_injection": false,
+      "detected_at_injection": true,
+      "detected_by_deadline": true,
+      "observation_deadline_ns": 693785511,
+      "first_findings": [
+        "record_altered"
+      ],
+      "deadline_findings": [
+        "record_altered",
+        "batch_root_mismatch"
+      ]
+    },
+    {
+      "at_ns": 62900527,
+      "position": 8,
+      "kind": "delete",
+      "phase": "ineligible",
+      "reason": "evidence_not_yet_visible"
+    },
+    {
+      "at_ns": 138466261,
+      "position": 5,
+      "kind": "delete",
+      "phase": "pre_commit",
+      "event_anchor_confirmed_at_injection": false,
+      "detected_at_injection": true,
+      "detected_by_deadline": true,
+      "observation_deadline_ns": 693785511,
+      "first_findings": [
+        "chain_head_mismatch"
+      ],
+      "deadline_findings": [
+        "record_missing"
+      ]
+    },
+    {
+      "at_ns": 157863503,
+      "position": 5,
+      "kind": "modify",
+      "phase": "pre_commit",
+      "event_anchor_confirmed_at_injection": false,
+      "detected_at_injection": true,
+      "detected_by_deadline": true,
+      "observation_deadline_ns": 693785511,
+      "first_findings": [
+        "record_altered"
+      ],
+      "deadline_findings": [
+        "record_altered",
+        "batch_root_mismatch"
+      ]
+    },
+    {
+      "at_ns": 218939341,
+      "position": 2,
+      "kind": "modify",
+      "phase": "pre_commit",
+      "event_anchor_confirmed_at_injection": true,
+      "detected_at_injection": true,
+      "detected_by_deadline": true,
+      "observation_deadline_ns": 693785511,
+      "first_findings": [
+        "record_altered"
+      ],
+      "deadline_findings": [
+        "record_altered",
+        "batch_root_mismatch"
+      ]
+    },
+    {
+      "at_ns": 223867734,
+      "position": 2,
+      "kind": "delete",
+      "phase": "pre_commit",
+      "event_anchor_confirmed_at_injection": true,
+      "detected_at_injection": true,
+      "detected_by_deadline": true,
+      "observation_deadline_ns": 693785511,
+      "first_findings": [
+        "record_missing"
+      ],
+      "deadline_findings": [
+        "record_missing"
+      ]
+    },
+    {
+      "at_ns": 235380053,
+      "position": 3,
+      "kind": "modify",
+      "phase": "pre_commit",
+      "event_anchor_confirmed_at_injection": true,
+      "detected_at_injection": true,
+      "detected_by_deadline": true,
+      "observation_deadline_ns": 693785511,
+      "first_findings": [
+        "record_altered"
+      ],
+      "deadline_findings": [
+        "record_altered",
+        "batch_root_mismatch"
+      ]
+    },
+    {
+      "at_ns": 244897309,
+      "position": 1,
+      "kind": "modify",
+      "phase": "pre_commit",
+      "event_anchor_confirmed_at_injection": true,
+      "detected_at_injection": true,
+      "detected_by_deadline": true,
+      "observation_deadline_ns": 693785511,
+      "first_findings": [
+        "record_altered"
+      ],
+      "deadline_findings": [
+        "record_altered",
+        "batch_root_mismatch"
+      ]
+    }
+  ],
+  "preparation_failures": 0,
+  "submission_errors": 0,
+  "metrics": {
+    "committed_events": 8,
+    "tamper_mean_ms": 459.34625437500006,
+    "tamper_p95_ms": 618.992315,
+    "tamper_max_ms": 620.392315,
+    "commit_latency_ms": 321.471998875,
+    "throughput_events_s": 12.670410788892797,
+    "gas_per_event": 102744.5,
+    "transaction_count": 10,
+    "confirmed_transactions": 10,
+    "failed_transactions": 0,
+    "submission_attempts": 10,
+    "retries": 0,
+    "total_gas": 821956,
+    "estimated_cost_eth": 0.01643912,
+    "eligible_pre_commit": 9,
+    "eligible_post_commit": 0,
+    "ineligible_faults": 3,
+    "ingestion_delay_ms": 137.8742555,
+    "wal_ack_latency_ms": 0.647700875,
+    "batching_delay_ms": 4.47474375,
+    "queue_to_submission_ms": 138.5190665,
+    "submission_to_confirmation_ms": 15.688095749999999,
+    "eligible_modification": 5,
+    "undetected_modification_rate": 0.0,
+    "immediately_undetected_modification_rate": 0.0,
+    "pre_commit_eligible_modification": 5,
+    "pre_commit_undetected_modification_rate": 0.0,
+    "pre_commit_immediately_undetected_modification_rate": 0.0,
+    "post_commit_eligible_modification": 0,
+    "post_commit_undetected_modification_rate": null,
+    "post_commit_immediately_undetected_modification_rate": null,
+    "eligible_deletion": 4,
+    "undetected_deletion_rate": 0.0,
+    "immediately_undetected_deletion_rate": 0.0,
+    "pre_commit_eligible_deletion": 4,
+    "pre_commit_undetected_deletion_rate": 0.0,
+    "pre_commit_immediately_undetected_deletion_rate": 0.0,
+    "post_commit_eligible_deletion": 0,
+    "post_commit_undetected_deletion_rate": null,
+    "post_commit_immediately_undetected_deletion_rate": null
+  },
+  "source_commit": "e591c88769002f06902343cfa79f965e19aa90e0",
+  "environment": {
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "architecture": "x86_64",
+    "kernel": "6.18.33.2-microsoft-standard-WSL2",
+    "cpu_model": "AMD Ryzen 5 7235HS",
+    "cpu_sha_features": [
+      "sha_ni"
+    ],
+    "python": "3.14.4",
+    "openssl": "OpenSSL 3.5.5 27 Jan 2026",
+    "sqlite": "3.46.1",
+    "web3": "8.0.0",
+    "pycryptodome": "3.24.1",
+    "node": "22.22.1",
+    "hardhat": "3.18.0"
+  },
+  "run_id": "measured-bursty-merkle_batched-n5-s17"
+}

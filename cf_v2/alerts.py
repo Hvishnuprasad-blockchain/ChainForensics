@@ -211,6 +211,16 @@ class AlertStore:
             return {(row[0], row[1]): row[2] for row in db.execute(
                 "SELECT channel,state,count(*) FROM v5_delivery GROUP BY channel,state")}
 
+    def delivery_health(self, channel):
+        with self.transaction(write=False) as db:
+            pending, oldest, dropped = db.execute("""
+                SELECT count(CASE WHEN state IN ('queued','deferred','sending') THEN 1 END),
+                       min(CASE WHEN state IN ('queued','deferred','sending') THEN t_enqueued END),
+                       count(CASE WHEN state='suppressed' THEN 1 END)
+                FROM v5_delivery WHERE channel=?
+            """, (channel,)).fetchone()
+        return pending, oldest, dropped
+
 
 class DeliveryFailure(Exception):
     def __init__(self, code, *, permanent=False):
@@ -225,6 +235,9 @@ class DeliveryWorkers:
         self.successes = {channel: 0 for channel in providers}
         self.failures = {channel: 0 for channel in providers}
         self.duration_seconds = {}
+        self.health_enabled = False
+        self.health_samples = {}
+        self.unavailable = {}
 
     def reserve(self):
         now = monotonic()
@@ -237,6 +250,8 @@ class DeliveryWorkers:
 
     async def step(self, channel):
         started = time()
+        if self.health_enabled:
+            self.health_samples[channel] = await asyncio.to_thread(self.store.delivery_health, channel)
         limit = self.config.digest_size if self.config.digest_seconds else 1
         rows = await asyncio.to_thread(self.store.claim, channel, started, limit)
         if not rows:
@@ -257,6 +272,7 @@ class DeliveryWorkers:
         except Exception:
             state, failure = "queued", "provider_unavailable"
         counters = self.successes if state == "sent" else self.failures
+        self.unavailable[channel] = state != "sent"
         counters[channel] = counters.get(channel, 0) + 1
         self.duration_seconds[channel] = self.duration_seconds.get(channel, 0) + monotonic() - attempt_start
         await asyncio.to_thread(self.store.settle, channel, rows, started, state, time(), failure)

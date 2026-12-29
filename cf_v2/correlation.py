@@ -206,6 +206,8 @@ class Correlation:
             "revocations": sorted(config.revocations),
         })
         self.last_error = None
+        self.last_checkpoint = config.start_position
+        self.backlog = 0
         with closing(sqlite3.connect(state_path)) as db:
             db.execute("PRAGMA journal_mode=WAL")
             db.executescript(SCHEMA)
@@ -298,6 +300,8 @@ class Correlation:
             if len(rows) < limit:
                 self.close_due(db, now)
             db.execute("UPDATE campaign_cursor SET height=?, started=?", (cursor, started or now.isoformat()))
+            self.backlog = db.execute("SELECT count(*) FROM campaign_revision WHERE delivered=0").fetchone()[0]
+        self.last_checkpoint = cursor
         return len(rows)
 
     def ingest(self, db, position, data, algorithm, digest, accepted):
@@ -506,6 +510,7 @@ class Correlation:
             alerts.campaign(incident, ident)
             with self.write() as db:
                 db.execute("UPDATE campaign_revision SET delivered=1 WHERE id=?", (ident,))
+        return len(pending)
 
     async def run(self):
         while True:

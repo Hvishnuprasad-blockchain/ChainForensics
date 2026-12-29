@@ -20,6 +20,9 @@ class Evidence:
         self.healthy = True
         self.lost = 0
         self.accepted = 0
+        self.anchor_status = None
+        self.anchor_failed = False
+        self.active = False
 
     def report(self, request_id, mode, route, method, transport, reason):
         event = SecurityEvent(
@@ -45,6 +48,7 @@ class Evidence:
     async def persist(self):
         while True:
             event = await self.pending.get()
+            self.active = True
             try:
                 backlog = getattr(self.logger, "unconfirmed_count", None)
                 if backlog is not None and await asyncio.to_thread(backlog, 4096) >= 4096:
@@ -57,13 +61,19 @@ class Evidence:
                 self.lost += 1
                 self.mark_unhealthy()
             finally:
+                self.active = False
                 self.pending.task_done()
 
     async def anchor(self):
         while True:
             try:
+                status = getattr(self.logger, "anchor_status", None)
+                if status:
+                    self.anchor_status = await asyncio.to_thread(status)
                 await asyncio.to_thread(self.logger.run_ready)
+                self.anchor_failed = False
             except Exception:
+                self.anchor_failed = True
                 self.mark_unhealthy()
             await asyncio.sleep(0.25)
 

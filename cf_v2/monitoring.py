@@ -26,6 +26,8 @@ class QueueMetrics:
     errors: int = 0
     queue_ns: int = 0
     processing_ns: int = 0
+    processed: int = 0
+    active_since_ns: int | None = None
 
 
 class Ingestion:
@@ -56,6 +58,7 @@ class Ingestion:
         while True:
             queued, record = await self.queue.get()
             started = monotonic_ns()
+            self.metrics.active_since_ns = queued
             self.metrics.queue_ns += started - queued
             try:
                 for event in await asyncio.to_thread(self.detect, record):
@@ -65,6 +68,8 @@ class Ingestion:
                 LOG.warning("monitor_processing_error")
             finally:
                 self.metrics.processing_ns += monotonic_ns() - started
+                self.metrics.processed += 1
+                self.metrics.active_since_ns = None
                 self.queue.task_done()
 
 

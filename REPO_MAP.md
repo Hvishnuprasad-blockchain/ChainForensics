@@ -218,3 +218,7 @@
 | `docs_v2/V7_MEASUREMENT_PLAN.md` | Proposed independent labels, workloads, timing endpoints and acceptance thresholds |
 | `cf_v2/correlation.py` | V7 journal projection, scoped links, campaign state and revision outbox |
 | `tests_v2/test_v7_correlation.py` | Disposable V7 campaign, relationship and replay qualification |
+| `cf_v2/health/__init__.py` | V7 health runtime package |
+| `cf_v2/health/components.py` | Deployment inventory, heartbeat store and worker progress reporting |
+| `cf_v2/health/sentinel.py` | Independent sentinel, emergency outbox and V2 evidence importer |
+| `tests_v2/test_v7_health.py` | Sentinel policy, independent delivery, and evidence recovery fixtures |

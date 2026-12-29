@@ -168,6 +168,10 @@ class WalletWatcher:
         self.policy = digest.hex
         self.health = "starting"
         self.lag = None
+        self.checkpoint = 0
+        self.delivered = 0
+        self.delivery_backlog = None
+        self.delivery_error = False
         with self.write() as db:
             db.execute("""CREATE TABLE IF NOT EXISTS wallet_cursor (
                 chain TEXT PRIMARY KEY, policy TEXT NOT NULL, height INTEGER NOT NULL,
@@ -271,6 +275,7 @@ class WalletWatcher:
                 return False
             epoch = db.execute("SELECT epoch FROM wallet_cursor WHERE chain=?", (self.chain,)).fetchone()[0]
             height = tip["height"] + 1
+            self.checkpoint = height - 1
             self.lag = max(0, target - height + 1)
             self.health = "healthy"
             if height > target:
@@ -295,6 +300,7 @@ class WalletWatcher:
             db.execute("DELETE FROM wallet_blocks WHERE chain=? AND height<?", (self.chain, cutoff))
             db.execute("DELETE FROM wallet_observations WHERE chain=? AND height<?", (self.chain, cutoff))
             self.lag -= 1
+            self.checkpoint = height
             return True
 
     def deliver(self, sink):
@@ -303,10 +309,13 @@ class WalletWatcher:
                 "SELECT id,event FROM wallet_outbox WHERE chain=? AND delivered=0 ORDER BY rowid LIMIT ?",
                 (self.chain, self.config.batch),
             ).fetchall()
+        self.delivery_backlog = len(batch)
         for identifier, payload in batch:
             sink(SecurityEvent.model_validate_json(payload))
             with self.write() as db:
                 db.execute("UPDATE wallet_outbox SET delivered=1 WHERE id=?", (identifier,))
+            self.delivered += 1
+            self.delivery_backlog -= 1
 
     async def run(self):
         last_status = None
@@ -328,6 +337,8 @@ class WalletWatcher:
         while True:
             try:
                 await asyncio.to_thread(self.deliver, sink)
+                self.delivery_error = False
             except Exception:
+                self.delivery_error = True
                 LOG.error("wallet_evidence_delivery_retry")
             await asyncio.sleep(self.config.poll_seconds)

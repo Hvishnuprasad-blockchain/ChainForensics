@@ -106,6 +106,8 @@ class Gateway:
         self.settings = settings
         self.evidence = evidence
         self.live = live
+        self.health = getattr(live, "health", None)
+        self.health_progress = {}
         self.stream_key = stream_key
         self.routes = tuple(route for route in ROUTES if enable_verify or route.path != "/v2/verify") + tuple(streams)
         if any(route.transport not in {"ws", "sse"} or route.permission is None or not SAFE_RAW.fullmatch(route.path.encode())
@@ -127,7 +129,11 @@ class Gateway:
         async with httpx.AsyncClient(trust_env=False, follow_redirects=False, timeout=httpx.Timeout(30, connect=3),
                                      limits=httpx.Limits(max_connections=128, max_keepalive_connections=32)) as client:
             self.client = client
-            workers = [asyncio.create_task(self.evidence.persist()), asyncio.create_task(self.evidence.anchor())]
+            if self.health:
+                workers = [asyncio.create_task(self.health.track(component, job, probe))
+                           for component, job, probe in self.health_workers()]
+            else:
+                workers = [asyncio.create_task(self.evidence.persist()), asyncio.create_task(self.evidence.anchor())]
             try:
                 async with self.live.lifespan() if self.live else nullcontext():
                     yield
@@ -137,6 +143,56 @@ class Gateway:
                 for worker in workers:
                     worker.cancel()
                 await asyncio.gather(*workers, return_exceptions=True)
+
+    def health_workers(self):
+        from cf_v2.health.components import Sample
+
+        yield "gateway", self.gateway_pulse, lambda: Sample(work="idle")
+        yield "upstream", lambda: self.probe_loop("upstream"), lambda: self.probe_sample("upstream")
+        yield "v1_detector", self.gateway_pulse, lambda: self.probe_sample("v1_detector")
+        if self.live.store:
+            yield "alert_stream", lambda: self.probe_loop("alert_stream"), lambda: self.probe_sample("alert_stream")
+        yield "gateway_evidence", self.evidence.persist, lambda: Sample(
+            work="busy" if self.evidence.active or self.evidence.pending.qsize() else "idle",
+            checkpoint=str(self.evidence.accepted), depth=self.evidence.pending.qsize(),
+            dropped=self.evidence.lost, status="healthy" if self.evidence.healthy else "degraded")
+        yield "anchoring_writer", self.evidence.anchor, self.anchor_probe
+
+    @staticmethod
+    async def gateway_pulse():
+        while True:
+            await asyncio.sleep(1)
+
+    async def probe_loop(self, component):
+        count = 0
+        while True:
+            try:
+                if component == "upstream":
+                    result = await self.client.get(self.settings.upstream + "/health", timeout=1.)
+                    result.raise_for_status()
+                else:
+                    await asyncio.wait_for(asyncio.to_thread(self.live.store.snapshot, 1), 1.)
+                count += 1
+                self.health_progress[component] = ("healthy", count)
+            except (httpx.HTTPError, TimeoutError, OSError, RuntimeError, ValueError):
+                self.health_progress[component] = ("degraded", count)
+            await asyncio.sleep(1)
+
+    def probe_sample(self, component):
+        from cf_v2.health.components import Sample
+
+        status, count = self.health_progress.get(component, ("unknown", 0))
+        return Sample(work="idle", status=status, checkpoint=str(count))
+
+    def anchor_probe(self):
+        from cf_v2.health.components import Sample
+
+        status = self.evidence.anchor_status
+        if status is None:
+            return Sample(status="degraded" if self.evidence.anchor_failed else "starting")
+        checkpoint, pending, oldest, failed = status
+        return Sample(work="busy" if pending else "idle", checkpoint=str(checkpoint), depth=pending,
+                      oldest_seconds=oldest, status="degraded" if self.evidence.anchor_failed or failed else "healthy")
 
     def event(self, route, method, transport, reason):
         self.evidence.report(uuid4().hex, self.settings.mode, route.path if route else "unmatched",
@@ -266,6 +322,12 @@ class Gateway:
                     self.http_slots += 1
                     try:
                         response = await self.dispatch(request, route, params, identity, token)
+                        if self.health and route.path in {"/detect", "/incidents/detect"}:
+                            _, previous = self.health_progress.get("v1_detector", ("unknown", 0))
+                            if 200 <= response.status_code < 300:
+                                self.health_progress["v1_detector"] = ("healthy", previous + 1)
+                            elif response.status_code >= 500:
+                                self.health_progress["v1_detector"] = ("degraded", previous)
                     finally:
                         self.http_slots -= 1
         except TimeoutError:

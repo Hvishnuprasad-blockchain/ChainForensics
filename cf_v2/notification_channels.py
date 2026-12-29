@@ -21,8 +21,8 @@ def redact_telegram_http_log(record):
     return "api.telegram.org/bot" not in record.getMessage()
 
 
-class Telegram:
-    def __init__(self, token, chats, store, report, reserve, *, timeout=25):
+class TelegramSender:
+    def __init__(self, token, chats, *, timeout=25):
         if not re.fullmatch(r"[0-9]+:[A-Za-z0-9_-]+", token):
             raise ValueError("Invalid Telegram token configuration")
         if not chats or any(not re.fullmatch(r"-?[1-9][0-9]{0,15}", chat) for chat in chats):
@@ -30,7 +30,6 @@ class Telegram:
         self.bot = token.partition(":")[0]
         self.url = f"https://api.telegram.org/bot{token}/"
         self.chats = tuple(dict.fromkeys(chats))
-        self.store, self.report, self.reserve = store, report, reserve
         logging.getLogger("httpx").addFilter(redact_telegram_http_log)
         self.client = httpx.AsyncClient(timeout=timeout, trust_env=False, follow_redirects=False)
 
@@ -50,6 +49,14 @@ class Telegram:
     async def send(self, message):
         for chat in self.chats:
             await self.api("sendMessage", {"chat_id": chat, "text": message})
+
+
+class Telegram(TelegramSender):
+    def __init__(self, token, chats, store, report, reserve, *, timeout=25):
+        super().__init__(token, chats, timeout=timeout)
+        self.store, self.report, self.reserve = store, report, reserve
+        self.polls = 0
+        self.poll_failed = False
 
     def cursor(self):
         with self.store.transaction(write=False) as db:
@@ -106,10 +113,13 @@ class Telegram:
                 if offset is not None:
                     payload["offset"] = offset
                 updates = await self.api("getUpdates", payload)
+                self.polls += 1
+                self.poll_failed = False
                 for update in updates:
                     await self.process(update)
                 delay = 1
             except DeliveryFailure as exc:
+                self.poll_failed = True
                 if exc.permanent:
                     return
                 await asyncio.sleep(delay)

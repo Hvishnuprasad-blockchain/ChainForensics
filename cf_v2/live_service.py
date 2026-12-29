@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from secrets import compare_digest
-from time import time
+from time import monotonic_ns, time
 
 from starlette.requests import Request
 from starlette.responses import Response, StreamingResponse
@@ -68,6 +68,12 @@ class LiveService:
         self.pending = asyncio.Queue(1024)
         self.dropped = 0
         self.errors = 0
+        self.persisted = 0
+        self.persisting = None
+        self.rpc_checks = 0
+        self.rpc_reading = False
+        self.campaign_published = 0
+        self.campaign_failure = False
         self.flags, self.env = flags, env
         self.store = None
         self.telegram = None
@@ -113,6 +119,37 @@ class LiveService:
             else:
                 self.capture_scope = env["CF_V5_CAPTURE_NETWORK"]
                 self.ingestions.append((self.rpc, self.capture_rpc))
+        self.health = None
+        self.sentinel = None
+        if flags.health == Switch.ON:
+            from cf_v2.health.components import HeartbeatStore, Reporter, configured_deployment, dedicated_path
+            from cf_v2.health.sentinel import SentinelImporter
+
+            if flags.logging_mode != LoggingMode.SYNCHRONOUS:
+                raise ValueError("Health requires synchronous V2 evidence")
+            settings = configured_deployment(env)
+            heartbeat = dedicated_path(env["CF_V7_HEARTBEAT_DB"])
+            pending = dedicated_path(env["CF_V7_SENTINEL_DB"])
+            exclusive = [heartbeat, pending, Path(env["CF_GATEWAY_EVIDENCE_DB"]).resolve()]
+            if self.store:
+                exclusive.append(Path(self.store.path).resolve())
+            if self.wallet:
+                exclusive.append(Path(self.wallet.path).resolve())
+            if self.correlation:
+                exclusive.append(Path(self.correlation.path).resolve())
+            if len(set(exclusive)) != len(exclusive):
+                raise ValueError("Each health and evidence store requires its own path")
+            self.health = Reporter(HeartbeatStore(heartbeat), settings)
+            self.sentinel = SentinelImporter(pending, evidence.logger)
+            if self.workers:
+                self.workers.health_enabled = True
+            expected = {"gateway", "upstream", "v1_detector", "gateway_evidence", "anchoring_writer", "main_alerts",
+                        "sentinel_evaluator", "sentinel_delivery", "sentinel_importer"}
+            if self.store:
+                expected.add("alert_stream")
+            expected.update(component for component, _, _, _ in self.worker_specs())
+            if not expected <= settings.enabled:
+                raise ValueError("Health manifest omits active monitoring components")
 
     def configure_alerts(self):
         env = self.env
@@ -179,13 +216,16 @@ class LiveService:
     async def persist(self):
         while True:
             event, detected = await self.pending.get()
+            self.persisting = detected
             try:
                 await asyncio.to_thread(self.persist_one, event, detected)
+                self.persisted += 1
             except Exception:
                 self.errors += 1
                 LOG.error("v5_evidence_persistence_error")
                 self.evidence.mark_unhealthy()
             finally:
+                self.persisting = None
                 self.pending.task_done()
 
     async def replay_flow(self):
@@ -203,7 +243,10 @@ class LiveService:
         with self.rpc_path.open("rb") as stream:
             while True:
                 position = stream.tell()
+                self.rpc_reading = True
                 line = await asyncio.to_thread(stream.readline, 8193)
+                self.rpc_reading = False
+                self.rpc_checks += 1
                 if not line or not line.endswith(b"\n") and len(line) < 8193:
                     stream.seek(position)
                     await asyncio.sleep(0.25)
@@ -221,7 +264,10 @@ class LiveService:
 
     async def capture_rpc(self):
         while True:
+            self.rpc_reading = True
             observations = await asyncio.to_thread(capture_lab, self.capture_interface, self.capture_scope, 2, 256)
+            self.rpc_reading = False
+            self.rpc_checks += 1
             for observation in observations:
                 self.rpc.offer(observation)
 
@@ -234,18 +280,8 @@ class LiveService:
 
     @asynccontextmanager
     async def lifespan(self):
-        jobs = [self.persist]
-        if self.correlation:
-            jobs.extend((self.correlation.run, self.publish_campaigns))
-        if self.wallet:
-            jobs.extend((self.wallet.run, self.dispatch_wallet))
-        for ingestion, producer in self.ingestions:
-            jobs.extend((ingestion.run, producer))
-        if self.workers:
-            jobs.extend(self.delivery_job(channel) for channel in self.workers.providers)
-        if self.telegram:
-            jobs.append(self.telegram.poll)
-        tasks = [asyncio.create_task(self.supervise(job)) for job in jobs]
+        tasks = [asyncio.create_task(self.supervise(self.worker(component, job, probe, finite)))
+                 for component, job, probe, finite in self.worker_specs()]
         try:
             yield
         finally:
@@ -264,10 +300,99 @@ class LiveService:
     async def publish_campaigns(self):
         while True:
             try:
-                await asyncio.to_thread(self.correlation.publish, self.evidence.logger, self.store)
+                self.campaign_published += await asyncio.to_thread(self.correlation.publish, self.evidence.logger,
+                                                                   self.store)
+                self.campaign_failure = False
             except Exception:
+                self.campaign_failure = True
                 LOG.warning("v7_campaign_delivery_retry")
             await asyncio.sleep(.1)
+
+    def worker(self, component, job, probe, finite):
+        if not self.health:
+            return job
+
+        async def tracked():
+            await self.health.track(component, job, probe, finite=finite)
+        return tracked
+
+    def worker_specs(self):
+        from cf_v2.health.components import Sample
+
+        yield "main_alerts", self.persist, self.main_probe, False
+        if self.correlation:
+            yield "correlation_reader", self.correlation.run, self.correlation_probe, False
+            yield "campaign_publisher", self.publish_campaigns, lambda: self.correlation_probe(publisher=True), False
+        if self.wallet:
+            yield "wallet_watcher", self.wallet.run, lambda: Sample(
+                work="busy" if self.wallet.lag else "idle", checkpoint=str(self.wallet.checkpoint),
+                lag_blocks=self.wallet.lag,
+                status="healthy" if self.wallet.health == "healthy" else
+                "starting" if self.wallet.health == "starting" else "degraded",
+                reason=None if self.wallet.health == "healthy" else self.wallet.health), False
+            yield "wallet_delivery", self.dispatch_wallet, lambda: Sample(
+                work="busy" if self.wallet.delivery_backlog else "idle", checkpoint=str(self.wallet.delivered),
+                status="degraded" if self.wallet.delivery_error else "healthy",
+                depth=self.wallet.delivery_backlog or 0), False
+        for ingestion, producer in self.ingestions:
+            flow = producer == self.replay_flow
+            yield ("flow_detector" if flow else "rpc_detector"), ingestion.run, (
+                lambda worker=ingestion: self.ingestion_probe(worker)), False
+            if flow:
+                yield "flow_replay", producer, lambda: Sample(work="busy", checkpoint=str(self.flow.metrics.accepted),
+                                                              dropped=self.flow.metrics.dropped), True
+            else:
+                yield ("rpc_jsonl" if producer == self.read_rpc else "rpc_capture"), producer, lambda: Sample(
+                    work="busy" if self.rpc_reading else "idle", checkpoint=str(self.rpc_checks)), False
+        if self.workers:
+            for channel in self.workers.providers:
+                yield f"{channel}_delivery", self.delivery_job(channel), (
+                    lambda name=channel: self.delivery_probe(name)), False
+        if self.telegram:
+            yield "telegram_poller", self.telegram.poll, lambda: Sample(
+                work="busy", checkpoint=str(self.telegram.polls),
+                status="degraded" if self.telegram.poll_failed else "healthy"), False
+        if self.sentinel:
+            yield "sentinel_importer", self.sentinel.run, lambda: Sample(
+                work="busy" if self.sentinel.pending else "idle", depth=self.sentinel.pending,
+                checkpoint=str(self.sentinel.accepted), status="degraded" if self.sentinel.failure else "healthy"), False
+
+    def main_probe(self):
+        from cf_v2.health.components import Sample
+
+        active = self.persisting is not None
+        return Sample(work="busy" if active or self.pending.qsize() else "idle", checkpoint=str(self.persisted),
+                      depth=self.pending.qsize(), dropped=self.dropped,
+                      oldest_seconds=max(0., time() - self.persisting) if active else 0.,
+                      status="degraded" if self.errors else "healthy")
+
+    @staticmethod
+    def ingestion_probe(worker):
+        from cf_v2.health.components import Sample
+
+        metrics = worker.metrics
+        active = metrics.active_since_ns
+        age = max(0., (monotonic_ns() - active) / 1e9) if active is not None else 0.
+        return Sample(work="busy" if active is not None or worker.depth else "idle", checkpoint=str(metrics.processed),
+                      depth=worker.depth, dropped=metrics.dropped, oldest_seconds=age)
+
+    def delivery_probe(self, channel):
+        from cf_v2.health.components import Sample
+
+        depth, oldest, drops = self.workers.health_samples.get(channel, (0, None, 0))
+        checkpoint = self.workers.successes[channel]
+        return Sample(work="busy" if depth else "idle", checkpoint=str(checkpoint), depth=depth, dropped=drops,
+                      oldest_seconds=max(0., time() - oldest) if oldest else 0.,
+                      status="degraded" if self.workers.unavailable.get(channel) else "healthy")
+
+    def correlation_probe(self, publisher=False):
+        from cf_v2.health.components import Sample
+
+        cursor, backlog = self.correlation.last_checkpoint, self.correlation.backlog
+        failed = self.campaign_failure if publisher else self.correlation.last_error
+        counter = self.campaign_published if publisher else cursor
+        return Sample(work="busy" if backlog else "idle", checkpoint=str(counter), depth=backlog,
+                      status="degraded" if failed else "healthy")
 
     def delivery_job(self, channel):
         async def job():

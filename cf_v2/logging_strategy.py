@@ -230,6 +230,18 @@ class EvidenceLogger:
                 ORDER BY e.position
             """))
 
+    def anchor_status(self) -> tuple[int, int, float, bool]:
+        """Return confirmation progress, backlog age, and terminal state without reading evidence bytes."""
+        with closing(sqlite3.connect(self._uri, uri=True)) as db:
+            confirmed, pending, oldest, failed = db.execute("""
+                SELECT coalesce(max(CASE WHEN a.state='confirmed' THEN e.position END),0),
+                       count(CASE WHEN a.state IS NULL OR a.state!='confirmed' THEN 1 END),
+                       min(CASE WHEN a.state IS NULL OR a.state!='confirmed' THEN e.accepted_ns END),
+                       coalesce(max(a.state='failed'),0)
+                FROM v2_logging_events e LEFT JOIN v2_anchor_queue a ON e.anchor_item=a.id
+            """).fetchone()
+        return confirmed, pending, max(0., (self._clock() - oldest) / 1e9) if oldest is not None else 0., bool(failed)
+
     def unconfirmed_count(self, limit: int) -> int:
         """Count at most limit unconfirmed events, including batches awaiting their root."""
         with closing(sqlite3.connect(self._uri, uri=True)) as db:

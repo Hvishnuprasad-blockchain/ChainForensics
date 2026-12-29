@@ -282,3 +282,9 @@
 - **Done.** Added the durable campaign engine, attested entity links and V5 campaign thread integration.
 - **Next.** Add isolated health monitoring and extend focused qualification through the integrated launchers.
 - **Blockers.** Final integrated qualification is pending.
+
+## V7 Slice 3
+
+- **Done.** Added the separately runnable sentinel, component heartbeats, durable emergency delivery state and independent V2 evidence handoff. The combined focused sentinel, campaign, SQL and V5 compatibility run passed all 33 tests.
+- **Next.** Connect the protected coverage view and qualify real isolated component failures.
+- **Blockers.** Integrated failure and performance qualification remains pending.

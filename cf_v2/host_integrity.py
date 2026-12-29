@@ -57,8 +57,19 @@ class Comparison(EvidenceRecord):
     verdict: Literal["match", "mismatch", "inconclusive"]
 
 
+class HostJournalObservation(EventModel):
+    """Atomic journal envelope for four independently authenticated records."""
+
+    kind: Literal["host_integrity_observation"]
+    schema_version: Literal[1]
+    baseline: Baseline
+    measurement: Measurement
+    change_control: ChangeControl
+    comparison: Comparison
+
+
 def assess_fixture(authority, baseline, measurement, change, comparison, now):
-    """Evaluate an isolated fixture bundle. The journal projector has no host adapter."""
+    """Evaluate an isolated enrolled fixture bundle."""
     asset = comparison.asset
     records = (baseline, measurement, change, comparison)
     roles = ("host_baseline", "host_observer", "host_change_control", "host_reviewer")

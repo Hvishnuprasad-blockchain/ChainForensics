@@ -89,18 +89,22 @@ def _shift(stamp, delta):
 
 
 class ThreatProjection:
-    def __init__(self, path, journal, provider, *, correlation=None, trusted_rpc=False):
+    def __init__(self, path, journal, provider, *, correlation=None, trusted_rpc=False, fixture_host_authority=None):
         target, source = Path(path).resolve(), Path(journal).resolve()
         if target == source or not source.is_file() or target.suffix != ".sqlite3":
             raise ValueError("Threat projection requires separate state and journal files")
         self.path, self.source, self.provider = target, evidence_uri(source), provider
         self.correlation, self.trusted_rpc = correlation, trusted_rpc
+        self.fixture_host_authority = fixture_host_authority
         campaign_config = None
         if correlation:
             keys = {"issuers", "attestations", "revocations"}
             campaign_config = correlation.config.model_dump(mode="json", exclude=keys)
             campaign_config.update({key: sorted(getattr(correlation.config, key)) for key in keys})
-        binding = canonical_bytes([self.source, provider.algorithm.value, trusted_rpc, campaign_config]).decode()
+        configuration = [self.source, provider.algorithm.value, trusted_rpc, campaign_config]
+        if fixture_host_authority is not None:
+            configuration.append("host_fixture_v1")
+        binding = canonical_bytes(configuration).decode()
         with self.write() as db:
             tables = {name for (name,) in db.execute("SELECT name FROM sqlite_schema WHERE type='table'")}
             if tables and "v8_threat_cursor" not in tables:
@@ -172,6 +176,10 @@ class ThreatProjection:
         payload, ident = wrapped["evidence"], wrapped["event_id"]
         if not isinstance(payload, dict):
             return
+        if payload.get("kind") == "host_integrity_observation":
+            if self.fixture_host_authority is not None:
+                self.host_observation(db, snapshot, ident, payload)
+            return
         if payload.get("kind") == "campaign_alert" and self.correlation:
             self.campaign_revision(db, snapshot, ident, payload)
             return
@@ -206,6 +214,26 @@ class ThreatProjection:
                    (ident, incident, position, stamp, source, family, origin, change[0] if change else 1,
                     evidence, canonical_bytes(payload), accepted))
         self.refresh_observation(db, snapshot, incident, stamp, source, family)
+
+    def host_observation(self, db, snapshot, ident, payload):
+        from cf_v2.host_integrity import HostJournalObservation, assess_fixture
+
+        position, digest, accepted = snapshot
+        try:
+            record = HostJournalObservation.model_validate_json(canonical_bytes(payload))
+            comparison = record.comparison
+            asset = comparison.asset
+            incident = self.identity("host_integrity", asset.scope, asset.host, asset.asset,
+                                     comparison.collection_run, comparison.evidence)
+            if incident != ident:
+                return
+            result = assess_fixture(self.fixture_host_authority, record.baseline, record.measurement,
+                                    record.change_control, comparison, accepted // 1_000_000)
+        except ValueError:
+            return
+        references = result.pop("evidence", [])
+        self.append(db, snapshot, incident, result | {"evidence": {"position": position, "digest": digest},
+                                                     "support_references": references, "host_policy": "fixture_only"})
 
     def wallet_correction(self, db, snapshot, event):
         chain, original = event.details.chain_ref, event.details.related_event

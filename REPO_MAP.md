@@ -272,3 +272,13 @@
 | `integration_v2/test_v8_recovery_local.py` | Local-chain outcome matrix, ambiguous acknowledgement, actual reorganization and receipt capture |
 | `docs_v2/V8_SLICE_3_REPORT.md` | Implementation results, mapping proposal and remaining operational and qualification gates |
 | `baseline/v8-slice3/` | Focused and local-chain results, retained intermediate failures, coverage and integrity receipts |
+
+## Sprint V8 final qualification
+
+| Path | Purpose |
+| --- | --- |
+| `tests_v2/test_v8_host_projection.py` | Fixture-only authenticated journal scoring and fail-closed evidence tests |
+| `scripts_v2/v8_stateful.py` | Fixed-seed stateful recovery and outbox qualification with an independent oracle |
+| `docs_v2/V8_DATASET_DECISION.md` | Bounded source compatibility findings and separate SSH detector authorization proposal |
+| `docs_v2/V8_GATE_REPORT.md` | Candidate-bound qualification evidence and owner decision gate |
+| `baseline/v8-final/` | Candidate-specific focused, timing, property, chain and regression receipts |

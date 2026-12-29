@@ -30,6 +30,8 @@ from cf_v2.migration import migrate_up
 from integration_v2.test_local_ledger import deploy_writer, local_node
 from tests_v2.test_v7_correlation import NOW, append, events, seed_links
 
+MEASUREMENT_TRIALS = range(3) if os.getenv("CF_V7_FAILURE_RECEIPTS") else range(1)
+
 
 def observed(predicate, deadline):
     while monotonic() < deadline:
@@ -67,9 +69,12 @@ def local_sink(receipts):
             thread.join(5)
 
 
-def standalone_sentinel(heartbeat, state, profile, endpoint, stop):
+def standalone_sentinel(heartbeat, state, profile, endpoint, stop, ready=None):
     async def serve():
         sentinel = Sentinel(HeartbeatStore(heartbeat, create=False), state, profile)
+        await asyncio.to_thread(sentinel.sweep)
+        if ready is not None:
+            ready.set()
         async with httpx.AsyncClient(trust_env=False, follow_redirects=False, timeout=1.) as client:
             async def send(raw):
                 response = await client.post(endpoint, content=raw, headers={"content-type": "application/json"})
@@ -91,6 +96,14 @@ def worker(heartbeat, profile, component, job, probe):
     asyncio.run(Reporter(HeartbeatStore(heartbeat), profile).track(component, job, probe))
 
 
+def await_sentinel_ready(process, flag):
+    deadline = monotonic() + 30
+    while monotonic() < deadline and process.is_alive():
+        if flag.wait(.1):
+            return
+    pytest.fail(f"Independent sentinel failed to finish startup (exit={process.exitcode})")
+
+
 def assert_alert(receipts, name, transition, deadline):
     while monotonic() < deadline:
         try:
@@ -103,7 +116,7 @@ def assert_alert(receipts, name, transition, deadline):
 
 
 @pytest.mark.parametrize("component", ["main_alerts", "anchoring_writer"])
-@pytest.mark.parametrize("trial", range(3))
+@pytest.mark.parametrize("trial", MEASUREMENT_TRIALS)
 def test_real_worker_kill_recovery_and_independent_notification(tmp_path, component, trial):
     from tests_v2.test_v7_correlation import build
 
@@ -115,7 +128,7 @@ def test_real_worker_kill_recovery_and_independent_notification(tmp_path, compon
     state = tmp_path / "sentinel.sqlite3"
     store = HeartbeatStore(heartbeat)
     ctx = multiprocessing.get_context("fork")
-    stop, receipts = ctx.Event(), ctx.Queue()
+    stop, ready_signal, receipts = ctx.Event(), ctx.Event(), ctx.Queue()
     if component == "main_alerts":
         job, probe = service.persist, service.main_probe
     else:
@@ -132,10 +145,11 @@ def test_real_worker_kill_recovery_and_independent_notification(tmp_path, compon
         return child
 
     with local_sink(receipts) as endpoint:
-        sentinel = ctx.Process(target=standalone_sentinel, args=(heartbeat, state, profile, endpoint, stop))
+        sentinel = ctx.Process(target=standalone_sentinel, args=(heartbeat, state, profile, endpoint, stop, ready_signal))
         sentinel.start()
         child = launch()
         try:
+            await_sentinel_ready(sentinel, ready_signal)
             def current():
                 item = store.latest(local_boot()).get(component)
                 return item if item and item.status == "healthy" else None
@@ -245,7 +259,7 @@ def test_real_anchor_verifies_campaign_and_sentinel_history(local_node, tmp_path
 
 
 @pytest.mark.parametrize("variant", ["file", "capture"])
-@pytest.mark.parametrize("trial", range(3))
+@pytest.mark.parametrize("trial", MEASUREMENT_TRIALS)
 def test_enabled_ingestion_delivery_and_correlation_worker_cohort(local_node, tmp_path, variant, trial, monkeypatch):
     """Run each selected real worker loop in its own killable process."""
     from datetime import datetime, timezone
@@ -325,7 +339,7 @@ def test_enabled_ingestion_delivery_and_correlation_worker_cohort(local_node, tm
     profile = Deployment(enabled=frozenset(component for component, _, _, _ in specs))
     beats = HeartbeatStore(health_path)
     ctx = multiprocessing.get_context("fork")
-    stop, receipts = ctx.Event(), ctx.Queue()
+    stop, ready_signal, receipts = ctx.Event(), ctx.Event(), ctx.Queue()
     children = {}
     def launch(component, job, probe, finite):
         def run():
@@ -347,10 +361,12 @@ def test_enabled_ingestion_delivery_and_correlation_worker_cohort(local_node, tm
             children[component] = launch(component, job, probe, finite)
 
     with local_sink(receipts) as endpoint:
-        sentinel = ctx.Process(target=standalone_sentinel, args=(health_path, sentinel_path, profile, endpoint, stop))
+        sentinel = ctx.Process(target=standalone_sentinel,
+                               args=(health_path, sentinel_path, profile, endpoint, stop, ready_signal))
         sentinel.start()
         try:
             build_workers()
+            await_sentinel_ready(sentinel, ready_signal)
             def healthy_instances():
                 latest = beats.latest(local_boot())
                 if all(name in latest and latest[name].status == "healthy" for name in profile.enabled):
@@ -475,7 +491,7 @@ def run_fixture_gateway(port, upstream, health_path, deployment, directory):
 
 
 @pytest.mark.parametrize("target", ["gateway", "upstream"])
-@pytest.mark.parametrize("trial", range(3))
+@pytest.mark.parametrize("trial", MEASUREMENT_TRIALS)
 def test_gateway_and_upstream_process_loss(tmp_path, target, trial):
     from time import time
 
@@ -493,7 +509,7 @@ def test_gateway_and_upstream_process_loss(tmp_path, target, trial):
     AlertStore(tmp_path / "alerts.sqlite3", AlertConfig())
     public_port, upstream_port = free_port(), free_port()
     ctx = multiprocessing.get_context("spawn")
-    stop, receipts = ctx.Event(), ctx.Queue()
+    stop, ready_signal, receipts = ctx.Event(), ctx.Event(), ctx.Queue()
     processes = {}
     current = int(time())
     credentials = Credentials("v7-fixture", "v7-fixture",
@@ -523,7 +539,7 @@ def test_gateway_and_upstream_process_loss(tmp_path, target, trial):
         return beat and beat.status == "healthy"
 
     with local_sink(receipts) as endpoint:
-        watcher = ctx.Process(target=standalone_sentinel, args=(file, state, profile, endpoint, stop))
+        watcher = ctx.Process(target=standalone_sentinel, args=(file, state, profile, endpoint, stop, ready_signal))
         try:
             launch("upstream")
             launch("gateway")
@@ -532,7 +548,7 @@ def test_gateway_and_upstream_process_loss(tmp_path, target, trial):
             assert observe_request("/detect", DETECTION), "V1 detector boundary did not complete a fixture request"
             observed(lambda: all(ready(name) for name in active), monotonic() + 10)
             watcher.start()
-            observed(lambda: state.is_file(), monotonic() + 5)
+            await_sentinel_ready(watcher, ready_signal)
             touched = active if target == "gateway" else {"upstream", "alert_stream", "v1_detector"}
             death = monotonic()
             processes[target].kill()
@@ -596,7 +612,7 @@ def test_gateway_and_upstream_process_loss(tmp_path, target, trial):
                     watcher.join(5)
 
 
-@pytest.mark.parametrize("trial", range(3))
+@pytest.mark.parametrize("trial", MEASUREMENT_TRIALS)
 def test_independent_threshold_violations_with_live_heartbeat(tmp_path, trial):
     from cf_v2.health.components import Heartbeat, utc_now
 
@@ -609,7 +625,7 @@ def test_independent_threshold_violations_with_live_heartbeat(tmp_path, trial):
     health = HeartbeatStore(beat_path)
     start = monotonic() - 20
     ctx = multiprocessing.get_context("spawn")
-    stop, receipts = ctx.Event(), ctx.Queue()
+    stop, ready_signal, receipts = ctx.Event(), ctx.Event(), ctx.Queue()
 
     def mark(name, work="idle", status="healthy", **data):
         health.record(Heartbeat(component=name, instance="threshold-worker", boot=local_boot(), launched=start,
@@ -617,12 +633,13 @@ def test_independent_threshold_violations_with_live_heartbeat(tmp_path, trial):
 
     with local_sink(receipts) as endpoint:
         state = tmp_path / "state.sqlite3"
-        process = ctx.Process(target=standalone_sentinel, args=(beat_path, state, profile, endpoint, stop))
+        process = ctx.Process(target=standalone_sentinel,
+                              args=(beat_path, state, profile, endpoint, stop, ready_signal))
         for name in expected:
             mark(name)
         process.start()
         try:
-            observed(state.is_file, monotonic() + 8)
+            await_sentinel_ready(process, ready_signal)
             start_fault = monotonic()
             mark("flow_detector", work="busy", progress=start, pending_since=start)
             mark("flow_replay", work="busy", oldest_seconds=6.)

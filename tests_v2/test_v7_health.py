@@ -246,3 +246,24 @@ def test_standalone_entrypoint_uses_send_only_transport(tmp_path, monkeypatch):
 
     asyncio.run(exercise())
     assert len(outgoing) == 1 and "main_alerts failed" in outgoing[0]
+
+
+def test_sweep_samples_clock_after_reading_a_concurrent_heartbeat(tmp_path, monkeypatch):
+    from cf_v2.health import sentinel as runtime
+
+    beats, sentinel = make_sentinel(tmp_path)
+    beats.record(heartbeat(0))
+    advance(sentinel, 0)
+    clock = [9.]
+    read = beats.latest
+
+    def concurrent_read(boot):
+        clock[0] = 9.1
+        beats.record(heartbeat(clock[0]))
+        return read(boot)
+
+    monkeypatch.setattr(beats, "latest", concurrent_read)
+    monkeypatch.setattr(runtime, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(runtime, "utc_now", lambda: UTC + timedelta(seconds=clock[0]))
+    sentinel.sweep()
+    assert alerts(sentinel) == []

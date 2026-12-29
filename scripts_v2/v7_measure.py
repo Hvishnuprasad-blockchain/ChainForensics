@@ -82,6 +82,7 @@ def load_dataset():
     return {
         "source": DATA.name, "model": MODEL.name,
         "sha512": HashProvider().digest(DATA.read_bytes(), PayloadType.EVIDENCE).hex,
+        "model_sha512": HashProvider().digest(MODEL.read_bytes(), PayloadType.EVIDENCE).hex,
         "rows_read": read, "benign_row_refs": [index for index, _ in records],
         "finding_count": sum(map(len, findings)),
     }, findings

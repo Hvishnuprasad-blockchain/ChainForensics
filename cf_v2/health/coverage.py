@@ -82,25 +82,25 @@ class Coverage:
         self.matrix = Matrix.model_validate_json(frozen)
         self.limits = {key: LIMITS[key] for key in (row.test_id for row in self.matrix.rows) if key in LIMITS}
 
-    def blinding(self, now):
+    def blinding(self):
         with closing(sqlite3.connect(self.sentinel_uri, uri=True, timeout=.2)) as db:
             session = db.execute("SELECT boot,swept FROM sentinel_session WHERE singleton=1").fetchone()
-            if not session or session[0] != self.reporter.boot or not 0 <= now - session[1] < (
+            if not session or session[0] != self.reporter.boot or not 0 <= monotonic() - session[1] < (
                 self.reporter.deployment.stale_after
             ):
                 return None
             return {row[0] for row in db.execute("SELECT DISTINCT component FROM sentinel_fault WHERE active=1")}
 
     def get(self):
-        now, wall = monotonic(), utc_now()
         try:
             observations = self.reporter.store.latest(self.reporter.boot)
         except (sqlite3.Error, ValidationError):
             observations = None
         try:
-            active = self.blinding(now)
+            active = self.blinding()
         except sqlite3.Error:
             active = None
+        now, wall = monotonic(), utc_now()
         return CoverageResponse(
             declared=self.matrix, live="available" if observations is not None and active is not None else "unavailable",
             components=tuple(self.component(key, (observations or {}).get(key), active, now, wall)

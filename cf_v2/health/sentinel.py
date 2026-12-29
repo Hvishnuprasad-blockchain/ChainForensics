@@ -126,12 +126,12 @@ class Sentinel:
                    (event.id, event.model_dump_json(), wall.timestamp()))
 
     def sweep(self, now=None, wall=None):
-        now = monotonic() if now is None else now
-        wall = utc_now() if wall is None else wall
         try:
             latest = self.heartbeats.latest(self.boot)
         except (sqlite3.Error, ValidationError):
             latest = None
+        now = monotonic() if now is None else now
+        wall = utc_now() if wall is None else wall
         with self.write() as db:
             session = db.execute("SELECT boot,started FROM sentinel_session WHERE singleton=1").fetchone()
             started = session["started"] if session and session["boot"] == self.boot else now

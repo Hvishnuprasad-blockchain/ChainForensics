@@ -54,11 +54,13 @@ def log_fields(log):
 
 
 class WalletDetectors:
-    def __init__(self, config, rpc, *, evidence_path=None, provider=None, ledger_address=None, artifact=None):
+    def __init__(self, config, rpc, *, evidence_path=None, provider=None, ledger_address=None,
+                 anchor_signer=None, artifact=None):
         self.config, self.rpc = config, rpc
         self.evidence_path = Path(evidence_path).resolve().as_uri() + "?mode=ro" if evidence_path else None
         self.provider = provider
         self.ledger_address = ledger_address.lower() if ledger_address else None
+        self.anchor_signer = anchor_signer
         self.contracts = {}
         if config.contracts:
             abi = json.loads(Path(artifact).read_text(encoding="utf-8"))["abi"]
@@ -85,9 +87,14 @@ class WalletDetectors:
             origin = tx["from"].lower()
             target = tx["to"].lower() if tx["to"] else None
             success = receipt["status"] == 1
+            own_ledger_call = origin == self.anchor_signer and target == self.ledger_address
+            expected = (own_ledger_call or origin == self.config.operator) and self.expected(
+                origin, tx["nonce"], tx_hash
+            )
             self.contract_call(tx, origin, target, success, height, writers, emit)
-            self.operator_tx(tx, tx_hash, receipt, origin, target, balances, emit)
-            self.deny(origin, target, emit, tx_hash, None, None)
+            self.operator_tx(tx, tx_hash, receipt, origin, target, expected, balances, emit)
+            if not (own_ledger_call and expected):
+                self.deny(origin, target, emit, tx_hash, None, None)
             if not success:
                 continue
             if tx["value"]:
@@ -190,7 +197,7 @@ class WalletDetectors:
                                  AND state IN ('pending','confirmed','failed')""",
                               (nonce, HexBytes(tx_hash))).fetchone() is not None
 
-    def operator_tx(self, tx, tx_hash, receipt, origin, target, balances, emit):
+    def operator_tx(self, tx, tx_hash, receipt, origin, target, expected, balances, emit):
         operator = self.config.operator
         if not operator:
             return
@@ -202,7 +209,7 @@ class WalletDetectors:
             cost = (value if target != operator else 0) + receipt["gasUsed"] * receipt["effectiveGasPrice"]
             cost += receipt.get("blobGasUsed", 0) * receipt.get("blobGasPrice", 0)
             balances["observed"] -= cost
-            if self.expected(origin, tx["nonce"], tx_hash):
+            if expected:
                 balances["authorized"] -= cost
             else:
                 emit(operator, "wallet_unexpected_operator_tx_possible_key_compromise", "critical",

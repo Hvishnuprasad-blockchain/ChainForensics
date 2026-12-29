@@ -14,7 +14,7 @@ export CF_V2_CONTRACT_WORKSPACE=${CF_V2_CONTRACT_WORKSPACE:-/tmp/cf-v2-ledger.Ss
 export CF_V3_GITLEAKS=${CF_V3_GITLEAKS:-$HOME/chainforensics-v0-gate.9ShnPn/tools/gitleaks}
 branch=v6-wallet-monitoring
 test "$(node --version)" = v22.22.1
-git diff --quiet HEAD
+git -c core.safecrlf=false diff --quiet HEAD
 
 case "$phase" in
   focused)

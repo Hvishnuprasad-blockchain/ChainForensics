@@ -128,6 +128,7 @@ class LiveService:
         from cf_v2.hash_provider import HashProvider
         from cf_v2.wallet_detectors import WalletDetectors
         from cf_v2.wallet_watcher import RPC, WalletWatcher, WatchConfig
+        from web3 import Web3
 
         env = self.env
         if self.store is None:
@@ -141,15 +142,13 @@ class LiveService:
         ledger_address = env["CF_V2_LEDGER_ADDRESS"].lower()
         if config.chain_id != int(env["CF_V2_LEDGER_CHAIN_ID"]):
             raise ValueError("Wallet and evidence ledgers must use the same chain")
-        if config.operator:
-            from web3 import Web3
-
-            signer = Web3().eth.account.from_key(env["CF_GATEWAY_LEDGER_SIGNER"])
-            if config.operator != signer.address.lower():
-                raise ValueError("Operator must be the configured evidence signer")
+        signer = Web3().eth.account.from_key(env["CF_GATEWAY_LEDGER_SIGNER"]).address.lower()
+        if config.operator and config.operator != signer:
+            raise ValueError("Operator must be the configured evidence signer")
         rpc = RPC(env["CF_V2_LEDGER_RPC_URL"], config)
         detectors = WalletDetectors(config, rpc, evidence_path=evidence_path,
                                     provider=HashProvider.from_flags(self.flags), ledger_address=ledger_address,
+                                    anchor_signer=signer,
                                     artifact=env["CF_V2_LEDGER_ARTIFACT"])
         return WalletWatcher(path, config, rpc, detectors)
 

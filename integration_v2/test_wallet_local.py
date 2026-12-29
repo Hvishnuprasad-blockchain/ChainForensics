@@ -59,7 +59,7 @@ def test_wallet_live_contract_operator_and_gateway(local_node, tmp_path, monkeyp
             "start": reader.deployment_block, "contracts": {ledger.address: {"deployment": reader.deployment_block}},
             "operator": signer.address, "confirmations": 2, "reconcile_blocks": 2,
             "low_gas": web3.to_wei(0.9, "ether"), "balance_drop": 100,
-            "watched": {signer.address: {"assets": {"native": {"outflow": 10**17}}}},
+            "watched": {signer.address: {"denylist": [ledger.address], "assets": {"native": {"outflow": 10**17}}}},
         }),
     }
     service = LiveService(Flags(wallet_watch=Switch.ON, alerts=Switch.ON), env, Evidence(logger))

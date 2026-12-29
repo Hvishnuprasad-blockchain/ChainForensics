@@ -1,0 +1,2 @@
+# Optional WSL CPython 3.14 x86-64 overlay for the existing 1.9.1 detector artifacts.
+scikit-learn==1.9.1 --hash=sha256:993d332ff80e62efae9e39603b7e872297c418d780f01a01855269a3489c950f

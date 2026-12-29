@@ -188,6 +188,7 @@
 | `scripts_v2/v5_latency.py` | V5 fake and owner-operated Telegram acknowledgment measurements |
 | `scripts_v2/v5_dataset.py` | Compatibility smoke for the existing detector and CICIDS2017 records |
 | `docs_v2/V5_MONITORING.md` | V5 operation, coverage and limitations |
+| `docs_v2/V5_GATE_REPORT.md` | V5 exact-submission qualification, verdict and receipt links |
 | `tests_v2/test_gateway_sql.py` | Syntax-aware V2 SQL construction checks and fixtures |
 | `scripts_v2/v4_equivalence.py` | Monitor-mode golden comparison and matched loopback latency |
 | `scripts_v2/qualify_v4_gate.sh` | Local, audit, submit and hosted exact-commit qualification phases |

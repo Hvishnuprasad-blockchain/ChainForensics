@@ -6,7 +6,7 @@
 | V1 | APPROVED. Final gate READY. All six hosted checks passed for `e185f9e` on PR #1. |
 | V2 | APPROVED. Slices 1–4 and the final gate passed. Approval recorded at `731253e`. |
 | V3 | APPROVED. Full owner sweep and exact-submission qualification complete. Approval recorded at `v2-V3-approved`. |
-| V4 | READY. Slices 1–3 and the final gate passed. Explicit owner approval pending. |
+| V4 | APPROVED. Slices 1–3 and the final gate passed. Approval recorded at `v2-V4-approved`. |
 | V5 | Pending |
 | V6 | Pending |
 | V7 | Pending |
@@ -226,3 +226,9 @@
 - **Done.** Qualified `3ca8d75cee7cab5ebed27af0bce182dbf8f7a64a` on PR #4. Both baseline lanes, the focused gateway and ledger checks, the V1 golden and dashboard qualification, all four audits, both secret scans and seven hosted checks passed. [Gate Report](V4_GATE_REPORT.md).
 - **Next.** Stop for explicit Sprint V4 approval.
 - **Blockers.** Owner approval is pending.
+
+## V4 approval
+
+- **Done.** Recorded the owner’s explicit `APPROVED V4` against Gate Report commit `673a51625e2dde41281e3c969a15aeb0ab653a41` and qualified submission `3ca8d75cee7cab5ebed27af0bce182dbf8f7a64a` on PR #4. The annotated `v2-V4-approved` tag identifies this approval record. [Gate Report](V4_GATE_REPORT.md).
+- **Next.** Stop at Sprint V4 approval. For future qualification, configure a disposable database before importing the application, then verify the resolved database target before issuing any request that can write. A misspelled environment key in the first V4 golden run selected the local `chainforensics.db` and created synthetic incident `246`. Record any cleanup as a separate, owner-authorized operation.
+- **Blockers.** None for Sprint V4 approval.

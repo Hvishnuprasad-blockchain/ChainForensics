@@ -288,3 +288,9 @@
 - **Done.** Added the separately runnable sentinel, component heartbeats, durable emergency delivery state and independent V2 evidence handoff. The combined focused sentinel, campaign, SQL and V5 compatibility run passed all 33 tests.
 - **Next.** Connect the protected coverage view and qualify real isolated component failures.
 - **Blockers.** Integrated failure and performance qualification remains pending.
+
+## V7 Slice 4
+
+- **Done.** Added the authenticated coverage API and its static matrix and live status views. The coverage, health, correlation and safety checks passed all 26 focused tests.
+- **Next.** Collect the approved measurements and run the final qualification gates.
+- **Blockers.** Independent component failure trials, measurements and exact-commit qualification remain pending.

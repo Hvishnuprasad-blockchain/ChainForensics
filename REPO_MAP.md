@@ -222,3 +222,5 @@
 | `cf_v2/health/components.py` | Deployment inventory, heartbeat store and worker progress reporting |
 | `cf_v2/health/sentinel.py` | Independent sentinel, emergency outbox and V2 evidence importer |
 | `tests_v2/test_v7_health.py` | Sentinel policy, independent delivery, and evidence recovery fixtures |
+| `cf_v2/health/coverage.py` | Validated static inventory and live health view through V4 |
+| `tests_v2/test_v7_coverage.py` | Coverage freshness and authenticated route qualification |

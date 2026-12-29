@@ -92,6 +92,33 @@
       "status": "Flagged channels and authenticated dashboard stream"
     },
     {
+      "entry_point": "V7 cross-layer campaign inference",
+      "example_attacks": "Unsupported actor links, duplicate alerts, ambiguous scope associations",
+      "prevent_control": "Require operator-attested evidence and distinct chain-specific wallets",
+      "detect_control": "Correlate an ordered observation sequence and retain link provenance and campaign revisions",
+      "owning_sprint": "V7",
+      "test_id": "V7-CAMPAIGN",
+      "status": "Implemented, qualification pending"
+    },
+    {
+      "entry_point": "V7 monitoring workers and sentinel",
+      "example_attacks": "Blind spots, delayed anchoring, dropped events, alert-log modification",
+      "prevent_control": "Isolate the sentinel and reuse the V2 evidence chain",
+      "detect_control": "Observe worker progress and raise out-of-band emergency alerts for failures",
+      "owning_sprint": "V7",
+      "test_id": "V7-HEALTH",
+      "status": "Implemented, qualification pending"
+    },
+    {
+      "entry_point": "V7 security coverage API",
+      "example_attacks": "Exposure of health data, stale status presented as healthy",
+      "prevent_control": "Scope access through the authenticated V4 gateway with bounded validated responses",
+      "detect_control": "Report live freshness and active blind spots alongside declared coverage",
+      "owning_sprint": "V7",
+      "test_id": "V7-COVERAGE",
+      "status": "Implemented, qualification pending"
+    },
+    {
       "entry_point": "WebSocket and SSE feeds",
       "example_attacks": "Cross-client subscription, resume cursor abuse, event leakage, slow consumers",
       "prevent_control": "Authenticate connection handshakes and bound relay concurrency, buffers and credential lifetime",

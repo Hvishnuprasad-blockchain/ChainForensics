@@ -49,8 +49,13 @@ def run(flags):
         if flags.alerts == Switch.ON:
             stream_key = token_urlsafe(32)
             streams = (ALERT_ROUTE,)
+    coverage = None
+    if flags.health == Switch.ON:
+        from cf_v2.health.coverage import Coverage
+
+        coverage = Coverage(live.health, live.sentinel.uri_path)
     gateway = Gateway(settings, evidence, streams=streams, enable_verify=flags.verify == Switch.ON,
-                      live=live, stream_key=stream_key)
+                      live=live, stream_key=stream_key, coverage=coverage)
     child_env = {key: value for key, value in env.items() if not key.startswith(
         ("CF_GATEWAY_", "CF_V5_", "CF_V6_", "CF_V7_", "V2_TELEGRAM_"))}
     if stream_key:

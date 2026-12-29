@@ -242,6 +242,7 @@ class Sentinel:
 
 class SentinelImporter:
     def __init__(self, path, logger):
+        self.uri_path = path
         self.uri = path.as_uri() + "?mode=rw"
         self.logger = logger
         self.accepted = 0

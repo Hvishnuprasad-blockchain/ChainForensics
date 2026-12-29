@@ -2,6 +2,7 @@
 
 import asyncio
 import re
+import sqlite3
 from collections import Counter
 from contextlib import asynccontextmanager, nullcontext, suppress
 from dataclasses import dataclass
@@ -102,14 +103,22 @@ def relay_headers(raw, response=False, legacy=False):
 
 
 class Gateway:
-    def __init__(self, settings, evidence, streams=(), enable_verify=True, live=None, stream_key=None):
+    def __init__(self, settings, evidence, streams=(), enable_verify=True, live=None, stream_key=None, coverage=None):
         self.settings = settings
         self.evidence = evidence
         self.live = live
         self.health = getattr(live, "health", None)
         self.health_progress = {}
         self.stream_key = stream_key
+        self.coverage = coverage
         self.routes = tuple(route for route in ROUTES if enable_verify or route.path != "/v2/verify") + tuple(streams)
+        if coverage is not None:
+            from cf_v2.health.coverage import COVERAGE_ROUTE
+
+            self.coverage_route = COVERAGE_ROUTE
+            self.routes += (COVERAGE_ROUTE,)
+        else:
+            self.coverage_route = None
         if any(route.transport not in {"ws", "sse"} or route.permission is None or not SAFE_RAW.fullmatch(route.path.encode())
                or "{" in route.path or "}" in route.path for route in streams):
             raise ValueError("Stream entries must declare authenticated fixed paths")
@@ -174,7 +183,7 @@ class Gateway:
                     await asyncio.wait_for(asyncio.to_thread(self.live.store.snapshot, 1), 1.)
                 count += 1
                 self.health_progress[component] = ("healthy", count)
-            except (httpx.HTTPError, TimeoutError, OSError, RuntimeError, ValueError):
+            except (httpx.HTTPError, TimeoutError, OSError, RuntimeError, ValueError, sqlite3.Error):
                 self.health_progress[component] = ("degraded", count)
             await asyncio.sleep(1)
 
@@ -315,7 +324,7 @@ class Gateway:
                 if route.path == "/_gateway/healthz":
                     response = JSONResponse({"status": "ok"})
                 else:
-                    if not self.evidence.healthy:
+                    if not self.evidence.healthy and route is not self.coverage_route:
                         raise Denied(503, "gw_evidence_unavailable")
                     if self.http_slots >= 128:
                         raise Denied(429, "gw_capacity_limit")
@@ -359,6 +368,10 @@ class Gateway:
             validate(route, params, request.scope["query_string"], data)
         except ValueError:
             raise Denied(422, "gw_schema_invalid") from None
+        if route is self.coverage_route:
+            async with asyncio.timeout(route.deadline):
+                payload = await asyncio.to_thread(self.coverage.get)
+            return JSONResponse(payload.model_dump(mode="json"))
         verdict = discretionary(request.scope["query_string"], data, content_type)
         if verdict:
             if self.settings.mode == "enforce":

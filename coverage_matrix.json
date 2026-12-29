@@ -42,18 +42,18 @@
       "example_attacks": "Unauthorized dashboard actions, forged browser requests, resource exhaustion, sensitive response enumeration",
       "prevent_control": "Apply route-level authorization and validation, browser origin controls, and request budgets. Existing API-key dependencies cover the protected probes, metrics, detect, and incident routes",
       "detect_control": "Record route decisions, request IDs, denied writes, and rate thresholds without raw credentials",
-      "owning_sprint": "V5",
+      "owning_sprint": "V4",
       "test_id": "AS-GATEWAY",
-      "status": "Present"
+      "status": "Flagged gateway and isolated loopback tests"
     },
     {
       "entry_point": "WebSocket and SSE feeds",
       "example_attacks": "Cross-client subscription, resume cursor abuse, event leakage, slow consumers",
-      "prevent_control": "Authenticate connections, authorize each subscription and replay, and bound fan-out and buffers",
-      "detect_control": "Track rejected handshakes, subscription mismatches, reconnect spikes, and dropped slow clients",
-      "owning_sprint": "V5",
+      "prevent_control": "Authenticate connection handshakes and bound relay concurrency, buffers and credential lifetime",
+      "detect_control": "Track rejected handshakes, expired credentials, upstream failures and stream budget denials",
+      "owning_sprint": "V4",
       "test_id": "AS-FEEDS",
-      "status": "Planned"
+      "status": "Loopback relay tests. Production subscriptions are planned for V5"
     },
     {
       "entry_point": "Telegram bot delivery and potential inbound control channel",

@@ -1,6 +1,6 @@
 """Launch the v2 entry point with validated configuration."""
 
-from cf_v2.flags import Switch, load_flags
+from cf_v2.flags import MonitorMode, Switch, load_flags
 
 
 def main() -> None:
@@ -8,6 +8,15 @@ def main() -> None:
         flags = load_flags()
     except ValueError as exc:
         raise SystemExit(str(exc)) from None
+
+    if flags.gateway != MonitorMode.OFF:
+        from cf_v2.gateway.launch import run
+
+        try:
+            run(flags)
+        except (ValueError, OSError):
+            raise SystemExit("Invalid gateway configuration or unavailable startup resource") from None
+        return
 
     import uvicorn
 

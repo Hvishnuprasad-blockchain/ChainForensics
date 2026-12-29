@@ -229,3 +229,16 @@ class EvidenceLogger:
                 LEFT JOIN v2_anchor_queue q ON q.id=coalesce(b.root_item, e.anchor_item)
                 ORDER BY e.position
             """))
+
+    def unconfirmed_count(self, limit: int) -> int:
+        """Count at most limit unconfirmed events, including batches awaiting their root."""
+        with closing(sqlite3.connect(self._uri, uri=True)) as db:
+            return db.execute("""
+                SELECT count(*) FROM (
+                    SELECT 1 FROM v2_logging_events AS e
+                    LEFT JOIN v2_logging_batches AS b ON b.id = e.batch_id
+                    LEFT JOIN v2_anchor_queue AS q ON q.id = coalesce(b.root_item, e.anchor_item)
+                    WHERE q.state IS NULL OR q.state != 'confirmed'
+                    LIMIT ?
+                )
+            """, (limit,)).fetchone()[0]

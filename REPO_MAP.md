@@ -170,3 +170,16 @@
 | --- | --- |
 | `docs_v2/V4_GATEWAY_DESIGN.md` | Proposed rule table, authentication, route inventory and qualification design |
 | `docs_v2/ADR-V2-005-GATEWAY-FAILURE.md` | Proposed V2 launcher isolation, liveness and recovery policy |
+| `cf_v2/gateway/__init__.py` | Gateway package boundary |
+| `cf_v2/gateway/app.py` | ASGI request policy, HTTP proxy and authenticated SSE/WebSocket relays |
+| `cf_v2/gateway/auth.py` | HS512 credentials, rotation and trusted operator issuance |
+| `cf_v2/gateway/policy.py` | Authoritative route table, strict schemas and bounded heuristic checks |
+| `cf_v2/gateway/evidence.py` | Bounded, redacted handoff to the V3 logging and anchoring pipeline |
+| `cf_v2/gateway/launch.py` | TLS-facing gateway and loopback-only upstream supervisor |
+| `cf_v2/gateway/dashboard.py` | Same-origin browser sign-in and dashboard pages |
+| `cf_v2/gateway/dashboard.js` | Local browser client for dashboard reads and actions |
+| `tests_v2/test_gateway.py` | Isolated gateway, stream, browser and launcher qualification |
+| `tests_v2/test_gateway_sql.py` | Syntax-aware V2 SQL construction checks and fixtures |
+| `scripts_v2/v4_equivalence.py` | Monitor-mode golden comparison and matched loopback latency |
+| `scripts_v2/qualify_v4_gate.sh` | Local, audit, submit and hosted exact-commit qualification phases |
+| `docs_v2/V4_GATEWAY_OPERATIONS.md` | Protected launch, credentials, telemetry and deployment limits |

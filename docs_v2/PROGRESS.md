@@ -6,7 +6,7 @@
 | V1 | APPROVED. Final gate READY. All six hosted checks passed for `e185f9e` on PR #1. |
 | V2 | APPROVED. Slices 1–4 and the final gate passed. Approval recorded at `731253e`. |
 | V3 | APPROVED. Full owner sweep and exact-submission qualification complete. Approval recorded at `v2-V3-approved`. |
-| V4 | Slice 1 design proposed. Owner approval pending. |
+| V4 | Slice 1 approved. Gateway implementation and qualification in progress. |
 | V5 | Pending |
 | V6 | Pending |
 | V7 | Pending |
@@ -208,3 +208,15 @@
 - **Done.** Verified the V0–V3 approvals, seven exact-submission hosted results, four audit exits, both protected baselines and the SHA-512 default. Recorded the proposed route inventory, gateway verdicts, authentication and failure policy. [Design](V4_GATEWAY_DESIGN.md) · [Failure ADR](ADR-V2-005-GATEWAY-FAILURE.md).
 - **Next.** Begin Slice 2 after explicit owner approval of the rule table and authentication design.
 - **Blockers.** Owner design approval is pending. Live use of the recorded qualified Ubuntu WSL2 environment remains pending from this Windows session.
+
+## V4 Slice 1 approval
+
+- **Done.** Owner explicitly approved the rule table, authentication design and outage ADR at `c7e28d9`. The qualified Ubuntu WSL2 environment is available.
+- **Next.** Implement and qualify Slices 2 and 3, then bind cumulative, audit and hosted evidence to the final submission SHA.
+- **Blockers.** Final qualification remains pending.
+
+## V4 Slices 2 and 3
+
+- **Done.** Added the separate TLS-facing gateway and loopback API launcher, signed browser and API credentials, authenticated HTTP and loopback streaming, bounded request policy, and the existing evidence sink integration. Focused loopback tests and the local ledger handoff passed. [Operations](V4_GATEWAY_OPERATIONS.md).
+- **Next.** Bind final cumulative, audit and hosted receipts to the V4 submission SHA and publish the Gate Report.
+- **Blockers.** Final qualification is in progress.

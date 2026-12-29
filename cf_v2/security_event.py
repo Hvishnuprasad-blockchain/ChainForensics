@@ -66,6 +66,11 @@ class RedactedDetails(EventModel):
 
     source_port: Port | None = None
     destination_port: Port | None = None
+    gateway_mode: Literal["monitor", "enforce"] | None = Field(default=None, exclude_if=lambda value: value is None)
+    route_template: Reference | None = Field(default=None, exclude_if=lambda value: value is None)
+    request_method: Literal["GET", "HEAD", "POST", "OPTIONS", "OTHER"] | None = Field(
+        default=None, exclude_if=lambda value: value is None)
+    transport: Literal["http", "sse", "ws"] | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class SecurityEvent(EventModel):

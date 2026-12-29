@@ -152,3 +152,35 @@ def test_all_logging_strategies_on_approved_ledger(local_node, tmp_path):
         else:
             assert snapshot.batches == ()
             assert web3.eth.get_transaction_count(signer.address) == 3
+
+
+def test_gateway_denials_reach_the_approved_ledger(local_node, tmp_path):
+    from time import monotonic, sleep, time
+
+    from cf_v2.gateway.app import Gateway, Settings
+    from cf_v2.gateway.auth import Credentials, SigningKey
+    from cf_v2.gateway.evidence import Evidence
+
+    web3, artifact = local_node
+    reader, signer = deploy_writer(web3, artifact)
+    provider = HashProvider()
+    path = tmp_path / "gateway.db"
+    migrate_up(path, provider)
+    logger = EvidenceLogger(path, provider, Web3AnchorTransport(reader, signer.key), Synchronous())
+    now = int(time())
+    creds = Credentials("test", "test", SigningKey("active", bytes(range(64)), now - 1, now + 300))
+    origin = "https://gateway.test"
+    settings = Settings("monitor", "http://127.0.0.1:9", origin, frozenset(), creds)
+    gateway = Gateway(settings, Evidence(logger))
+    with TestClient(gateway.app, base_url=origin) as client:
+        assert client.get("/api/dashboard/stats", headers={"Authorization": "Bearer fixture-invalid"}).status_code == 401
+        until = monotonic() + 12
+        while monotonic() < until:
+            if any(entry.state == "confirmed" for entry in logger.commitments()):
+                break
+            sleep(.05)
+        assert gateway.evidence.accepted == 1
+        assert logger.unconfirmed_count(4096) == 0
+        assert [entry.state for entry in logger.commitments()] == ["confirmed"]
+        assert reader.snapshot().head.position == 1
+    assert reconcile(path, provider, reader) == ()

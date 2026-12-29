@@ -4,7 +4,7 @@ import hashlib
 import re
 from dataclasses import dataclass
 from enum import IntEnum
-from hmac import compare_digest
+from hmac import compare_digest, digest as hmac_digest
 
 from Crypto.Hash import keccak
 
@@ -66,6 +66,11 @@ class Digest:
 class HashProvider:
     algorithm: HashAlgorithm = HashAlgorithm.SHA512
     dual_hash: bool = False
+
+    @staticmethod
+    def gateway_mac(key: bytes, signed: bytes) -> bytes:
+        """Sign the standard JWS signing input with HS512."""
+        return hmac_digest(key, signed, "sha512")
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "algorithm", algorithm_id(self.algorithm))

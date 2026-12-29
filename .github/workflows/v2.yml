@@ -50,6 +50,12 @@ jobs:
           python -m pytest -q tests_v2/test_v3_experiment.py tests_v2/test_v3_report.py tests_v2/test_v3_hash_study.py \
             | tee "$RUNNER_TEMP/v2-results/v3-research.log"
         shell: bash
+      - name: Verify V4 gateway on isolated loopback services
+        run: |
+          python -m pytest -q -s tests_v2/test_gateway.py tests_v2/test_gateway_sql.py \
+            | tee "$RUNNER_TEMP/v2-results/v4-gateway.log"
+          python -m scripts_v2.v4_equivalence "$RUNNER_TEMP/v2-results/v4-equivalence.json"
+        shell: bash
       - name: Audit locked V2 test dependencies
         if: always()
         run: |

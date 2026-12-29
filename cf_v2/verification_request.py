@@ -23,6 +23,36 @@ def _position(value: object, minimum: int) -> int:
     return value
 
 
+def validate_request(body):
+    """Check the shared wire structure without executing verification or ledger I/O."""
+    if type(body) is not dict or body.keys() != {"incident", "proof"} or type(body["incident"]) is not dict:
+        raise ValueError("Invalid verification request fields")
+    proof = body["proof"]
+    if type(proof) is not dict:
+        raise ValueError("Invalid proof object")
+    kind = proof.get("kind")
+    if kind == "legacy" and proof.keys() == {"kind", "digest"}:
+        digest = proof["digest"]
+        if type(digest) is not str or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+            raise ValueError("Invalid legacy digest")
+    elif kind == "digest" and proof.keys() in ({"kind", "primary"}, {"kind", "primary", "secondary"}):
+        _digest(proof["primary"])
+        if proof.get("secondary") is not None:
+            _digest(proof["secondary"])
+    elif kind == "merkle" and proof.keys() == {"kind", "root", "index", "leaf_count", "path"}:
+        _digest(proof["root"])
+        _position(proof["index"], 0)
+        _position(proof["leaf_count"], 1)
+        MerkleProof.from_dict(proof["path"])
+    elif kind == "anchored_merkle" and proof.keys() == {"kind", "batch", "event_position", "path"}:
+        _position(proof["batch"], 1)
+        _position(proof["event_position"], 1)
+        MerkleProof.from_dict(proof["path"])
+    else:
+        raise ValueError("Unknown proof kind or invalid fields")
+    return body["incident"], proof
+
+
 @dataclass(frozen=True, slots=True)
 class VerificationService:
     verifier: EvidenceVerifier = EvidenceVerifier()
@@ -31,11 +61,7 @@ class VerificationService:
 
     def verify(self, raw: bytes) -> tuple[VerificationResult, str]:
         body = parse_json(raw)
-        if type(body) is not dict or body.keys() != {"incident", "proof"} or type(body["incident"]) is not dict:
-            raise ValueError("Invalid verification request fields")
-        incident, proof = body["incident"], body["proof"]
-        if type(proof) is not dict:
-            raise ValueError("Invalid proof object")
+        incident, proof = validate_request(body)
         kind = proof.get("kind")
         if kind == "legacy" and proof.keys() == {"kind", "digest"}:
             # Parse legacy JSON with its original Python number behavior after strict wire validation.

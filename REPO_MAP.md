@@ -208,3 +208,11 @@
 | `docs_v2/V6_WALLET_OPERATIONS.md` | Watch configuration, operations and supported observation limits |
 | `docs_v2/V6_GATE_REPORT.md` | V6 gate status and qualification receipts |
 | `baseline/v6-qualification/14af7bcd0a32f330424f17b16c66b7df2fc5c73d/` | Exact candidate receipts and verified unchanged-input receipt reuse |
+
+## Sprint V7 planning additions
+
+| Path | Purpose |
+| --- | --- |
+| `docs_v2/V7_CORRELATION_DESIGN.md` | Proposed event normalization, explicit entity linking, campaign rule and durable alert threading |
+| `docs_v2/V7_HEALTH_DESIGN.md` | Proposed component inventory, isolated sentinel, durable alert evidence and authenticated coverage API |
+| `docs_v2/V7_MEASUREMENT_PLAN.md` | Proposed independent labels, workloads, timing endpoints and acceptance thresholds |

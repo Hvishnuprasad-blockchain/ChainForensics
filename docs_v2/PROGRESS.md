@@ -9,7 +9,7 @@
 | V4 | APPROVED. Slices 1–3 and the final gate passed. Approval recorded at `v2-V4-approved`. |
 | V5 | APPROVED. Slices 1–4 and the final gate passed. Approval recorded at `v2-V5-approved`. |
 | V6 | APPROVED. Slices 1–4 and the final gate passed. Approval recorded at `v2-V6-approved`. |
-| V7 | Pending |
+| V7 | Slice 1 proposed. Architecture and measurement approvals pending. |
 | V8 | Pending |
 | V9 | Pending |
 | V10 | Pending |
@@ -264,3 +264,9 @@
 - **Coverage boundary.** V6 monitors confirmed activity for explicitly configured wallets and contracts under standard RPC visibility, with bounded reorganization recovery. Pending or dropped transactions, untraced internal activity and unsupported assets fall outside that coverage. Prevention belongs to V9. The default-off `V2_WALLET_WATCH` flag uses the existing SHA-512 evidence pipeline, V4 gateway authentication and V5 alerts. [Wallet monitoring operations](V6_WALLET_OPERATIONS.md)
 - **Next.** Stop at Sprint V6 approval.
 - **Blockers.** None for Sprint V6 approval.
+
+## V7 Slice 1
+
+- **Done.** Verified the V0–V6 approval tags and recorded qualification evidence. Proposed the campaign rule, evidence-based entity linking, independent sentinel, protected coverage API and qualification protocol. [Correlation design](V7_CORRELATION_DESIGN.md) · [Health design](V7_HEALTH_DESIGN.md) · [Measurement plan](V7_MEASUREMENT_PLAN.md)
+- **Next.** Record the architecture and entity-linking decision and the separate measurement methodology and threshold decision. One owner response can approve both.
+- **Blockers.** Slices 2–4 and final qualification measurements are pending explicit owner approvals. Proposed thresholds are not measured results.

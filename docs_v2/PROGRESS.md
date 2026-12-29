@@ -294,3 +294,9 @@
 - **Done.** Added the authenticated coverage API and its static matrix and live status views. The coverage, health, correlation and safety checks passed all 26 focused tests.
 - **Next.** Collect the approved measurements and run the final qualification gates.
 - **Blockers.** Independent component failure trials, measurements and exact-commit qualification remain pending.
+
+## V7 qualification recovery
+
+- **Done.** Recovered the completed `9482dfd` receipts. Campaign qualification passed with 180 of 180 matches, zero false campaigns in 300 negative scenarios, 120 equivalent replays and 9.898099 ms p95. The first corrected sentinel run reached the timed actions, but three upstream recovery checks failed and left nine required observations missing. [Campaign receipt](../baseline/v7-qualification/9482dfd800ea2611b6a5400c1b3507e4f7d188f2/campaign/campaign-summary.json) · [Failed health gate](../baseline/v7-qualification/9482dfd800ea2611b6a5400c1b3507e4f7d188f2/failures/summary.json)
+- **Next.** Qualify the recovery harness with paced HTTP probes and a sentinel loopback sink readiness check, then verify the focused, cumulative, security and hosted gates.
+- **Blockers.** The failed run is preserved. Final qualification requires a passing candidate and all expected sink receipts.

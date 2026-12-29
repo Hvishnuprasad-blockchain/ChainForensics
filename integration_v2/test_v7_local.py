@@ -33,28 +33,35 @@ from tests_v2.test_v7_correlation import NOW, append, events, seed_links
 MEASUREMENT_TRIALS = range(3) if os.getenv("CF_V7_FAILURE_RECEIPTS") else range(1)
 
 
-def observed(predicate, deadline):
+def observed(predicate, deadline, *, interval=.02):
     while monotonic() < deadline:
         result = predicate()
         if result:
             return result
-        sleep(.02)
+        sleep(interval)
     raise TimeoutError("The fixture did not reach the expected checkpoint")
 
 
 @contextmanager
 def local_sink(receipts):
     class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            if self.path != "/ready":
+                self.send_error(404)
+                return
+            self.send_response(204)
+            self.end_headers()
+
         def do_POST(self):
             length = int(self.headers.get("Content-Length", 0))
             if not 0 < length < 65536 or self.path != "/notify":
                 self.send_error(400)
                 return
             raw = json.loads(self.rfile.read(length))
-            receipts.put((monotonic(), raw))
             self.send_response(200)
             self.end_headers()
             self.wfile.write(b"{}")
+            receipts.put((monotonic(), raw))
 
         def log_message(self, *_args):
             pass
@@ -73,15 +80,18 @@ def standalone_sentinel(heartbeat, state, profile, endpoint, stop, ready=None):
     async def serve():
         sentinel = Sentinel(HeartbeatStore(heartbeat, create=False), state, profile)
         await asyncio.to_thread(sentinel.sweep)
-        if ready is not None:
-            ready.set()
         async with httpx.AsyncClient(trust_env=False, follow_redirects=False, timeout=1.) as client:
+            response = await client.get(endpoint.removesuffix("/notify") + "/ready")
+            response.raise_for_status()
+
             async def send(raw):
                 response = await client.post(endpoint, content=raw, headers={"content-type": "application/json"})
                 response.raise_for_status()
 
             tasks = [asyncio.create_task(sentinel.evaluate_loop()),
                      asyncio.create_task(sentinel.delivery_loop(send))]
+            if ready is not None:
+                ready.set()
             try:
                 while not stop.is_set():
                     await asyncio.sleep(.05)
@@ -543,7 +553,7 @@ def test_gateway_and_upstream_process_loss(tmp_path, target, trial):
         try:
             launch("upstream")
             launch("gateway")
-            observed(lambda: observe_request("/_gateway/healthz"), monotonic() + 15)
+            observed(lambda: observe_request("/_gateway/healthz"), monotonic() + 15, interval=.5)
             observed(lambda: ready("upstream") and ready("alert_stream"), monotonic() + 15)
             assert observe_request("/detect", DETECTION), "V1 detector boundary did not complete a fixture request"
             observed(lambda: all(ready(name) for name in active), monotonic() + 10)
@@ -566,9 +576,9 @@ def test_gateway_and_upstream_process_loss(tmp_path, target, trial):
                     acknowledged[name] = (stamp, alert)
             assert acknowledged.keys() == touched, sorted(touched - acknowledged.keys())
             launch(target)
-            observed(lambda: observe_request("/_gateway/healthz")
-                     and ready("alert_stream") and ready("upstream"), monotonic() + 15)
-            observed(lambda: observe_request("/detect", DETECTION), monotonic() + 10)
+            observed(lambda: ready("alert_stream") and ready("upstream"), monotonic() + 15)
+            observed(lambda: observe_request("/_gateway/healthz"), monotonic() + 10, interval=.5)
+            observed(lambda: observe_request("/detect", DETECTION), monotonic() + 10, interval=.5)
             observed(lambda: all(ready(name) for name in touched), monotonic() + 10)
             recovered = set()
             deadline = monotonic() + 12

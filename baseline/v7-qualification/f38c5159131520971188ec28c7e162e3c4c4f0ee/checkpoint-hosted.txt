@@ -1,0 +1,4 @@
+Candidate f38c5159131520971188ec28c7e162e3c4c4f0ee
+Both cumulative lanes and both protected manifests passed. Both redacted scans passed after resuming archive extraction under /var/tmp.
+GitHub PR 7 was created at the exact candidate. The initial submission pushed successfully and needed a retry to write the PR body after /tmp ran out of space.
+Next action: verify hosted results for f38c515, then update the gate report and record approval readiness without tagging V7.

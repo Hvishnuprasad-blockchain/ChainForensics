@@ -229,4 +229,6 @@
 | `scripts_v2/v7_health_summary.py` | Independent sink timing, per-run aggregates and missing-trial validation |
 | `scripts_v2/qualify_v7.sh` | Exact-commit V7 qualification and hosted workflow |
 | `docs_v2/V7_OPERATIONS.md` | V7 runtime settings, evidence operation and monitoring boundaries |
+| `docs_v2/V7_GATE_REPORT.md` | V7 qualification verdict, measurements, original failures and exact hosted checks |
 | `baseline/v7-qualification/approved-campaign-manifest/manifest.json` | Frozen campaign labels, run seeds and approved thresholds |
+| `baseline/v7-qualification/f38c5159131520971188ec28c7e162e3c4c4f0ee/` | V7 candidate campaign, health, cumulative, security and hosted receipts |

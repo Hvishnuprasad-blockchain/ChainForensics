@@ -9,7 +9,7 @@
 | V4 | APPROVED. Slices 1–3 and the final gate passed. Approval recorded at `v2-V4-approved`. |
 | V5 | APPROVED. Slices 1–4 and the final gate passed. Approval recorded at `v2-V5-approved`. |
 | V6 | APPROVED. Slices 1–4 and the final gate passed. Approval recorded at `v2-V6-approved`. |
-| V7 | Slice 1 architecture and measurement protocol approved. Slices 2–4 in progress. |
+| V7 | READY. Local and hosted qualification passed. Explicit owner approval pending. |
 | V8 | Pending |
 | V9 | Pending |
 | V10 | Pending |
@@ -300,3 +300,9 @@
 - **Done.** Recovered the completed `9482dfd` receipts. Campaign qualification passed with 180 of 180 matches, zero false campaigns in 300 negative scenarios, 120 equivalent replays and 9.898099 ms p95. The first corrected sentinel run reached the timed actions, but three upstream recovery checks failed and left nine required observations missing. [Campaign receipt](../baseline/v7-qualification/9482dfd800ea2611b6a5400c1b3507e4f7d188f2/campaign/campaign-summary.json) · [Failed health gate](../baseline/v7-qualification/9482dfd800ea2611b6a5400c1b3507e4f7d188f2/failures/summary.json)
 - **Next.** Qualify the recovery harness with paced HTTP probes and a sentinel loopback sink readiness check, then verify the focused, cumulative, security and hosted gates.
 - **Blockers.** The failed run is preserved. Final qualification requires a passing candidate and all expected sink receipts.
+
+## V7 final gate
+
+- **Done.** Qualified `f38c5159131520971188ec28c7e162e3c4c4f0ee` on PR #7. All 138 independent notifications and recoveries passed, with 8.665 seconds p95 and 8.749 seconds maximum. Both cumulative lanes, both protected manifests, all security gates and all seven hosted checks passed. [Gate report](V7_GATE_REPORT.md)
+- **Next.** Stop at the explicit V7 owner approval checkpoint. [Exact candidate receipts](../baseline/v7-qualification/f38c5159131520971188ec28c7e162e3c4c4f0ee/)
+- **Blockers.** Owner approval is pending.

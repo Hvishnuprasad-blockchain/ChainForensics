@@ -1,0 +1,6 @@
+Recovered upstream recovery trial 2
+Candidate 9482dfd800ea2611b6a5400c1b3507e4f7d188f2
+Disposable gateway evidence recorded 262 gw_client_limit events.
+The final heartbeat snapshot showed upstream and alert_stream healthy.
+The recovered sentinel state showed the upstream, alert_stream and v1_detector degradation episodes inactive.
+The gate still failed because the harness did not complete its recovery assertion or record the required trial receipts.

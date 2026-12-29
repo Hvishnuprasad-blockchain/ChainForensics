@@ -1,0 +1,6 @@
+{
+  "cpu_count": 8,
+  "platform": "x86_64",
+  "python": "3.14.4",
+  "release": "6.18.33.2-microsoft-standard-WSL2"
+}

@@ -279,6 +279,7 @@
 | --- | --- |
 | `tests_v2/test_v8_host_projection.py` | Fixture-only authenticated journal scoring and fail-closed evidence tests |
 | `scripts_v2/v8_stateful.py` | Fixed-seed stateful recovery and outbox qualification with an independent oracle |
+| `integration_v2/test_v8_final_faults.py` | Actual loopback outage, restored hold and deep-reorganization receipt history |
 | `docs_v2/V8_DATASET_DECISION.md` | Bounded source compatibility findings and separate SSH detector authorization proposal |
 | `docs_v2/V8_GATE_REPORT.md` | Candidate-bound qualification evidence and owner decision gate |
 | `baseline/v8-final/` | Candidate-specific focused, timing, property, chain and regression receipts |

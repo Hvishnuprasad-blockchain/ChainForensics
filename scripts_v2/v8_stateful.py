@@ -6,6 +6,7 @@ from collections import Counter, deque
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from pathlib import Path
+from random import Random
 from tempfile import TemporaryDirectory
 from time import monotonic
 from unittest.mock import patch
@@ -66,10 +67,11 @@ def interrupt(*args):
 
 
 class Scenario:
-    def __init__(self, path, bits, fault=None):
+    def __init__(self, path, bits, incident, jitter, detector, fault=None):
         self.path, self.bits, self.fault = path, bits, fault
         self.clock = Clock()
-        self.admission = action()
+        self.admission = action(incident=incident, detector=detector)
+        self.jitter = jitter
         self.enrollment = authority(overrides={role: {"valid_until_ms": T0 + 900_000} for role in ROLES})
         self.chain = OracleChain(self)
         self.reopen()
@@ -107,7 +109,7 @@ class Scenario:
             assert self.verifier.admit(self.admission) == self.attempt
 
     def acquire(self, slot):
-        self.clock.now = T0 + SAMPLES[slot]
+        self.clock.now = T0 + SAMPLES[slot] + self.jitter
         if self.fault == "expired":
             self.clock.now += 10_001
             assert self.verifier.claim() is None
@@ -339,13 +341,21 @@ def main():
     args = parser.parse_args()
     begun = monotonic()
     counts, operations, faults, binary, incomplete = (Counter() for _ in range(5))
+    order = list(FAULTS)
+    Random(args.seed).shuffle(order)
+    seen, incomplete_attempts = set(), []
 
     class Machine(RuleBasedStateMachine):
-        @initialize(bits=st.tuples(*(st.booleans(),) * 3), fault=st.sampled_from(FAULTS))
-        def start(self, bits, fault):
+        @initialize(bits=st.tuples(*(st.booleans(),) * 3), jitter=st.integers(0, 250),
+                    detector=st.sampled_from(("rpc_port_probe", "rpc_repeated_auth_failure")))
+        def start(self, bits, jitter, detector):
             self.directory = TemporaryDirectory()
             path = Path(self.directory.name)
-            self.targets = [Scenario(path / "binary.sqlite3", bits), Scenario(path / "fault.sqlite3", (False,) * 3, fault)]
+            ordinal = counts["completed_sequences"]
+            fault = order[ordinal % len(order)]
+            self.trace = [bits, jitter, detector, fault]
+            self.targets = [Scenario(path / "binary.sqlite3", bits, f"binary-{args.seed}-{ordinal}", jitter, detector),
+                            Scenario(path / "fault.sqlite3", (False,) * 3, f"fault-{args.seed}-{ordinal}", jitter, detector, fault)]
             self.actual = Counter()
             self.steps = 0
 
@@ -357,14 +367,24 @@ def main():
             if not item.ops and self.targets[1 - prefer].ops:
                 item = self.targets[1 - prefer]
             self.actual[item.operation(extra)] += 1
+            self.trace.append((extra, prefer))
             self.steps += 1
 
         def teardown(self):
             try:
                 if self.steps != GENERATED_STEPS or any(item.ops for item in self.targets):
                     return
+                counts["completed_executions"] += 1
                 results = [item.verify() for item in self.targets]
                 assert self.targets[1].activated, "Generated fault was not activated"
+                trace = tuple(self.trace)
+                if trace in seen:
+                    counts["duplicate_executions_excluded"] += 1
+                    return
+                if counts["completed_sequences"] >= 160:
+                    counts["executions_over_maximum_excluded"] += 1
+                    return
+                seen.add(trace)
                 counts["completed_sequences"] += 1
                 counts.update(results)
                 operations.update(self.actual)
@@ -376,7 +396,10 @@ def main():
                         if outbox["status"] == "finalized":
                             counts["finalized"] += 1
                         else:
-                            incomplete[outbox["reason"] or outbox["status"]] += 1
+                            reason = outbox["reason"] or outbox["status"]
+                            incomplete[reason] += 1
+                            incomplete_attempts.append({"sequence": counts["completed_sequences"], "attempt": item.attempt,
+                                                        "fault": item.fault, "reason": reason})
             finally:
                 self.directory.cleanup()
 
@@ -394,7 +417,8 @@ def main():
                   "generated_rules_per_complete_sequence": GENERATED_STEPS,
                   "counts": dict(counts), "operation_counts": dict(operations),
                   "completed_operations": operations.total(), "binary": dict(binary), "faults": dict(faults),
-                  "eligible_not_finalized": dict(incomplete)}
+                  "fault_stratum_order": order, "eligible_not_finalized": dict(incomplete),
+                  "incomplete_attempts": incomplete_attempts}
         args.receipt.parent.mkdir(parents=True, exist_ok=True)
         args.receipt.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         print(f"seed={args.seed} qualified={qualified} completed={counts['completed_sequences']} operations={operations.total()}")

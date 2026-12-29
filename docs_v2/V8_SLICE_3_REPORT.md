@@ -1,6 +1,6 @@
 # V8 Slice 3 report
 
-Implementation commit is recorded in the Slice 3 commit verification entry.
+Exact implementation commit `495478b3722657851324abd36656b7ed27b2d48a`.
 
 ## Dataset mapping proposal for owner approval
 

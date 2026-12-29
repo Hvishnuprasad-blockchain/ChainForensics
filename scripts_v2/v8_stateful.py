@@ -30,6 +30,8 @@ FAULTS = (
     "duplicate_delivery", "known_replacement", "unknown_replacement", "canonical_revert", "receipt_mismatch",
     "reorganization", "deep_reorganization", "security_hold", "invalid_witness", "unauthorized_writer",
 )
+CONFIGURED_STEPS = 40
+GENERATED_STEPS = CONFIGURED_STEPS - 1  # Hypothesis counts the single initializer against the step limit.
 UNRESOLVED = {"missing", "inconclusive", "expired", "duplicate_observation", "lease_expiry", "unauthorized_evidence"}
 BLOCKED = {"invalid_witness", "recurrence_before", "unknown_replacement", "canonical_revert", "receipt_mismatch",
            "deep_reorganization", "security_hold", "unauthorized_writer"}
@@ -359,7 +361,7 @@ def main():
 
         def teardown(self):
             try:
-                if self.steps != 40 or any(item.ops for item in self.targets):
+                if self.steps != GENERATED_STEPS or any(item.ops for item in self.targets):
                     return
                 results = [item.verify() for item in self.targets]
                 assert self.targets[1].activated, "Generated fault was not activated"
@@ -380,15 +382,16 @@ def main():
 
     qualified = False
     try:
-        run = get_state_machine_test(Machine, settings=settings(max_examples=160, stateful_step_count=40,
-                                     deadline=None, database=None, phases=(Phase.generate,)), _min_steps=40)
+        run = get_state_machine_test(Machine, settings=settings(max_examples=160, stateful_step_count=CONFIGURED_STEPS,
+                                     deadline=None, database=None, phases=(Phase.generate,)), _min_steps=CONFIGURED_STEPS)
         seed(args.seed)(run)()
         assert len(binary) == 8, "Seed did not exercise all eight binary outcomes"
         assert monotonic() - begun <= 300, "Seed exceeded the approved five-minute budget"
         qualified = True
     finally:
         report = {"seed": args.seed, "hypothesis": hypothesis.__version__, "qualified": qualified,
-                  "elapsed_seconds": monotonic() - begun, "max_examples": 160, "steps_per_sequence": 40,
+                  "elapsed_seconds": monotonic() - begun, "max_examples": 160, "steps_per_sequence": CONFIGURED_STEPS,
+                  "generated_rules_per_complete_sequence": GENERATED_STEPS,
                   "counts": dict(counts), "operation_counts": dict(operations),
                   "completed_operations": operations.total(), "binary": dict(binary), "faults": dict(faults),
                   "eligible_not_finalized": dict(incomplete)}

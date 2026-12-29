@@ -71,6 +71,19 @@ class RedactedDetails(EventModel):
     request_method: Literal["GET", "HEAD", "POST", "OPTIONS", "OTHER"] | None = Field(
         default=None, exclude_if=lambda value: value is None)
     transport: Literal["http", "sse", "ws"] | None = Field(default=None, exclude_if=lambda value: value is None)
+    chain_ref: Reference | None = Field(default=None, exclude_if=lambda value: value is None)
+    block_number: Annotated[int, Field(ge=0)] | None = Field(default=None, exclude_if=lambda value: value is None)
+    block_hash: Reference | None = Field(default=None, exclude_if=lambda value: value is None)
+    tx_hash: Reference | None = Field(default=None, exclude_if=lambda value: value is None)
+    event_position: Annotated[int, Field(ge=0)] | None = Field(default=None, exclude_if=lambda value: value is None)
+    counterparty: Reference | None = Field(default=None, exclude_if=lambda value: value is None)
+    reference_address: Reference | None = Field(default=None, exclude_if=lambda value: value is None)
+    asset: Reference | None = Field(default=None, exclude_if=lambda value: value is None)
+    amount_base_units: Annotated[int, Field(ge=0)] | None = Field(default=None, exclude_if=lambda value: value is None)
+    token_decimals: Annotated[int, Field(ge=0, le=255)] | None = Field(default=None, exclude_if=lambda value: value is None)
+    nonce: Annotated[int, Field(ge=0)] | None = Field(default=None, exclude_if=lambda value: value is None)
+    related_event: Reference | None = Field(default=None, exclude_if=lambda value: value is None)
+    wallet_context: Reference | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class SecurityEvent(EventModel):

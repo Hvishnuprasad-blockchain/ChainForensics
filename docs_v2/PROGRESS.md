@@ -9,7 +9,7 @@
 | V4 | APPROVED. Slices 1–3 and the final gate passed. Approval recorded at `v2-V4-approved`. |
 | V5 | APPROVED. Slices 1–4 and the final gate passed. Approval recorded at `v2-V5-approved`. |
 | V6 | APPROVED. Slices 1–4 and the final gate passed. Approval recorded at `v2-V6-approved`. |
-| V7 | Slice 1 proposed. Architecture and measurement approvals pending. |
+| V7 | Slice 1 architecture and measurement protocol approved. Slices 2–4 in progress. |
 | V8 | Pending |
 | V9 | Pending |
 | V10 | Pending |
@@ -270,3 +270,9 @@
 - **Done.** Verified the V0–V6 approval tags and recorded qualification evidence. Proposed the campaign rule, evidence-based entity linking, independent sentinel, protected coverage API and qualification protocol. [Correlation design](V7_CORRELATION_DESIGN.md) · [Health design](V7_HEALTH_DESIGN.md) · [Measurement plan](V7_MEASUREMENT_PLAN.md)
 - **Next.** Record the architecture and entity-linking decision and the separate measurement methodology and threshold decision. One owner response can approve both.
 - **Blockers.** Slices 2–4 and final qualification measurements are pending explicit owner approvals. Proposed thresholds are not measured results.
+
+## V7 architecture and measurement approvals
+
+- **Done.** The owner explicitly approved the architecture and evidence-based entity-linking policy and separately approved the measurement methodology and thresholds at planning commit `042e69f25af17d950cb876b2321f6b4391afd7b9`.
+- **Next.** Implement Slices 2–4 and qualify three runs of 60 positive and 100 negative scenarios each, plus isolated component-failure trials. Required thresholds are at least 95% recall, at most 1% false campaigns, at most 2 seconds p95 time-to-correlate, and at most 10 seconds p95 and 12 seconds maximum blind-spot latency to independent sink acknowledgment. [Approved measurement plan](V7_MEASUREMENT_PLAN.md)
+- **Blockers.** None at the Slice 1 approval checkpoint.

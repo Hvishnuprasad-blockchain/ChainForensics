@@ -312,3 +312,23 @@
 - **Done.** Recorded explicit owner approval for qualified candidate `f38c5159131520971188ec28c7e162e3c4c4f0ee` on PR #7 and qualification record `f471de4f6826828945447ece861a25d9ff883100`. The annotated tag `v2-V7-approved` identifies this approval. [V7 Gate Report](V7_GATE_REPORT.md)
 - **Verification.** All seven hosted checks, the approved measurement thresholds, all 138 independent notifications and recoveries, all 120 deterministic replays, both cumulative lanes and the protected manifests passed. Receipt input comparisons verified the reuse. The V7 flags default to `off`.
 - **Next.** Stop at Sprint V7 approval. PR #7 remains open at the qualified implementation commit, consistent with the preceding sprint PRs.
+
+## V8 architecture checkpoint
+
+- **Done.** Verified the V7 implementation, qualification and approval identities and the annotated tag. Recorded the proposed V8 architecture and qualification budgets at approval commit `ce3c649079985f5a0aa3cb68c20411f1e72d6193`. [V8 proposal](V8_ARCHITECTURE_PROPOSAL.md)
+- **Next.** Obtain explicit owner approval, then revalidate the checkpoint and identify the exact Slice 1 implementation and focused test files. No V8 implementation or qualification has started.
+- **Blockers.** Architecture approval and authorized incident data are pending. Recovery observation predicates and the host-tamper evidence source require owner decisions as described in the proposal.
+
+## V8 Slice 1 conditional owner approval
+
+- **Done.** Recorded explicit Slice 1 authorization and its conditions. Reverified the V7 commit chain and annotated tag. The existing preparation helper reconstructed both sets of 107 checksum-verified protected files in isolated directories. Git reported an empty protected-path and manifest diff against `v2-V7-approved`. Opened both authorized local databases read-only and collected aggregate provenance and input availability with no row data exported.
+- **Next.** Add `cf_v2/threat_score.py` for the formula and class table, `cf_v2/threat_projection.py` for journal projection and additive SQLite scoring revisions, and wire the optional authenticated V2 view in `cf_v2/gateway/app.py` and `cf_v2/gateway/launch.py`. Validate that the flag requires that launcher in `cf_v2/__main__.py`. Add `tests_v2/test_v8_threat_score.py` and `tests_v2/test_v8_threat_projection.py`. Run the V8 focused tests with existing flags, gateway, V7 correlation, and hashing-rule checks. Record the Slice 1 report in `docs_v2/V8_SLICE_1_REPORT.md`, then create the Slice 1 commit.
+- **Blockers.** No genuine cohort established by initial aggregates. Host-tamper producer and live recovery predicates are gated. No V8 tests or qualification processes are active.
+
+- **Focused test checkpoint.** First combined run exited 1 with 124 passes and one failure. The read-only authorization assertion used the fixture's default token with both `read` and `operate` scopes. The route correctly authorized that token. The assertion now supplies an explicit `read`-only token. Rerun the same focused selection and retain the result in the Slice 1 report.
+
+## V8 Slice 1 completion
+
+- **Done.** Implemented `v8.threat.v1` with default-off authenticated projection, append-only scoring revisions, recurrence, and optional attested V7 campaign evidence. The focused run passed 130 tests at 91.71% coverage of new and changed statements. Both isolated manifests verified all 107 checksums and the V7 protected-path diff was empty. [Slice 1 report](V8_SLICE_1_REPORT.md)
+- **Next.** Stop for owner review of the exact initial recovery classes, sensor coverage, live predicates and concrete host-integrity producer policy. The score remains on the approved weights and levels.
+- **Blockers.** Real-incident profiling needs an authorized cohort with verified provenance or an explicit owner amendment. Recovery implementation and V8 qualification require later slices and their approval gates.

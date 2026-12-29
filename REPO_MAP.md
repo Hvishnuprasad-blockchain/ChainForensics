@@ -232,3 +232,14 @@
 | `docs_v2/V7_GATE_REPORT.md` | V7 qualification verdict, measurements, original failures and exact hosted checks |
 | `baseline/v7-qualification/approved-campaign-manifest/manifest.json` | Frozen campaign labels, run seeds and approved thresholds |
 | `baseline/v7-qualification/f38c5159131520971188ec28c7e162e3c4c4f0ee/` | V7 candidate campaign, health, cumulative, security and hosted receipts |
+
+## Sprint V8 planning
+
+| Path | Purpose |
+| --- | --- |
+| `docs_v2/V8_ARCHITECTURE_PROPOSAL.md` | Conditional Slice 1 approval and architecture for scoring, recovery, confirmation and qualification |
+| `cf_v2/threat_score.py` | Approved V8 formula, normalization, class severity table and score explanation |
+| `cf_v2/threat_projection.py` | Durable scoring projection, recurrence, campaign provenance and V2 incident view |
+| `tests_v2/test_v8_threat_score.py` | Formula, taxonomy, input and threshold regression checks |
+| `tests_v2/test_v8_threat_projection.py` | Journal, campaign, restart and gateway qualification |
+| `docs_v2/V8_SLICE_1_REPORT.md` | Scoring validation, incident provenance, focused qualification and Slice 2 decision gate |

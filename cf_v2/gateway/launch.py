@@ -12,7 +12,7 @@ import uvicorn
 from cf_v2.gateway.app import Gateway, Settings
 from cf_v2.gateway.auth import Credentials
 from cf_v2.gateway.evidence import configured_evidence
-from cf_v2.flags import Switch, load_flags
+from cf_v2.flags import LoggingMode, Switch, load_flags
 
 
 def backend(flags):
@@ -54,10 +54,23 @@ def run(flags):
         from cf_v2.health.coverage import Coverage
 
         coverage = Coverage(live.health, live.sentinel.uri_path)
+    threat = None
+    if flags.threat_score == Switch.ON:
+        from cf_v2.hash_provider import HashProvider
+        from cf_v2.threat_projection import ThreatProjection
+
+        threat_path = Path(env["CF_V8_THREAT_DB"])
+        if flags.logging_mode != LoggingMode.SYNCHRONOUS or not threat_path.is_absolute():
+            raise ValueError("Threat scoring requires synchronous V2 evidence and a dedicated absolute state path")
+        trusted_rpc = Switch(env.get("CF_V8_TRUST_RPC_JOURNAL", "off")) == Switch.ON
+        if trusted_rpc and env.get("CF_V5_RPC_JSONL"):
+            raise ValueError("Fixture RPC telemetry cannot supply trusted recurrence")
+        threat = ThreatProjection(threat_path, env["CF_GATEWAY_EVIDENCE_DB"], HashProvider.from_flags(flags),
+                                  correlation=live.correlation if live else None, trusted_rpc=trusted_rpc)
     gateway = Gateway(settings, evidence, streams=streams, enable_verify=flags.verify == Switch.ON,
-                      live=live, stream_key=stream_key, coverage=coverage)
+                      live=live, stream_key=stream_key, coverage=coverage, threat=threat)
     child_env = {key: value for key, value in env.items() if not key.startswith(
-        ("CF_GATEWAY_", "CF_V5_", "CF_V6_", "CF_V7_", "V2_TELEGRAM_"))}
+        ("CF_GATEWAY_", "CF_V5_", "CF_V6_", "CF_V7_", "CF_V8_", "V2_TELEGRAM_"))}
     if stream_key:
         child_env["CF_V5_INTERNAL_KEY"] = stream_key
         child_env["CF_V5_ALERT_DB"] = env["CF_V5_ALERT_DB"]

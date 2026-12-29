@@ -103,7 +103,8 @@ def relay_headers(raw, response=False, legacy=False):
 
 
 class Gateway:
-    def __init__(self, settings, evidence, streams=(), enable_verify=True, live=None, stream_key=None, coverage=None):
+    def __init__(self, settings, evidence, streams=(), enable_verify=True, live=None, stream_key=None, coverage=None,
+                 threat=None):
         self.settings = settings
         self.evidence = evidence
         self.live = live
@@ -119,6 +120,13 @@ class Gateway:
             self.routes += (COVERAGE_ROUTE,)
         else:
             self.coverage_route = None
+        self.threat = threat
+        self.threat_route = None
+        if threat is not None:
+            from cf_v2.threat_projection import THREAT_ROUTE
+
+            self.threat_route = THREAT_ROUTE
+            self.routes += (THREAT_ROUTE,)
         if any(route.transport not in {"ws", "sse"} or route.permission is None or not SAFE_RAW.fullmatch(route.path.encode())
                or "{" in route.path or "}" in route.path for route in streams):
             raise ValueError("Stream entries must declare authenticated fixed paths")
@@ -143,6 +151,8 @@ class Gateway:
                            for component, job, probe in self.health_workers()]
             else:
                 workers = [asyncio.create_task(self.evidence.persist()), asyncio.create_task(self.evidence.anchor())]
+            if self.threat is not None:
+                workers.append(asyncio.create_task(self.threat.run()))
             try:
                 async with self.live.lifespan() if self.live else nullcontext():
                     yield
@@ -383,6 +393,20 @@ class Gateway:
             async with asyncio.timeout(route.deadline):
                 payload = await asyncio.to_thread(self.coverage.get)
             return JSONResponse(payload.model_dump(mode="json"))
+        if route is self.threat_route:
+            from sqlite3 import Error as SQLiteError
+
+            incident = params["incident_id"]
+            if not re.fullmatch(r"[A-Za-z0-9._~-]{1,255}", incident):
+                raise Denied(422, "gw_schema_invalid")
+            if not self.threat.healthy:
+                raise Denied(503, "gw_evidence_unavailable")
+            try:
+                async with asyncio.timeout(route.deadline):
+                    payload = await asyncio.to_thread(self.threat.get, incident)
+            except (SQLiteError, TimeoutError):
+                raise Denied(503, "gw_evidence_unavailable") from None
+            return JSONResponse(payload, headers={"Cache-Control": "no-store"})
         verdict = discretionary(request.scope["query_string"], data, content_type)
         if verdict:
             if self.settings.mode == "enforce":

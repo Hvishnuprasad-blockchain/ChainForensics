@@ -1,11 +1,13 @@
 """Phase timing for the original Slice 5 loopback overhead fixture."""
 
+import asyncio
 import json
 import os
 from collections import Counter
 from contextlib import contextmanager
 from contextvars import ContextVar
 from functools import wraps
+from pathlib import Path
 from statistics import median
 from time import monotonic, thread_time
 
@@ -25,6 +27,9 @@ def timings(request, monkeypatch):
         return
     client_spans = []
     worker_spans = []
+    loop_lags = []
+    pressure_path = Path('/proc/pressure/cpu')
+    pressure_before = pressure_path.read_text().strip() if pressure_path.is_file() else None
     methods = Counter()
     control = os.environ.get('CF_V9_PROFILE_IDLE_CONTROL') == '1'
     fixture_states = iter(('prepared', 'submitted', 'included'))
@@ -32,6 +37,16 @@ def timings(request, monkeypatch):
     active_worker = ContextVar('anchor profile worker', default=False)
     post, exchange = httpx.AsyncClient.post, LocalUpstream.exchange
     step, writer, send = AnchorWorker.step, DecisionJournal._write, Session.send
+    async_send = httpx.AsyncClient.send
+
+    async def trace_client(self, request, *args, **kwargs):
+        spans = active_request.get()
+        if spans is not None and self.base_url.port != 18546:
+            async def trace(name, _info):
+                spans.setdefault('trace', {})[name] = monotonic()
+
+            request.extensions['trace'] = trace
+        return await async_send(self, request, *args, **kwargs)
 
     def metric(label, start, cpu):
         worker_spans.append((label, start, monotonic(), thread_time() - cpu))
@@ -43,9 +58,17 @@ def timings(request, monkeypatch):
         spans = {}
         token = active_request.set(spans)
         start = monotonic()
+        loop = asyncio.get_running_loop()
+        scheduled = loop.time() + .005
+
+        def probe():
+            loop_lags.append((monotonic(), max(0, loop.time() - scheduled)))
+
+        handle = loop.call_at(scheduled, probe)
         try:
             return await post(self, url, *args, **kwargs)
         finally:
+            handle.cancel()
             active_request.reset(token)
             client_spans.append((start, monotonic(), spans))
 
@@ -109,6 +132,7 @@ def timings(request, monkeypatch):
         return measured
 
     monkeypatch.setattr(httpx.AsyncClient, 'post', proxy_request)
+    monkeypatch.setattr(httpx.AsyncClient, 'send', trace_client)
     monkeypatch.setattr(LocalUpstream, 'exchange', rpc)
     monkeypatch.setattr(AnchorWorker, 'step', worker_step)
     monkeypatch.setattr(DecisionJournal, '_write', journal_write)
@@ -116,6 +140,8 @@ def timings(request, monkeypatch):
     for name in ('prepare', 'sample', 'publish', 'receipt'):
         monkeypatch.setattr(PolicyTransport, name, phase(name))
     yield
+    if pressure_before is not None:
+        print(f'PROFILE CPU pressure before={pressure_before!r} after={pressure_path.read_text().strip()!r}')
     print(f'PROFILE diagnostic_idle_control={control} worker_rpc_methods={dict(sorted(methods.items()))}')
     for phase_name in sorted({item[0] for item in worker_spans}):
         spans = [(end - start, cpu) for name, start, end, cpu in worker_spans if name == phase_name]
@@ -127,9 +153,17 @@ def timings(request, monkeypatch):
                        (pair[0][1] - pair[0][0]))
         for label, span in (('control', base), ('anchoring', concurrent)):
             print(f'PROFILE {label}: median_rpc_ms={1e3*median(row[2]["rpc"] for row in span):.3f}')
+            connects = sum('connection.connect_tcp.started' in row[2].get('trace', {}) for row in span)
+            print(f'PROFILE {label}: new_proxy_tcp_connections={connects}')
         for idle, busy in items[-3:][::-1]:
             overlap = sorted({name for name, start, end, _ in worker_spans
                               if start < busy[1] and end > busy[0]})
             print(f'PROFILE tail: idle_total_ms={1e3*(idle[1]-idle[0]):.3f} '
                   f'busy_total_ms={1e3*(busy[1]-busy[0]):.3f} idle_rpc_ms={1e3*idle[2]["rpc"]:.3f} '
                   f'busy_rpc_ms={1e3*busy[2]["rpc"]:.3f} overlaps={",".join(overlap)}')
+            trace = busy[2].get('trace', {})
+            started = trace.get('http11.receive_response_headers.started')
+            finished = trace.get('http11.receive_response_headers.complete')
+            headers_ms = 1e3 * (finished - started) if started is not None and finished is not None else None
+            lag = max((lag for when, lag in loop_lags if busy[0] <= when <= busy[1]), default=0)
+            print(f'PROFILE tail phase: header_wait_ms={headers_ms} max_timer_lag_ms={1e3*lag:.3f}')

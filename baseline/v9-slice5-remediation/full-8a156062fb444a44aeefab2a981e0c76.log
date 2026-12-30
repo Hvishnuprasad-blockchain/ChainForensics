@@ -1,0 +1,150 @@
+﻿....................................F................................... [ 22%]
+........................................................................ [ 45%]
+........................................................................ [ 68%]
+........................................................................ [ 90%]
+.............................                                            [100%]
+=================================== FAILURES ===================================
+_____________________ test_anchor_background_read_overhead _____________________
+
+live = namespace(node=<web3.main.Web3 object at 0x7f369451eea0>, ledger=<web3._utils.datatypes.Contract object at 0x7f3694578....AnchorWorker object at 0x7f36946a8cb0>, transport=<cf_v2.tx_firewall.anchor.PolicyTransport object at 0x7f36945456a0>)
+
+    def test_anchor_background_read_overhead(live):
+        async def run():
+            enrollment = replace(ENROLL, genesis=live.journal.scope['genesis'],
+                                 managed=frozenset(address.lower() for address in live.node.eth.accounts))
+            upstream = LocalUpstream(live.node.provider.endpoint_uri)
+            proxy = MonitorProxy(upstream, enrollment, AbiRegistry('fixture', {}), b'127.0.0.1:18546',
+                                 journal=live.journal)
+            await proxy.start()
+            try:
+                transport = httpx.ASGITransport(app=proxy, client=('127.0.0.1', 10001))
+                async with httpx.AsyncClient(base_url=PROXY, transport=transport, headers=HEADERS) as client:
+                    async def sample():
+                        times = []
+                        for request in range(40):
+                            before = monotonic()
+                            response = await client.post('/', json=envelope('eth_blockNumber', request_id=request))
+                            times.append((monotonic() - before) * 1000)
+                            assert response.json()['id'] == request and 'result' in response.json()
+                        return times
+    
+                    await client.post('/', json=envelope('eth_chainId'))
+                    baseline = await sample()
+                    record(live, 'overhead', critical=True)
+                    started = asyncio.Event()
+    
+                    async def advance():
+                        started.set()
+                        for expected in ('prepared', 'submitted', 'included'):
+                            assert await asyncio.to_thread(live.worker.step) == expected
+    
+                    busy = asyncio.create_task(advance())
+                    await asyncio.wait_for(started.wait(), 2)
+                    active = await sample()
+                    await asyncio.wait_for(busy, 6)
+                    overhead = sorted(with_anchor - direct for with_anchor, direct in zip(active, baseline, strict=True))
+                    p95, p99 = overhead[math.ceil(len(overhead) * .95) - 1], overhead[math.ceil(len(overhead) * .99) - 1]
+                    print(f'anchor-overhead loopback read-only n={len(overhead)} per arm '
+                          f'median={median(overhead):.3f}ms p95={p95:.3f}ms p99={p99:.3f}ms '
+                          f'max={max(overhead):.3f}ms errors=0')
+                    assert p95 <= 15 and p99 <= 40
+            finally:
+                proxy.worker.cancel()
+                await asyncio.gather(proxy.worker, return_exceptions=True)
+                await upstream.session.aclose()
+>       asyncio.run(run())
+
+integration_v2/test_v9_local.py:176: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.14/asyncio/runners.py:204: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/runners.py:127: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/base_events.py:719: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def run():
+        enrollment = replace(ENROLL, genesis=live.journal.scope['genesis'],
+                             managed=frozenset(address.lower() for address in live.node.eth.accounts))
+        upstream = LocalUpstream(live.node.provider.endpoint_uri)
+        proxy = MonitorProxy(upstream, enrollment, AbiRegistry('fixture', {}), b'127.0.0.1:18546',
+                             journal=live.journal)
+        await proxy.start()
+        try:
+            transport = httpx.ASGITransport(app=proxy, client=('127.0.0.1', 10001))
+            async with httpx.AsyncClient(base_url=PROXY, transport=transport, headers=HEADERS) as client:
+                async def sample():
+                    times = []
+                    for request in range(40):
+                        before = monotonic()
+                        response = await client.post('/', json=envelope('eth_blockNumber', request_id=request))
+                        times.append((monotonic() - before) * 1000)
+                        assert response.json()['id'] == request and 'result' in response.json()
+                    return times
+    
+                await client.post('/', json=envelope('eth_chainId'))
+                baseline = await sample()
+                record(live, 'overhead', critical=True)
+                started = asyncio.Event()
+    
+                async def advance():
+                    started.set()
+                    for expected in ('prepared', 'submitted', 'included'):
+                        assert await asyncio.to_thread(live.worker.step) == expected
+    
+                busy = asyncio.create_task(advance())
+                await asyncio.wait_for(started.wait(), 2)
+                active = await sample()
+                await asyncio.wait_for(busy, 6)
+                overhead = sorted(with_anchor - direct for with_anchor, direct in zip(active, baseline, strict=True))
+                p95, p99 = overhead[math.ceil(len(overhead) * .95) - 1], overhead[math.ceil(len(overhead) * .99) - 1]
+                print(f'anchor-overhead loopback read-only n={len(overhead)} per arm '
+                      f'median={median(overhead):.3f}ms p95={p95:.3f}ms p99={p99:.3f}ms '
+                      f'max={max(overhead):.3f}ms errors=0')
+>               assert p95 <= 15 and p99 <= 40
+E               assert (20.109787001274526 <= 15)
+
+integration_v2/test_v9_local.py:171: AssertionError
+----------------------------- Captured stdout call -----------------------------
+anchor-overhead loopback read-only n=40 per arm median=0.879ms p95=20.110ms p99=25.142ms max=25.142ms errors=0
+=============================== warnings summary ===============================
+../../../../home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+_____________________ test_actual_chain_anchor_tick_budget _____________________
+----------------------------- Captured stdout call -----------------------------
+anchor finality n=5 at 1 decision/s and 1 s blocks, median=3.065s p95=3.082s p99=3.082s max=3.082s max_worker_step=0.070s errors=0
+________________ test_sixteen_parallel_redemptions_and_restart _________________
+----------------------------- Captured stdout call -----------------------------
+16-way approval fixture: 1 consumed, 15 replay rejections, 0 admission gaps
+______________ test_launcher_explicit_enrollment_and_default_off _______________
+----------------------------- Captured stderr call -----------------------------
+Enforce unavailable: V9 authorization, policy execution and anchoring are incomplete.
+____________ test_default_off_remains_inert_and_enforce_unavailable ____________
+----------------------------- Captured stderr call -----------------------------
+Enforce unavailable: V9 authorization, policy execution and anchoring are incomplete.
+_________________________ test_rate_budget_and_failure _________________________
+------------------------------ Captured log call -------------------------------
+ERROR    cf_v2.gateway.evidence:evidence.py:45 gw_evidence_unavailable
+_________________________ test_heuristic_benign_corpus _________________________
+----------------------------- Captured stdout call -----------------------------
+Benign heuristic matches: 0/16
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.4-final-0 ________________
+
+Name                             Stmts   Miss  Cover   Missing
+--------------------------------------------------------------
+cf_v2/tx_firewall/anchor.py        324     38    88%   76, 97, 101, 104, 129, 135, 138-139, 150-151, 153, 162, 170-171, 190, 195, 201-202, 204, 207, 209, 214-215, 218, 223, 228, 238, 240, 257, 309, 317, 339, 385, 387, 403, 416-418
+cf_v2/tx_firewall/guardian.py      101     12    88%   45, 52, 57, 62, 68-75, 124
+cf_v2/tx_firewall/migration.py      42      0   100%
+--------------------------------------------------------------
+TOTAL                              467     50    89%
+1 failed, 316 passed, 1 warning in 49.05s
+Exit code 1

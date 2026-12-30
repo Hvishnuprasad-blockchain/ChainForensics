@@ -1,6 +1,6 @@
 # ADR V2-006 — Transaction firewall failure behavior
 
-**Status.** Proposed for explicit owner approval with V9 Slice 1. [Architecture and limits](V9_ARCHITECTURE_PROPOSAL.md)
+**Status.** Conditionally approved for Slice 2. The enforce column specifies the future contract. Slice 2 refuses enforce activation. [Architecture and limits](V9_ARCHITECTURE_PROPOSAL.md)
 
 The failure decision applies to the two screened submission methods. Off uses existing routing. In either routed mode, the RPC envelope, client access, method inventory and transport limits still apply. Supported unrelated methods continue through the proxy whenever its transport can serve them. Use existing upstream errors where available, and reason-coded, correlation-bearing local errors where the proxy made the decision. A notification receives the same treatment as a request with an ID, with outcome visibility through evidence and health only.
 
@@ -16,6 +16,8 @@ The failure decision applies to the two screened submission methods. Off uses ex
 | Proxy listener outage | Configured endpoint is unavailable for all RPC. Operators may restore monitor or explicitly return an authorized client to its existing off route, with an audited observation gap. | Configured endpoint is unavailable for all RPC. There is no client or service fallback for blocked or unscreened submissions. Restore the authorized endpoint in hold, verify journal, authorizations and routing, then explicitly release. |
 
 ### Evidence and response semantics
+
+- For Slice 2, decoder work is provisional and bounded. Queue overflow, an observation failure and an interrupted shutdown increment or expose redacted gap telemetry. No in-memory result has durable or finalized status. A stale or unavailable runtime snapshot has an explicit incomplete observation reason. Future enforce treats unavailable required state as an evidence hold.
 
 - A held request has an explicit reason and may also carry a block recommendation. Report `blocked` only for an applied policy denial. Health failures that prevent a decision are `held`. Malformed JSON-RPC gets protocol errors before any rule processing. Resource exhaustion rejected at transport admission gets an explicit overload response or connection failure. Track those events apart from firewall verdicts.
 - Commit enforce decisions and forward intents before handing an approved call to the node. Record the actual dispatch or action result separately. Do not downgrade an evaluated block on journal, simulation or RPC failure. A crash can leave a durable intent without a provable submission outcome. Use the original upstream error when present and expose ambiguity when the proxy cannot establish acceptance. No proxy retry on a lost client response.

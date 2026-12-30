@@ -1,8 +1,52 @@
 # V8 final qualification gate
 
-**V8 QUALIFICATION INCOMPLETE — OWNER DECISION REQUIRED**
+**V8 MILESTONE READY — AWAITING EXPLICIT OWNER APPROVAL**
 
-The subsequent owner decision resolves the suspension exception and records the bounded SSH feasibility investigation. This report preserves the original elapsed-budget result and candidate qualification evidence. [Owner decision report](V8_OWNER_DECISION_REPORT.md)
+**GENUINE OPERATIONAL VALIDATION — DEFERRED**
+
+## Owner-approved January 10, 2027 scope
+
+The owner explicitly selected Option B. The January 10 milestone accepts the existing controlled experimental ThreatScore evaluation, sensitivity analysis and technical qualification. Evaluation candidate `65d3ff364b948840fb8e9b7e7c83f37a92d2cf0f` is retained. Qualification evidence `1fa59790`, the suspension decision `7c783a2`, the dataset feasibility decision `b17a086`, and the initial criteria remain in the record. This amendment authorizes the controlled scope and exact-candidate hosted qualification. Final milestone approval remains with the owner. [Original criteria](V8_ARCHITECTURE_PROPOSAL.md) · [Suspension decision](V8_OWNER_DECISION_REPORT.md) · [Dataset feasibility](V8_FINAL_DATASET_FEASIBILITY.md)
+
+The original requirement, **distribution analysis on genuine incident data**, is **DEFERRED — GENUINE OPERATIONAL VALIDATION NOT COMPLETED**. The investigation found no verified authorized cohort compatible with all frozen inputs. The original CTU sample had no matching SSH authentication logs. The later inventory identified file pairs with independent authentication evidence still unverified. Alternative cohorts had unresolved access, licensing, provenance or compatibility, and a new detector would add validation and schedule uncertainty. The deferred requirement, CTU and Twente leads, and future exit criteria are recorded separately. [Future operational validation gate](V8_GENUINE_OPERATIONAL_VALIDATION.md)
+
+## Amended milestone acceptance matrix
+
+| Requirement | Disposition | Candidate evidence and limitations |
+| --- | --- | --- |
+| ThreatScore v1 and controlled sensitivity | **Passed** | Verified unchanged formula `0.30C + 0.50B + 0.15R + 0.05K`, half-even rounding and boundaries at 30, 50 and 75. The 1,400 synthetic combinations produced 41 Low, 347 Medium, 770 High and 242 Critical outcomes. The tested grid and weight perturbations describe controlled behavior. [Formula and sensitivity receipt](V8_SLICE_1_REPORT.md) |
+| Recovery verification, outbox and canonical reconciliation | **Passed** | Verified the approved predicates, scoped authorization, fenced and idempotent outbox, lost acknowledgment and restart reconciliation, provisional and finalized canonical states, supported reorganization and deep-reorganization hold. Migration, backup and guarded restoration checks passed. [Implementation and focused qualification](V8_SLICE_3_REPORT.md) |
+| Host integrity | **Passed for fixture integration** | Valid authenticated fixture observations reached scoring. Unauthorized, revoked, incomplete, inconsistent and out-of-scope evidence remained unscored. Production activation requires explicit enrollment. [Owner verification](V8_OWNER_DECISION_REPORT.md) |
+| Generated property workload and independent oracle | **Passed** | All 16 fixed seeds, 2,560 completed sequences, 99,840 generated operations, all eight binary combinations, and 75–80 activations per required fault category. Across the credited generated and actual-chain trials there were zero false confirmations in 2,958 ineligible attempts, zero unauthorized or duplicate successful logical confirmations and zero unexplained eligible outbox omissions. [Generated receipts](../baseline/v8-final/65d3ff364b948840fb8e9b7e7c83f37a92d2cf0f/property/summary.json) |
+| Total property elapsed budget | **ELAPSED BUDGET EXCEEDED — OWNER-APPROVED SUSPENSION EXCEPTION** | Recorded elapsed duration 32,534.071 seconds against 4,800 seconds, an overage of 27,734.071 seconds. Sum of seed execution times 2,124.648 seconds. All seeds met their individual limits. The original elapsed check remains failed. [Exception evidence](V8_OWNER_DECISION_REPORT.md#property-campaign-exception) |
+| Real-time and local-chain qualification | **Passed** | All 12 measured attempts completed, four healthy cases finalized and eight negative attempts had zero submissions and canonical writes. Actual-chain outage recovery, authorization, guarded restore, ambiguity and reorganization evidence remain bound to the candidate or verified identical inputs. [Measured and canonical evidence](#twelve-actual-elapsed-recovery-attempts) |
+| Backward compatibility, coverage and default-off behavior | **Passed** | Preserved the V1, golden API and protected deployment checks. Original and corrected V2 suites passed within 300 seconds with 425 and 429 passes and 87.46% coverage in both lanes. V8 core statement coverage was 89.40%, above the 85% floor. Both V8 switches default to off. [Cumulative and focused receipts](#regression-security-and-failed-run-history) |
+| Protected files, scans and dependencies | **Passed locally** | Both protected manifests verified all 107 paths before and after the isolated reruns. The protected diff against V7 approval was empty. The exact-candidate redacted scans found zero unresolved findings, and four prior dependency audit results were reused after identical-input checks. [Security and protected inputs](#regression-security-and-failed-run-history) |
+| Genuine incident distribution | **DEFERRED — GENUINE OPERATIONAL VALIDATION NOT COMPLETED** | Controlled results support the tested experimental conditions. Operational score distributions, population effectiveness and confidence calibration remain open. [Deferred gate](V8_GENUINE_OPERATIONAL_VALIDATION.md) |
+| Operational deployment | **Activation disabled** | Deployment-specific evidence authority, asset scope, credential validity and rotation, issuer independence, revocation and production signer and destination approval are prerequisites. Production readiness has not been established. [Activation prerequisites](V8_GENUINE_OPERATIONAL_VALIDATION.md#evidence-and-exit-criteria) |
+| Exact-candidate hosted qualification | **Passed** | All seven required checks passed on PR #8. All four workflows reported the exact candidate SHA on attempt 1. GitHub's PR merge tree also matched the candidate tree. [Hosted qualification details](#exact-candidate-hosted-qualification) |
+
+## Exact-candidate hosted qualification
+
+PR #8 remains open against `main` with head `65d3ff364b948840fb8e9b7e7c83f37a92d2cf0f`. The hosted workflow runs independently record that same SHA. GitHub's merge checkout tree matched candidate tree `5196325ea30c554681dbbd2123e07e5ec37c483b`. All seven checks succeeded on their first hosted attempt. No implementation changes or hosted reruns were needed. [PR #8](https://github.com/Hvishnuprasad-blockchain/ChainForensics/pull/8) · [Verified check receipts](../baseline/v8-final/65d3ff364b948840fb8e9b7e7c83f37a92d2cf0f/hosted/20261230T045835Z/status.txt) · [Tree verification](../baseline/v8-final/65d3ff364b948840fb8e9b7e7c83f37a92d2cf0f/hosted/tree-verification.txt)
+
+| Required check | Result |
+| --- | --- |
+| Lint (flake8) | [Success](https://github.com/Hvishnuprasad-blockchain/ChainForensics/actions/runs/52681998159/job/163038065413) |
+| Full Test Suite + Coverage | [Success](https://github.com/Hvishnuprasad-blockchain/ChainForensics/actions/runs/52681998159/job/163038166921) |
+| Smart Contract Tests (Hardhat) | [Success](https://github.com/Hvishnuprasad-blockchain/ChainForensics/actions/runs/52681998159/job/163038065022) |
+| regression | [Success](https://github.com/Hvishnuprasad-blockchain/ChainForensics/actions/runs/52681998272/job/163038065564) |
+| security | [Success](https://github.com/Hvishnuprasad-blockchain/ChainForensics/actions/runs/52681998272/job/163038065197) |
+| coverage-and-dependencies | [Success](https://github.com/Hvishnuprasad-blockchain/ChainForensics/actions/runs/52681998086/job/163038065156) |
+| integrity | [Success](https://github.com/Hvishnuprasad-blockchain/ChainForensics/actions/runs/52681998104/job/163038065015) |
+
+The hosted regression artifact verifies all 107 protected files before and after each lane. Each lane passed 141 V1 Python tests, seven V1 contract tests and the golden API check. The original V2 suite passed 425 tests in 160.99 seconds and the corrected suite passed 429 tests in 163.29 seconds, each with two separately qualified wall-clock skips. The redacted hosted security findings are preserved alongside these receipts. [Hosted workflow artifacts](../baseline/v8-final/65d3ff364b948840fb8e9b7e7c83f37a92d2cf0f/hosted/workflow-artifacts/)
+
+The amended controlled milestone is ready for explicit owner approval. Genuine operational validation and deployment enrollment remain separate. CI exercised the configured test and disposable-chain workflows.
+
+## Historical qualification record
+
+The following sections retain the evidence and status at the original gate before the milestone scope amendment. At that checkpoint the verdict was **V8 QUALIFICATION INCOMPLETE — OWNER DECISION REQUIRED**.
 
 ## Candidate and completion
 
@@ -126,7 +170,7 @@ The first seed probe failed because the counting filter treated the total config
 
 The first supplemental run passed the two host scope tests and failed three chain cases before their assertions because the qualification harness imported the wrong fixture setup. The rerun corrected the fixture import and passed all five cases in 14.49 seconds. The evaluation candidate did not change. [First supplemental run](../baseline/v8-final/65d3ff364b948840fb8e9b7e7c83f37a92d2cf0f/supplemental/) ? [Passing rerun](../baseline/v8-final/65d3ff364b948840fb8e9b7e7c83f37a92d2cf0f/supplemental-recheck/)
 
-## Owner decision gate
+## Original owner decision gate
 
 - Direct the disposition of the elapsed property campaign. The documented elapsed-time test failed by 27,734.071 seconds. The sixteen individual workload receipts meet their per-seed limits and count requirements.
 - Provide a compatible, authorized genuine incident cohort or explicitly authorize the adjacent SSH detector investigation and its independent adjudication and calibration. The proposed SSH scope and acceptance impact are recorded separately. [Dataset decision](V8_DATASET_DECISION.md)

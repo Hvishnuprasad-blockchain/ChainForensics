@@ -295,3 +295,6 @@
 | `docs_v2/V8_FINAL_DATASET_FEASIBILITY.md` | CTU metadata findings, alternative cohort feasibility and January 10 owner options |
 | `baseline/v8-final/ctu-hornet-final-inventory.json` | Directory-only evidence for all 195 inspected CTU dates and the 112 exact file pairs |
 | `baseline/v8-final/inspect_ctu_final_inventory.py` | Bounded publisher directory inventory that requests no observation files |
+| `docs_v2/V8_GENUINE_OPERATIONAL_VALIDATION.md` | Separately tracked future gate for genuine incident distribution and affected requalification |
+| `baseline/v8-final/hosted-v8.sh` | Controlled milestone candidate submission and exact-SHA check verification |
+| `baseline/v8-final/65d3ff364b948840fb8e9b7e7c83f37a92d2cf0f/hosted/` | PR #8 identity, merge-tree verification, hosted check snapshots and workflow evidence |

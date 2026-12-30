@@ -11,7 +11,7 @@
 | V6 | APPROVED. Slices 1–4 and the final gate passed. Approval recorded at `v2-V6-approved`. |
 | V7 | APPROVED. Local and hosted qualification passed. Approval recorded at `v2-V7-approved`. |
 | V8 | APPROVED under the controlled experimental milestone. Approval recorded at `v2-V8-approved`. Genuine operational validation is deferred. |
-| V9 | Pending |
+| V9 | Slice 1 proposal complete. Architecture, rules, failure ADR and qualification budgets await explicit owner approval. |
 | V10 | Pending |
 | V11 | Pending |
 | V12 | Pending |
@@ -400,3 +400,9 @@
 - **Done.** The owner explicitly approved the amended January 10, 2027 controlled experimental milestone for `65d3ff364b948840fb8e9b7e7c83f37a92d2cf0f`, with qualification record `287b8290f5e13f5d26e62884b76f8ab47a12da59`. Reverified all seven successful checks on open PR #8, both hosted cumulative lanes, both 107-path manifests, the empty protected-path diff from V7, the default-off flags and the amended acceptance matrix. The approval commit is identified by `v2-V8-approved`. [V8 gate report](V8_GATE_REPORT.md) · [PR #8](https://github.com/Hvishnuprasad-blockchain/ChainForensics/pull/8)
 - **Deferred.** Genuine incident distribution remains **DEFERRED — GENUINE OPERATIONAL VALIDATION NOT COMPLETED**. The elapsed-budget failure and owner-approved suspension exception are preserved. Recovery and host-tamper activation remain disabled pending deployment-specific enrollment. [Future operational gate](V8_GENUINE_OPERATIONAL_VALIDATION.md)
 - **Next.** Stop at V8 approval. PR #8 remains open at the qualified candidate. V9 awaits its original master prompt and explicit owner authorization.
+
+## V9 Slice 1 planning checkpoint
+
+- **Done.** Verified the V2, V6 and V8 approval references, V8 candidate/evidence ancestry and the exact annotated V8 tag. Reconstructed both protected baselines and independently read back 107 of 107 files in each. Protected paths, manifests and editor fixtures matched V7 approval. Existing V2 contracts matched V8 approval. Wrote the [architecture, rule table and qualification budgets](V9_ARCHITECTURE_PROPOSAL.md) and [failure ADR](ADR-V2-006-TX-FIREWALL-FAILURE.md).
+- **Next.** Stop at explicit owner review of the proxy design, rule table, failure handling and numerical acceptance criteria. Slice 2 requires approval.
+- **Blockers.** Owner approval is pending. This slice was documentation only and produced no runtime qualification results. V8 genuine operational validation remains deferred.

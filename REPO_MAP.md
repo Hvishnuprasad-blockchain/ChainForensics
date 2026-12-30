@@ -300,3 +300,10 @@
 | `baseline/v8-final/65d3ff364b948840fb8e9b7e7c83f37a92d2cf0f/hosted/` | PR #8 identity, merge-tree verification, hosted check snapshots and workflow evidence |
 
 V8's controlled experimental milestone approval is recorded at `v2-V8-approved`. The tag identifies the approval record for implementation `65d3ff364b948840fb8e9b7e7c83f37a92d2cf0f` and qualification evidence `287b8290f5e13f5d26e62884b76f8ab47a12da59`. Genuine operational validation remains a separate gate. [Approval and acceptance matrix](docs_v2/V8_GATE_REPORT.md) · [Deferred qualification](docs_v2/V8_GENUINE_OPERATIONAL_VALIDATION.md)
+
+## Sprint V9 Slice 1
+
+| Path | Purpose |
+| --- | --- |
+| `docs_v2/V9_ARCHITECTURE_PROPOSAL.md` | Proposed transaction proxy, rule and ABI tables, approvals, decision evidence and numerical qualification budgets |
+| `docs_v2/ADR-V2-006-TX-FIREWALL-FAILURE.md` | Proposed per-failure behavior for monitor and enforce, RPC scope and recovery authority |

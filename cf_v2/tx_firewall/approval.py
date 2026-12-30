@@ -1,6 +1,6 @@
 """Local authorization workflow with atomic, journaled single-use redemption."""
 
-from contextlib import closing
+from contextlib import ExitStack, closing
 from dataclasses import dataclass, field
 from time import time
 from types import MappingProxyType
@@ -299,15 +299,6 @@ class ApprovalWorkflow:
             'action': proposal['action'], 'incident': proposal['incident'], 'revision': proposal['revision'],
         }
 
-    def _recheck(self, proposal, actor, projection, now):
-        if actor != proposal['approver']:
-            raise ApprovalError('APPROVER_UNAUTHORIZED', 403)
-        entry = self.enrollments[proposal['enrollment']]
-        result = self._evaluate(entry, projection, now)
-        if result.status != 'recommended':
-            raise ApprovalError(result.reason)
-        return entry
-
     def _read_projection(self, identity, actor):
         try:
             proposal = self.view(identity, actor)
@@ -322,7 +313,7 @@ class ApprovalWorkflow:
         return self._transition(identity, actor, display_digest, 'confirm', token)
 
     def _transition(self, identity, actor, display_digest, operation, token=None):
-        projection = self._read_projection(identity, actor)
+        projection = self._read_projection(identity, actor) if operation == 'issue' else None
         claims = None
         token_fault = None
         if operation == 'confirm':
@@ -330,12 +321,20 @@ class ApprovalWorkflow:
                 claims = self.signer.verify(token)
             except ApprovalError as fault:
                 token_fault = fault
-        with self.journal._write() as db:
+        # Exiting the journal context commits before the evidence reservation is released.
+        with ExitStack() as evidence, self.journal._write() as db:
             self._active(db)
             try:
                 proposal = self._proposal(db, identity)
+                if actor != proposal['approver']:
+                    raise ApprovalError('APPROVER_UNAUTHORIZED', 403)
+                entry = self.enrollments[proposal['enrollment']]
+                if operation == 'confirm' and self.projection is not None:
+                    projection = evidence.enter_context(self.projection.fenced(entry.incident))
                 now = int(self.clock())
-                entry = self._recheck(proposal, actor, projection, now)
+                decision = self._evaluate(entry, projection, now)
+                if decision.status != 'recommended':
+                    raise ApprovalError(decision.reason)
                 if display_digest != proposal['display_digest']:
                     raise ApprovalError('DISPLAY_MISMATCH', 422)
                 if operation == 'issue':

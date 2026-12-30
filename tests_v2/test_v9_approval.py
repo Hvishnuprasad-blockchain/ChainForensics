@@ -2,7 +2,7 @@ import asyncio
 import json
 import sqlite3
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import closing
+from contextlib import closing, contextmanager
 from secrets import token_bytes
 from threading import Barrier
 from time import time
@@ -37,6 +37,10 @@ class Projection:
     def get(self, incident):
         assert incident == 'incident-1'
         return self.record
+
+    @contextmanager
+    def fenced(self, incident):
+        yield self.get(incident) if self.healthy else None
 
 
 @pytest.fixture
@@ -292,9 +296,13 @@ def test_launcher_explicit_enrollment_and_default_off(tmp_path, system):
     env = {'CF_V9_POLICY_CONFIG': str(path), 'CF_V9_APPROVAL_SEED': encode(token_bytes(32))}
     assert configured_api(load_flags({}), env, settings, None, None) is None
     flags = load_flags({'V2_TX_FIREWALL': 'monitor'})
+    system.projection.path = tmp_path / 'projection.sqlite3'
     api = configured_api(flags, env, settings, system.projection, None)
     assert api.workflow.policy_version == 'sandbox-2' and api.telegram is None
     assert not api.workflow.guardian_enrolled
+    system.projection.path = system.journal.path
+    with pytest.raises(ValueError, match='distinct SQLite files'):
+        configured_api(flags, env, settings, system.projection, None)
     with pytest.raises(SystemExit, match='2'):
         proxy_main([], {'V2_TX_FIREWALL': 'enforce', 'V2_GUARDIAN': 'on'})
 
@@ -318,9 +326,91 @@ def test_external_writer_contention_exposes_gap_without_consuming_approval(syste
     flow = system.workflow
     identity, display = proposal(flow)
     token = flow.issue(identity, APPROVER, display)['token']
+    before = records(system)
     with closing(sqlite3.connect(system.journal.path)) as writer:
         writer.execute('BEGIN IMMEDIATE')
         with pytest.raises(sqlite3.OperationalError, match='locked'):
             flow.confirm(identity, APPROVER, display, token)
         assert not flow.view(identity, APPROVER)['consumed']
+        assert records(system) == before
+    assert flow.confirm(identity, APPROVER, display, token)['status'] == 'consumed'
+
+
+@pytest.fixture
+def live_revision(system, tmp_path):
+    path = tmp_path / 'projection.sqlite3'
+    projection = ThreatEvidence(SimpleNamespace(path=path, healthy=True))
+    with closing(sqlite3.connect(path)) as db, db:
+        db.execute('CREATE TABLE v8_threat_revision (incident TEXT, position INTEGER, revision TEXT, payload BLOB)')
+
+    def publish(revision, position):
+        with closing(sqlite3.connect(path, timeout=0)) as db, db:
+            db.execute('BEGIN IMMEDIATE')
+            db.execute('INSERT INTO v8_threat_revision VALUES (?,?,?,?)',
+                       ('incident-1', position, revision, canonical_bytes(system.projection.record)))
+
+    publish(REVISION, 1)
+    system.workflow.projection = projection
+    return path, publish
+
+
+def test_revision_change_during_admission_prevents_consumption(system, live_revision, monkeypatch):
+    _, publish = live_revision
+    flow = system.workflow
+    identity, display = proposal(flow)
+    token = flow.issue(identity, APPROVER, display)['token']
+    original_write = system.journal._write
+
+    @contextmanager
+    def publish_before_admission():
+        publish('revised-during-admission', 2)
+        with original_write() as db:
+            yield db
+
+    with monkeypatch.context() as patch:
+        patch.setattr(system.journal, '_write', publish_before_admission)
+        with pytest.raises(ApprovalError, match='EVIDENCE_STALE'):
+            flow.confirm(identity, APPROVER, display, token)
+    assert not flow.view(identity, APPROVER)['consumed']
+    audit = records(system)
+    assert audit[-1]['reason'] == 'EVIDENCE_STALE'
+    assert {row['action'] for row in audit}.isdisjoint({'approval_confirmed', 'approval_consumed'})
+
+
+def test_projection_reservation_spans_commit_and_valid_approval_is_single_use(system, live_revision, monkeypatch):
+    _, publish = live_revision
+    flow = system.workflow
+    identity, display = proposal(flow)
+    token = flow.issue(identity, APPROVER, display)['token']
+    original_write = system.journal._write
+
+    @contextmanager
+    def verify_reservation_through_commit():
+        with original_write() as db:
+            yield db
+        assert flow.view(identity, APPROVER)['consumed']
+        with pytest.raises(sqlite3.OperationalError, match='locked'):
+            publish('concurrent-revision', 2)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(system.journal, '_write', verify_reservation_through_commit)
+        assert flow.confirm(identity, APPROVER, display, token)['status'] == 'consumed'
+    with pytest.raises(ApprovalError, match='APPROVAL_ALREADY_CONSUMED'):
+        flow.confirm(identity, APPROVER, display, token)
+    publish('revision-after-commit', 2)
+    assert flow.projection.get('incident-1')['revision_id'] == 'revision-after-commit'
+
+
+def test_busy_projection_leaves_no_approval_state_change(system, live_revision):
+    path, _ = live_revision
+    flow = system.workflow
+    identity, display = proposal(flow)
+    token = flow.issue(identity, APPROVER, display)['token']
+    before = records(system)
+    with closing(sqlite3.connect(path)) as writer:
+        writer.execute('BEGIN IMMEDIATE')
+        with pytest.raises(sqlite3.OperationalError, match='locked'):
+            flow.confirm(identity, APPROVER, display, token)
+        assert not flow.view(identity, APPROVER)['consumed']
+        assert records(system) == before
     assert flow.confirm(identity, APPROVER, display, token)['status'] == 'consumed'

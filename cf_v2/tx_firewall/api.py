@@ -3,7 +3,7 @@
 import asyncio
 import re
 import sqlite3
-from contextlib import closing
+from contextlib import closing, contextmanager
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -80,8 +80,23 @@ class ThreatEvidence:
     def get(self, incident):
         path = self.projection.path.as_uri() + '?mode=ro'
         with closing(sqlite3.connect(path, uri=True, timeout=0.1)) as db:
-            row = db.execute('SELECT revision,payload FROM v8_threat_revision WHERE incident=? '
-                             'ORDER BY position DESC LIMIT 1', (incident,)).fetchone()
+            return self._latest(db, incident)
+
+    @contextmanager
+    def fenced(self, incident):
+        if not self.healthy:
+            yield None
+            return
+        path = self.projection.path.as_uri() + '?mode=rw'
+        with closing(sqlite3.connect(path, uri=True, timeout=0)) as db:
+            # Reserve against the V8 writer without waiting or changing projection data.
+            db.execute('BEGIN IMMEDIATE')
+            yield self._latest(db, incident) if self.healthy else None
+
+    @staticmethod
+    def _latest(db, incident):
+        row = db.execute('SELECT revision,payload FROM v8_threat_revision WHERE incident=? '
+                         'ORDER BY position DESC LIMIT 1', (incident,)).fetchone()
         if row is None:
             return None
         return parse_json(row[1]) | {'revision_id': row[0]}
@@ -198,6 +213,9 @@ def configured_api(flags, env, settings, threat, telegram):
     local = SimpleNamespace(deployment=data['deployment'], chain_id=data['chain_id'],
                             genesis=fixed_hex(data['genesis'], 32))
     journal = DecisionJournal(data['journal'], local, data['principal'], HashProvider.from_flags(flags))
+    if journal.path == threat.path.resolve() or (
+            journal.path.exists() and threat.path.exists() and journal.path.samefile(threat.path)):
+        raise ValueError('The policy journal and V8 projection require distinct SQLite files')
     enrollments = {}
     for key, entry in data['enrollments'].items():
         if not SUBJECT.fullmatch(key):

@@ -1,0 +1,38 @@
+﻿No contracts to compile
+
+Running Mocha tests
+
+
+  ForensicLedgerV2
+    ✔ checks constructor policy and emits genesis configuration (124ms)
+    ✔ separates roles, emits writer transitions and enforces pause (100ms)
+    ✔ compares full event and batch heads atomically and rejects duplicates (108ms)
+    ✔ rejects unknown IDs, invalid layouts and mismatched stream policies (93ms)
+    ✔ checks both sequence guards using local forced storage
+    ✔ accepts Python native proofs including odd levels and historical roots (662ms)
+    ✔ rejects every malformed or unsupported proof class (2246ms)
+    ✔ captures gas for ledger state transitions and head reads (66ms)
+
+  PolicyLedger and disposable guardian
+    ✔ commits both SHA-512 words and the enrolled writer in the canonical event
+    ✔ rejects the admin as a ledger writer
+    ✔ rejects the guardian as a ledger writer
+    ✔ rejects the guest as a ledger writer
+    ✔ rejects skipped position
+    ✔ rejects wrong genesis digest
+    ✔ rejects duplicate full identities while allowing a distinct low word
+    ✔ rejects mismatched algorithm and rejects a nonzero low word for SHA-256
+    ✔ requires separate, nonzero enrolled roles
+    ✔ restricts pause to guardian and unpause to ADMIN
+
+  RecoveryRegistryV2
+    ✔ binds the companion and separates administrator, guardian and writers (54ms)
+    ✔ emits a receipt-bound event and preserves each full tagged identity
+    ✔ rejects configuration and input layout mismatches (48ms)
+
+
+  21 passing (4s)
+
+
+WARNING: hre.network.connect() is deprecated and will be removed in a future version. Use hre.network.create() or hre.network.getOrCreate() instead.
+Exit code 0

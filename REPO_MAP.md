@@ -388,3 +388,29 @@ V8's controlled experimental milestone approval is recorded at `v2-V8-approved`.
 | `baseline/v9-slice5/focused-2.log` | Expanded regression and second timing failure |
 | `baseline/v9-slice5/focused-3.log` | Final candidate regression, coverage and performance failure |
 | `baseline/v9-slice5/protected.log` | Postflight verification of the two 107-file manifests |
+
+## Sprint V9 Slice 5 performance remediation
+
+| Path | Purpose |
+| --- | --- |
+| `scripts_v2/v9_anchor_profile.py` | Phase timing and diagnostic idle control for the original overhead fixture |
+| `baseline/v9-slice5-remediation/baseline-0f5b28e500154b888d91e253d2434cd1.log` | Independent timing or profiling receipt |
+| `baseline/v9-slice5-remediation/candidate-profile-4549fa7f50dc4c29896b1405b2c3f477.log` | Independent timing or profiling receipt |
+| `baseline/v9-slice5-remediation/contracts-e91ef210dd2d4435a21d01f51edcf140.log` | Isolated contract regression |
+| `baseline/v9-slice5-remediation/final-repeat-1-51feba30e47e4b31b560669129f9e826.log` | Independent timing or profiling receipt |
+| `baseline/v9-slice5-remediation/final-repeat-2-9c9db0c0325b4a73a264ecdd9a0de9b3.log` | Independent timing or profiling receipt |
+| `baseline/v9-slice5-remediation/final-repeat-3-e01c53d7e5ad45d79b95c7ee61878876.log` | Independent timing or profiling receipt |
+| `baseline/v9-slice5-remediation/final-repeat-4-d410465ca08446c58a83c3da9aa01680.log` | Independent timing or profiling receipt |
+| `baseline/v9-slice5-remediation/final-repeat-5-b5997bd762b84c88b395cc9bdcb64f51.log` | Independent timing or profiling receipt |
+| `baseline/v9-slice5-remediation/focused-aef24f03645a40688257dafbaa05cc70.log` | Focused worker regression |
+| `baseline/v9-slice5-remediation/full-8a156062fb444a44aeefab2a981e0c76.log` | Full Slice 5 Python qualification attempt |
+| `baseline/v9-slice5-remediation/idle-control-3d4137dfe4cd455a9a23cf269db8cf7d.log` | Independent timing or profiling receipt |
+| `baseline/v9-slice5-remediation/profile-ac81c919445d47b39a6357f68c078f5d.log` | Independent timing or profiling receipt |
+| `baseline/v9-slice5-remediation/profile-d2cf102f0f554759b14f0448961e5fe6.log` | Independent timing or profiling receipt |
+| `baseline/v9-slice5-remediation/protected-a914923e4fb14cc99c43ffb76ebd9e34.log` | Protected manifest read-back |
+| `baseline/v9-slice5-remediation/recovered-original-tool-excerpt.txt` | Recovered original tool-output excerpt |
+| `baseline/v9-slice5-remediation/repeat-1-db9d68db85cc4e66b9166ccd20fac2fa.log` | Independent timing or profiling receipt |
+| `baseline/v9-slice5-remediation/repeat-2-14e82522eabd45518bb8b1fe8c13f452.log` | Independent timing or profiling receipt |
+| `baseline/v9-slice5-remediation/repeat-3-ea968da8038d454b8dcf524bca68436f.log` | Independent timing or profiling receipt |
+| `baseline/v9-slice5-remediation/repeat-4-0a1bd549b8e8449c9996a58027b91637.log` | Independent timing or profiling receipt |
+| `baseline/v9-slice5-remediation/repeat-5-0bddba0b354e4c5db9339eb076695746.log` | Independent timing or profiling receipt |

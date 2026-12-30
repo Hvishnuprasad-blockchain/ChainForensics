@@ -442,3 +442,9 @@
 - **Done.** Implemented the additive PolicyLedger, worker, and guardian and wallet authority review at `ca986a9e1bce2e40e4479918afe0c8eb6fb0a1cd`. Attempted focused qualification and retained the failures. The 21 contract tests passed. The Python result was 311 passed and one performance failure at 90.39% core coverage. Both protected baselines verified 107/107. [Slice 5 report](V9_SLICE_5_REPORT.md)
 - **Next.** Stop at the performance blocker. Await the owner's decision before further remediation or final qualification.
 - **Blockers.** Additional proxy latency while anchoring exceeded the p95 and p99 limits. Operational enforcement, guardian execution and wallet transaction execution remain disabled. V8 genuine operational validation remains deferred.
+
+## V9 Slice 5 performance remediation checkpoint
+
+- **Done.** Resumed the existing profile and batching changes. Recorded candidate `165b3581bfa18d1928cfd74edf6f051a9433a370` and qualification evidence `4923e40b759fcf53ef5544a021b2899946529afc`. Both protected baselines verified 107/107. [Slice 5 report](V9_SLICE_5_REPORT.md)
+- **Next.** Stop at the p95 gate for owner review.
+- **Blockers.** The full run measured 20.110 ms p95 and one of five independent repeats measured 15.138 ms against the 15 ms limit. The p99 and finality bounds passed on the final implementation. V8 genuine operational validation remains deferred.

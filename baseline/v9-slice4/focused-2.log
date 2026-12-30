@@ -1,0 +1,93 @@
+﻿.................................................................F...... [ 84%]
+.............                                                            [100%]
+=================================== FAILURES ===================================
+________________ test_sixteen_parallel_redemptions_and_restart _________________
+
+system = namespace(workflow=<cf_v2.tx_firewall.approval.ApprovalWorkflow object at 0x716a8fc2c730>, now=[2000000000], projectio...',), revocation=None, account=None, spender=None, token_id=None, duration_seconds=None, stop_at=None), approver=None)})
+
+    def test_sixteen_parallel_redemptions_and_restart(system):
+        flow = system.workflow
+        identity, display = proposal(flow)
+        tokens = [flow.issue(identity, APPROVER, display)['token'] for _ in range(2)]
+        barrier = Barrier(16, timeout=5)
+    
+        def redeem(index):
+            barrier.wait()
+            try:
+                return flow.confirm(identity, APPROVER, display, tokens[index % 2])['status']
+            except ApprovalError as error:
+                return error.reason
+    
+        with ThreadPoolExecutor(max_workers=16) as pool:
+>           outcomes = list(pool.map(redeem, range(16)))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests_v2/test_v9_approval.py:181: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.14/concurrent/futures/_base.py:639: in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/concurrent/futures/_base.py:311: in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/concurrent/futures/_base.py:443: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/concurrent/futures/_base.py:395: in __get_result
+    raise self._exception
+/usr/lib/python3.14/concurrent/futures/thread.py:86: in run
+    result = ctx.run(self.task)
+             ^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/concurrent/futures/thread.py:73: in run
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+tests_v2/test_v9_approval.py:176: in redeem
+    return flow.confirm(identity, APPROVER, display, tokens[index % 2])['status']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cf_v2/tx_firewall/approval.py:322: in confirm
+    return self._transition(identity, actor, display_digest, 'confirm', token)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cf_v2/tx_firewall/approval.py:333: in _transition
+    with self.journal._write() as db:
+         ^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <cf_v2.tx_firewall.journal.DecisionJournal object at 0x716a8ffee750>
+
+    @contextmanager
+    def _write(self):
+        deadline = monotonic() + WRITE_ADMISSION_SECONDS
+        if not self._writer.acquire(timeout=WRITE_ADMISSION_SECONDS):
+>           raise JournalUnavailable('Journal write admission timed out')
+E           cf_v2.tx_firewall.journal.JournalUnavailable: Journal write admission timed out
+
+cf_v2/tx_firewall/journal.py:58: JournalUnavailable
+=============================== warnings summary ===============================
+../../../../home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.4-final-0 ________________
+
+Name                            Stmts   Miss  Cover   Missing
+-------------------------------------------------------------
+cf_v2/tx_firewall/api.py          167     25    85%   54, 105, 109, 115, 120-121, 126, 128, 130, 136, 140, 145, 150, 162, 165, 170-172, 182, 186, 191, 197, 204, 208, 216
+cf_v2/tx_firewall/approval.py     291     24    92%   39, 50, 56, 77, 79, 91-95, 106, 108, 110, 160, 178, 204, 230, 234, 253, 258, 260, 263, 279, 359, 374
+cf_v2/tx_firewall/policy.py        92      4    96%   35, 58, 64, 116
+-------------------------------------------------------------
+TOTAL                             550     53    90%
+============================= slowest 5 durations ==============================
+5.35s call     tests_v2/test_gateway.py::test_streams_real_loopback
+2.88s call     tests_v2/test_v9_approval.py::test_sixteen_parallel_redemptions_and_restart
+0.62s call     tests_v2/test_gateway.py::test_v5_alert_snapshot_through_protected_gateway
+0.55s call     tests_v2/test_hashing_rule.py::test_v2_hashing_rule
+0.36s call     tests_v2/test_gateway.py::test_routes_mandatory_policy_and_evidence[monitor]
+=========================== short test summary info ============================
+FAILED tests_v2/test_v9_approval.py::test_sixteen_parallel_redemptions_and_restart
+1 failed, 84 passed, 1 warning in 19.28s
+Exit code 1

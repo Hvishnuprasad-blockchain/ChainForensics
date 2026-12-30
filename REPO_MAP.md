@@ -338,3 +338,19 @@ V8's controlled experimental milestone approval is recorded at `v2-V8-approved`.
 | `baseline/v9-slice3/focused-2.log` | Passing rerun with fixture connection warnings |
 | `baseline/v9-slice3/focused-3.log` | Final focused run, coverage and elapsed evidence |
 | `baseline/v9-slice3/protected.log` | Postflight verification of both 107-file protected baselines |
+
+## Sprint V9 Slice 4
+
+| Path | Purpose |
+| --- | --- |
+| `cf_v2/tx_firewall/policy.py` | Versioned, scoped policy recommendations and action schemas |
+| `cf_v2/tx_firewall/approval.py` | Signed approval tokens, durable redemption and journaled lifecycle |
+| `cf_v2/tx_firewall/api.py` | Protected approval routes, exact V8 evidence reader and Telegram delivery |
+| `cf_v2/gateway/policy_dashboard.js` | Same-origin approval review and deliberate confirmation |
+| `tests_v2/test_v9_policy.py` | Independent policy and evidence threshold fixtures |
+| `tests_v2/test_v9_approval.py` | Token, concurrency, journal, dashboard and Telegram fixtures |
+| `docs_v2/V9_SLICE_4_REPORT.md` | Exact implementation, focused results and owner review checkpoint |
+| `baseline/v9-slice4/focused-1.log` | Retained initial dashboard fixture and contention failures |
+| `baseline/v9-slice4/focused-2.log` | Retained contention result after fixture and writer-section correction |
+| `baseline/v9-slice4/focused-3.log` | Final focused result, coverage and concurrency breakdown |
+| `baseline/v9-slice4/protected.log` | Postflight verification of both 107-file protected baselines |

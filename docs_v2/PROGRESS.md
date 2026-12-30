@@ -11,7 +11,7 @@
 | V6 | APPROVED. Slices 1–4 and the final gate passed. Approval recorded at `v2-V6-approved`. |
 | V7 | APPROVED. Local and hosted qualification passed. Approval recorded at `v2-V7-approved`. |
 | V8 | APPROVED under the controlled experimental milestone. Approval recorded at `v2-V8-approved`. Genuine operational validation is deferred. |
-| V9 | Slice 3 complete under explicit owner authorization. Owner review required before Slice 4. |
+| V9 | Slice 4 complete under explicit owner authorization. Owner review required before Slice 5. |
 | V10 | Pending |
 | V11 | Pending |
 | V12 | Pending |
@@ -418,3 +418,9 @@
 - **Done.** Owner accepted Slice 2 and authorized Slice 3 only. Added the rule table, rolling source limits, bounded simulation and atomic local monitor journal in `037c9a16511bf18ffd7e4bfec69f3d98e29a6931`. The final WSL2 focused run passed 68 tests in 9.64 s at 93.19% core statement coverage. Both original and corrected manifests independently verified 107 of 107 protected files before and after testing. [Slice 3 report](V9_SLICE_3_REPORT.md)
 - **Next.** Stop for owner review. Slice 4 requires explicit authorization. Verify the V3 critical-anchoring clarification before Slice 5.
 - **Blockers.** Operational enforce remains unavailable. Final qualification budgets and external journal contention remain to be measured. V8 genuine operational validation remains deferred.
+
+## V9 Slice 4 completion
+
+- **Done.** Owner accepted Slice 3 and authorized Slice 4 only. Added enrolled policy recommendations, signed single-use approval, protected API and dashboard confirmation, and fixture-qualified Telegram delivery in `9199042d2a7a205ab854746960f79124ca2dc77f`. Final WSL2 run passed 85 tests in 17.32 s at 90.36% core statement coverage. Both manifests independently verified all 107 protected files before and after testing. [Slice 4 report](V9_SLICE_4_REPORT.md)
+- **Next.** Stop for owner review. Verify the V3 critical-anchoring clarification before Slice 5.
+- **Blockers.** Operational enforce and execution remain disabled. Sixteen parallel redemptions produced one successful consumption and one journal admission gap. Final concurrency and latency budgets remain unmeasured. V8 genuine operational validation remains deferred.

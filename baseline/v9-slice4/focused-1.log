@@ -1,0 +1,259 @@
+﻿.................................................................F.F.... [ 86%]
+...........                                                              [100%]
+=================================== FAILURES ===================================
+________________ test_sixteen_parallel_redemptions_and_restart _________________
+
+system = namespace(workflow=<cf_v2.tx_firewall.approval.ApprovalWorkflow object at 0x72ab0882cf70>, now=[2000000000], projectio...',), revocation=None, account=None, spender=None, token_id=None, duration_seconds=None, stop_at=None), approver=None)})
+
+    def test_sixteen_parallel_redemptions_and_restart(system):
+        flow = system.workflow
+        identity, display = proposal(flow)
+        tokens = [flow.issue(identity, APPROVER, display)['token'] for _ in range(2)]
+        barrier = Barrier(16, timeout=5)
+    
+        def redeem(index):
+            barrier.wait()
+            try:
+                return flow.confirm(identity, APPROVER, display, tokens[index % 2])['status']
+            except ApprovalError as error:
+                return error.reason
+    
+        with ThreadPoolExecutor(max_workers=16) as pool:
+>           outcomes = list(pool.map(redeem, range(16)))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests_v2/test_v9_approval.py:180: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.14/concurrent/futures/_base.py:639: in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/concurrent/futures/_base.py:311: in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/concurrent/futures/_base.py:450: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/concurrent/futures/_base.py:395: in __get_result
+    raise self._exception
+/usr/lib/python3.14/concurrent/futures/thread.py:86: in run
+    result = ctx.run(self.task)
+             ^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/concurrent/futures/thread.py:73: in run
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+tests_v2/test_v9_approval.py:175: in redeem
+    return flow.confirm(identity, APPROVER, display, tokens[index % 2])['status']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cf_v2/tx_firewall/approval.py:322: in confirm
+    return self._transition(identity, actor, display_digest, 'confirm', token)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cf_v2/tx_firewall/approval.py:326: in _transition
+    with self.journal._write() as db:
+         ^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <cf_v2.tx_firewall.journal.DecisionJournal object at 0x72ab08bee990>
+
+    @contextmanager
+    def _write(self):
+        deadline = monotonic() + WRITE_ADMISSION_SECONDS
+        if not self._writer.acquire(timeout=WRITE_ADMISSION_SECONDS):
+>           raise JournalUnavailable('Journal write admission timed out')
+E           cf_v2.tx_firewall.journal.JournalUnavailable: Journal write admission timed out
+
+cf_v2/tx_firewall/journal.py:58: JournalUnavailable
+_______ test_dashboard_and_telegram_require_independent_gateway_approval _______
+
+system = namespace(workflow=<cf_v2.tx_firewall.approval.ApprovalWorkflow object at 0x72ab088c4520>, now=[2000000000], projectio...',), revocation=None, account=None, spender=None, token_id=None, duration_seconds=None, stop_at=None), approver=None)})
+
+    def test_dashboard_and_telegram_require_independent_gateway_approval(system):
+        async def run():
+            now = int(time())
+            credentials = Credentials('fixture', 'gateway', SigningKey('key', token_bytes(64), now - 10, now + 600))
+            settings = Settings('monitor', 'http://127.0.0.1:8001', ORIGIN, frozenset({'https://other.test'}), credentials)
+            sender = FakeTelegram()
+            delivery = TelegramDelivery(sender, ['-123'], ORIGIN)
+            api = PolicyAPI(system.workflow, ORIGIN, delivery)
+            gateway = Gateway(settings, GatewayEvidence(), policy_api=api)
+            bare = Gateway(settings, GatewayEvidence())
+            operator = {'Authorization': 'Bearer ' + credentials.issue(OPERATOR, ('read', 'operate'))}
+            approver = credentials.issue(APPROVER, ('read', 'operate'))
+            reader = {'Authorization': 'Bearer ' + credentials.issue(APPROVER, ('read',))}
+            transport = httpx.ASGITransport(app=gateway)
+            async with httpx.AsyncClient(transport=transport, base_url=ORIGIN) as client:
+                assert (await client.get('/_gateway/healthz')).json() == {'status': 'ok'}
+                assert (await client.get('/dashboard/')).text.find('/dashboard/policy/') >= 0
+                assert 'Confirm approval' in (await client.get('/dashboard/policy/')).text
+                assert 'confirmed: true' in (await client.get('/_gateway/policy.js')).text
+                assessed = await client.post('/v2/policy/evaluate/revoke', headers=operator)
+                identity = assessed.json()['proposal_id']
+                path = f'/v2/policy/approvals/{identity}'
+                assert (await client.get(path)).status_code == 401
+                assert (await client.get(path, headers=operator)).status_code == 403
+                assert (await client.post(path + '/telegram', headers=operator)).json() == {'status': 'delivered'}
+                method, message = sender.messages[0]
+                assert method == 'sendMessage' and message['chat_id'] == '-123'
+                button = message['reply_markup']['inline_keyboard'][0][0]
+                assert set(button) == {'text', 'url'} and button['url'].endswith(f'?proposal={identity}')
+                assert approver not in str(message) and len(sender.messages) == 1
+                assert (await client.post(path + '/confirm', json=message)).status_code == 401
+                display = (await client.get(path, headers=reader)).json()['display_digest']
+                assert (await client.post(path + '/issue', headers=reader, json={'display_digest': display})).status_code == 403
+                session = await client.post('/_gateway/session', headers={'Origin': ORIGIN, 'Authorization': 'Bearer ' + approver})
+                assert session.status_code == 204 and COOKIE in client.cookies
+                browser = {'Origin': ORIGIN, 'Sec-Fetch-Site': 'same-origin'}
+                bad_origin = browser | {'Origin': 'https://other.test'}
+                assert (await client.post(path + '/issue', headers=bad_origin, json={'display_digest': display})).status_code == 403
+                issued = await client.post(path + '/issue', headers=browser, json={'display_digest': display})
+                assert issued.status_code == 200 and issued.headers['Cache-Control'] == 'no-store'
+                payload = {'display_digest': display, 'token': issued.json()['token'], 'confirmed': False}
+                assert (await client.post(path + '/confirm', headers=browser, json=payload)).status_code == 422
+                done = await client.post(path + '/confirm', headers=browser, json=payload | {'confirmed': True})
+                assert done.status_code == 200 and done.json()['execution'] == 'disabled'
+                assert issued.json()['token'] not in json.dumps(records(system))
+            async with httpx.AsyncClient(transport=httpx.ASGITransport(app=bare), base_url=ORIGIN) as client:
+                assert (await client.get('/_gateway/healthz')).json() == {'status': 'ok'}
+                assert (await client.get('/dashboard/policy/')).status_code == 404
+                assert '/dashboard/policy/' not in (await client.get('/dashboard/')).text
+>       asyncio.run(run())
+
+tests_v2/test_v9_approval.py:268: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.14/asyncio/runners.py:204: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/runners.py:127: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/base_events.py:719: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests_v2/test_v9_approval.py:234: in run
+    assert (await client.get('/_gateway/healthz')).json() == {'status': 'ok'}
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/httpx/_client.py:1768: in get
+    return await self.request(
+/home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/httpx/_client.py:1540: in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/httpx/_client.py:1629: in send
+    response = await self._send_handling_auth(
+/home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/httpx/_client.py:1657: in _send_handling_auth
+    response = await self._send_handling_redirects(
+/home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/httpx/_client.py:1694: in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/httpx/_client.py:1730: in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <httpx.ASGITransport object at 0x72ab0897f770>
+request = <Request('GET', 'https://gateway.test/_gateway/healthz')>
+
+    async def handle_async_request(
+        self,
+        request: Request,
+    ) -> Response:
+        assert isinstance(request.stream, AsyncByteStream)
+    
+        # ASGI scope.
+        scope = {
+            "type": "http",
+            "asgi": {"version": "3.0"},
+            "http_version": "1.1",
+            "method": request.method,
+            "headers": [(k.lower(), v) for (k, v) in request.headers.raw],
+            "scheme": request.url.scheme,
+            "path": request.url.path,
+            "raw_path": request.url.raw_path.split(b"?")[0],
+            "query_string": request.url.query,
+            "server": (request.url.host, request.url.port),
+            "client": self.client,
+            "root_path": self.root_path,
+        }
+    
+        # Request.
+        request_body_chunks = request.stream.__aiter__()
+        request_complete = False
+    
+        # Response.
+        status_code = None
+        response_headers = None
+        body_parts = []
+        response_started = False
+        response_complete = create_event()
+    
+        # ASGI callables.
+    
+        async def receive() -> dict[str, typing.Any]:
+            nonlocal request_complete
+    
+            if request_complete:
+                await response_complete.wait()
+                return {"type": "http.disconnect"}
+    
+            try:
+                body = await request_body_chunks.__anext__()
+            except StopAsyncIteration:
+                request_complete = True
+                return {"type": "http.request", "body": b"", "more_body": False}
+            return {"type": "http.request", "body": body, "more_body": True}
+    
+        async def send(message: typing.MutableMapping[str, typing.Any]) -> None:
+            nonlocal status_code, response_headers, response_started
+    
+            if message["type"] == "http.response.start":
+                assert not response_started
+    
+                status_code = message["status"]
+                response_headers = message.get("headers", [])
+                response_started = True
+    
+            elif message["type"] == "http.response.body":
+                assert not response_complete.is_set()
+                body = message.get("body", b"")
+                more_body = message.get("more_body", False)
+    
+                if body and request.method != "HEAD":
+                    body_parts.append(body)
+    
+                if not more_body:
+                    response_complete.set()
+    
+        try:
+>           await self.app(scope, receive, send)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: 'Gateway' object is not callable
+
+/home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/httpx/_transports/asgi.py:170: TypeError
+=============================== warnings summary ===============================
+../../../../home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.4-final-0 ________________
+
+Name                            Stmts   Miss  Cover   Missing
+-------------------------------------------------------------
+cf_v2/tx_firewall/api.py          153     80    48%   53, 59-66, 76-100, 103-110, 113-137, 140-153, 161, 165, 170, 176, 183, 187, 195
+cf_v2/tx_firewall/approval.py     283     30    89%   39, 50, 56, 77, 79, 91-95, 106, 108, 110, 160, 178, 204, 230, 234, 246, 253, 258, 260, 263, 279, 350, 366, 385-389
+cf_v2/tx_firewall/policy.py        92      4    96%   35, 58, 64, 116
+-------------------------------------------------------------
+TOTAL                             528    114    78%
+============================= slowest 5 durations ==============================
+4.96s call     tests_v2/test_gateway.py::test_streams_real_loopback
+0.70s call     tests_v2/test_hashing_rule.py::test_v2_hashing_rule
+0.64s call     tests_v2/test_gateway.py::test_v5_alert_snapshot_through_protected_gateway
+0.38s call     tests_v2/test_gateway.py::test_routes_mandatory_policy_and_evidence[monitor]
+0.23s call     tests_v2/test_v9_approval.py::test_sixteen_parallel_redemptions_and_restart
+=========================== short test summary info ============================
+FAILED tests_v2/test_v9_approval.py::test_sixteen_parallel_redemptions_and_restart
+FAILED tests_v2/test_v9_approval.py::test_dashboard_and_telegram_require_independent_gateway_approval
+2 failed, 81 passed, 1 warning in 16.75s
+Exit code 1

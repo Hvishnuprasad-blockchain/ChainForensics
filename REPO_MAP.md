@@ -431,3 +431,21 @@ V8's controlled experimental milestone approval is recorded at `v2-V8-approved`.
 | `baseline/v9-slice5-remediation/second-repeat-3-4c4de68793a743e3bc216e458d7fc98e.log` | Independent latency repeat |
 | `baseline/v9-slice5-remediation/second-repeat-4-705ad4ae1cf44406a04786eb686be21e.log` | Independent latency repeat |
 | `baseline/v9-slice5-remediation/second-repeat-5-d64000445fe54901869fbd8208fc398b.log` | Independent latency repeat |
+
+## Sprint V9 Slice 5 third stability review
+
+| Path | Purpose |
+| --- | --- |
+| `baseline/v9-slice5-remediation/third-contracts-579d76e50f85448fb6a0fb444ecdcf1c.log` | Combined contract regression |
+| `baseline/v9-slice5-remediation/third-diag-1-b364dddd727349bd9e8a88d304e1d566.log` | Instrumented stability comparison |
+| `baseline/v9-slice5-remediation/third-diag-2-3c14a4251c0b40eabbe85f2e9bdaf118.log` | Instrumented stability comparison |
+| `baseline/v9-slice5-remediation/third-diag-3-0aa4946ccbf445be9fc6b8442e2404fd.log` | Instrumented stability comparison |
+| `baseline/v9-slice5-remediation/third-diag-4-73183f8bcbd04b53a8fe86b740e3ad80.log` | Instrumented stability comparison |
+| `baseline/v9-slice5-remediation/third-full-fe3748335b514df688315dfab08d6fc4.log` | Full uninstrumented Python run |
+| `baseline/v9-slice5-remediation/third-idle-59d363921d664797a5b8927791420e86.log` | Instrumented idle control |
+| `baseline/v9-slice5-remediation/third-protected-41ceedb72fcd49fe9f9c1a65420e0beb.log` | Protected baseline read-back |
+| `baseline/v9-slice5-remediation/third-repeat-1-0e14eee7385b4d908c52b504752aea04.log` | Independent uninstrumented timing repeat |
+| `baseline/v9-slice5-remediation/third-repeat-2-cb08210de48044aa8a2911c52628a158.log` | Independent uninstrumented timing repeat |
+| `baseline/v9-slice5-remediation/third-repeat-3-4ca469f6ae5245e4bd1b24e742d80bb0.log` | Independent uninstrumented timing repeat |
+| `baseline/v9-slice5-remediation/third-repeat-4-c816ba5b7aab4879a5101040b4d783fe.log` | Independent uninstrumented timing repeat |
+| `baseline/v9-slice5-remediation/third-repeat-5-527397ddf2cd4f2c9e0b0546baf6a3ee.log` | Independent uninstrumented timing repeat |

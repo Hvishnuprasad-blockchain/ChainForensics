@@ -454,3 +454,9 @@
 - **Done.** Profiled isolated and full runs and removed duplicate signing for exact prepared inputs at `7161e50972baba8782f5753d200cbecba07d4cdd`. Qualification `a3f636da4cb9fd7d0184d323d95e9c4147d238f3` records 318 passing Python tests, 21 passing contract tests, 89.64% core coverage and both 107-file manifest checks. [Slice 5 report](V9_SLICE_5_REPORT.md)
 - **Next.** Stop at the p95 gate for owner review.
 - **Blockers.** Three of five independent repeats passed. Two measured 16.538 ms and 15.929 ms p95 against 15 ms. The full Python run, p99 and finality passed. V8 genuine operational validation remains deferred.
+
+## V9 Slice 5 third stability checkpoint
+
+- **Done.** Profiled passing and failing trials on runtime `7161e50`. The unchanged candidate passed all five new official repeats, 318 Python tests and 21 contract tests at 89.64% core coverage. Both protected baselines verified 107/107. Qualification receipts are at `e133db4`. [Slice 5 report](V9_SLICE_5_REPORT.md)
+- **Next.** Owner review of the proposed qualification environment comparison.
+- **Blockers.** Earlier official misses on the same runtime and new diagnostic excursions leave p95 stability unresolved. Operational execution remains disabled. V8 genuine operational validation remains deferred.

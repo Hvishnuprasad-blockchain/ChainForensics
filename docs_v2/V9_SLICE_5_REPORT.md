@@ -1,6 +1,43 @@
 # V9 Slice 5 controlled implementation and qualification
 
-**V9 SLICE 5 REMEDIATION FAILED — BLOCKERS REMAIN**
+**V9 SLICE 5 REMEDIATION FAILED — ARCHITECTURE REVIEW REQUIRED**
+
+## Third performance stability review
+
+Verified `7161e50972baba8782f5753d200cbecba07d4cdd` as the runtime implementation, `a3f636da4cb9fd7d0184d323d95e9c4147d238f3` as its qualification commit, and `b0fb0cf8cb5e3728d900ef3b80277eed565ef769` as the starting report. The approved limits are 15 ms p95, 40 ms p99, 10 s p95 and 20 s maximum finality, and at least 85% core statement coverage. Read batching and exact local signature reuse remain on the tested implementation.
+
+Only the opt-in diagnostic profiler changed. It records httpcore connection and response-header events, a five-millisecond event-loop timer probe and WSL aggregate CPU pressure. The original fixture supplies the same 40 sequential reads per arm. The idle control substitutes an idle worker for diagnosis. Official performance runs omit the diagnostic hooks.
+
+| Diagnostic | p95 / p99 (ms) | Timer lag across three largest paired increases (ms) | Header wait across those requests (ms) |
+| --- | ---: | ---: | ---: |
+| [Active 1](../baseline/v9-slice5-remediation/third-diag-1-b364dddd727349bd9e8a88d304e1d566.log) | 18.238 / 22.951 | 10.306–18.829 | 1.468–7.572 |
+| [Active 2](../baseline/v9-slice5-remediation/third-diag-2-3c14a4251c0b40eabbe85f2e9bdaf118.log) | 15.109 / 17.217 | 7.522–10.425 | 2.418–8.552 |
+| [Active 3](../baseline/v9-slice5-remediation/third-diag-3-0aa4946ccbf445be9fc6b8442e2404fd.log) | 10.827 / 19.515 | 6.716–12.084 | 1.504–2.307 |
+| [Active 4](../baseline/v9-slice5-remediation/third-diag-4-73183f8bcbd04b53a8fe86b740e3ad80.log) | 12.817 / 20.369 | 8.377–16.696 | 1.592–7.363 |
+| [Idle control](../baseline/v9-slice5-remediation/third-idle-59d363921d664797a5b8927791420e86.log) | 3.326 / 4.285 | 2.204–2.563 | 1.717–1.867 |
+
+All four active runs used the same worker RPC inventory. Both timed arms opened zero new proxy TCP connections, and peak worker journal admission was 1.660–1.993 ms. The largest paired increases overlapped worker steps. They varied alongside response-header wait and timer delay, including delays on passing runs. Response-header wait includes the time before the client resumes, so it cannot distinguish Hardhat processing from socket and scheduler delay. Aggregate WSL CPU pressure was higher in the two failing diagnostic windows than in the passing windows. These observations support shared scheduling and RPC interference and leave their relative causes unresolved. They provide no safe implementation-level correction.
+
+### Third requalification
+
+Instrumentation commit `477ee2e0d31bebd97aa84a74b3723ac845907aad` and qualification receipt commit `e133db4906d36f2264797e49ba86cd03e8107bde` leave the tested runtime at `7161e50972baba8782f5753d200cbecba07d4cdd`. The five official repeats and full suite ran uninstrumented on the same disposable workspace. All reported zero proxy errors. Timing values below are additional milliseconds.
+
+| Official run | Median | p95 | p99 and maximum |
+| --- | ---: | ---: | ---: |
+| [Full Python](../baseline/v9-slice5-remediation/third-full-fe3748335b514df688315dfab08d6fc4.log) | 1.632 | 12.497 | 16.417 |
+| [Repeat 1](../baseline/v9-slice5-remediation/third-repeat-1-0e14eee7385b4d908c52b504752aea04.log) | -0.323 | 13.667 | 22.662 |
+| [Repeat 2](../baseline/v9-slice5-remediation/third-repeat-2-cb08210de48044aa8a2911c52628a158.log) | -0.720 | 14.021 | 15.205 |
+| [Repeat 3](../baseline/v9-slice5-remediation/third-repeat-3-4ca469f6ae5245e4bd1b24e742d80bb0.log) | 2.170 | 12.587 | 18.086 |
+| [Repeat 4](../baseline/v9-slice5-remediation/third-repeat-4-c816ba5b7aab4879a5101040b4d783fe.log) | -0.180 | 9.944 | 15.261 |
+| [Repeat 5](../baseline/v9-slice5-remediation/third-repeat-5-527397ddf2cd4f2c9e0b0546baf6a3ee.log) | -1.379 | 9.968 | 22.129 |
+
+Full Python passed **318 tests in 50.51 s**, with one existing warning and **424/473 core statements covered (89.64%)**. The five-record finality probe measured **3.061 s median** and **3.083 s p95, p99 and maximum**, with zero errors. All **21 contract tests** passed in 4 s with TypeChain disabled. Both protected manifests independently verified **107/107** before and after, with an empty protected diff against V8 approval. Operational enforcement, guardian execution and wallet transaction execution remain disabled. V8 genuine operational validation remains deferred. [Python receipt](../baseline/v9-slice5-remediation/third-full-fe3748335b514df688315dfab08d6fc4.log) · [Contract receipt](../baseline/v9-slice5-remediation/third-contracts-579d76e50f85448fb6a0fb444ecdcf1c.log) · [Postflight](../baseline/v9-slice5-remediation/third-protected-41ceedb72fcd49fe9f9c1a65420e0beb.log)
+
+The latest official series passed. The same runtime also produced the preceding official p95 failures of 16.538 and 15.929 ms. The new diagnostic series reproduced excursions under worker overlap. The combined evidence leaves performance stability unresolved. Slice 5 remains unapproved.
+
+### Qualification environment review proposal
+
+Use the same committed runtime, original workload, percentile calculation, sequence and acceptance thresholds in a dedicated local qualification window. Record host and WSL CPU affinity, cgroup limits, scheduler and CPU pressure, and fixture process lifecycle before each lane. Apply the existing 2 vCPU and 4 GiB qualification envelope and record competing host load. Run preregistered paired diagnostics with the existing profiler and add per-process scheduler and node-side RPC timing to distinguish host stalls from work in the worker and local node. Keep instrumented runs separate from official results. Then run all official repetitions and the full suite in the owner-approved environment, retaining every receipt. Review production architecture separately only if those comparisons show persistent worker-induced misses.
 
 ## Second targeted performance remediation
 

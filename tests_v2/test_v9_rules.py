@@ -3,6 +3,7 @@ import json
 import sqlite3
 import threading
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from dataclasses import replace
 from time import monotonic
 
@@ -200,7 +201,7 @@ def test_atomic_rollback_local_verification_and_schema(tmp_path):
         journal.rollback_empty()
     with pytest.raises(JournalUnavailable, match='scope'):
         DecisionJournal(journal.path, replace(ENROLL, deployment='other'), ENROLL.principal).initialize()
-    with sqlite3.connect(journal.path) as db:
+    with closing(sqlite3.connect(journal.path)) as db, db:
         db.execute('UPDATE v9_decisions SET digest = ? WHERE position = 1', ('invalid',))
     with pytest.raises(JournalUnavailable, match='verification'):
         journal.verify()
@@ -331,7 +332,7 @@ def test_real_loopback_simulation_and_state_recheck(local_node, tmp_path):  # no
                 await asyncio.wait_for(app.queue.join(), 2)
                 report = (await client.get('/health')).json()
                 assert report['recent'][0]['recommendation'] == 'allow'
-            with sqlite3.connect(journal.path) as ledger:
+            with closing(sqlite3.connect(journal.path)) as ledger:
                 record = json.loads(ledger.execute('SELECT payload FROM v9_decisions').fetchone()[0])
             assert record['simulation']['status'] == 'success' and record['anchor_status'] == 'unanchored'
             assert record['block_hash'] == record['simulation']['block_hash']
@@ -373,7 +374,7 @@ def test_reorganized_sample_discards_simulation_and_preserves_independent_match(
             await asyncio.wait_for(app.queue.join(), 2)
             assert calls == ['eth_sendTransaction', 'eth_getBlockByNumber', 'eth_getCode',
                              'eth_call', 'eth_getBlockByNumber']
-            with sqlite3.connect(app.journal.path) as ledger:
+            with closing(sqlite3.connect(app.journal.path)) as ledger:
                 record = json.loads(ledger.execute('SELECT payload FROM v9_decisions').fetchone()[0])
             assert record['recommendation'] == 'block' and record['primary_reason'] == 'DENYLIST_MATCH'
             assert {'STALE_STATE', 'SIMULATION_REQUIRED'} <= set(record['faults'])

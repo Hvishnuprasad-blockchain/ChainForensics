@@ -307,3 +307,19 @@ V8's controlled experimental milestone approval is recorded at `v2-V8-approved`.
 | --- | --- |
 | `docs_v2/V9_ARCHITECTURE_PROPOSAL.md` | Proposed transaction proxy, rule and ABI tables, approvals, decision evidence and numerical qualification budgets |
 | `docs_v2/ADR-V2-006-TX-FIREWALL-FAILURE.md` | Proposed per-failure behavior for monitor and enforce, RPC scope and recovery authority |
+
+## Sprint V9 Slice 2
+
+| Path | Purpose |
+| --- | --- |
+| `cf_v2/tx_firewall/__init__.py` | Local transaction observation package |
+| `cf_v2/tx_firewall/launch.py` | Default-off loopback monitor launcher and deployment enrollment |
+| `cf_v2/tx_firewall/proxy.py` | Bounded JSON-RPC transport and redacted provisional monitor observations |
+| `cf_v2/tx_firewall/decoder.py` | Managed and signed transaction envelope decoding and chain checks |
+| `cf_v2/tx_firewall/abi_registry.py` | Runtime-bound ABI registrations and supported token operations |
+| `tests_v2/test_v9_proxy.py` | RPC, monitor, isolation, failure and disposable Web3/Hardhat checks |
+| `tests_v2/test_v9_decoder.py` | Signed and managed format, ABI and unsupported interaction checks |
+| `docs_v2/V9_SLICE_2_REPORT.md` | Exact implementation, local usage, qualification and limitations |
+| `baseline/v9-slice2/focused-1.log` | Initial focused run with the retained monitor gap fixture failure |
+| `baseline/v9-slice2/focused-2.log` | Final focused run with coverage and elapsed evidence |
+| `baseline/v9-slice2/protected.log` | Independent verification of both 107-file protected baselines |

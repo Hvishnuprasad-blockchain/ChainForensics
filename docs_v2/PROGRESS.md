@@ -11,7 +11,7 @@
 | V6 | APPROVED. Slices 1–4 and the final gate passed. Approval recorded at `v2-V6-approved`. |
 | V7 | APPROVED. Local and hosted qualification passed. Approval recorded at `v2-V7-approved`. |
 | V8 | APPROVED under the controlled experimental milestone. Approval recorded at `v2-V8-approved`. Genuine operational validation is deferred. |
-| V9 | Slice 1 proposal complete. Architecture, rules, failure ADR and qualification budgets await explicit owner approval. |
+| V9 | Slice 2 complete under conditional Slice 1 approval. Owner review required before Slice 3. |
 | V10 | Pending |
 | V11 | Pending |
 | V12 | Pending |
@@ -406,3 +406,9 @@
 - **Done.** Verified the V2, V6 and V8 approval references, V8 candidate/evidence ancestry and the exact annotated V8 tag. Reconstructed both protected baselines and independently read back 107 of 107 files in each. Protected paths, manifests and editor fixtures matched V7 approval. Existing V2 contracts matched V8 approval. Wrote the [architecture, rule table and qualification budgets](V9_ARCHITECTURE_PROPOSAL.md) and [failure ADR](ADR-V2-006-TX-FIREWALL-FAILURE.md).
 - **Next.** Stop at explicit owner review of the proxy design, rule table, failure handling and numerical acceptance criteria. Slice 2 requires approval.
 - **Blockers.** Owner approval is pending. This slice was documentation only and produced no runtime qualification results. V8 genuine operational validation remains deferred.
+
+## V9 Slice 2 completion
+
+- **Done.** Implemented the opt-in local monitor proxy and versioned transaction/ABI decoder at `b3a1b6a624a6431c7c72b04191b68499641837a8`. Recorded the owner-required clarifications. Final WSL focused run passed 126 tests in 11.40 s at 87.88% statement coverage. Both protected lanes independently verified all 107 files before and after. [Slice 2 report](V9_SLICE_2_REPORT.md)
+- **Next.** Stop for owner review. Slice 3 requires explicit authorization.
+- **Blockers.** Enforce awaits rules, authorization and durable evidence dependencies. Final qualification budgets remain unmeasured. V8 genuine operational validation remains deferred.

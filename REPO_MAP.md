@@ -283,3 +283,8 @@
 | `docs_v2/V8_DATASET_DECISION.md` | Bounded source compatibility findings and separate SSH detector authorization proposal |
 | `docs_v2/V8_GATE_REPORT.md` | Candidate-bound qualification evidence and owner decision gate |
 | `baseline/v8-final/` | Candidate-specific focused, timing, property, chain and regression receipts |
+| `baseline/v8-final/run-local-lanes.sh` | Isolated cumulative and 300-second V2 rerun launcher with separate receipts per lane |
+| `baseline/v8-final/summarize-property.cjs` | Per-seed receipt verification and generated-operation, fault and budget totals |
+| `baseline/v8-final/run-property.sh` | Fixed-seed launcher with separate run directories and a durable campaign timing receipt |
+| `baseline/v8-final/test_host_enrollment_scope.py` | Supplemental journal tests for signed observations outside deployment or asset enrollment |
+| `baseline/v8-final/local_boundary_matrix.py` | Isolated-chain checks for concurrent workers, recurrence before send and conflicting RPC views |

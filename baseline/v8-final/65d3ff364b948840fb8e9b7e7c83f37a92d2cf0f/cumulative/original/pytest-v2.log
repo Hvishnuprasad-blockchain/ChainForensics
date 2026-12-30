@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: /var/tmp/cf-v8-gate.BFBIHE/original
+configfile: pytest.ini
+plugins: hypothesis-6.154.0, cov-7.1.0, anyio-4.16.0
+collected 427 items
+
+tests_v2/test_coverage_matrix.py .....                                   [  1%]
+tests_v2/test_flags.py ................................................. [ 12%]
+.                                                                        [ 12%]
+tests_v2/test_gateway.py ............                                    [ 15%]
+tests_v2/test_gateway_sql.py ..                                          [ 16%]
+tests_v2/test_hashing_rule.py ..                                         [ 16%]
+tests_v2/test_logging_strategy.py .........                              [ 18%]
+tests_v2/test_regression.py .......                                      [ 20%]
+tests_v2/test_security_event.py ........................................ [ 29%]
+.....                                                                    [ 30%]
+tests_v2/test_v2_integration.py ........................                 [ 36%]
+tests_v2/test_v2_integrity.py .......................................... [ 46%]
+.......................                                                  [ 51%]
+tests_v2/test_v2_integrity_properties.py ................                [ 55%]
+tests_v2/test_v3_experiment.py ...                                       [ 56%]
+tests_v2/test_v3_hash_study.py .                                         [ 56%]
+tests_v2/test_v3_report.py ...                                           [ 57%]
+tests_v2/test_v5_monitor.py ................                             [ 60%]
+tests_v2/test_v7_correlation.py ..........                               [ 63%]
+tests_v2/test_v7_coverage.py ..                                          [ 63%]
+tests_v2/test_v7_health.py ..............                                [ 66%]
+tests_v2/test_v8_host_projection.py .......                              [ 68%]
+tests_v2/test_v8_recovery_api_migration.py ....                          [ 69%]
+tests_v2/test_v8_recovery_evidence.py ...................                [ 74%]
+tests_v2/test_v8_recovery_outbox.py ..............                       [ 77%]
+tests_v2/test_v8_recovery_verifier.py ...............s                   [ 81%]
+tests_v2/test_v8_threat_projection.py ........                           [ 82%]
+tests_v2/test_v8_threat_score.py ....................................... [ 92%]
+.......                                                                  [ 93%]
+tests_v2/test_wallet_watcher.py ..........                               [ 96%]
+integration_v2/test_local_ledger.py ....                                 [ 96%]
+integration_v2/test_v7_local.py ........                                 [ 98%]
+integration_v2/test_v8_final_faults.py .                                 [ 99%]
+integration_v2/test_v8_recovery_local.py .s                              [ 99%]
+integration_v2/test_wallet_local.py Command exceeded 300 seconds
+
+Exit code = 124

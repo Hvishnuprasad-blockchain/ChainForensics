@@ -1,0 +1,9 @@
+{
+  "case": "conflicting_rpc_view",
+  "attempt": "sha512:2b3b7af08ffaf7cbfb8c952d8eee891d0c5f45d648fe9fc5f4d67d1cf8c436e9b0dd97621848eba32d3715e2a2b5f4ddc4d0a2d71ff8323fda50fa67e8c83242",
+  "application_submissions": 0,
+  "canonical_writes": 0,
+  "status": "unresolved",
+  "reason": "chain_conflict",
+  "canonical_receipt": null
+}

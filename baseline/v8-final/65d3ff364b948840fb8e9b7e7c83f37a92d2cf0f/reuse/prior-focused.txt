@@ -1,0 +1,7 @@
+baseline/v8-slice1 exit=0
+baseline/v8-slice2/final-python exit=0
+baseline/v8-slice2/wall-clock exit=0
+baseline/v8-slice2/registry-protected-lane exit=0
+baseline/v8-slice3/verified exit=0
+baseline/v8-slice3/contract exit=0
+Prior focused evidence directories match the owner-accepted Slice 3 commit byte-for-byte.

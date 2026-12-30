@@ -1,0 +1,8 @@
+Launcher commit receipt mtime (UTC) = 2026-12-29T18:38:20.4456381Z
+Launcher exit receipt mtime (UTC) = 2026-12-30T03:40:34.5164942Z
+Seed 8116 launch receipt (UTC) = 2026-12-29T18:49:37.7166456Z
+Seed 8116 exit receipt (UTC) = 2026-12-30T03:40:34.4920420Z
+Windows Power-Troubleshooter event 1 sleep time (UTC) = 2026-12-29T21:40:36.6719244Z
+Windows Power-Troubleshooter event 1 wake time (UTC) = 2026-12-30T03:39:53.3467355Z
+Windows Kernel-Power event 172 during the open seed (UTC) = 2026-12-29T18:50:36.1803592Z
+The prior campaign elapsed check uses unadjusted receipt mtimes. The recorded sleep interval is evidence of host suspension during the run and does not establish an uninterrupted campaign.

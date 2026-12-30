@@ -1,0 +1,9 @@
+{
+  "case": "recurrence_before_send",
+  "attempt": "sha512:c10992651e5a80b52e88b238140a42d2ece78de0338a640111d40b2dd1297c4d58c64de365becb777d482306308ebae285ec17909afab82a5530f31c80897684",
+  "application_submissions": 0,
+  "canonical_writes": 0,
+  "status": "blocked",
+  "reason": "recurrence",
+  "canonical_receipt": null
+}

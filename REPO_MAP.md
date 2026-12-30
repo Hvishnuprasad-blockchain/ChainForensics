@@ -363,3 +363,28 @@ V8's controlled experimental milestone approval is recorded at `v2-V8-approved`.
 | Path | Purpose |
 | --- | --- |
 | `docs_v2/V9_SLICE_5_ARCHITECTURE_PROPOSAL.md` | PolicyLedger, guardian, worker consistency, and qualification proposal awaiting owner authorization |
+
+## Sprint V9 Slice 5 controlled implementation
+
+| Path | Purpose |
+| --- | --- |
+| `contracts_v2/PolicyLedger.sol` | Additive ordered policy-decision commitments |
+| `contracts_v2/fixtures/V9PauseFixture.sol` | Disposable pause roles and allowance fixtures |
+| `cf_v2/tx_firewall/migration.py` | Atomic staging, migration, audit guards and backlog status |
+| `cf_v2/tx_firewall/anchor.py` | Scoped anchoring transport and canonical worker reconciliation |
+| `cf_v2/tx_firewall/guardian.py` | Read-only wallet authority validation and fixture pause capability |
+| `tests_v2/test_v9_journal.py` | Deterministic staging, worker failure and migration fixtures |
+| `test_v2/PolicyLedger.test.js` | Ledger and guardian role tests |
+| `integration_v2/test_v9_local.py` | Actual local-chain reconciliation, authority and timing checks |
+| `docs_v2/V9_SLICE_5_REPORT.md` | Implementation and focused qualification disposition |
+| `baseline/v9-slice5/workspace.txt` | Isolated Hardhat workspace identity |
+| `baseline/v9-slice5/contracts-1.log` | Retained full temporary filesystem failure |
+| `baseline/v9-slice5/contracts-2.log` | Retained command-option failure after compile |
+| `baseline/v9-slice5/contracts-3.log` | Retained shell command terminator failure |
+| `baseline/v9-slice5/contracts-4.log` | New contract and guardian fixture results |
+| `baseline/v9-slice5/contracts-5.log` | Combined contract regression with Merkle vectors |
+| `baseline/v9-slice5/focused-1.log` | Initial workspace and batching fixture failures |
+| `baseline/v9-slice5/focused-overhead-first-summary.md` | Recovered first executable timing receipt summary |
+| `baseline/v9-slice5/focused-2.log` | Expanded regression and second timing failure |
+| `baseline/v9-slice5/focused-3.log` | Final candidate regression, coverage and performance failure |
+| `baseline/v9-slice5/protected.log` | Postflight verification of the two 107-file manifests |

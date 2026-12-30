@@ -1,0 +1,31 @@
+﻿
+Compiled 1 Solidity file with solc 0.8.19 (evm target: paris)
+
+Running Mocha tests
+
+
+  PolicyLedger and disposable guardian
+    ✔ commits both SHA-512 words and the enrolled writer in the canonical event (52ms)
+    ✔ rejects the admin as a ledger writer
+    ✔ rejects the guardian as a ledger writer
+    ✔ rejects the guest as a ledger writer
+    ✔ rejects skipped position
+    ✔ rejects wrong genesis digest
+    ✔ rejects duplicate full identities while allowing a distinct low word
+    ✔ rejects mismatched algorithm and rejects a nonzero low word for SHA-256 (40ms)
+    ✔ requires separate, nonzero enrolled roles
+    ✔ restricts pause to guardian and unpause to ADMIN
+
+
+  10 passing (2s)
+
+
+wsl.exe : WARNING: hre.network.connect() is deprecated and will be removed in a future version. Use 
+hre.network.create() or hre.network.getOrCreate() instead.
+At line:11 char:31
++ ... source -replace [char]13) | wsl.exe -d Ubuntu -- bash -s 2>&1 | Out-F ...
++                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: hre.ne...eate() instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Exit code 0

@@ -11,7 +11,7 @@
 | V6 | APPROVED. Slices 1–4 and the final gate passed. Approval recorded at `v2-V6-approved`. |
 | V7 | APPROVED. Local and hosted qualification passed. Approval recorded at `v2-V7-approved`. |
 | V8 | APPROVED under the controlled experimental milestone. Approval recorded at `v2-V8-approved`. Genuine operational validation is deferred. |
-| V9 | Slice 4 approved by the owner. Slice 5 architecture proposal ready for review. Implementation requires separate authorization. |
+| V9 | Slice 4 approved. Slice 5 controlled implementation is incomplete at the performance gate. |
 | V10 | Pending |
 | V11 | Pending |
 | V12 | Pending |
@@ -436,3 +436,9 @@
 - **Done.** Recorded explicit Slice 4 approval at implementation `809318c5c35ffb15f09d329389685b6cea080689` and qualification `8794333ddd12afdb6460d5b1eedb71b7a91dce3a`. Verified the accepted receipts, retry and freshness evidence, and both 107-file baselines against the protected V8 approval. Preserved the original and remediation failures. [Slice 4 approval](V9_SLICE_4_REPORT.md)
 - **Next.** Stop for owner review of the [Slice 5 architecture proposal](V9_SLICE_5_ARCHITECTURE_PROPOSAL.md). Implementation and later final qualification each require explicit authorization.
 - **Blockers.** Worker and on-chain qualification and final performance measurements remain pending. Operational enforcement, guardian and transaction execution remain disabled. V8 genuine operational validation remains deferred.
+
+## V9 Slice 5 controlled qualification checkpoint
+
+- **Done.** Implemented the additive PolicyLedger, worker, and guardian and wallet authority review at `ca986a9e1bce2e40e4479918afe0c8eb6fb0a1cd`. Attempted focused qualification and retained the failures. The 21 contract tests passed. The Python result was 311 passed and one performance failure at 90.39% core coverage. Both protected baselines verified 107/107. [Slice 5 report](V9_SLICE_5_REPORT.md)
+- **Next.** Stop at the performance blocker. Await the owner's decision before further remediation or final qualification.
+- **Blockers.** Additional proxy latency while anchoring exceeded the p95 and p99 limits. Operational enforcement, guardian execution and wallet transaction execution remain disabled. V8 genuine operational validation remains deferred.

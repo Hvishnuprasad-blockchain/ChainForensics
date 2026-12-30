@@ -2,6 +2,39 @@
 
 **V9 SLICE 5 REMEDIATION FAILED — BLOCKERS REMAIN**
 
+## Second targeted performance remediation
+
+Verified clean checkpoint `036a5f42acff1fd37b6ccb53e0bb5cf55df379b4`, qualification `4923e40b759fcf53ef5544a021b2899946529afc` and implementation `165b3581bfa18d1928cfd74edf6f051a9433a370`. The previous **89.29%** statement coverage exceeded the approved **85%** minimum. The latest candidate is `7161e50972baba8782f5753d200cbecba07d4cdd`. It changes only `cf_v2/tx_firewall/anchor.py` and `integration_v2/test_v9_local.py`.
+
+Sequential profiles ran the identical 40-request fixture alone and inside the full suite, followed by the diagnostic idle control. Isolated and full profiles both issued 18 worker HTTP requests. Isolated overhead measured **31.400 ms p95 / 43.428 ms p99**, with the three worst requests occurring outside worker steps. The full profile measured **33.320 ms p95 / 121.023 ms p99**. Its worst paired request rose from 18.053 to 139.072 ms, with the proxy RPC span rising from 14.684 to 128.383 ms while worker preparation, RPC and SQLite work overlapped. Idle control measured **4.895 ms p95 / 6.447 ms p99**. [Isolated profile](../baseline/v9-slice5-remediation/diagnostic-isolated-064288324f7f4140a3cccdb485928df6.log) · [Full profile](../baseline/v9-slice5-remediation/diagnostic-full-c9ac1e5524f6457eb2ab032a7b3b2946.log) · [Idle control](../baseline/v9-slice5-remediation/diagnostic-idle-d7e88295a06643c5948c64c9a690e64e.log)
+
+The full profile's worker preparation used 150.914 ms wall time and 33.680 ms thread CPU over two calls, compared with 55.602 ms wall and 30.891 ms CPU in isolation. Worker RPC wall totals were 108.982 and 96.472 ms. Peak SQLite admission remained 5.899 ms, while body and commit reached 34.607 ms in the full profile and 0.448 ms in isolation. The dominant measured tail was the proxy RPC wait. The outliers outside the worker window and the gap between worker wall and CPU time support shared scheduling or transport variability alongside worker overlap. The paired profiles do not isolate a suite-lifecycle leak, connection churn, node scheduling, event-loop scheduling or physical storage as a unique cause. The existing node fixture terminates and waits for its process. Both comparison arms use the same proxy client and loopback node. No connection or storage redesign was attempted.
+
+The transport now reuses locally signed bytes only when the immutable commitment, nonce and fee match its last preparation exactly. It still compares the hash and full bytes with the durable row before dispatch. A new transport signs afresh from the same scoped inputs and performs that comparison again. This removes duplicate signing and ABI encoding from the measured worker path. The deterministic local regression rejected tampered durable bytes before send, forced distinct preparation for a changed commitment, and verified restart signing before a valid send. Read batching, journal admission, canonical checks, lifecycle and recovery behavior stay on their existing paths.
+
+### Second requalification results
+
+Qualification receipts are committed at `a3f636da4cb9fd7d0184d323d95e9c4147d238f3`. Each official run used the original 40 sequential reads per arm and paired percentile calculation, with the same disposable WSL2 Hardhat fixture. Additional overhead is in milliseconds. The three diagnostics above were instrumented and are outside the official run count. All results are indexed in the repository map.
+
+| Official run | Median | p95 | p99 and max | Result |
+| --- | ---: | ---: | ---: | --- |
+| Previous candidate full Python | 0.879 | 20.110 | 25.142 | p95 failed |
+| Second candidate full Python | -1.115 | 11.949 | 16.726 | Passed |
+| Repeat 1 | -0.138 | 10.397 | 14.744 | Passed |
+| Repeat 2 | 0.788 | 12.239 | 16.051 | Passed |
+| Repeat 3 | 0.060 | 10.482 | 18.224 | Passed |
+| Repeat 4 | 0.735 | 16.538 | 20.842 | p95 failed |
+| Repeat 5 | 1.388 | 15.929 | 20.294 | p95 failed |
+
+- Focused regression passed **36 tests in 9.58 s**. Full Slice 5 Python qualification passed **318 tests in 50.11 s**, with one existing warning and **424/473 core statements covered (89.64%)**, above the **85%** threshold. The 16-way approval race recorded one consumption, 14 immediate replay rejections and one admission gap. The fixture verified replay rejection on retry and one durable consumption. [Focused receipt](../baseline/v9-slice5-remediation/second-focused-c91e2628609d4de28767b44f5136b569.log) · [Full Python receipt](../baseline/v9-slice5-remediation/second-full-a4f73b0e52af4a79b093a850cff72222.log)
+- The five-record finality probe at one decision per second, one-second blocks and three confirmations measured **3.055 s median** and **3.081 s p95, p99 and maximum**, with zero errors. All **21 contract cases passed in 4 s** with TypeChain disabled. Both protected baselines independently verified **107/107** before and after. The protected diff against V8 approval was empty. [Contract receipt](../baseline/v9-slice5-remediation/second-contracts-0af536a6e3834bca927699baf0dfc7b4.log) · [Protected verification](../baseline/v9-slice5-remediation/second-protected-d3a27403fefa41019954d1d7e457948b.log)
+
+All official runs had zero proxy request errors and met the 40 ms p99 budget. Two repeats exceeded the 15 ms p95 budget, so the full-suite pass does not clear the gate or establish repeatable headroom. The evidence does not establish that a material architecture change is necessary. Operational enforcement, guardian execution and wallet transaction execution remain disabled. V8 genuine operational validation remains deferred. Slice 5 remains unapproved.
+
+## First targeted remediation record
+
+**V9 SLICE 5 REMEDIATION FAILED — BLOCKERS REMAIN**
+
 ## Targeted remediation checkpoint
 
 Resumed on `main` at `5b218676c3cf2f678109c5af3e119d938b4db6bf`, whose parent is original Slice 5 implementation `ca986a9e1bce2e40e4479918afe0c8eb6fb0a1cd`. Verified accepted Slice 4 approval `15657722962447f2f1d26b8945b715fa50311791`. The index was empty. The recovered work consisted of two unstaged source and test edits, one untracked profiler, completed baseline and profiling receipts, and five completed repeats from the interrupted command. The recovered three files accounted for 253 additions and 21 deletions. All were retained.

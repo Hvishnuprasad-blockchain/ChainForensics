@@ -414,3 +414,20 @@ V8's controlled experimental milestone approval is recorded at `v2-V8-approved`.
 | `baseline/v9-slice5-remediation/repeat-3-ea968da8038d454b8dcf524bca68436f.log` | Independent timing or profiling receipt |
 | `baseline/v9-slice5-remediation/repeat-4-0a1bd549b8e8449c9996a58027b91637.log` | Independent timing or profiling receipt |
 | `baseline/v9-slice5-remediation/repeat-5-0bddba0b354e4c5db9339eb076695746.log` | Independent timing or profiling receipt |
+
+## Sprint V9 Slice 5 second performance remediation
+
+| Path | Purpose |
+| --- | --- |
+| `baseline/v9-slice5-remediation/diagnostic-full-c9ac1e5524f6457eb2ab032a7b3b2946.log` | Controlled phase timing |
+| `baseline/v9-slice5-remediation/diagnostic-idle-d7e88295a06643c5948c64c9a690e64e.log` | Controlled phase timing |
+| `baseline/v9-slice5-remediation/diagnostic-isolated-064288324f7f4140a3cccdb485928df6.log` | Controlled phase timing |
+| `baseline/v9-slice5-remediation/second-contracts-0af536a6e3834bca927699baf0dfc7b4.log` | Contract regression |
+| `baseline/v9-slice5-remediation/second-focused-c91e2628609d4de28767b44f5136b569.log` | Focused worker and replay regression |
+| `baseline/v9-slice5-remediation/second-full-a4f73b0e52af4a79b093a850cff72222.log` | Complete Slice 5 Python run |
+| `baseline/v9-slice5-remediation/second-protected-d3a27403fefa41019954d1d7e457948b.log` | Protected-file read-back |
+| `baseline/v9-slice5-remediation/second-repeat-1-1d0aaef449014bad8c29521dd6f88550.log` | Independent latency repeat |
+| `baseline/v9-slice5-remediation/second-repeat-2-1143d50308b24d6983e3f202f7bb6d3a.log` | Independent latency repeat |
+| `baseline/v9-slice5-remediation/second-repeat-3-4c4de68793a743e3bc216e458d7fc98e.log` | Independent latency repeat |
+| `baseline/v9-slice5-remediation/second-repeat-4-705ad4ae1cf44406a04786eb686be21e.log` | Independent latency repeat |
+| `baseline/v9-slice5-remediation/second-repeat-5-d64000445fe54901869fbd8208fc398b.log` | Independent latency repeat |

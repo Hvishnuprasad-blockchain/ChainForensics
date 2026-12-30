@@ -104,7 +104,7 @@ def relay_headers(raw, response=False, legacy=False):
 
 class Gateway:
     def __init__(self, settings, evidence, streams=(), enable_verify=True, live=None, stream_key=None, coverage=None,
-                 threat=None, recovery=None, confirmation_worker=None):
+                 threat=None, recovery=None, confirmation_worker=None, policy_api=None):
         self.settings = settings
         self.evidence = evidence
         self.live = live
@@ -135,6 +135,13 @@ class Gateway:
 
             self.recovery_route = RECOVERY_ROUTE
             self.routes += (RECOVERY_ROUTE,)
+        self.policy_api = policy_api
+        self.policy_routes = ()
+        if policy_api is not None:
+            from cf_v2.tx_firewall.api import ROUTES as POLICY_ROUTES
+
+            self.policy_routes = POLICY_ROUTES
+            self.routes += POLICY_ROUTES
         if any(route.transport not in {"ws", "sse"} or route.permission is None or not SAFE_RAW.fullmatch(route.path.encode())
                or "{" in route.path or "}" in route.path for route in streams):
             raise ValueError("Stream entries must declare authenticated fixed paths")
@@ -332,11 +339,11 @@ class Gateway:
         return Response(status_code=204, headers={"Access-Control-Allow-Methods": method,
                                                    "Access-Control-Allow-Headers": ", ".join(sorted(fields))})
 
-    async def body(self, request):
+    async def body(self, request, limit=MAX_BYTES):
         data = bytearray()
         async with asyncio.timeout(10):
             async for chunk in request.stream():
-                if len(data) + len(chunk) > MAX_BYTES:
+                if len(data) + len(chunk) > limit:
                     raise Denied(413, "gw_request_size")
                 data.extend(chunk)
         return bytes(data)
@@ -391,6 +398,12 @@ class Gateway:
         return JSONResponse({"reason": denied.reason}, status_code=denied.status, headers=headers)
 
     async def dispatch(self, request, route, params, identity, token):
+        if route in self.policy_routes:
+            from cf_v2.tx_firewall.api import MAX_BODY as POLICY_MAX_BODY
+
+            policy_body = await self.body(request, POLICY_MAX_BODY)
+            async with asyncio.timeout(route.deadline):
+                return await self.policy_api.dispatch(request, route, params, identity, policy_body)
         data = await self.body(request)
         content_type = request.headers.get("content-type", "").split(";", 1)[0].lower()
         if route.schema in {"verify", "execute", "trigger"} and (content_type != "application/json" or request.headers.get("content-encoding", "identity") != "identity"):
@@ -436,7 +449,7 @@ class Gateway:
             return response
         from cf_v2.gateway.dashboard import browser_response
 
-        local = browser_response(route.path)
+        local = browser_response(route.path, policy_enabled=self.policy_api is not None)
         if local is not None:
             return local
         return await self.proxy(request, route, data, identity)

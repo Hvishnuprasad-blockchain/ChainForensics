@@ -12,7 +12,7 @@ import uvicorn
 from cf_v2.gateway.app import Gateway, Settings
 from cf_v2.gateway.auth import Credentials
 from cf_v2.gateway.evidence import configured_evidence
-from cf_v2.flags import LoggingMode, Switch, load_flags
+from cf_v2.flags import LoggingMode, MonitorMode, Switch, load_flags
 
 
 def backend(flags):
@@ -72,10 +72,16 @@ def run(flags):
         from cf_v2.recovery_api import RecoveryView
 
         recovery = RecoveryView(env["CF_V8_RECOVERY_DB"], env["CF_V8_RECOVERY_SCOPE"])
+    policy_api = None
+    if flags.tx_firewall == MonitorMode.MONITOR and env.get("CF_V9_POLICY_CONFIG"):
+        from cf_v2.tx_firewall.api import configured_api
+
+        policy_api = configured_api(flags, env, settings, threat, live.telegram if live else None)
     gateway = Gateway(settings, evidence, streams=streams, enable_verify=flags.verify == Switch.ON,
-                      live=live, stream_key=stream_key, coverage=coverage, threat=threat, recovery=recovery)
+                      live=live, stream_key=stream_key, coverage=coverage, threat=threat, recovery=recovery,
+                      policy_api=policy_api)
     child_env = {key: value for key, value in env.items() if not key.startswith(
-        ("CF_GATEWAY_", "CF_V5_", "CF_V6_", "CF_V7_", "CF_V8_", "V2_TELEGRAM_"))}
+        ("CF_GATEWAY_", "CF_V5_", "CF_V6_", "CF_V7_", "CF_V8_", "CF_V9_", "V2_TELEGRAM_"))}
     if stream_key:
         child_env["CF_V5_INTERNAL_KEY"] = stream_key
         child_env["CF_V5_ALERT_DB"] = env["CF_V5_ALERT_DB"]

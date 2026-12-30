@@ -30,11 +30,15 @@ PAGE = """<!doctype html>
 <button>Trigger pipeline</button></form><pre id="result" aria-live="polite"></pre></section></main></body></html>"""
 
 
-def browser_response(path):
+def browser_response(path, *, policy_enabled=False):
     if path in {"/", "/v2", "/dashboard", "/dashboard/v2"}:
         return RedirectResponse("/dashboard/")
     if path in {"/dashboard/", "/dashboard/v2/"}:
-        return HTMLResponse(PAGE, headers={"Content-Security-Policy": POLICY})
+        page = PAGE
+        if policy_enabled:
+            page = page.replace('<h1>ChainForensics dashboard</h1>',
+                                '<h1>ChainForensics dashboard</h1><a href="/dashboard/policy/">Policy approvals</a>')
+        return HTMLResponse(page, headers={"Content-Security-Policy": POLICY})
     if path in {"/docs", "/redoc"}:
         return HTMLResponse('<!doctype html><title>ChainForensics API</title><a href="/openapi.json">OpenAPI schema</a>',
                             headers={"Content-Security-Policy": POLICY})

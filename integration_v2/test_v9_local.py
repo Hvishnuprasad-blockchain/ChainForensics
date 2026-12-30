@@ -95,6 +95,39 @@ def test_actual_chain_anchor_recovery_and_canonical_fork(live, monkeypatch):
     assert live.node.eth.get_block(event['blockNumber'])['hash'] == event['blockHash']
 
 
+def test_prepared_bytes_are_reused_only_for_exact_inputs(live, monkeypatch):
+    from dataclasses import replace
+
+    from cf_v2.tx_firewall.anchor import ChainConflict
+
+    record(live, critical=True)
+    signer_type = type(live.transport.signer)
+    sign = signer_type.sign_transaction
+    calls = []
+
+    def counted(signer, transaction):
+        calls.append(transaction['nonce'])
+        return sign(signer, transaction)
+
+    monkeypatch.setattr(signer_type, 'sign_transaction', counted)
+    assert live.worker.step() == 'prepared'
+    _, _, _, rows = live.worker._rows()
+    row = dict(rows[0])
+    item = live.worker._commitment(row)
+    head, _, _ = live.transport.sample()
+    with pytest.raises(ChainConflict, match='PREPARED_TRANSACTION_MISMATCH'):
+        live.transport.publish(item, row | {'raw': b'altered'}, head)
+    assert len(calls) == 1 and live.ledger.functions.position().call() == 0
+    assert live.transport.prepare(replace(item, position=2), row['nonce'], row['fee']) != (row['tx'], row['raw'])
+    assert len(calls) == 2
+    restarted = PolicyTransport(live.node.provider.endpoint_uri, live.transport.signer.key,
+                                scope=live.journal.scope, address=live.ledger.address, abi=live.ledger.abi,
+                                admin=live.transport.binding['admin'], writer=live.transport.binding['writer'],
+                                runtime_sha512=live.transport.binding['runtime'], algorithm=live.journal.provider.algorithm)
+    assert AnchorWorker(live.journal, restarted).step() == 'submitted'
+    assert len(calls) == 3 and live.ledger.functions.position().call() == 1
+
+
 def test_actual_chain_anchor_tick_budget(live):
     node = live.node
     rpc(node, 'evm_setAutomine', [False])

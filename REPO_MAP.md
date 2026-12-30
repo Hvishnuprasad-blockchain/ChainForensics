@@ -323,3 +323,18 @@ V8's controlled experimental milestone approval is recorded at `v2-V8-approved`.
 | `baseline/v9-slice2/focused-1.log` | Initial focused run with the retained monitor gap fixture failure |
 | `baseline/v9-slice2/focused-2.log` | Final focused run with coverage and elapsed evidence |
 | `baseline/v9-slice2/protected.log` | Independent verification of both 107-file protected baselines |
+
+## Sprint V9 Slice 3
+
+| Path | Purpose |
+| --- | --- |
+| `cf_v2/tx_firewall/rules.py` | Approved firewall recommendations, role checks and read-only V6 matching |
+| `cf_v2/tx_firewall/rate_limit.py` | Concurrency-safe rolling source accounting and clock high-water mark |
+| `cf_v2/tx_firewall/simulation.py` | Bounded pinned-state simulation and exact allowance read |
+| `cf_v2/tx_firewall/journal.py` | Atomic monitor decisions and rate accounting with verifiable local history |
+| `tests_v2/test_v9_rules.py` | Independent rule oracle, rate concurrency, simulation, journal and monitor checks |
+| `docs_v2/V9_SLICE_3_REPORT.md` | Exact implementation, focused results and owner review checkpoint |
+| `baseline/v9-slice3/focused-1.log` | Retained initial SQLite writer contention result |
+| `baseline/v9-slice3/focused-2.log` | Passing rerun with fixture connection warnings |
+| `baseline/v9-slice3/focused-3.log` | Final focused run, coverage and elapsed evidence |
+| `baseline/v9-slice3/protected.log` | Postflight verification of both 107-file protected baselines |

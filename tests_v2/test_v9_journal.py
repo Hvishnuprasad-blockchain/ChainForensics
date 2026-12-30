@@ -51,7 +51,7 @@ class Chain:
     def known(self, identity):
         return identity in self.sent and self.inclusion is not None
 
-    def publish(self, item, row):
+    def publish(self, item, row, head):
         self.sent.append(row['tx'])
         self.remote = item
         self.inclusion = self.height, self.get_block(self.height)['hash'].to_0x_hex()

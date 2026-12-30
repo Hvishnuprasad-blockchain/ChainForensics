@@ -69,10 +69,10 @@ def test_actual_chain_anchor_recovery_and_canonical_fork(live, monkeypatch):
     fork = rpc(live.node, 'evm_snapshot')
     publish = live.transport.publish
 
-    def lose_ack(commitment, pending):
+    def lose_ack(commitment, pending, head):
         from requests import ConnectionError
 
-        publish(commitment, pending)
+        publish(commitment, pending, head)
         raise ConnectionError()
 
     with monkeypatch.context() as patch:

@@ -121,13 +121,14 @@ class PolicyTransport:
             raise ChainConflict('POLICY_ANCHOR_REVERTED')
         return True
 
-    def publish(self, item, row):
+    def publish(self, item, row, head):
         if self.prepare(item, row['nonce'], row['fee']) != (row['tx'], row['raw']):
             raise ChainConflict('PREPARED_TRANSACTION_MISMATCH')
-        # Rebind immediately before dispatch and preserve the expected predecessor.
-        _, position, digest = self.sample()
-        if position != item.position - 1 or digest != item.previous or self.nonce() != (row['nonce'], row['nonce']):
+        if self.nonce() != (row['nonce'], row['nonce']):
             raise ChainConflict('SEND_PRECONDITION_CHANGED')
+        # The validated ledger binding and position apply only to this exact head.
+        if self.eth.get_block('latest')['hash'] != head['hash']:
+            raise RequestException('Canonical head advanced before anchor dispatch')
         if self.eth.send_raw_transaction(row['raw']).to_0x_hex() != row['tx']:
             raise ChainConflict('TRANSACTION_ACKNOWLEDGEMENT_MISMATCH')
 
@@ -240,7 +241,7 @@ class AnchorWorker:
             self._state(item.position, 'reorganization_correction', 'ANCHOR_ORPHANED')
         if not self._due(rows):
             return 'pending'
-        return self._send(item, row)
+        return self._send(item, row, head)
 
     def _included(self, rows, head, remote):
         for row in rows:
@@ -264,7 +265,7 @@ class AnchorWorker:
             return 'finalized'
         return None
 
-    def _send(self, item, row):
+    def _send(self, item, row, head):
         if row['tx'] and self.transport.known(row['tx']):
             return 'submitted'
         latest, pending = self.transport.nonce()
@@ -279,7 +280,7 @@ class AnchorWorker:
                 audit(db, self.journal, item.position, 'prepared')
             return 'prepared'
         self._state(item.position, 'submission_unknown', 'SEND_INTENT')
-        self.transport.publish(item, row)
+        self.transport.publish(item, row, head)
         self._state(item.position, 'submitted')
         return 'submitted'
 

@@ -4,8 +4,12 @@ import asyncio
 import sqlite3
 from contextlib import closing, contextmanager
 from dataclasses import dataclass
+from time import monotonic
 from urllib.parse import urlsplit
 
+from eth_abi import decode
+from eth_abi.exceptions import DecodingError
+from hexbytes import HexBytes
 from requests import RequestException, Session
 from web3 import Web3
 from web3.exceptions import TransactionNotFound, Web3Exception
@@ -15,24 +19,27 @@ from cf_v2.canonical import parse_json
 from cf_v2.hash_provider import ALGORITHM_IDS, Digest, PayloadType
 from cf_v2.ledger_client import _digest, digest_ref
 from cf_v2.tx_firewall.abi_registry import runtime_digest
+from cf_v2.tx_firewall.decoder import binary, fixed_hex, quantity
 from cf_v2.tx_firewall.journal import JournalUnavailable
 from cf_v2.tx_firewall.migration import audit, migrate, status
 
 RPC_FAILURE = (RequestException, Web3Exception, OSError)
 CONFIRMATIONS = 3
+_BATCH_READ_METHODS = frozenset({'eth_chainId', 'eth_getBlockByNumber', 'eth_getCode',
+                                 'eth_call', 'eth_getTransactionCount'})
 
 
 class ChainConflict(RuntimeError):
     pass
 
 
-def local_web3(endpoint):
+def local_web3(endpoint, *, session=None):
     target = urlsplit(endpoint)
     if (target.scheme != 'http' or target.hostname != '127.0.0.1' or not target.port
             or target.netloc != f'127.0.0.1:{target.port}' or target.path not in ('', '/')
             or target.query or target.fragment):
         raise ValueError('Policy workers require a private numeric loopback node')
-    session = Session()
+    session = Session() if session is None else session
     session.trust_env = False
     return Web3(Web3.HTTPProvider(endpoint, session=session, exception_retry_configuration=None,
                                   request_kwargs={'timeout': 2, 'allow_redirects': False}))
@@ -59,7 +66,9 @@ class Commitment:
 
 class PolicyTransport:
     def __init__(self, endpoint, key, *, scope, address, abi, admin, writer, runtime_sha512, algorithm):
-        self.web3 = local_web3(endpoint)
+        self._session = Session()
+        self.web3 = local_web3(endpoint, session=self._session)
+        self._endpoint = endpoint
         self.signer = self.web3.eth.account.from_key(key)
         writer = Web3.to_checksum_address(writer)
         admin = Web3.to_checksum_address(admin)
@@ -70,24 +79,79 @@ class PolicyTransport:
                                       'runtime': runtime_sha512, 'algorithm': ALGORITHM_IDS[algorithm]}
         self.eth = self.web3.eth
         self._roles_verified = False
+        self._read_selectors = {
+            name: self.contract.encode_abi(name) for name in ('admin', 'writer', 'algorithm', 'position', 'head')
+        }
+
+    def _read_batch(self, calls):
+        """Bounded local read-only RPC group, correlated independently of response order."""
+        if not 1 <= len(calls) <= 6 or any(method not in _BATCH_READ_METHODS for method, _ in calls):
+            raise ValueError('Invalid read-only batch')
+        body = [{'jsonrpc': '2.0', 'id': index, 'method': method, 'params': params}
+                for index, (method, params) in enumerate(calls)]
+        deadline = monotonic() + 2
+        with self._session.post(self._endpoint, json=body, timeout=2, allow_redirects=False,
+                                headers={'Accept-Encoding': 'identity'}, stream=True) as response:
+            if (monotonic() >= deadline or response.status_code != 200
+                    or response.headers.get('content-encoding', 'identity') != 'identity'):
+                raise RequestException('Policy read batch transport failure')
+            raw = bytearray()
+            for chunk in response.iter_content(chunk_size=16_384):
+                if monotonic() >= deadline:
+                    raise RequestException('Policy read batch deadline exceeded')
+                raw.extend(chunk)
+                if len(raw) > 2 * 1024**2:
+                    raise RequestException('Policy read batch response limit exceeded')
+        try:
+            replies = parse_json(bytes(raw))
+            if type(replies) is not list or len(replies) != len(calls):
+                raise ValueError('Incomplete batch')
+            results = {}
+            for item in replies:
+                if (type(item) is not dict or item.get('jsonrpc') != '2.0' or type(item.get('id')) is not int
+                        or not 0 <= item['id'] < len(calls) or item['id'] in results
+                        or 'result' not in item or 'error' in item):
+                    raise ValueError('Invalid batch member')
+                results[item['id']] = item['result']
+            return [results[index] for index in range(len(calls))]
+        except (ValueError, KeyError) as fault:
+            raise RequestException('Invalid policy read batch response') from fault
+
+    def _state_at(self, head):
+        height = hex(head['number'])
+        names = ('position', 'head') if self._roles_verified else ('position', 'head', 'admin', 'writer', 'algorithm')
+        calls = [('eth_getCode', [self.contract.address, height])]
+        calls.extend(('eth_call', [{'to': self.contract.address, 'data': self._read_selectors[name]}, height])
+                     for name in names)
+        code, position, digest, *roles = self._read_batch(calls)
+        try:
+            if runtime_digest(code) != self.binding['runtime']:
+                raise ChainConflict('LEDGER_BINDING_CHANGED')
+            if roles:
+                admin, writer = (decode(('address',), binary(value, 32))[0] for value in roles[:2])
+                algorithm = decode(('uint8',), binary(roles[2], 32))[0]
+                if (admin, writer, algorithm) != (self.binding['admin'].lower(), self.binding['writer'].lower(),
+                                                   self.binding['algorithm']):
+                    raise ChainConflict('LEDGER_BINDING_CHANGED')
+            return (decode(('uint64',), binary(position, 32))[0],
+                    _digest(decode(('uint8', 'bytes32', 'bytes32'), binary(digest, 96))))
+        except (DecodingError, ValueError) as fault:
+            raise ChainConflict('LEDGER_STATE_MALFORMED') from fault
 
     def sample(self):
-        if (self.eth.chain_id != self.binding['chain_id']
-                or block_hash(self.eth.get_block(0)) != self.binding['genesis']):
+        chain, genesis, latest = self._read_batch((
+            ('eth_chainId', []), ('eth_getBlockByNumber', ['0x0', False]),
+            ('eth_getBlockByNumber', ['latest', False]),
+        ))
+        try:
+            head = {'number': quantity(latest['number']), 'hash': HexBytes(fixed_hex(latest['hash'], 32))}
+            chain_matches = (quantity(chain) == self.binding['chain_id']
+                             and fixed_hex(genesis['hash'], 32) == self.binding['genesis'])
+        except (ValueError, TypeError, KeyError) as fault:
+            raise ChainConflict('CHAIN_STATE_MALFORMED') from fault
+        if not chain_matches:
             raise ChainConflict('CHAIN_BINDING_CHANGED')
-        head = self.eth.get_block('latest')
-        height = head['number']
-        functions = self.contract.functions
-        code = self.eth.get_code(self.contract.address, block_identifier=height)
-        if runtime_digest(code.to_0x_hex()) != self.binding['runtime']:
-            raise ChainConflict('LEDGER_BINDING_CHANGED')
-        if not self._roles_verified and (
-                functions.admin().call(block_identifier=height) != self.binding['admin']
-                or functions.writer().call(block_identifier=height) != self.binding['writer']
-                or functions.algorithm().call(block_identifier=height) != self.binding['algorithm']):
-            raise ChainConflict('LEDGER_BINDING_CHANGED')
-        position = functions.position().call(block_identifier=height)
-        digest = _digest(functions.head().call(block_identifier=height))
+        position, digest = self._state_at(head)
         self.check_sample(head)
         # These roles and the algorithm are immutable in the verified runtime.
         self._roles_verified = True
@@ -97,9 +161,14 @@ class PolicyTransport:
         if self.eth.get_block(head['number'])['hash'] != head['hash']:
             raise ChainConflict('CANONICAL_SAMPLE_CHANGED')
 
+    def _nonce_reads(self):
+        return tuple(('eth_getTransactionCount', [self.signer.address, block]) for block in ('latest', 'pending'))
+
     def nonce(self):
-        return (self.eth.get_transaction_count(self.signer.address, 'latest'),
-                self.eth.get_transaction_count(self.signer.address, 'pending'))
+        try:
+            return tuple(map(quantity, self._read_batch(self._nonce_reads())))
+        except ValueError as fault:
+            raise ChainConflict('WRITER_NONCE_MALFORMED') from fault
 
     def fee(self):
         return self.eth.gas_price
@@ -124,10 +193,17 @@ class PolicyTransport:
     def publish(self, item, row, head):
         if self.prepare(item, row['nonce'], row['fee']) != (row['tx'], row['raw']):
             raise ChainConflict('PREPARED_TRANSACTION_MISMATCH')
-        if self.nonce() != (row['nonce'], row['nonce']):
+        latest, pending, sampled = self._read_batch(
+            (*self._nonce_reads(), ('eth_getBlockByNumber', ['latest', False])))
+        try:
+            nonces_match = (quantity(latest), quantity(pending)) == (row['nonce'], row['nonce'])
+            current_hash = fixed_hex(sampled['hash'], 32)
+        except (ValueError, TypeError, KeyError) as fault:
+            raise ChainConflict('SEND_PRECONDITION_MALFORMED') from fault
+        if not nonces_match:
             raise ChainConflict('SEND_PRECONDITION_CHANGED')
         # The validated ledger binding and position apply only to this exact head.
-        if self.eth.get_block('latest')['hash'] != head['hash']:
+        if current_hash != block_hash(head):
             raise RequestException('Canonical head advanced before anchor dispatch')
         if self.eth.send_raw_transaction(row['raw']).to_0x_hex() != row['tx']:
             raise ChainConflict('TRANSACTION_ACKNOWLEDGEMENT_MISMATCH')

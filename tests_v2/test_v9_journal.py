@@ -9,7 +9,7 @@ import pytest
 from hexbytes import HexBytes
 from requests import ConnectionError as RPCUnavailable
 
-from cf_v2.tx_firewall.anchor import AnchorWorker, ChainConflict, local_web3
+from cf_v2.tx_firewall.anchor import AnchorWorker, ChainConflict, PolicyTransport, local_web3
 from cf_v2.tx_firewall.journal import DecisionJournal, JournalUnavailable
 from cf_v2.tx_firewall.migration import migrate, rollback_empty
 from cf_v2.tx_firewall.rules import RulePolicy
@@ -222,3 +222,33 @@ def test_anchor_health_age_with_pending_record(worker):
 def test_worker_provider_is_local_only(endpoint):
     with pytest.raises(ValueError, match='loopback'):
         local_web3(endpoint)
+
+
+@pytest.mark.parametrize(('response', 'expected'), [
+    (b'[{"jsonrpc":"2.0","id":1,"result":"second"},{"jsonrpc":"2.0","id":0,"result":"first"}]',
+     ['first', 'second']),
+    (b'[{"jsonrpc":"2.0","id":0,"result":"first"}]', None),
+    (b'[{"jsonrpc":"2.0","id":0,"result":"first"},{"jsonrpc":"2.0","id":0,"result":"second"}]', None),
+    (b'[{"jsonrpc":"2.0","id":0,"result":"first"},{"jsonrpc":"2.0","id":1,"error":{}}]', None),
+    (b'[{"jsonrpc":"2.0","id":0,"result":"first"},{"jsonrpc":"2.0","id":true,"result":"second"}]', None),
+])
+def test_policy_read_batch_requires_unique_correlated_results(response, expected):
+    from unittest.mock import MagicMock
+    from requests import RequestException
+
+    worker = PolicyTransport.__new__(PolicyTransport)
+    worker._endpoint = 'http://127.0.0.1:8545'
+    worker._session = MagicMock()
+    reply = worker._session.post.return_value.__enter__.return_value
+    reply.status_code = 200
+    reply.headers = {}
+    reply.iter_content.return_value = iter([response])
+    reads = (('eth_chainId', []), ('eth_getBlockByNumber', ['latest', False]))
+    if expected is None:
+        with pytest.raises(RequestException, match='Invalid policy read batch response'):
+            worker._read_batch(reads)
+    else:
+        assert worker._read_batch(reads) == expected
+    with pytest.raises(ValueError, match='Invalid read-only batch'):
+        worker._read_batch((('eth_sendRawTransaction', ['0x']),))
+    assert worker._session.post.call_count == 1

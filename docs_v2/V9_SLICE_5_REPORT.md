@@ -2,6 +2,12 @@
 
 **V9 SLICE 5 REMEDIATION FAILED — ARCHITECTURE REVIEW REQUIRED**
 
+## Controlled qualification preflight
+
+Windows reported AC offline in two checks on 2026-12-30 at 16:26 IST, with the battery at 32%. Mandatory preflight stopped before campaign registration. No official Python suite, overhead repetitions or contract suite ran, so this campaign has no latency, coverage, finality or lane timing results. The shared 2-vCPU and 4-GiB limit, suspension protection and 30-minute lane limit were not established for measurement.
+
+Verified frozen runtime `7161e50`, prior qualification `e133db4` and prior report `4a042df`. Both manifests independently verified 107/107 and the protected diff against `v2-V8-approved` was empty. Existing evidence and disabled execution controls were preserved. V8 genuine operational validation remains deferred. [Preflight receipt](../baseline/v9-slice5-remediation/controlled-preflight-ed36e489bdc342e8904e6181c8f49838.log)
+
 ## Third performance stability review
 
 Verified `7161e50972baba8782f5753d200cbecba07d4cdd` as the runtime implementation, `a3f636da4cb9fd7d0184d323d95e9c4147d238f3` as its qualification commit, and `b0fb0cf8cb5e3728d900ef3b80277eed565ef769` as the starting report. The approved limits are 15 ms p95, 40 ms p99, 10 s p95 and 20 s maximum finality, and at least 85% core statement coverage. Read batching and exact local signature reuse remain on the tested implementation.

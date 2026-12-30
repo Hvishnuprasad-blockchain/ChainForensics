@@ -395,6 +395,7 @@ V8's controlled experimental milestone approval is recorded at `v2-V8-approved`.
 | --- | --- |
 | `scripts_v2/v9_anchor_profile.py` | Phase timing and diagnostic idle control for the original overhead fixture |
 | `baseline/v9-slice5-remediation/baseline-0f5b28e500154b888d91e253d2434cd1.log` | Independent timing or profiling receipt |
+| `baseline/v9-slice5-remediation/controlled-preflight-ed36e489bdc342e8904e6181c8f49838.log` | Controlled qualification preflight power and integrity receipt |
 | `baseline/v9-slice5-remediation/candidate-profile-4549fa7f50dc4c29896b1405b2c3f477.log` | Independent timing or profiling receipt |
 | `baseline/v9-slice5-remediation/contracts-e91ef210dd2d4435a21d01f51edcf140.log` | Isolated contract regression |
 | `baseline/v9-slice5-remediation/final-repeat-1-51feba30e47e4b31b560669129f9e826.log` | Independent timing or profiling receipt |

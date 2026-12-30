@@ -292,3 +292,6 @@
 | `baseline/v8-final/phase-a/inspect_hornet.py` | Bounded research collector emitting aggregate CTU Zeek file and schema evidence |
 | `baseline/v8-final/phase-a/ctu-hornet-v1.json` | Initial availability, integrity, schema and exclusion records for the 21 preregistered hours |
 | `baseline/v8-final/phase-a/ctu-hornet-v1-retry.json` | Follow-up evidence for the eight strata or files affected by transient publisher timeouts |
+| `docs_v2/V8_FINAL_DATASET_FEASIBILITY.md` | CTU metadata findings, alternative cohort feasibility and January 10 owner options |
+| `baseline/v8-final/ctu-hornet-final-inventory.json` | Directory-only evidence for all 195 inspected CTU dates and the 112 exact file pairs |
+| `baseline/v8-final/inspect_ctu_final_inventory.py` | Bounded publisher directory inventory that requests no observation files |

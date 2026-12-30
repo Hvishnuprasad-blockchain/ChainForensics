@@ -1,0 +1,2275 @@
+{
+  "checked_utc": "2026-12-30T04:42:42.917586+00:00",
+  "data_files_requested": 0,
+  "duration_seconds": 97.363,
+  "sites": [
+    {
+      "geo": 3,
+      "directory": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-3/",
+      "listed_days": 65,
+      "error": null
+    },
+    {
+      "geo": 5,
+      "directory": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-5/",
+      "listed_days": 65,
+      "error": null
+    },
+    {
+      "geo": 6,
+      "directory": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-6/",
+      "listed_days": 65,
+      "error": null
+    }
+  ],
+  "days": [
+    {
+      "geo": 3,
+      "date": "2024-04-28",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 24,
+      "auth_metadata": [],
+      "ssh_items": [
+        {
+          "ssh": "ssh.00:00:00-01:00:00.log.gz",
+          "conn": "conn.00:00:00-01:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.01:00:00-02:00:00.log.gz",
+          "conn": "conn.01:00:00-02:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.02:00:00-03:00:00.log.gz",
+          "conn": "conn.02:00:00-03:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.03:00:00-04:00:00.log.gz",
+          "conn": "conn.03:00:00-04:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.04:00:00-05:00:00.log.gz",
+          "conn": "conn.04:00:00-05:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.05:00:00-06:00:00.log.gz",
+          "conn": "conn.05:00:00-06:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.06:00:00-07:00:00.log.gz",
+          "conn": "conn.06:00:00-07:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.07:00:00-08:00:00.log.gz",
+          "conn": "conn.07:00:00-08:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.08:00:00-09:00:00.log.gz",
+          "conn": "conn.08:00:00-09:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.09:00:00-10:00:00.log.gz",
+          "conn": "conn.09:00:00-10:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.10:00:00-11:00:00.log.gz",
+          "conn": "conn.10:00:00-11:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.11:00:00-12:00:00.log.gz",
+          "conn": "conn.11:00:00-12:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.12:00:00-13:00:00.log.gz",
+          "conn": "conn.12:00:00-13:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.13:00:00-14:00:00.log.gz",
+          "conn": "conn.13:00:00-14:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.14:00:00-15:00:00.log.gz",
+          "conn": "conn.14:00:00-15:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.15:00:00-16:00:00.log.gz",
+          "conn": "conn.15:00:00-16:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.16:00:00-17:00:00.log.gz",
+          "conn": "conn.16:00:00-17:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.17:00:00-18:00:00.log.gz",
+          "conn": "conn.17:00:00-18:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.18:00:00-19:00:00.log.gz",
+          "conn": "conn.18:00:00-19:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.19:00:00-20:00:00.log.gz",
+          "conn": "conn.19:00:00-20:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.20:00:00-21:00:00.log.gz",
+          "conn": "conn.20:00:00-21:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.21:00:00-22:00:00.log.gz",
+          "conn": "conn.21:00:00-22:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.22:00:00-23:00:00.log.gz",
+          "conn": "conn.22:00:00-23:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.23:00:00-00:00:00.log.gz",
+          "conn": "conn.23:00:00-00:00:00.log.gz"
+        }
+      ]
+    },
+    {
+      "geo": 3,
+      "date": "2024-04-29",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 24,
+      "auth_metadata": [],
+      "ssh_items": [
+        {
+          "ssh": "ssh.00:00:00-01:00:00.log.gz",
+          "conn": "conn.00:00:00-01:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.01:00:00-02:00:00.log.gz",
+          "conn": "conn.01:00:00-02:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.02:00:00-03:00:00.log.gz",
+          "conn": "conn.02:00:00-03:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.03:00:00-04:00:00.log.gz",
+          "conn": "conn.03:00:00-04:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.04:00:00-05:00:00.log.gz",
+          "conn": "conn.04:00:00-05:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.05:00:00-06:00:00.log.gz",
+          "conn": "conn.05:00:00-06:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.06:00:00-07:00:00.log.gz",
+          "conn": "conn.06:00:00-07:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.07:00:00-08:00:00.log.gz",
+          "conn": "conn.07:00:00-08:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.08:00:00-09:00:00.log.gz",
+          "conn": "conn.08:00:00-09:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.09:00:00-10:00:00.log.gz",
+          "conn": "conn.09:00:00-10:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.10:00:00-11:00:00.log.gz",
+          "conn": "conn.10:00:00-11:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.11:00:00-12:00:00.log.gz",
+          "conn": "conn.11:00:00-12:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.12:00:00-13:00:00.log.gz",
+          "conn": "conn.12:00:00-13:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.13:00:00-14:00:00.log.gz",
+          "conn": "conn.13:00:00-14:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.14:00:00-15:00:00.log.gz",
+          "conn": "conn.14:00:00-15:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.15:00:00-16:00:00.log.gz",
+          "conn": "conn.15:00:00-16:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.16:00:00-17:00:00.log.gz",
+          "conn": "conn.16:00:00-17:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.17:00:00-18:00:00.log.gz",
+          "conn": "conn.17:00:00-18:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.18:00:00-19:00:00.log.gz",
+          "conn": "conn.18:00:00-19:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.19:00:00-20:00:00.log.gz",
+          "conn": "conn.19:00:00-20:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.20:00:00-21:00:00.log.gz",
+          "conn": "conn.20:00:00-21:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.21:00:00-22:00:00.log.gz",
+          "conn": "conn.21:00:00-22:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.22:00:00-23:00:00.log.gz",
+          "conn": "conn.22:00:00-23:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.23:00:00-00:00:00.log.gz",
+          "conn": "conn.23:00:00-00:00:00.log.gz"
+        }
+      ]
+    },
+    {
+      "geo": 3,
+      "date": "2024-04-30",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 9,
+      "auth_metadata": [],
+      "ssh_items": [
+        {
+          "ssh": "ssh.00:00:00-01:00:00.log.gz",
+          "conn": "conn.00:00:00-01:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.01:00:00-02:00:00.log.gz",
+          "conn": "conn.01:00:00-02:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.02:00:00-03:00:00.log.gz",
+          "conn": "conn.02:00:00-03:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.03:00:00-04:00:00.log.gz",
+          "conn": "conn.03:00:00-04:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.04:00:00-05:00:00.log.gz",
+          "conn": "conn.04:00:00-05:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.05:00:00-06:00:00.log.gz",
+          "conn": "conn.05:00:00-06:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.06:00:00-07:00:00.log.gz",
+          "conn": "conn.06:00:00-07:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.07:00:00-08:00:00.log.gz",
+          "conn": "conn.07:00:00-08:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.08:00:00-08:48:58.log.gz",
+          "conn": null
+        }
+      ]
+    },
+    {
+      "geo": 3,
+      "date": "2024-05-01",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-05-02",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-05-03",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-05-04",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-05-05",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-05-06",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-05-07",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-05-08",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-05-09",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-05-10",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-05-11",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-05-12",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-05-13",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-05-14",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-05-15",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-05-16",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-05-17",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-05-18",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-05-19",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-05-20",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-05-21",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-05-22",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-05-23",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-05-24",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-05-25",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-05-26",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-05-27",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-05-28",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-05-29",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-05-30",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-05-31",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-06-01",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-06-02",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-06-03",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-06-04",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-06-05",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-06-06",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-06-07",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-06-08",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-06-09",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-06-10",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-06-11",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-06-12",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-06-13",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-06-14",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-06-15",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-06-16",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-06-17",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-06-18",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-06-19",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-06-20",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-06-21",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-06-22",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-06-23",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-06-24",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-06-25",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-06-26",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-06-27",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-06-28",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-06-29",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-06-30",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 3,
+      "date": "2024-07-01",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-04-28",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-04-29",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-04-30",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-05-01",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-05-02",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-05-03",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-05-04",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-05-05",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-05-06",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-05-07",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-05-08",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-05-09",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-05-10",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-05-11",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-05-12",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-05-13",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-05-14",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-05-15",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-05-16",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-05-17",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-05-18",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-05-19",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-05-20",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-05-21",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-05-22",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-05-23",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-05-24",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-05-25",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-05-26",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-05-27",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-05-28",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 1,
+      "auth_metadata": [],
+      "ssh_items": [
+        {
+          "ssh": "ssh.07:53:39-08:00:00.log.gz",
+          "conn": null
+        }
+      ]
+    },
+    {
+      "geo": 5,
+      "date": "2024-05-29",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-05-30",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-05-31",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-06-01",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-06-02",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-06-03",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-06-04",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-06-05",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-06-06",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-06-07",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-06-08",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-06-09",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-06-10",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-06-11",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-06-12",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-06-13",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-06-14",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-06-15",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-06-16",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-06-17",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-06-18",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-06-19",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-06-20",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-06-21",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-06-22",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-06-23",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-06-24",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-06-25",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-06-26",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-06-27",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-06-28",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-06-29",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-06-30",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 5,
+      "date": "2024-07-01",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-04-28",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 24,
+      "auth_metadata": [],
+      "ssh_items": [
+        {
+          "ssh": "ssh.00:00:00-01:00:00.log.gz",
+          "conn": "conn.00:00:00-01:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.01:00:00-02:00:00.log.gz",
+          "conn": "conn.01:00:00-02:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.02:00:00-03:00:00.log.gz",
+          "conn": "conn.02:00:00-03:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.03:00:00-04:00:00.log.gz",
+          "conn": "conn.03:00:00-04:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.04:00:00-05:00:00.log.gz",
+          "conn": "conn.04:00:00-05:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.05:00:00-06:00:00.log.gz",
+          "conn": "conn.05:00:00-06:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.06:00:00-07:00:00.log.gz",
+          "conn": "conn.06:00:00-07:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.07:00:00-08:00:00.log.gz",
+          "conn": "conn.07:00:00-08:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.08:00:00-09:00:00.log.gz",
+          "conn": "conn.08:00:00-09:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.09:00:00-10:00:00.log.gz",
+          "conn": "conn.09:00:00-10:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.10:00:00-11:00:00.log.gz",
+          "conn": "conn.10:00:00-11:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.11:00:00-12:00:00.log.gz",
+          "conn": "conn.11:00:00-12:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.12:00:00-13:00:00.log.gz",
+          "conn": "conn.12:00:00-13:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.13:00:00-14:00:00.log.gz",
+          "conn": "conn.13:00:00-14:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.14:00:00-15:00:00.log.gz",
+          "conn": "conn.14:00:00-15:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.15:00:00-16:00:00.log.gz",
+          "conn": "conn.15:00:00-16:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.16:00:00-17:00:00.log.gz",
+          "conn": "conn.16:00:00-17:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.17:00:00-18:00:00.log.gz",
+          "conn": "conn.17:00:00-18:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.18:00:00-19:00:00.log.gz",
+          "conn": "conn.18:00:00-19:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.19:00:00-20:00:00.log.gz",
+          "conn": "conn.19:00:00-20:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.20:00:00-21:00:00.log.gz",
+          "conn": "conn.20:00:00-21:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.21:00:00-22:00:00.log.gz",
+          "conn": "conn.21:00:00-22:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.22:00:00-23:00:00.log.gz",
+          "conn": "conn.22:00:00-23:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.23:00:00-00:00:00.log.gz",
+          "conn": "conn.23:00:00-00:00:00.log.gz"
+        }
+      ]
+    },
+    {
+      "geo": 6,
+      "date": "2024-04-29",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 24,
+      "auth_metadata": [],
+      "ssh_items": [
+        {
+          "ssh": "ssh.00:00:00-01:00:00.log.gz",
+          "conn": "conn.00:00:00-01:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.01:00:00-02:00:00.log.gz",
+          "conn": "conn.01:00:00-02:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.02:00:00-03:00:00.log.gz",
+          "conn": "conn.02:00:00-03:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.03:00:00-04:00:00.log.gz",
+          "conn": "conn.03:00:00-04:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.04:00:00-05:00:00.log.gz",
+          "conn": "conn.04:00:00-05:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.05:00:00-06:00:00.log.gz",
+          "conn": "conn.05:00:00-06:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.06:00:00-07:00:00.log.gz",
+          "conn": "conn.06:00:00-07:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.07:00:00-08:00:00.log.gz",
+          "conn": "conn.07:00:00-08:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.08:00:00-09:00:00.log.gz",
+          "conn": "conn.08:00:00-09:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.09:00:00-10:00:00.log.gz",
+          "conn": "conn.09:00:00-10:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.10:00:00-11:00:00.log.gz",
+          "conn": "conn.10:00:00-11:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.11:00:00-12:00:00.log.gz",
+          "conn": "conn.11:00:00-12:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.12:00:00-13:00:00.log.gz",
+          "conn": "conn.12:00:00-13:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.13:00:00-14:00:00.log.gz",
+          "conn": "conn.13:00:00-14:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.14:00:00-15:00:00.log.gz",
+          "conn": "conn.14:00:00-15:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.15:00:00-16:00:00.log.gz",
+          "conn": "conn.15:00:00-16:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.16:00:00-17:00:00.log.gz",
+          "conn": "conn.16:00:00-17:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.17:00:00-18:00:00.log.gz",
+          "conn": "conn.17:00:00-18:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.18:00:00-19:00:00.log.gz",
+          "conn": "conn.18:00:00-19:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.19:00:00-20:00:00.log.gz",
+          "conn": "conn.19:00:00-20:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.20:00:00-21:00:00.log.gz",
+          "conn": "conn.20:00:00-21:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.21:00:00-22:00:00.log.gz",
+          "conn": "conn.21:00:00-22:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.22:00:00-23:00:00.log.gz",
+          "conn": "conn.22:00:00-23:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.23:00:00-00:00:00.log.gz",
+          "conn": "conn.23:00:00-00:00:00.log.gz"
+        }
+      ]
+    },
+    {
+      "geo": 6,
+      "date": "2024-04-30",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 9,
+      "auth_metadata": [],
+      "ssh_items": [
+        {
+          "ssh": "ssh.00:00:00-01:00:00.log.gz",
+          "conn": "conn.00:00:00-01:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.01:00:00-02:00:00.log.gz",
+          "conn": "conn.01:00:00-02:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.02:00:00-03:00:00.log.gz",
+          "conn": "conn.02:00:00-03:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.03:00:00-04:00:00.log.gz",
+          "conn": "conn.03:00:00-04:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.04:00:00-05:00:00.log.gz",
+          "conn": "conn.04:00:00-05:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.05:00:00-06:00:00.log.gz",
+          "conn": "conn.05:00:00-06:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.06:00:00-07:00:00.log.gz",
+          "conn": "conn.06:00:00-07:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.07:00:00-08:00:00.log.gz",
+          "conn": "conn.07:00:00-08:00:00.log.gz"
+        },
+        {
+          "ssh": "ssh.08:00:00-08:49:19.log.gz",
+          "conn": null
+        }
+      ]
+    },
+    {
+      "geo": 6,
+      "date": "2024-05-01",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-05-02",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-05-03",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-05-04",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-05-05",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [
+        "syslog.04:07:39-05:00:00.log.gz"
+      ],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-05-06",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-05-07",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-05-08",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-05-09",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-05-10",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-05-11",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-05-12",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-05-13",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-05-14",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-05-15",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-05-16",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-05-17",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-05-18",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-05-19",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-05-20",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-05-21",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-05-22",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-05-23",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-05-24",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-05-25",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-05-26",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-05-27",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-05-28",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-05-29",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-05-30",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-05-31",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-06-01",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-06-02",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-06-03",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-06-04",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-06-05",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-06-06",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-06-07",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-06-08",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-06-09",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-06-10",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-06-11",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-06-12",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-06-13",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-06-14",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-06-15",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-06-16",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-06-17",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-06-18",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-06-19",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-06-20",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-06-21",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-06-22",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-06-23",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-06-24",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-06-25",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-06-26",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-06-27",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-06-28",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-06-29",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-06-30",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    },
+    {
+      "geo": 6,
+      "date": "2024-07-01",
+      "error": null,
+      "conn_count": 24,
+      "ssh_count": 0,
+      "auth_metadata": [],
+      "ssh_items": []
+    }
+  ],
+  "publisher_indexes": {
+    "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/": {
+      "entries": [
+        "Hornet65niner-Dataset-Summary-Table.csv",
+        "README.html",
+        "README.md",
+        "duckdb/",
+        "fig1-hornet65niner-traffic-per-honeypot-comparative.pdf",
+        "resources/",
+        "zeek/"
+      ],
+      "error": null
+    },
+    "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/resources/": {
+      "entries": [
+        "ansible_step_01_create_droplets.yml",
+        "ansible_step_02_configure_droplets.yml",
+        "ansible_step_03_update_ssh_config.yml",
+        "ansible_step_99_delete_droplets.yml",
+        "config/"
+      ],
+      "error": null
+    }
+  }
+}

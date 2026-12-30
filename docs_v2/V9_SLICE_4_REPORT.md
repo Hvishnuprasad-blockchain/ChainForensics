@@ -1,6 +1,30 @@
 # V9 Slice 4 qualification report
 
-**V9 SLICE 4 COMPLETE — AWAITING OWNER REVIEW**
+**SLICE 4 REMEDIATED — AWAITING OWNER REVIEW**
+
+## Targeted freshness remediation
+
+The owner rejected implementation `9199042d2a7a205ab854746960f79124ca2dc77f` and qualification `7833e7579351931ecda76dc2009ba381c28a24b8` after the read-only review reproduced stale approval consumption. The baseline checkout was clean for tracked Slice 4 files. The prior failures and qualification receipts are retained below. The remediation implementation and tested inputs are recorded at `809318c5c35ffb15f09d329389685b6cea080689`. The focused run used those source and test files before the implementation commit.
+
+- `cf_v2/tx_firewall/approval.py` obtains the current projection only after journal write admission for confirmation. The reservation covers the freshness check, audit records and durable consumption commit. Policy version, actor, token expiration, action binding and single-use checks still apply. The existing issuance path and five-minute maximum remain in effect.
+- `cf_v2/tx_firewall/api.py` uses a non-waiting SQLite `BEGIN IMMEDIATE` reservation on the existing V8 projection file. The connection reads the latest committed revision, changes no projection rows or schema, and releases the reservation after the approval transaction exits. V8's writer uses the same SQLite reservation, so it can publish before the freshness check or after the durable approval commit. A busy projection yields the existing evidence-gap response and rolls back the approval transaction. The policy journal and projection must be distinct files. The 100 ms journal write-admission budget remains in force.
+- `tests_v2/test_v9_approval.py` reproduces the race by publishing a new V8 revision during admission. It also tests the reservation through commit and a busy projection writer, and checks journal contents around a journal-admission failure.
+
+The guarantee is scoped to the latest committed revision in the enrolled local SQLite projection and normal SQLite writer coordination. The reservation requires write-capable file access even though the approval path only reads projection data. A revision can change after commit, and upstream observations can remain pending in V8. Future execution must revalidate evidence and actual wallet authority at its own boundary. Busy stores can still produce explicit admission gaps. One local passing race does not qualify final concurrency or latency budgets.
+
+| Run | Result | Evidence |
+| --- | --- | --- |
+| Reproduction on rejected code | 1 failed in 4.00 s, exit 1 | The expected `EVIDENCE_STALE` rejection did not occur. [Reproduction](../baseline/v9-slice4-remediation/reproduced.log) |
+| Original focused suite plus deterministic regressions | 88 passed, 0 failed, 0 skipped in 19.70 s, exit 0 | 508 of 563 core Python statements covered (90.23%). One existing Starlette TestClient deprecation warning. The 16-way race committed one authorization, rejected 15 replays and reported zero admission gaps. Dashboard and fixture Telegram confirmation passed. JavaScript syntax also passed. [Focused receipt](../baseline/v9-slice4-remediation/focused-1.log) |
+| Protected baselines | Original 107/107 and corrected 107/107 before and after | Reconstructed both lanes, independently verified checksums and confirmed an empty protected diff against V8 approval. [Postflight](../baseline/v9-slice4-remediation/protected.log) |
+
+The deterministic tests confirmed that a revision published during admission produces an `EVIDENCE_STALE` rejection record with no confirmed or consumed authorization. They also confirmed that the actual projection writer cannot publish while the approval commits and can publish after release. A busy journal or projection left no approval-state changes. Valid approvals remained consumable once. Operational enforce, guardian execution and transaction execution remain disabled. V8 genuine operational validation remains deferred.
+
+### V3 critical anchoring review
+
+Read-only inspection verified that the approved V3 ADR requires synchronous per-record confirmation for incident-critical evidence as soon as the writer and chain policy allow. V3 stages each critical record at durable `accept`. The blocking `log` entry point invokes `run_ready` and waits for the configured confirmation policy. V3 also documents `accept` followed by dedicated-worker `run_ready` for a caller requiring local acceptance without waiting for RPC. V9's approved clarification uses that worker boundary, with prompt in-order service and no batching threshold for critical records. Local acceptance carries no chain-confirmation status. This resolves the read-only architecture check. V9 worker and on-chain qualification require separately authorized Slice 5 work. [V3 ADR](ADR-V2-004-LOGGING-AND-SHA512.md#anchoring-by-record-class) · [V3 operations](V3_LOGGING_OPERATIONS.md) · [V9 architecture](V9_ARCHITECTURE_PROPOSAL.md#slice-2-approval-clarifications)
+
+## Original qualification record
 
 Implementation and final focused test inputs are recorded at `9199042d2a7a205ab854746960f79124ca2dc77f`. The focused run used those source and test files before the implementation commit. On resumption, `main` was at the accepted Slice 3 evidence checkpoint `b2ec4423958edd8c959c4f4b5601313d01fbafc7`. The index and tracked tree were clean and the workspace contained no Slice 4 implementation or receipts. Earlier untracked evidence was preserved. Verified V9 planning `a945f87cc3c869cae30896805b28b99952471082`, Slice 2 `b3a1b6a624a6431c7c72b04191b68499641837a8`, Slice 3 implementation `037c9a16511bf18ffd7e4bfec69f3d98e29a6931` and its final tested revision `6a6b99ed05fadda6043ceb72d37c4aa7298893f0`. The V8 annotated tag object `5e8393ed6473dbb40163ebc6d5bb318b6712142f` points to approval `b5f1e0cdf2150faf646bcc4b5290eb2ee3dadb40`. [Slice 3 report](V9_SLICE_3_REPORT.md)
 

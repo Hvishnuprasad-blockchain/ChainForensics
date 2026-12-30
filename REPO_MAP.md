@@ -354,3 +354,6 @@ V8's controlled experimental milestone approval is recorded at `v2-V8-approved`.
 | `baseline/v9-slice4/focused-2.log` | Retained contention result after fixture and writer-section correction |
 | `baseline/v9-slice4/focused-3.log` | Final focused result, coverage and concurrency breakdown |
 | `baseline/v9-slice4/protected.log` | Postflight verification of both 107-file protected baselines |
+| `baseline/v9-slice4-remediation/reproduced.log` | Deterministic freshness failure on the rejected Slice 4 implementation |
+| `baseline/v9-slice4-remediation/focused-1.log` | Original focused suite and deterministic remediation regressions |
+| `baseline/v9-slice4-remediation/protected.log` | Postflight verification of both protected baselines after remediation |

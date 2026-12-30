@@ -11,7 +11,7 @@
 | V6 | APPROVED. Slices 1–4 and the final gate passed. Approval recorded at `v2-V6-approved`. |
 | V7 | APPROVED. Local and hosted qualification passed. Approval recorded at `v2-V7-approved`. |
 | V8 | APPROVED under the controlled experimental milestone. Approval recorded at `v2-V8-approved`. Genuine operational validation is deferred. |
-| V9 | Slice 4 freshness remediation qualified. Explicit owner review required before Slice 5. |
+| V9 | Slice 4 approved by the owner. Slice 5 architecture proposal ready for review. Implementation requires separate authorization. |
 | V10 | Pending |
 | V11 | Pending |
 | V12 | Pending |
@@ -430,3 +430,9 @@
 - **Done.** Reproduced stale revision consumption on the owner-rejected revision, then fenced the current V8 revision through approval commit in `809318c5c35ffb15f09d329389685b6cea080689`. The original suite plus deterministic regressions passed 88 tests in 19.70 s at 90.23% core statement coverage. Both protected baselines verified 107/107 before and after. The V3 anchoring clarification passed read-only architecture review. [Remediation report](V9_SLICE_4_REPORT.md)
 - **Next.** Stop for explicit owner review. Slice 5 worker and on-chain qualification require separate authorization.
 - **Blockers.** Operational enforce, guardian and transaction execution remain disabled. Final concurrency and latency budgets remain unmeasured. V8 genuine operational validation remains deferred.
+
+## V9 Slice 4 owner approval and Slice 5 architecture checkpoint
+
+- **Done.** Recorded explicit Slice 4 approval at implementation `809318c5c35ffb15f09d329389685b6cea080689` and qualification `8794333ddd12afdb6460d5b1eedb71b7a91dce3a`. Verified the accepted receipts, retry and freshness evidence, and both 107-file baselines against the protected V8 approval. Preserved the original and remediation failures. [Slice 4 approval](V9_SLICE_4_REPORT.md)
+- **Next.** Stop for owner review of the [Slice 5 architecture proposal](V9_SLICE_5_ARCHITECTURE_PROPOSAL.md). Implementation and later final qualification each require explicit authorization.
+- **Blockers.** Worker and on-chain qualification and final performance measurements remain pending. Operational enforcement, guardian and transaction execution remain disabled. V8 genuine operational validation remains deferred.

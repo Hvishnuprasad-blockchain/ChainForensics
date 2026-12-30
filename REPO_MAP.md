@@ -357,3 +357,9 @@ V8's controlled experimental milestone approval is recorded at `v2-V8-approved`.
 | `baseline/v9-slice4-remediation/reproduced.log` | Deterministic freshness failure on the rejected Slice 4 implementation |
 | `baseline/v9-slice4-remediation/focused-1.log` | Original focused suite and deterministic remediation regressions |
 | `baseline/v9-slice4-remediation/protected.log` | Postflight verification of both protected baselines after remediation |
+
+## Sprint V9 Slice 5 architecture review
+
+| Path | Purpose |
+| --- | --- |
+| `docs_v2/V9_SLICE_5_ARCHITECTURE_PROPOSAL.md` | PolicyLedger, guardian, worker consistency, and qualification proposal awaiting owner authorization |

@@ -1,6 +1,10 @@
 # V9 Slice 4 qualification report
 
-**SLICE 4 REMEDIATED — AWAITING OWNER REVIEW**
+**V9 SLICE 4 APPROVED**
+
+The owner accepted implementation `809318c5c35ffb15f09d329389685b6cea080689` and qualification `8794333ddd12afdb6460d5b1eedb71b7a91dce3a`. The qualification commit directly follows the implementation and adds only documentation and receipts. Reviewed the original Slice 4 acceptance criteria and verified the accepted results. The final focused run passed 88 tests in 19.70 seconds at 90.23% core coverage. The deterministic regression recorded zero authorization commits for stale revisions. The 16-way redemption race recorded one authorization, 15 replay rejections and zero admission gaps. Both SQLite contention paths preserved approval state with the existing 100 ms journal admission limit. Both independently reconstructed 107-file baselines matched and the protected diff against V8 approval was empty. The V3 critical anchoring clarification passed read-only review. Earlier failures, the owner rejection and the reproduction receipt remain part of the record. [Qualification receipt](../baseline/v9-slice4-remediation/focused-1.log)
+
+The owner authorized Slice 5 architecture preparation only. Operational enforcement, guardian execution and transaction execution remain disabled. V8 genuine operational validation remains deferred. [Slice 5 proposal](V9_SLICE_5_ARCHITECTURE_PROPOSAL.md)
 
 ## Targeted freshness remediation
 

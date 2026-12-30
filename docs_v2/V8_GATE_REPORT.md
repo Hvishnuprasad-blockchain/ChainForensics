@@ -2,6 +2,8 @@
 
 **V8 QUALIFICATION INCOMPLETE — OWNER DECISION REQUIRED**
 
+The subsequent owner decision resolves the suspension exception and records the bounded SSH feasibility investigation. This report preserves the original elapsed-budget result and candidate qualification evidence. [Owner decision report](V8_OWNER_DECISION_REPORT.md)
+
 ## Candidate and completion
 
 Evaluation candidate `65d3ff364b948840fb8e9b7e7c83f37a92d2cf0f` descends from accepted Slice 3 implementation `495478b3722657851324abd36656b7ed27b2d48a`. V7 approval resolves to `ce3c649079985f5a0aa3cb68c20411f1e72d6193`. Scoring and its accepted recurrence and campaign policies, the three-check verifier, the outbox and canonical registry reconciliation, the recovery API, SQLite migration and guarded restore remain in scope. The three interrupted-session commits add fixture-only journal scoring, the generated-count correction and fault stratification, and measured and isolated chain qualification. The scoring path requires an explicitly injected fixture authority. Both V8 switches retain their default-off behavior. [Preflight and prior focused receipts](../baseline/v8-final/preflight/) · [Slice 3 report](V8_SLICE_3_REPORT.md)

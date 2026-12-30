@@ -288,3 +288,7 @@
 | `baseline/v8-final/run-property.sh` | Fixed-seed launcher with separate run directories and a durable campaign timing receipt |
 | `baseline/v8-final/test_host_enrollment_scope.py` | Supplemental journal tests for signed observations outside deployment or asset enrollment |
 | `baseline/v8-final/local_boundary_matrix.py` | Isolated-chain checks for concurrent workers, recurrence before send and conflicting RPC views |
+| `docs_v2/V8_OWNER_DECISION_REPORT.md` | Owner suspension exception, bounded SSH feasibility findings and remaining qualification decisions |
+| `baseline/v8-final/phase-a/inspect_hornet.py` | Bounded research collector emitting aggregate CTU Zeek file and schema evidence |
+| `baseline/v8-final/phase-a/ctu-hornet-v1.json` | Initial availability, integrity, schema and exclusion records for the 21 preregistered hours |
+| `baseline/v8-final/phase-a/ctu-hornet-v1-retry.json` | Follow-up evidence for the eight strata or files affected by transient publisher timeouts |

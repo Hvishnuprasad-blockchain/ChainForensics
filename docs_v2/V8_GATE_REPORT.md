@@ -1,12 +1,12 @@
 # V8 final qualification gate
 
-**V8 MILESTONE READY — AWAITING EXPLICIT OWNER APPROVAL**
+**V8 APPROVED — CONTROLLED EXPERIMENTAL MILESTONE**
 
 **GENUINE OPERATIONAL VALIDATION — DEFERRED**
 
 ## Owner-approved January 10, 2027 scope
 
-The owner explicitly selected Option B. The January 10 milestone accepts the existing controlled experimental ThreatScore evaluation, sensitivity analysis and technical qualification. Evaluation candidate `65d3ff364b948840fb8e9b7e7c83f37a92d2cf0f` is retained. Qualification evidence `1fa59790`, the suspension decision `7c783a2`, the dataset feasibility decision `b17a086`, and the initial criteria remain in the record. This amendment authorizes the controlled scope and exact-candidate hosted qualification. Final milestone approval remains with the owner. [Original criteria](V8_ARCHITECTURE_PROPOSAL.md) · [Suspension decision](V8_OWNER_DECISION_REPORT.md) · [Dataset feasibility](V8_FINAL_DATASET_FEASIBILITY.md)
+The owner explicitly selected Option B. The January 10 milestone accepts the existing controlled experimental ThreatScore evaluation, sensitivity analysis and technical qualification. Evaluation candidate `65d3ff364b948840fb8e9b7e7c83f37a92d2cf0f` is retained. Qualification evidence `1fa59790`, the suspension decision `7c783a2`, the dataset feasibility decision `b17a086`, and the initial criteria remain in the record. This amendment authorizes the controlled scope and exact-candidate hosted qualification. The subsequent explicit approval is recorded below. [Original criteria](V8_ARCHITECTURE_PROPOSAL.md) · [Suspension decision](V8_OWNER_DECISION_REPORT.md) · [Dataset feasibility](V8_FINAL_DATASET_FEASIBILITY.md)
 
 The original requirement, **distribution analysis on genuine incident data**, is **DEFERRED — GENUINE OPERATIONAL VALIDATION NOT COMPLETED**. The investigation found no verified authorized cohort compatible with all frozen inputs. The original CTU sample had no matching SSH authentication logs. The later inventory identified file pairs with independent authentication evidence still unverified. Alternative cohorts had unresolved access, licensing, provenance or compatibility, and a new detector would add validation and schedule uncertainty. The deferred requirement, CTU and Twente leads, and future exit criteria are recorded separately. [Future operational validation gate](V8_GENUINE_OPERATIONAL_VALIDATION.md)
 
@@ -42,7 +42,15 @@ PR #8 remains open against `main` with head `65d3ff364b948840fb8e9b7e7c83f37a92d
 
 The hosted regression artifact verifies all 107 protected files before and after each lane. Each lane passed 141 V1 Python tests, seven V1 contract tests and the golden API check. The original V2 suite passed 425 tests in 160.99 seconds and the corrected suite passed 429 tests in 163.29 seconds, each with two separately qualified wall-clock skips. The redacted hosted security findings are preserved alongside these receipts. [Hosted workflow artifacts](../baseline/v8-final/65d3ff364b948840fb8e9b7e7c83f37a92d2cf0f/hosted/workflow-artifacts/)
 
-The amended controlled milestone is ready for explicit owner approval. Genuine operational validation and deployment enrollment remain separate. CI exercised the configured test and disposable-chain workflows.
+CI exercised the configured test and disposable-chain workflows.
+
+## Final owner approval
+
+The owner explicitly approved the amended January 10, 2027 controlled experimental milestone. The annotated tag `v2-V8-approved` identifies this approval record. It binds qualified implementation `65d3ff364b948840fb8e9b7e7c83f37a92d2cf0f` and final qualification evidence `287b8290f5e13f5d26e62884b76f8ab47a12da59`. PR #8 remains open at the qualified implementation, with all seven required checks successful. [PR #8](https://github.com/Hvishnuprasad-blockchain/ChainForensics/pull/8)
+
+Approval verification confirmed both hosted cumulative lanes and their four manifest checks, independently checked all 107 reconstructed files in each baseline, and found an empty protected-path and manifest diff from V7 approval. The verification preserved the default-off implementation and the evidence and dispositions in the amended acceptance matrix. The original property elapsed-budget failure retains its separately approved suspension exception.
+
+Genuine operational validation remains **DEFERRED — GENUINE OPERATIONAL VALIDATION NOT COMPLETED**. This approval covers controlled experimental evidence. Production detection effectiveness and deployment readiness remain outside that evidence. Operational recovery and host-tamper activation remain disabled pending deployment-specific scope, issuer independence, credential validity and revocation, and production signer approval. V9 awaits separate owner authorization. [Separate operational qualification gate](V8_GENUINE_OPERATIONAL_VALIDATION.md)
 
 ## Historical qualification record
 

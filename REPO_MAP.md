@@ -298,3 +298,5 @@
 | `docs_v2/V8_GENUINE_OPERATIONAL_VALIDATION.md` | Separately tracked future gate for genuine incident distribution and affected requalification |
 | `baseline/v8-final/hosted-v8.sh` | Controlled milestone candidate submission and exact-SHA check verification |
 | `baseline/v8-final/65d3ff364b948840fb8e9b7e7c83f37a92d2cf0f/hosted/` | PR #8 identity, merge-tree verification, hosted check snapshots and workflow evidence |
+
+V8's controlled experimental milestone approval is recorded at `v2-V8-approved`. The tag identifies the approval record for implementation `65d3ff364b948840fb8e9b7e7c83f37a92d2cf0f` and qualification evidence `287b8290f5e13f5d26e62884b76f8ab47a12da59`. Genuine operational validation remains a separate gate. [Approval and acceptance matrix](docs_v2/V8_GATE_REPORT.md) · [Deferred qualification](docs_v2/V8_GENUINE_OPERATIONAL_VALIDATION.md)

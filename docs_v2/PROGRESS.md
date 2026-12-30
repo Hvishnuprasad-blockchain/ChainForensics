@@ -10,7 +10,7 @@
 | V5 | APPROVED. Slices 1–4 and the final gate passed. Approval recorded at `v2-V5-approved`. |
 | V6 | APPROVED. Slices 1–4 and the final gate passed. Approval recorded at `v2-V6-approved`. |
 | V7 | APPROVED. Local and hosted qualification passed. Approval recorded at `v2-V7-approved`. |
-| V8 | Pending |
+| V8 | APPROVED under the controlled experimental milestone. Approval recorded at `v2-V8-approved`. Genuine operational validation is deferred. |
 | V9 | Pending |
 | V10 | Pending |
 | V11 | Pending |
@@ -394,3 +394,9 @@
 - **Done.** Owner selected Option B for January 10, 2027. The milestone uses controlled experimental validation. Verified the local receipts and retained exact implementation `65d3ff364b948840fb8e9b7e7c83f37a92d2cf0f`, prior evidence, both 107-path manifests and the separately approved suspension exception. [Amended acceptance matrix](V8_GATE_REPORT.md)
 - **Hosted and next.** All seven checks passed on PR #8 on the first hosted attempt. The four workflow records report the exact candidate SHA and the PR merge tree matches. **V8 MILESTONE READY — AWAITING EXPLICIT OWNER APPROVAL**. [PR #8](https://github.com/Hvishnuprasad-blockchain/ChainForensics/pull/8)
 - **Deferred.** Genuine operational distribution is a separate qualification gate. Deployment-specific enrollment and production activation remain outside the controlled milestone. [Future operational validation](V8_GENUINE_OPERATIONAL_VALIDATION.md)
+
+## V8 final owner approval
+
+- **Done.** The owner explicitly approved the amended January 10, 2027 controlled experimental milestone for `65d3ff364b948840fb8e9b7e7c83f37a92d2cf0f`, with qualification record `287b8290f5e13f5d26e62884b76f8ab47a12da59`. Reverified all seven successful checks on open PR #8, both hosted cumulative lanes, both 107-path manifests, the empty protected-path diff from V7, the default-off flags and the amended acceptance matrix. The approval commit is identified by `v2-V8-approved`. [V8 gate report](V8_GATE_REPORT.md) · [PR #8](https://github.com/Hvishnuprasad-blockchain/ChainForensics/pull/8)
+- **Deferred.** Genuine incident distribution remains **DEFERRED — GENUINE OPERATIONAL VALIDATION NOT COMPLETED**. The elapsed-budget failure and owner-approved suspension exception are preserved. Recovery and host-tamper activation remain disabled pending deployment-specific enrollment. [Future operational gate](V8_GENUINE_OPERATIONAL_VALIDATION.md)
+- **Next.** Stop at V8 approval. PR #8 remains open at the qualified candidate. V9 awaits its original master prompt and explicit owner authorization.

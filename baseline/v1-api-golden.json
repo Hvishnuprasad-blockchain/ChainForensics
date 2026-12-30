@@ -1,0 +1,144 @@
+{
+  "authenticated_health": {
+    "body": {
+      "authentication": "api-key",
+      "service": "ChainForensics API",
+      "status": "ok"
+    },
+    "status": 200
+  },
+  "detection": {
+    "body": {
+      "incident": {
+        "attack_type": "PortScan",
+        "confidence": 0.95,
+        "destination_ip": "198.51.100.10",
+        "destination_port": 443,
+        "detection_status": "detected",
+        "enhanced_status": "escalated",
+        "event_block_number": null,
+        "event_hash": "800961a5225ce4563a5228eb3c86ac6912749a3e29ef668e60519eb8e8f9ef78",
+        "event_transaction_hash": null,
+        "flow_id": "v0-fixed-flow",
+        "id": 1,
+        "ledger_write_latency_seconds": null,
+        "raw_features": {},
+        "recovery_entry_index": null,
+        "recovery_provider": "rule_based",
+        "recovery_reason": "Recovery could not be verified because packet_count is missing.",
+        "recovery_status": "escalated",
+        "recovery_transaction_hash": null,
+        "recovery_verified": false,
+        "source_ip": "192.0.2.10",
+        "source_port": 12345,
+        "threat_level": "MEDIUM",
+        "threat_score": 48,
+        "timestamp": "2026-01-01T00:00:00Z"
+      }
+    },
+    "status": 201
+  },
+  "empty_incidents": {
+    "body": {
+      "items": [],
+      "total": 0
+    },
+    "status": 200
+  },
+  "health": {
+    "body": {
+      "service": "ChainForensics API",
+      "status": "ok"
+    },
+    "status": 200
+  },
+  "incident_list": {
+    "body": {
+      "items": [
+        {
+          "attack_type": "PortScan",
+          "confidence": 0.95,
+          "destination_ip": "198.51.100.10",
+          "destination_port": 443,
+          "detection_status": "detected",
+          "enhanced_status": "escalated",
+          "event_block_number": null,
+          "event_hash": "800961a5225ce4563a5228eb3c86ac6912749a3e29ef668e60519eb8e8f9ef78",
+          "event_transaction_hash": null,
+          "flow_id": "v0-fixed-flow",
+          "id": 1,
+          "ledger_write_latency_seconds": null,
+          "raw_features": {},
+          "recovery_entry_index": null,
+          "recovery_provider": "rule_based",
+          "recovery_reason": "Recovery could not be verified because packet_count is missing.",
+          "recovery_status": "escalated",
+          "recovery_transaction_hash": null,
+          "recovery_verified": false,
+          "source_ip": "192.0.2.10",
+          "source_port": 12345,
+          "threat_level": "MEDIUM",
+          "threat_score": 48,
+          "timestamp": "2026-01-01T00:00:00Z"
+        }
+      ],
+      "total": 1
+    },
+    "status": 200
+  },
+  "incident_replay": {
+    "body": {
+      "incident": {
+        "attack_type": "PortScan",
+        "confidence": 0.95,
+        "destination_ip": "198.51.100.10",
+        "destination_port": 443,
+        "detection_status": "detected",
+        "enhanced_status": "escalated",
+        "event_block_number": null,
+        "event_hash": "800961a5225ce4563a5228eb3c86ac6912749a3e29ef668e60519eb8e8f9ef78",
+        "event_transaction_hash": null,
+        "flow_id": "v0-fixed-flow",
+        "id": 1,
+        "ledger_write_latency_seconds": null,
+        "raw_features": {},
+        "recovery_entry_index": null,
+        "recovery_provider": "rule_based",
+        "recovery_reason": "Recovery could not be verified because packet_count is missing.",
+        "recovery_status": "escalated",
+        "recovery_transaction_hash": null,
+        "recovery_verified": false,
+        "source_ip": "192.0.2.10",
+        "source_port": 12345,
+        "threat_level": "MEDIUM",
+        "threat_score": 48,
+        "timestamp": "2026-01-01T00:00:00Z"
+      }
+    },
+    "status": 200
+  },
+  "invalid_api_key": {
+    "body": {
+      "detail": "Invalid API key."
+    },
+    "status": 401
+  },
+  "invalid_detection": {
+    "body": {
+      "error": "Request could not be completed."
+    },
+    "status": 422
+  },
+  "missing_api_key": {
+    "body": {
+      "detail": "Missing API key."
+    },
+    "status": 401
+  },
+  "missing_incident": {
+    "body": {
+      "detail": "Incident not found."
+    },
+    "status": 404
+  }
+}

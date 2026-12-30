@@ -1,0 +1,6 @@
+Candidate f38c5159131520971188ec28c7e162e3c4c4f0ee
+Campaign passed using unchanged inputs from 9482dfd. 180/180 campaigns, 0/300 false campaigns, 120/120 equivalent replays, 9.898099 ms p95.
+Focused and independent failure trials passed on 52fe24f. The sole subsequent change is the cumulative harness wall-clock limit. 57 focused tests, 89.75% statement coverage, 138/138 sink acknowledgments and recoveries, 8664.773083 ms p95, 8748.378694 ms maximum.
+V6 Hardhat and audit receipt reuse passed after unchanged-input verification.
+Cumulative regression and both scans must pass on f38c515. The predecessor original lane timed out at the cumulative 110-second process cap.
+Next action after cumulative completes successfully: submit the exact candidate with scripts_v2/qualify_v7.sh submit and verify hosted.

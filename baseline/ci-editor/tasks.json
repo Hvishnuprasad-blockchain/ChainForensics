@@ -1,0 +1,125 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "▶ Start API Server",
+      "type": "shell",
+      "command": ".venv\\Scripts\\uvicorn",
+      "args": [
+        "chainforensics.api.main:app",
+        "--reload",
+        "--host", "0.0.0.0",
+        "--port", "8000"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "tabName": "ChainForensics API"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": { "regexp": "^$" },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Started reloader",
+          "endsPattern": "Application startup complete"
+        }
+      }
+      
+    },
+    {
+      "label": "🧪 Run All Tests",
+      "type": "shell",
+      "command": ".venv\\Scripts\\python",
+      "args": [
+        "-m", "pytest",
+        "--cov=chainforensics",
+        "--cov-report=term-missing",
+        "-v",
+        "--ignore=tests/test_blockchain_local.py",
+        "--ignore=tests/test_blockchain_duplicate.py",
+        "--ignore=tests/test_sprint4_integration.py",
+        "--ignore=tests/test_sprint5_real_persistence.py"
+      ],
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "tabName": "Test Suite + Coverage"
+      }
+    },
+    {
+      "label": "🧪 Run All Tests (including blockchain)",
+      "type": "shell",
+      "command": ".venv\\Scripts\\python",
+      "args": [
+        "-m", "pytest",
+        "--cov=chainforensics",
+        "--cov-report=term-missing",
+        "-v"
+      ],
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "tabName": "Full Test Suite"
+      }
+    },
+    {
+      "label": "⛓ Start Hardhat Local Node",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "hardhat:node"],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "tabName": "Hardhat Node"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": { "regexp": "^$" },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Started HTTP",
+          "endsPattern": "Account #19"
+        }
+      }
+    },
+    {
+      "label": "📦 Compile Smart Contracts",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "hardhat:compile"],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "🚀 Load Test (off-chain, no blockchain)",
+      "type": "shell",
+      "command": ".venv\\Scripts\\python",
+      "args": ["load_test_detect.py"],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "tabName": "Load Test"
+      }
+    },
+    {
+      "label": "🗄 Init Database",
+      "type": "shell",
+      "command": ".venv\\Scripts\\python",
+      "args": ["-m", "chainforensics.database.init_db"],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    }
+  ]
+}

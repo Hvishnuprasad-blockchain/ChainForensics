@@ -1,0 +1,20 @@
+........................................................................ [ 64%]
+.......................................                                  [100%]
+=============================== warnings summary ===============================
+../../../../home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.4-final-0 ________________
+
+Name                        Stmts   Miss  Cover
+-----------------------------------------------
+cf_v2/wallet_detectors.py     291     37    87%
+cf_v2/wallet_watcher.py       244     30    88%
+-----------------------------------------------
+TOTAL                         535     67    87%
+Coverage JSON written to file /mnt/d/project copy/ChainForensics/baseline/v6-qualification/14af7bcd0a32f330424f17b16c66b7df2fc5c73d/focused/coverage.json
+Required test coverage of 85% reached. Total coverage: 87.48%
+111 passed, 1 warning in 19.14s

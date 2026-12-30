@@ -1,0 +1,9 @@
+Owner accepted Slice 3 implementation 495478b3722657851324abd36656b7ed27b2d48a.
+Starting documentation HEAD da9ea605c4be1751870321a306f692e2770e4e65 introduced no changes to the accepted production and test paths.
+Verified V7 approval ce3c649079985f5a0aa3cb68c20411f1e72d6193 and its annotated approval tag.
+Original baseline prepared with 107 checksum-verified files.
+Corrected baseline prepared with 107 checksum-verified files.
+Protected paths and manifests had an empty diff against V7 approval.
+The starting index and tracked worktree were clean. There were 205 unrelated untracked entries.
+Prior committed focused receipts are retained under baseline/v8-slice1, baseline/v8-slice2 and baseline/v8-slice3.
+V2 compiler was run with --no-typechain. The Slice 2 TypeChain incident remains documented in V8_SLICE_2_REPORT.md.

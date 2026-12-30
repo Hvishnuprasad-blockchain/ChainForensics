@@ -46,6 +46,6 @@ def get_db():
 
 
 def init_db() -> None:
-    from chainforensics.database.models import Incident, PreventedAttack
+    from chainforensics.database import models
 
-    Base.metadata.create_all(bind=engine)
+    models.Incident.metadata.create_all(bind=engine)

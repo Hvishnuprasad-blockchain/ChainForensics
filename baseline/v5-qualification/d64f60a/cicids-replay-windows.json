@@ -1,0 +1,8 @@
+﻿{
+  "source": "data\\raw\\Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+  "model": "models\\detector_v20260930_094917_79a45588df.joblib",
+  "rows": 64,
+  "detections": 4,
+  "repeated_predictions_equal": true,
+  "kind": "CICIDS2017 compatibility smoke, not accuracy evaluation"
+}

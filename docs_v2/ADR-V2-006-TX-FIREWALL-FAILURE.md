@@ -17,7 +17,7 @@ The failure decision applies to the two screened submission methods. Off uses ex
 
 ### Evidence and response semantics
 
-- For Slice 2, decoder work is provisional and bounded. Queue overflow, an observation failure and an interrupted shutdown increment or expose redacted gap telemetry. No in-memory result has durable or finalized status. A stale or unavailable runtime snapshot has an explicit incomplete observation reason. Future enforce treats unavailable required state as an evidence hold.
+- Decoder work is provisional and bounded. Queue overflow, a journal failure and an interrupted shutdown increment or expose redacted gap telemetry. Slice 3 marks records durable only after a successful local commit, with anchor status `unanchored`. A stale or unavailable runtime snapshot has an explicit incomplete observation reason. Future enforce treats unavailable required state as an evidence hold.
 
 - A held request has an explicit reason and may also carry a block recommendation. Report `blocked` only for an applied policy denial. Health failures that prevent a decision are `held`. Malformed JSON-RPC gets protocol errors before any rule processing. Resource exhaustion rejected at transport admission gets an explicit overload response or connection failure. Track those events apart from firewall verdicts.
 - Commit enforce decisions and forward intents before handing an approved call to the node. Record the actual dispatch or action result separately. Do not downgrade an evaluated block on journal, simulation or RPC failure. A crash can leave a durable intent without a provable submission outcome. Use the original upstream error when present and expose ambiguity when the proxy cannot establish acceptance. No proxy retry on a lost client response.

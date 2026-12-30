@@ -3,6 +3,7 @@
 import asyncio
 import ipaddress
 import json
+import sqlite3
 from collections import Counter, deque
 from dataclasses import dataclass
 from decimal import Decimal
@@ -13,6 +14,10 @@ from uuid import uuid4
 import httpx
 
 from cf_v2.tx_firewall.decoder import DecodeError, SEND_METHODS, binary, decode_submission, fixed_hex, quantity
+from cf_v2.tx_firewall.journal import JournalUnavailable
+from cf_v2.tx_firewall.rate_limit import Source
+from cf_v2.tx_firewall.rules import evaluate
+from cf_v2.tx_firewall.simulation import Simulation, post_increase, simulate
 
 MAX_REQUEST = 256 * 1024
 MAX_RESPONSE = 2 * 1024 * 1024
@@ -148,17 +153,21 @@ class Enrollment:
     senders: frozenset[str]
     managed: frozenset[str]
     credential: bytes
+    principal: str = 'local-client'
 
 
 class MonitorProxy:
-    def __init__(self, upstream, enrollment, registry, authority, *, queue_size=1024):
+    def __init__(self, upstream, enrollment, registry, authority, *, queue_size=1024, policy=None, journal=None):
         self.upstream = upstream
         self.enrollment = enrollment
         self.registry = registry
         self.authority = authority
+        self.policy = policy
+        self.journal = journal
+        self.journal_ready = False
         self.queue = asyncio.Queue(maxsize=queue_size)
         self.recent = deque(maxlen=64)
-        self.metrics = Counter({'queued': 0, 'completed': 0, 'gaps': 0, 'upstream_errors': 0})
+        self.metrics = Counter({'queued': 0, 'completed': 0, 'gaps': 0, 'durable': 0, 'upstream_errors': 0})
         self.worker = None
         self.active = asyncio.Semaphore(16)
         self.admitted = 0
@@ -174,25 +183,65 @@ class MonitorProxy:
                 or type(accounts) is not list or len(accounts) != len(self.enrollment.managed)
                 or {fixed_hex(address, 20) for address in accounts} != self.enrollment.managed):
             raise ValueError('Upstream enrollment mismatch')
+        if self.journal is not None:
+            try:
+                await asyncio.to_thread(self.journal.initialize)
+                self.journal_ready = True
+            except (OSError, sqlite3.Error, JournalUnavailable):
+                pass  # A journal fault must not prevent the monitor listener from forwarding.
         self.worker = asyncio.create_task(self._worker())
 
-    async def _observe(self, request, deadline):
+    async def _submission(self, request):
         method = request['method']
         tx = await asyncio.to_thread(decode_submission, method, request.get('params'), self.enrollment.chain_id)
         senders = self.enrollment.managed if method == 'eth_sendTransaction' else self.enrollment.senders
         if tx.sender not in senders:
             raise DecodeError('unsupported', 'SENDER_OUTSIDE_ENROLLMENT')
+        return tx
+
+    async def _observe(self, tx, deadline):
         if deadline <= monotonic():
             raise UpstreamError()
         head = await self.upstream.read('eth_getBlockByNumber', ['latest', False], deadline)
         number = hex(quantity(head['number']))
         block_hash = fixed_hex(head['hash'], 32)
         code = await self.upstream.read('eth_getCode', [tx.target, number], deadline)
+        binary(code, 48 * 1024)
+        call = await asyncio.to_thread(self.registry.decode, tx, code, block_hash)
+        allowance = None
+        simulation = None
+        if self.policy is not None:
+            if call.standard == 'erc20' and call.operation == 'increaseAllowance':
+                allowance = await post_increase(self.upstream, tx, call, number, deadline)
+            if self.policy.simulation != 'off':
+                simulation = await simulate(self.upstream, tx, call, number, deadline)
         check = await self.upstream.read('eth_getBlockByNumber', [number, False], deadline)
         if fixed_hex(check['hash'], 32) != block_hash or quantity(check['number']) != quantity(number):
             raise DecodeError('unavailable', 'STALE_STATE')
-        binary(code, 48 * 1024)
-        return await asyncio.to_thread(self.registry.decode, tx, code, block_hash)
+        return call, allowance, simulation
+
+    async def _record(self, result, tx, call, allowance, simulation):
+        faults = (result['reason'],) if 'reason' in result else ()
+        if simulation is None and self.policy is not None and self.policy.simulation != 'off':
+            simulation = Simulation('unavailable', None, faults[0] if faults else 'SIMULATION_UNAVAILABLE')
+        if self.journal_ready:
+            try:
+                source = Source(self.enrollment.deployment, self.enrollment.chain_id, self.enrollment.genesis,
+                                self.enrollment.principal, tx.sender) if tx else None
+                record = await asyncio.to_thread(self.journal.append, result, self.policy, tx, call, source=source,
+                                                 allowance=allowance, simulation=simulation, faults=faults)
+                self.metrics['durable'] += 1
+                result.update(durability=record['durability'], anchor_status=record['anchor_status'],
+                              recommendation=record['recommendation'], faults=record['faults'],
+                              enforcement_outcome=record['enforcement_outcome'])
+                return
+            except (OSError, sqlite3.Error, JournalUnavailable):
+                pass
+        decision = await asyncio.to_thread(evaluate, self.policy, tx, call, allowance=allowance,
+                                           simulation=simulation, faults=(*faults, 'JOURNAL_UNAVAILABLE'))
+        self.metrics['gaps'] += 1
+        result.update(recommendation=decision.recommendation, faults=list(decision.faults),
+                      evidence_gap='MONITOR_EVIDENCE_GAP', enforcement_outcome='observed_only')
 
     async def _worker(self):
         while True:
@@ -200,19 +249,23 @@ class MonitorProxy:
             result = {'correlation': correlation, 'method': request['method'], 'durability': 'provisional',
                       'transport_outcome': outcome}
             try:
-                call = await self._observe(request, admitted_at + REQUEST_TIMEOUT)
-                result.update(status='decoded', standard=call.standard, operation=call.operation,
-                              block_hash=call.block_hash, registry_version=call.registry_version)
-            except DecodeError as fault:
-                result.update(status=fault.status, reason=fault.reason)
-            except (UpstreamError, ValueError, KeyError, TypeError):
-                result.update(status='unavailable', reason='STATE_UNAVAILABLE')
+                tx = call = allowance = simulation = None
+                try:
+                    tx = await self._submission(request)
+                    call, allowance, simulation = await self._observe(tx, admitted_at + REQUEST_TIMEOUT)
+                    result.update(status='decoded', standard=call.standard, operation=call.operation,
+                                  block_hash=call.block_hash, registry_version=call.registry_version)
+                except DecodeError as fault:
+                    result.update(status=fault.status, reason=fault.reason)
+                except (UpstreamError, ValueError, KeyError, TypeError):
+                    result.update(status='unavailable', reason='STATE_UNAVAILABLE')
+                await self._record(result, tx, call, allowance, simulation)
             except asyncio.CancelledError:
                 self.metrics['gaps'] += 1
                 raise
             except Exception:
                 self.metrics['gaps'] += 1
-                result.update(status='missing', reason='MONITOR_EVIDENCE_GAP')
+                result.update(status='missing', reason='MONITOR_EVIDENCE_GAP', durability='none')
             finally:
                 self.queue.task_done()
             self.metrics['completed'] += int(result['status'] != 'missing')
@@ -310,7 +363,8 @@ class MonitorProxy:
         method, path = scope['method'], scope['path']
         if method == 'GET' and path == '/health':
             await self._send(send, 200, {'mode': 'monitor', 'enforce_available': False,
-                                         'evidence': 'provisional_only', 'prior_process_gaps': 'unknown',
+                                         'evidence': 'local_unanchored' if self.journal_ready else 'provisional_only',
+                                         'policy_ready': self.policy is not None, 'prior_process_gaps': 'unknown',
                                          'pending': self.queue.qsize(), 'counts': dict(self.metrics),
                                          'recent': list(self.recent)})
             return

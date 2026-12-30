@@ -16,7 +16,10 @@ def selected_mode(environment, enabled):
 def monitor_app(path, environment):
     from cf_v2.tx_firewall.abi_registry import AbiRegistry
     from cf_v2.tx_firewall.decoder import fixed_hex
+    from cf_v2.hash_provider import HashProvider
+    from cf_v2.tx_firewall.journal import DecisionJournal
     from cf_v2.tx_firewall.proxy import Enrollment, LocalUpstream, MonitorProxy, read_json
+    from cf_v2.tx_firewall.rules import RulePolicy
 
     with Path(path).open('rb') as config:
         raw = config.read(256 * 1024 + 1)
@@ -25,7 +28,7 @@ def monitor_app(path, environment):
     data = read_json(raw)
     expected = {'deployment', 'chain_id', 'genesis', 'senders', 'managed', 'listen_port', 'upstream',
                 'registry_version', 'registrations'}
-    if type(data) is not dict or data.keys() != expected:
+    if type(data) is not dict or not expected <= data.keys() or data.keys() - expected - {'rules', 'journal', 'principal'}:
         raise ValueError('Invalid enrollment fields')
     if not re.fullmatch(r'[a-zA-Z0-9_-]{1,64}', data['deployment']):
         raise ValueError('Invalid deployment identifier')
@@ -47,9 +50,22 @@ def monitor_app(path, environment):
     if not match or not 1024 <= int(match[1]) <= 65535 or int(match[1]) == port:
         raise ValueError('Invalid dedicated node endpoint')
     registry = AbiRegistry(data['registry_version'], data['registrations'])
+    principal = data.get('principal', 'local-client')
+    if not re.fullmatch(r'[a-zA-Z0-9_-]{1,64}', principal):
+        raise ValueError('Invalid enrolled principal')
     enrollment = Enrollment(data['deployment'], chain_id, fixed_hex(data['genesis'], 32), senders,
-                            managed, token.encode('ascii'))
-    return MonitorProxy(LocalUpstream(endpoint), enrollment, registry, f'127.0.0.1:{port}'.encode()), port
+                            managed, token.encode('ascii'), principal)
+    try:
+        policy = RulePolicy.load(data.get('rules'))
+    except (ValueError, TypeError, AttributeError):
+        policy = None
+    journal_path = data.get('journal')
+    journal = None
+    if type(journal_path) is str and journal_path and '\x00' not in journal_path:
+        journal = DecisionJournal(journal_path, enrollment, principal,
+                                  HashProvider.from_flags(load_flags(environment)))
+    return MonitorProxy(LocalUpstream(endpoint), enrollment, registry, f'127.0.0.1:{port}'.encode(),
+                        policy=policy, journal=journal), port
 
 
 def main(argv=None, environment=None):
@@ -65,7 +81,7 @@ def main(argv=None, environment=None):
     if mode == MonitorMode.OFF:
         return 0
     if mode == MonitorMode.ENFORCE:
-        parser.exit(2, 'Enforce unavailable: V9 rule, authorization and durable evidence dependencies are incomplete.\n')
+        parser.exit(2, 'Enforce unavailable: V9 authorization, policy execution and anchoring are incomplete.\n')
     if not args.enrollment:
         parser.error('Monitor requires a local deployment enrollment')
     try:

@@ -1,5 +1,30 @@
 # V9 Slice 5 controlled implementation and qualification
 
+## Controlled qualification on 2026-12-31
+
+**V9 SLICE 5 CONTROLLED QUALIFICATION FAILED — OWNER REVIEW REQUIRED**
+
+The full-suite p95 and independent repetitions 2 and 4 exceeded 15 ms. All p99 measurements met 40 ms. Every registered lane ran once, in order, on frozen runtime `7161e50972baba8782f5753d200cbecba07d4cdd`. The qualification evidence is committed at `253fa1df4f984ea7f6a66ef8ee332f2b34d2c3b9`. [Registration](../baseline/v9-slice5-remediation/controlled-20261231-myb1ir17-b/registration.log)
+
+| Official lane | p95 (ms) | p99 (ms) | Service wall time (s) | Result |
+| --- | ---: | ---: | ---: | --- |
+| [Full focused Python](../baseline/v9-slice5-remediation/controlled-20261231-myb1ir17-b/full.log) | 21.369 | 27.714 | 57.350 | Fail |
+| [Repeat 1](../baseline/v9-slice5-remediation/controlled-20261231-myb1ir17-b/repeat-1.log) | 13.099 | 15.255 | 8.524 | Pass |
+| [Repeat 2](../baseline/v9-slice5-remediation/controlled-20261231-myb1ir17-b/repeat-2.log) | 21.491 | 30.787 | 10.003 | Fail |
+| [Repeat 3](../baseline/v9-slice5-remediation/controlled-20261231-myb1ir17-b/repeat-3.log) | 13.974 | 15.511 | 9.385 | Pass |
+| [Repeat 4](../baseline/v9-slice5-remediation/controlled-20261231-myb1ir17-b/repeat-4.log) | 19.569 | 21.980 | 37.473 | Fail |
+| [Repeat 5](../baseline/v9-slice5-remediation/controlled-20261231-myb1ir17-b/repeat-5.log) | 12.959 | 21.986 | 9.302 | Pass |
+| [Contracts](../baseline/v9-slice5-remediation/controlled-20261231-myb1ir17-b/contracts.log) | | | 9.234 | 21 passed |
+
+Python ran 318 cases in 54.57 s, with 317 passes and one failure in the anchoring overhead test. The focused case minimum was met. Core coverage was 424/473 statements (89.64%, minimum 85%). The five-record finality p95 and maximum were both 3.125 s (limits 10 s and 20 s), with zero errors. The contract tests took 4 s and TypeChain was disabled from the first compile. [Coverage](../baseline/v9-slice5-remediation/controlled-20261231-myb1ir17-b/coverage.json)
+
+AC power was online at registration and at every lane boundary. The host's AC sleep timeout was zero. Each serial lane ran in one temporary systemd user cgroup. Its runner and descendants inherited CPUs 0–1, with an aggregate two-CPU quota, 4,294,967,296-byte memory cap, zero swap and a 30-minute service deadline. Peak measured service memory was 631.6 MiB, with no OOM kills or lane timeouts. The original shared-memory fixture layout was retained. A disposable SQLite WAL/FULL probe confirmed 8,482,816 bytes of tmpfs usage charged to its cgroup. The initial cpuset setup fault was retained separately and occurred before registration. [Readiness](../baseline/v9-slice5-remediation/controlled-20261231-myb1ir17-b/readiness.log) · [Setup fault](../baseline/v9-slice5-remediation/controlled-20261231-myb1ir17/setup.log)
+
+Both manifests independently verified 107/107 before and after the campaign. The protected diff against `v2-V8-approved` was empty. No runtime, benchmark or threshold changed. Operational enforcement, guardian execution and wallet transaction execution remain disabled. V8 genuine operational validation remains deferred. Earlier receipts were preserved. The measured p95 failures remain the approval blocker. [Preflight integrity](../baseline/v9-slice5-remediation/controlled-20261231-myb1ir17-b/protected-before.log) · [Postflight integrity](../baseline/v9-slice5-remediation/controlled-20261231-myb1ir17-b/protected-after.log)
+
+
+## Prior qualification history
+
 **V9 SLICE 5 REMEDIATION FAILED — ARCHITECTURE REVIEW REQUIRED**
 
 ## Controlled qualification preflight

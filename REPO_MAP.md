@@ -395,6 +395,29 @@ V8's controlled experimental milestone approval is recorded at `v2-V8-approved`.
 | --- | --- |
 | `scripts_v2/v9_anchor_profile.py` | Phase timing and diagnostic idle control for the original overhead fixture |
 | `baseline/v9-slice5-remediation/baseline-0f5b28e500154b888d91e253d2434cd1.log` | Independent timing or profiling receipt |
+| `baseline/v9-slice5-remediation/controlled-20261231-myb1ir17-b/contracts-host.log` | Controlled Slice 5 qualification evidence or runner |
+| `baseline/v9-slice5-remediation/controlled-20261231-myb1ir17-b/contracts.log` | Controlled Slice 5 qualification evidence or runner |
+| `baseline/v9-slice5-remediation/controlled-20261231-myb1ir17-b/coverage.json` | Controlled Slice 5 qualification evidence or runner |
+| `baseline/v9-slice5-remediation/controlled-20261231-myb1ir17-b/full-host.log` | Controlled Slice 5 qualification evidence or runner |
+| `baseline/v9-slice5-remediation/controlled-20261231-myb1ir17-b/full.log` | Controlled Slice 5 qualification evidence or runner |
+| `baseline/v9-slice5-remediation/controlled-20261231-myb1ir17-b/protected-after.log` | Controlled Slice 5 qualification evidence or runner |
+| `baseline/v9-slice5-remediation/controlled-20261231-myb1ir17-b/protected-before.log` | Controlled Slice 5 qualification evidence or runner |
+| `baseline/v9-slice5-remediation/controlled-20261231-myb1ir17-b/readiness.log` | Controlled Slice 5 qualification evidence or runner |
+| `baseline/v9-slice5-remediation/controlled-20261231-myb1ir17-b/registration.log` | Controlled Slice 5 qualification evidence or runner |
+| `baseline/v9-slice5-remediation/controlled-20261231-myb1ir17-b/repeat-1-host.log` | Controlled Slice 5 qualification evidence or runner |
+| `baseline/v9-slice5-remediation/controlled-20261231-myb1ir17-b/repeat-1.log` | Controlled Slice 5 qualification evidence or runner |
+| `baseline/v9-slice5-remediation/controlled-20261231-myb1ir17-b/repeat-2-host.log` | Controlled Slice 5 qualification evidence or runner |
+| `baseline/v9-slice5-remediation/controlled-20261231-myb1ir17-b/repeat-2.log` | Controlled Slice 5 qualification evidence or runner |
+| `baseline/v9-slice5-remediation/controlled-20261231-myb1ir17-b/repeat-3-host.log` | Controlled Slice 5 qualification evidence or runner |
+| `baseline/v9-slice5-remediation/controlled-20261231-myb1ir17-b/repeat-3.log` | Controlled Slice 5 qualification evidence or runner |
+| `baseline/v9-slice5-remediation/controlled-20261231-myb1ir17-b/repeat-4-host.log` | Controlled Slice 5 qualification evidence or runner |
+| `baseline/v9-slice5-remediation/controlled-20261231-myb1ir17-b/repeat-4.log` | Controlled Slice 5 qualification evidence or runner |
+| `baseline/v9-slice5-remediation/controlled-20261231-myb1ir17-b/repeat-5-host.log` | Controlled Slice 5 qualification evidence or runner |
+| `baseline/v9-slice5-remediation/controlled-20261231-myb1ir17-b/repeat-5.log` | Controlled Slice 5 qualification evidence or runner |
+| `baseline/v9-slice5-remediation/controlled-20261231-myb1ir17-b/run.sh` | Controlled Slice 5 qualification evidence or runner |
+| `baseline/v9-slice5-remediation/controlled-20261231-myb1ir17-b/setup.log` | Controlled Slice 5 qualification evidence or runner |
+| `baseline/v9-slice5-remediation/controlled-20261231-myb1ir17/run.sh` | Controlled Slice 5 qualification evidence or runner |
+| `baseline/v9-slice5-remediation/controlled-20261231-myb1ir17/setup.log` | Controlled Slice 5 qualification evidence or runner |
 | `baseline/v9-slice5-remediation/controlled-preflight-ed36e489bdc342e8904e6181c8f49838.log` | Controlled qualification preflight power and integrity receipt |
 | `baseline/v9-slice5-remediation/candidate-profile-4549fa7f50dc4c29896b1405b2c3f477.log` | Independent timing or profiling receipt |
 | `baseline/v9-slice5-remediation/contracts-e91ef210dd2d4435a21d01f51edcf140.log` | Isolated contract regression |

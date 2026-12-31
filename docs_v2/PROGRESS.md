@@ -11,7 +11,7 @@
 | V6 | APPROVED. Slices 1–4 and the final gate passed. Approval recorded at `v2-V6-approved`. |
 | V7 | APPROVED. Local and hosted qualification passed. Approval recorded at `v2-V7-approved`. |
 | V8 | APPROVED under the controlled experimental milestone. Approval recorded at `v2-V8-approved`. Genuine operational validation is deferred. |
-| V9 | Slice 4 approved. Slice 5 controlled implementation is incomplete at the performance gate. |
+| V9 | APPROVED AND COMPLETE for the controlled experimental milestone at `v2-V9-experimental-approved`. Original full V9 qualification remains incomplete. |
 | V10 | Pending |
 | V11 | Pending |
 | V12 | Pending |
@@ -494,3 +494,7 @@ Candidate `71b8e77` resolved the hosted npm audit with zero findings under the o
 ## V9 amended experimental candidate ready for final owner approval
 
 The authorized V7 heartbeat snapshot amendment passed the deterministic and affected regression checks. Candidate `a1ab472` passed all seven exact-candidate hosted checks and the zero-finding npm audit. Both protected manifests verified 107/107, with the authorized heartbeat delta pinned separately. Original V9 performance failures, the seven experimental exceptions and deferred requirements remain documented. [Gate report](V9_GATE_REPORT.md)
+
+## V9 controlled experimental milestone owner approval
+
+The owner approved candidate 1ab472 and qualification evidence 3fb2045. All seven exact-candidate hosted checks passed. Seven performance exceptions and deferred requirements remain recorded. [V9 gate report](V9_GATE_REPORT.md)

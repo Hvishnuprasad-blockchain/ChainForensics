@@ -1,5 +1,13 @@
 # V9 controlled experimental qualification gate
 
+## Final owner approval
+
+**CHAINFORENSICS V2 CONTROLLED EXPERIMENTAL MILESTONE — APPROVED AND COMPLETE.**
+
+The owner explicitly approved qualified candidate `a1ab472b17c9a77f51ccfc05c30efbe2a19b32f0` and final qualification evidence `3fb2045b66b8ce8b496b021789dc9cf278e38831`. Annotated tag `v2-V9-experimental-approved` points to this approval record and identifies both commits in its annotation. All seven required exact-candidate hosted checks passed on draft PR #9. The npm audit reported zero findings. Original and corrected cumulative coverage was 87.32% and 87.34%, respectively. Both historical manifests verified 107/107. The only authorized protected V7 implementation delta is the documented heartbeat read-path amendment. [Draft PR #9](https://github.com/Hvishnuprasad-blockchain/ChainForensics/pull/9)
+
+**Original full V9 qualification remains incomplete.** The seven performance failures retain their original results and limits under the accepted experimental-only exceptions. Deferred requirements remain open. Production readiness is unestablished. Operational enforcement, guardian execution and wallet transaction execution remain disabled. V8 genuine operational validation remains deferred.
+
 ## Amended candidate experimental closure
 
 **V9 CONTROLLED EXPERIMENTAL MILESTONE COMPLETE — READY FOR FINAL OWNER APPROVAL**

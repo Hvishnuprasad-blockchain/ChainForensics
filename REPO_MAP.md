@@ -376,6 +376,14 @@ V8's controlled experimental milestone approval is recorded at `v2-V8-approved`.
 | `tests_v2/test_v9_journal.py` | Deterministic staging, worker failure and migration fixtures |
 | `test_v2/PolicyLedger.test.js` | Ledger and guardian role tests |
 | `integration_v2/test_v9_local.py` | Actual local-chain reconciliation, authority and timing checks |
+| `scripts_v2/qualify_v9.sh` | V9 controlled experimental qualification tooling |
+| `scripts_v2/v9_decoder_fuzz.py` | V9 controlled experimental qualification tooling |
+| `scripts_v2/v9_experimental_stateful.py` | V9 controlled experimental qualification tooling |
+| `tests_v2/test_v9_experimental_oracle.py` | V9 controlled experimental qualification tooling |
+| `integration_v2/test_v9_experimental_chain.py` | V9 controlled experimental qualification tooling |
+| `integration_v2/test_v9_experimental_matched.py` | V9 controlled experimental qualification tooling |
+| `baseline/v9-experimental/preflight-myb2pglq/` | V9 experimental qualification preflight receipts |
+| `docs_v2/V9_GATE_REPORT.md` | Owner milestone amendment, evidence map and final experimental gate |
 | `docs_v2/V9_SLICE_5_REPORT.md` | Implementation and focused qualification disposition |
 | `baseline/v9-slice5/workspace.txt` | Isolated Hardhat workspace identity |
 | `baseline/v9-slice5/contracts-1.log` | Retained full temporary filesystem failure |

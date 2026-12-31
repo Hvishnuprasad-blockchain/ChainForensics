@@ -1,0 +1,4 @@
+command=bash -n scripts_v2/qualify_v9.sh 
+started=2026-12-31T04:51:32,515411418+00:00
+
+ended=2026-12-31T04:51:32,551514570+00:00 exit=0

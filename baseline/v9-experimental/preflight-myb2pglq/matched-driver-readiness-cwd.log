@@ -1,0 +1,18 @@
+started 2026-12-31T04:45:08,614369535+00:00 frozen 7161e50972baba8782f5753d200cbecba07d4cdd
+fixture scratch=/dev/shm/cf-v9-driver.nMDxvP
+Running as unit: run-p3873-i4119.service; invocation ID: 6f5f7adff81c4cae89cff048beb54fdd
+{"preflight": true, "results": {"anchoring": {"additional_ms": {"maximum": 37.51264099992113, "median": 20.630799000173283, "p95": 37.51264099992113, "p99": 37.51264099992113}, "errors": 0, "raw_ms": {"maximum": 418.76210699956573, "median": 323.0589024999517, "p95": 418.76210699956573, "p99": 418.76210699956573}, "timed": 8}, "direct": {"errors": 0, "raw_ms": {"maximum": 160.68593799991504, "median": 131.7208819998541, "p95": 160.68593799991504, "p99": 160.68593799991504}, "timed": 8}, "monitor": {"additional_ms": {"maximum": 274.31862499997806, "median": 168.4720720002133, "p95": 274.31862499997806, "p99": 274.31862499997806}, "errors": 0, "raw_ms": {"maximum": 400.53606899982697, "median": 317.13162599999123, "p95": 400.53606899982697, "p99": 400.53606899982697}, "timed": 8}, "simulation": {"additional_ms": {"maximum": 26.70281500013516, "median": -5.205706499737062, "p95": 26.70281500013516, "p99": 26.70281500013516}, "errors": 0, "raw_ms": {"maximum": 408.71322500015594, "median": 291.4430094999716, "p95": 408.71322500015594, "p99": 408.71322500015594}, "timed": 8}}}
+.
+=============================== warnings summary ===============================
+../../../../home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 13.10s
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 14.301s
+             CPU time consumed: 10.570s
+                   Memory peak: 304.2M (swap: 0B)
+ended 2026-12-31T04:45:22,976082821+00:00 exit=0

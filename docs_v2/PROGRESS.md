@@ -460,3 +460,8 @@
 - **Done.** Profiled passing and failing trials on runtime `7161e50`. The unchanged candidate passed all five new official repeats, 318 Python tests and 21 contract tests at 89.64% core coverage. Both protected baselines verified 107/107. Qualification receipts are at `e133db4`. [Slice 5 report](V9_SLICE_5_REPORT.md)
 - **Next.** Owner review of the proposed qualification environment comparison.
 - **Blockers.** Earlier official misses on the same runtime and new diagnostic excursions leave p95 stability unresolved. Operational execution remains disabled. V8 genuine operational validation remains deferred.
+
+## V9 controlled experimental milestone amendment
+
+- The owner conditionally accepted the frozen Slice 5 focused evidence at `7161e50`, `253fa1d`, `a5dd021` and `3d8ffc3`. The focused additional proxy p95 gate remains failed at the original 15 ms threshold under the accepted experimental-only exception.
+- The original enforce and operational execution requirements are deferred. The retained final experimental gates remain open. [Amendment and evidence map](V9_GATE_REPORT.md)

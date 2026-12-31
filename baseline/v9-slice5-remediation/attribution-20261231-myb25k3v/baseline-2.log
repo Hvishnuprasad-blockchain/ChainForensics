@@ -1,0 +1,112 @@
+Running as unit: cf-attribution-20261231-myb25k3v-baseline-2.service; invocation ID: d8a1ded330314082abeec091e5ed393e
+lane=baseline-2 mode=baseline date=2026-12-31T04:24:21,551067990+00:00 cgroup=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/cf-attribution-20261231-myb25k3v-baseline-2.service
+cpu.max=200000 100000
+memory.max=4294967296
+memory.swap.max=0
+Cpus_allowed_list:	0-1
+RuntimeMaxUSec=30min
+2026-12-31T04:24:21,667509487+00:00
+0.94 0.36 0.26 2/219 2727
+some avg10=1.08 avg60=1.18 avg300=0.63 total=17981556
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=1.82 avg60=0.45 avg300=0.09 total=2893794
+full avg10=1.82 avg60=0.45 avg300=0.09 total=2800172
+usage_usec 154681
+user_usec 41805
+system_usec 112875
+nice_usec 0
+nr_periods 4
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+6823936
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+EPROFILE aligned raw={"mode":"baseline","client":[],"worker_steps":[],"worker_rpc":[],"worker_phases":[],"loop_lag":[]}
+PROFILE alignment mode=baseline proxy=0/0 worker=0/0 node_records=0 unique_tags=0 phases=[]
+PROFILE CPU pressure before='some avg10=0.77 avg60=1.10 avg300=0.62 total=18040038\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0' after='some avg10=0.77 avg60=1.10 avg300=0.62 total=18071685\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0'
+PROFILE diagnostic_idle_control=False worker_rpc_methods={}
+
+==================================== ERRORS ====================================
+____________ ERROR at setup of test_anchor_background_read_overhead ____________
+
+    @pytest.fixture
+    def local_node():
+        workspace = Path(os.environ["CF_V2_CONTRACT_WORKSPACE"])
+        contract_file = workspace / "artifacts_v2/contracts_v2/ForensicLedgerV2.sol/ForensicLedgerV2.json"
+        with socket.socket() as listener:
+            listener.bind(("127.0.0.1", 0))
+            port = listener.getsockname()[1]
+        rpc = f"http://127.0.0.1:{port}"
+        with subprocess.Popen(
+            ["node", str(workspace / "node_modules/hardhat/dist/src/cli.js"), "--config", "hardhat.v2.config.js",
+             "node", "--hostname", "127.0.0.1", "--port", str(port)],
+            cwd=workspace, env=os.environ | {"HARDHAT_DISABLE_TELEMETRY": "true"},
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        ) as node:
+            try:
+>               wait_for_node(node, rpc)
+
+integration_v2/test_local_ledger.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+process = <Popen: returncode: 1 args: ['node', '/dev/shm/cf-controlled-20261231-myb1ir...>
+rpc = 'http://127.0.0.1:43503'
+
+    def wait_for_node(process: subprocess.Popen, rpc: str) -> None:
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        request = urllib.request.Request(
+            rpc, data=b'{"jsonrpc":"2.0","id":1,"method":"eth_chainId","params":[]}',
+            headers={"Content-Type": "application/json"},
+        )
+        for _ in range(40):
+            if process.poll() is not None:
+>               raise RuntimeError(f"Hardhat node exited with code {process.returncode}")
+E               RuntimeError: Hardhat node exited with code 1
+
+scripts_v2/run_all.py:63: RuntimeError
+=============================== warnings summary ===============================
+../../../../home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 warning, 1 error in 2.68s
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+lane=baseline-2 elapsed_s=6 exit=1
+2026-12-31T04:24:27,802479834+00:00
+0.95 0.37 0.27 2/213 2756
+some avg10=0.81 avg60=1.09 avg300=0.63 total=18075434
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.82 avg60=0.39 avg300=0.09 total=2893808
+full avg10=0.82 avg60=0.39 avg300=0.09 total=2800186
+usage_usec 4539675
+user_usec 3828445
+system_usec 711229
+nice_usec 0
+nr_periods 65
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+131686400
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+          Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+               Service runtime: 6.555s
+             CPU time consumed: 4.542s
+                   Memory peak: 125.5M (swap: 0B)

@@ -25,8 +25,28 @@ def timings(request, monkeypatch):
     if request.node.name != 'test_anchor_background_read_overhead':
         yield
         return
+    mode = os.environ.get('CF_V9_DIAGNOSTIC_MODE')
+    if mode not in (None, 'baseline', 'split_reads', 'thread_affinity'):
+        raise ValueError('Unknown diagnostic mode')
+    trace_path = os.environ.get('CF_V9_NODE_TRACE')
+    if mode and not trace_path:
+        raise ValueError('Aligned diagnostics require node timing')
+    proc_sched = Path('/proc/thread-self/schedstat')
     client_spans = []
     worker_spans = []
+    worker_records = []
+    rpc_records = []
+    instrumentation_ms = []
+    loop_affinity = os.sched_getaffinity(0) if mode == 'thread_affinity' else None
+
+    def scheduler():
+        mark = monotonic()
+        running, queued, *_ = proc_sched.read_text().split()
+        instrumentation_ms.append((monotonic() - mark) * 1000)
+        return int(running), int(queued)
+
+    def thread_delta(before, after):
+        return [(last - first) / 1e6 for first, last in zip(before, after, strict=True)]
     loop_lags = []
     pressure_path = Path('/proc/pressure/cpu')
     pressure_before = pressure_path.read_text().strip() if pressure_path.is_file() else None
@@ -46,6 +66,8 @@ def timings(request, monkeypatch):
                 spans.setdefault('trace', {})[name] = monotonic()
 
             request.extensions['trace'] = trace
+            if mode:
+                request.headers['x-cf-v9-profile'] = spans['tag']
         return await async_send(self, request, *args, **kwargs)
 
     def metric(label, start, cpu):
@@ -55,7 +77,10 @@ def timings(request, monkeypatch):
     async def proxy_request(self, url, *args, **kwargs):
         if self.base_url.port != 18546 or kwargs.get('json', {}).get('method') != 'eth_blockNumber':
             return await post(self, url, *args, **kwargs)
-        spans = {}
+        if loop_affinity is not None and not client_spans:
+            os.sched_setaffinity(0, {min(loop_affinity)})
+        spans = {'tag': f'p{len(client_spans)}'}
+        sched_start = scheduler() if mode else None
         token = active_request.set(spans)
         start = monotonic()
         loop = asyncio.get_running_loop()
@@ -70,7 +95,10 @@ def timings(request, monkeypatch):
         finally:
             handle.cancel()
             active_request.reset(token)
-            client_spans.append((start, monotonic(), spans))
+            end = monotonic()
+            if mode:
+                spans['thread_ms'] = thread_delta(sched_start, scheduler())
+            client_spans.append((start, end, spans))
 
     @wraps(exchange)
     async def rpc(self, *args, **kwargs):
@@ -81,16 +109,31 @@ def timings(request, monkeypatch):
         finally:
             if spans is not None:
                 spans['rpc'] = monotonic() - start
+                spans['proxy_rpc'] = (start, monotonic())
 
     @wraps(step)
     def worker_step(self):
         if control:
             return next(fixture_states)
         token = active_worker.set(True)
+        affinity = os.sched_getaffinity(0) if mode == 'thread_affinity' else None
+        if affinity is not None:
+            os.sched_setaffinity(0, {max(loop_affinity)})
+        sched_start = scheduler() if mode else None
         start, cpu = monotonic(), thread_time()
+        state = None
         try:
-            return step(self)
+            state = step(self)
+            return state
         finally:
+            end = monotonic()
+            if mode:
+                worker_records.append({
+                    'state': state, 'start': start, 'end': end,
+                    'thread_ms': thread_delta(sched_start, scheduler()),
+                })
+            if affinity is not None:
+                os.sched_setaffinity(0, affinity)
             metric('step', start, cpu)
             active_worker.reset(token)
 
@@ -99,11 +142,17 @@ def timings(request, monkeypatch):
         if not active_worker.get():
             return send(self, prepared, *args, **kwargs)
         payload = json.loads(prepared.body)
-        methods.update(item['method'] for item in (payload if isinstance(payload, list) else [payload]))
+        labels = [item['method'] for item in (payload if isinstance(payload, list) else [payload])]
+        methods.update(labels)
+        tag = f'w{len(rpc_records)}'
+        if mode:
+            prepared.headers['x-cf-v9-profile'] = tag
         start, cpu = monotonic(), thread_time()
         try:
             return send(self, prepared, *args, **kwargs)
         finally:
+            if mode:
+                rpc_records.append((tag, start, monotonic(), labels))
             metric('worker_rpc', start, cpu)
 
     @contextmanager
@@ -139,7 +188,25 @@ def timings(request, monkeypatch):
     monkeypatch.setattr(Session, 'send', worker_rpc)
     for name in ('prepare', 'sample', 'publish', 'receipt'):
         monkeypatch.setattr(PolicyTransport, name, phase(name))
-    yield
+    if mode == 'split_reads':
+        read_batch = PolicyTransport._read_batch
+
+        @wraps(read_batch)
+        def split_reads(self, calls):
+            if len(calls) <= 3:
+                return read_batch(self, calls)
+            # Keep the same members, validation and order, with a smaller node work unit.
+            return read_batch(self, calls[:3]) + read_batch(self, calls[3:])
+
+        monkeypatch.setattr(PolicyTransport, '_read_batch', split_reads)
+    try:
+        yield
+    finally:
+        if loop_affinity is not None:
+            os.sched_setaffinity(0, loop_affinity)
+    if mode:
+        aligned_metrics(trace_path, mode, client_spans, worker_records, rpc_records,
+                        worker_spans, loop_lags, instrumentation_ms)
     if pressure_before is not None:
         print(f'PROFILE CPU pressure before={pressure_before!r} after={pressure_path.read_text().strip()!r}')
     print(f'PROFILE diagnostic_idle_control={control} worker_rpc_methods={dict(sorted(methods.items()))}')
@@ -167,3 +234,58 @@ def timings(request, monkeypatch):
             headers_ms = 1e3 * (finished - started) if started is not None and finished is not None else None
             lag = max((lag for when, lag in loop_lags if busy[0] <= when <= busy[1]), default=0)
             print(f'PROFILE tail phase: header_wait_ms={headers_ms} max_timer_lag_ms={1e3*lag:.3f}')
+
+
+def aligned_metrics(trace_path, mode, client_spans, worker_records, rpc_records,
+                    worker_spans, loop_lags, instrumentation_ms):
+    from math import ceil
+
+    trace_file = Path(trace_path)
+    records = [json.loads(line) for line in trace_file.read_text().splitlines()] if trace_file.exists() else []
+    by_tag = {row['tag']: row for row in records}
+    rows = []
+    for start, end, span in client_spans:
+        node = by_tag.get(span['tag'])
+        trace = span.get('trace', {})
+        sent = trace.get('http11.send_request_body.complete')
+        resumed = trace.get('http11.receive_response_headers.complete')
+        row = {
+            'tag': span['tag'], 'start': start, 'end': end, 'proxy_send': sent, 'proxy_resume': resumed,
+            'total_ms': (end - start) * 1000, 'python_runqueue_ms': span['thread_ms'][1],
+            'timer_lag_ms': 1e3 * max((lag for when, lag in loop_lags if start <= when <= end), default=0),
+        }
+        if node:
+            row.update(node_start=node['start'], node_end=node['end'],
+                       node_ms=(node['end'] - node['start']) * 1000, node_runqueue_ms=node['runqueue_ms'])
+            if sent is not None and resumed is not None:
+                row.update(to_node_ms=(node['start'] - sent) * 1000,
+                           from_node_ms=(resumed - node['end']) * 1000)
+        rows.append(row)
+    active = rows[40:]
+    steps = [row | {'overlaps_samples': bool(active and row['start'] < active[-1]['end']
+                                            and row['end'] > active[0]['start']),
+                    'contained_in_samples': bool(active and row['start'] >= active[0]['start']
+                                                 and row['end'] <= active[-1]['end'])}
+             for row in worker_records]
+    aligned = {
+        'mode': mode, 'client': rows, 'worker_steps': steps, 'worker_rpc': rpc_records,
+        'worker_phases': worker_spans, 'loop_lag': loop_lags,
+    }
+    print('PROFILE aligned raw=' + json.dumps(aligned, separators=(',', ':')))
+    print(f'PROFILE alignment mode={mode} proxy={sum("node_ms" in row for row in rows)}/{len(rows)} '
+          f'worker={sum(tag in by_tag for tag, *_ in rpc_records)}/{len(rpc_records)} '
+          f'node_records={len(records)} unique_tags={len(by_tag)} '
+          f'phases={[(row["state"], row["overlaps_samples"], row["contained_in_samples"]) for row in steps]}')
+    if instrumentation_ms and records:
+        hook_ms = [row['entry_hook_ms'] + row['exit_sample_ms'] for row in records]
+        print(f'PROFILE timing sampling overhead median_ms python_sched={median(instrumentation_ms):.3f} '
+              f'node_hooks={median(hook_ms):.3f} node_hooks_max={max(hook_ms):.3f}')
+    if len(rows) == 80:
+        pairs = sorted(zip(rows[:40], active, strict=True),
+                       key=lambda pair: pair[1]['total_ms'] - pair[0]['total_ms'])
+        fields = ('total_ms', 'node_ms', 'to_node_ms', 'from_node_ms', 'python_runqueue_ms',
+                  'node_runqueue_ms', 'timer_lag_ms')
+        for rank in (ceil(.95 * 40), 39, 40):
+            idle, busy = pairs[rank - 1]
+            metrics = {key: round(busy[key] - idle[key], 3) for key in fields if key in busy and key in idle}
+            print(f'PROFILE rank={rank} tag={busy["tag"]} paired_delta_ms={metrics}')

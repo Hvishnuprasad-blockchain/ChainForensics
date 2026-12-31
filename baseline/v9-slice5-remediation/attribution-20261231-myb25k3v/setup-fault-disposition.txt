@@ -1,0 +1,1 @@
+2026-12-31T09:55:06.6651112+05:30 Both registered setup attempts failed with zero proxy and worker observations. Preserving those receipts. Validate the append-mode hook via one tagged readiness request, then perform the two registered measured baseline slots only if ready.

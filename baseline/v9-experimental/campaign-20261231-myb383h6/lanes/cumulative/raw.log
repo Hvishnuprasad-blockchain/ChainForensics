@@ -1,0 +1,66 @@
+started=2026-12-31T05:02:17,828009150+00:00
+Running as unit: run-p5832-i6092.service; invocation ID: bcd8ed9956a446779c954630298e9523
+candidate=afaf633d09296455a7758b9f7e7c4e21bfaf5f70 tree=ca749fed264007a5ab2afdf5dc9460183a6b32c2 runtime=7161e50972baba8782f5753d200cbecba07d4cdd lane=cumulative
+200000 100000
+4294967296
+0
+Cpus_allowed_list:	0-1
+2026-12-31T05:02:21,135463005+00:00
+some avg10=3.81 avg60=10.06 avg300=5.97 total=57555598
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.04 avg60=0.04 avg300=0.04 total=6416904
+full avg10=0.04 avg60=0.04 avg300=0.04 total=6239325
+usage_usec 719999
+user_usec 44383
+system_usec 675616
+nice_usec 0
+nr_periods 33
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+3256320
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+scratch=/dev/shm/cf-v9-final.IKJlSw
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import hypothesis, web3
+ModuleNotFoundError: No module named 'hypothesis'
+2026-12-31T05:02:21,688702027+00:00
+some avg10=3.81 avg60=10.06 avg300=5.97 total=57574280
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.04 avg60=0.04 avg300=0.04 total=6419280
+full avg10=0.04 avg60=0.04 avg300=0.04 total=6241701
+usage_usec 967963
+user_usec 176404
+system_usec 791559
+nice_usec 0
+nr_periods 38
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+8101888
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+inner_exit=1
+          Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+               Service runtime: 3.854s
+             CPU time consumed: 970ms
+                   Memory peak: 7.7M (swap: 0B)
+finished=2026-12-31T05:02:21,735676990+00:00
+exit=1

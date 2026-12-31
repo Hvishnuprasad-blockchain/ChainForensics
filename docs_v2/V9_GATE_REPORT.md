@@ -1,12 +1,36 @@
 # V9 controlled experimental qualification gate
 
+## Registered experimental campaign result
+
+**V9 CONTROLLED EXPERIMENTAL QUALIFICATION BLOCKED — OWNER DECISION REQUIRED**
+
+The only registered campaign ran candidate `afaf633d09296455a7758b9f7e7c4e21bfaf5f70` with frozen runtime `7161e50972baba8782f5753d200cbecba07d4cdd`. It stopped at the mandatory cumulative gate. [Registration](../baseline/v9-experimental/campaign-20261231-myb383h6/registration.log)
+
+| Gate | Recorded disposition |
+| --- | --- |
+| Frozen runtime and protected manifests | **PASSED**. Both manifests verified 107/107 before and after. The protected diff against V8 approval was empty. [Before](../baseline/v9-experimental/campaign-20261231-myb383h6/lanes/protected-before/raw.log) · [After](../baseline/v9-experimental/campaign-20261231-myb383h6/lanes/protected-after/raw.log) |
+| Focused cases and coverage | **PASSED**. 433 tests in 42.83 s, 90.03% V9 core coverage. The independent oracle matrix contributed 180 cases in addition to the existing rule fixtures. The RPC and decoder area ran 74 cases, policy and approval 74, and journal and local integration 39. The historical focused p95 test was deselected and received zero pass credit. [Python receipt](../baseline/v9-experimental/campaign-20261231-myb383h6/lanes/focused/raw.log) · [JUnit](../baseline/v9-experimental/campaign-20261231-myb383h6/lanes/focused/pytest.xml) |
+| Focused finality | **PASSED**. Five decisions at one per second, one-second blocks, three confirmations, zero errors. p95 and maximum both 3.088 s against 10 s and 20 s. [Focused receipt](../baseline/v9-experimental/campaign-20261231-myb383h6/lanes/focused/raw.log) |
+| Decoder | **PASSED**. Eight seeds, 20,000 unique inputs. 6,672 JSON-RPC, 6,664 signed-envelope and 6,664 registered-ABI cases. [Seed and count receipt](../baseline/v9-experimental/campaign-20261231-myb383h6/lanes/decoder/raw.log) |
+| Stateful | **PASSED**. Eight seeds, 800 unique sequences, 19,200 credited operations, and 1,600 generated FW03 checks. [Seed and count receipt](../baseline/v9-experimental/campaign-20261231-myb383h6/lanes/stateful/raw.log) |
+| Races and local chain | **PASSED**. 32 redemption races at concurrency 16 and 24 actual-chain trials, including eight unhealthy cases. All 56 tests passed in 89.54 s. [JUnit and raw output](../baseline/v9-experimental/campaign-20261231-myb383h6/lanes/chains/raw.log) |
+| Contracts | **PASSED**. 21 tests in 5 s with TypeChain disabled. [Contract receipt](../baseline/v9-experimental/campaign-20261231-myb383h6/lanes/contracts/raw.log) |
+| Original cumulative regression | **FAILED**. V1 Python (141 tests), V1 contracts (seven cases), golden API, and both local manifest checks passed. V2 recorded **424 passed, one failed and two skipped** in 205.09 s. `test_v2_sql_safety` failed, and total coverage was **64.94%** against **85%**. [Summary](../baseline/v9-experimental/campaign-20261231-myb383h6/cumulative-recovery/cumulative/lanes/original-summary.md) · [V2 log](../baseline/v9-experimental/campaign-20261231-myb383h6/cumulative-recovery/cumulative/lanes/original/pytest-v2.log) |
+| Corrected cumulative regression | **FAILED**. V1 Python, V1 contracts, golden API and local manifest checks passed. V2 recorded **428 passed, one failed and two skipped** in 213.25 s. The same SQL-safety test failed and total coverage was **64.94%**. [Summary](../baseline/v9-experimental/campaign-20261231-myb383h6/cumulative-recovery/cumulative/lanes/corrected-summary.md) · [V2 log](../baseline/v9-experimental/campaign-20261231-myb383h6/cumulative-recovery/cumulative/lanes/corrected/pytest-v2.log) |
+| Exact-candidate final security, retained matched-load and hosted checks | **Unexecuted, still required**. The mandatory cumulative failure blocked progression. No pass credit or new performance exception applies. The frozen-runtime security preflight receipts cited below are separate. |
+
+The existing cumulative SQL guard rejected dynamically assembled SQL in frozen V9 sources, including journal and migration statements. The cumulative runner ran the V1–V8 suites separately from V9, while its existing coverage command still measured the entire `cf_v2` tree, including 1,946 unmeasured V9 statements. The recorded 64.94% remains a failed gate. The focused 90.03% remains a separate result. Recovering the cumulative setup used hash-verified Hypothesis and sortedcontainers wheels in a disposable overlay after the first invocation stopped before collecting tests. The original CRLF candidate-binding fault and all raw receipts remain preserved. Neither measured cumulative sublane was repeated. [Setup recovery](../baseline/v9-experimental/campaign-20261231-myb383h6/cumulative-recovery/setup.log) · [Campaign receipts](../baseline/v9-experimental/campaign-20261231-myb383h6/registration.log)
+
+The next owner decision is whether to authorize targeted remediation of the SQL-guard incompatibilities and a cumulative coverage measurement that matches its declared scope, while preserving the original 85% floor. A new measured qualification campaign requires authorization. Operational enforcement, guardian execution and wallet transaction execution remain disabled. V8 genuine operational validation remains deferred.
+
+
 ## Owner amendment and candidate
 
 The owner explicitly amended the January 10, 2027 milestone to include controlled experimental V9 and conditionally accepted Slice 5 focused evidence. Frozen implementation is `7161e50972baba8782f5753d200cbecba07d4cdd`. Controlled qualification is `253fa1df4f984ea7f6a66ef8ee332f2b34d2c3b9`, report `a5dd0212d222dbc14e7482d6023c58d0c0f373fc`, and diagnostics `3d8ffc3b7f43f0b1d01664c4fa4108ece763c616`. The runtime, contracts, and V9 test sources are identical across those checkpoints. Exact hosted qualification for the amended candidate remains open.
 
 **EXCEPTED — FAILED — OWNER EXCEPTION ACCEPTED FOR CONTROLLED EXPERIMENTAL MILESTONE ONLY.** The original focused additional proxy p95 threshold is 15 ms. The full suite and repeats 2 and 4 measured 21.369, 21.491 and 19.569 ms. All controlled p99 results met 40 ms. Python recorded 317 passes and one failure in 54.57 s. All 21 contract cases passed. Core coverage was 424/473 statements (89.64%). Finality p95 and maximum were 3.125 s. Preserve all receipts. Any new retained matched-load failure needs its own disposition. [Slice 5 evidence](V9_SLICE_5_REPORT.md)
 
-## Evidence map and remaining gates
+## Pre-campaign evidence map
 
 | Retained requirement | Evidence and disposition |
 | --- | --- |
@@ -27,5 +51,5 @@ Added standalone deterministic generated drivers, a fixture-only verdict oracle,
 
 Only enrolled loopback routes are in scope. Signature phishing and non-routed transactions can bypass the firewall. Raw submissions are already signed when screened. Unsupported interactions, nested calls and simulation have coverage and fidelity limits. RPC observations and policy inputs require trusted enrollment and can become stale. MEV is outside scope. Monitor forwards and records recommendations. Production effectiveness and readiness remain unestablished. Operational use additionally requires separate approval, verified role-separated credentials, node and wallet enrollment, trusted checkpoints, storage durability, and tested hold and rollback procedures. [Architecture](V9_ARCHITECTURE_PROPOSAL.md) · [Failure ADR](ADR-V2-006-TX-FIREWALL-FAILURE.md) · [V8 backlog](V8_GENUINE_OPERATIONAL_VALIDATION.md)
 
-No final experimental campaign is registered. Open items are outstanding retained gates, with no result credited before execution.
+The registered campaign stopped at the cumulative gate. See the campaign result above for outcomes and unexecuted retained requirements.
 

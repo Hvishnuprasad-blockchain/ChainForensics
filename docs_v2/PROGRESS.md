@@ -465,3 +465,8 @@
 
 - The owner conditionally accepted the frozen Slice 5 focused evidence at `7161e50`, `253fa1d`, `a5dd021` and `3d8ffc3`. The focused additional proxy p95 gate remains failed at the original 15 ms threshold under the accepted experimental-only exception.
 - The original enforce and operational execution requirements are deferred. The retained final experimental gates remain open. [Amendment and evidence map](V9_GATE_REPORT.md)
+
+## V9 controlled experimental qualification stopped
+
+- The registered campaign at `afaf633` used frozen runtime `7161e50`. Focused, decoder, generated stateful, local-chain, race and contract lanes passed. Both cumulative V2 suites failed the SQL-safety guard and the 85% coverage floor, reporting 64.94%. The campaign stopped before final security, matched-load and hosted checks.
+- Both protected manifests independently verified 107/107 before and after, with an empty protected diff against V8 approval. The accepted historical focused p95 exception remains a failed measurement with owner disposition. [Gate report](V9_GATE_REPORT.md)

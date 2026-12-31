@@ -1,0 +1,9 @@
+started=2026-12-31T04:52:55,908420099+00:00
+Running as unit: run-p4007-i4254.service; invocation ID: 7f0ed19c93ed4075a59127fea33530cc
+          Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+               Service runtime: 162ms
+             CPU time consumed: 50ms
+                   Memory peak: 8.8M (swap: 0B)
+finished=2026-12-31T04:52:56,182155024+00:00
+exit=1

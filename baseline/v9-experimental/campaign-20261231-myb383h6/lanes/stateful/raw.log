@@ -1,0 +1,71 @@
+started=2026-12-31T04:58:54,028954646+00:00
+Running as unit: run-p4670-i4927.service; invocation ID: 7552433c3fd6489c8679f3c0032e46c5
+candidate=afaf633d09296455a7758b9f7e7c4e21bfaf5f70 tree=ca749fed264007a5ab2afdf5dc9460183a6b32c2 runtime=7161e50972baba8782f5753d200cbecba07d4cdd lane=stateful
+200000 100000
+4294967296
+0
+Cpus_allowed_list:	0-1
+2026-12-31T04:58:56,972832221+00:00
+some avg10=2.03 avg60=1.09 avg300=1.35 total=36277168
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.03 avg300=0.08 total=6347550
+full avg10=0.00 avg60=0.03 avg300=0.08 total=6176886
+usage_usec 693703
+user_usec 44916
+system_usec 648787
+nice_usec 0
+nr_periods 30
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+3502080
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+scratch=/dev/shm/cf-v9-final.zsAtRC
+2026-12-31T04:59:06,769487397+00:00 91701 exit=0
+2026-12-31T04:59:16,641738165+00:00 91702 exit=0
+2026-12-31T04:59:27,272639793+00:00 91703 exit=0
+2026-12-31T04:59:37,649089201+00:00 91704 exit=0
+2026-12-31T04:59:48,649078057+00:00 91705 exit=0
+2026-12-31T04:59:58,570586058+00:00 91706 exit=0
+2026-12-31T05:00:08,485964468+00:00 91707 exit=0
+2026-12-31T05:00:17,976105394+00:00 91708 exit=0
+{"anchor_finalize": 800, "anchor_idle": 800, "anchor_include": 800, "anchor_lease": 200, "anchor_lost_ack": 200, "anchor_no_pending": 200, "anchor_one_canonical": 800, "anchor_outage": 200, "anchor_prepare": 800, "anchor_restart": 200, "anchor_submit": 600, "approval_actor": 160, "approval_consume": 800, "approval_display": 160, "approval_exactly_once": 800, "approval_expired": 160, "approval_missing": 160, "approval_replay": 800, "approval_revision": 160, "fw03_allowlisted": 1600, "issue": 800, "issue_actor_fence": 800, "local_accept": 800, "proposal": 800, "rate_forward_jump": 264, "rate_rollback": 264, "rate_window": 4272, "reject_without_consumption": 800}
+2026-12-31T05:00:18,082815965+00:00
+some avg10=0.15 avg60=0.45 avg300=1.08 total=36703377
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.05 total=6348022
+full avg10=0.00 avg60=0.00 avg300=0.05 total=6177352
+usage_usec 75156835
+user_usec 58631507
+system_usec 16525327
+nice_usec 0
+nr_periods 841
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+143286272
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+inner_exit=0
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 1min 24.049s
+             CPU time consumed: 1min 15.159s
+                   Memory peak: 136.6M (swap: 0B)
+finished=2026-12-31T05:00:18,132065590+00:00
+exit=0

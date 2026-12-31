@@ -1,5 +1,16 @@
 # V9 controlled experimental qualification gate
 
+## Owner-authorized V7 heartbeat protected amendment
+
+The owner authorized the single runtime path `cf_v2/health/components.py` after evidence commit `d64be0f`. Implementation `c8a962ff84545f7a9ad7c35b042588c0326fb5f2` keeps the heartbeat snapshot query and write transactions. After closing the original connection, it retries a busy read at most once on a fresh connection with the remaining part of the original 200 ms SQLite wait budget. Persistent busy, exhausted budget and unrelated SQLite errors surface to the caller. [Targeted verification](../baseline/v9-experimental/heartbeat-amendment-mybdgkja/targeted.log)
+
+| Protected V7 file | Original Git blob and SHA-256 | Authorized successor Git blob and SHA-256 |
+| --- | --- | --- |
+| `cf_v2/health/components.py` | `cb6fc611262dabfcd2787784e64f27172b7671bf` / `a3107a929deed0c427317e824836414d635320e78a370f2a5d463d44cd3bd893` | `7609fa8518c4caa3ad89724e3e5a2557b84cacb7` / `c04723fe13f7d3ac497a68ed4045b7a5a256f32bed36b2a5ad73ebabbfeaf097` |
+
+The V7 and V8 approval tags retain the original blob. The historical 107-path manifests retain their original contents. Successor verification checks both approved tags, both exact blobs, the original protected paths, and the rest of the V7 health and approved runtime paths. The protected V7 runtime diff is the single authorized file above.
+
+
 ## V7 SQLite contention authorization boundary
 
 Hosted V2 integrity on `71b8e77` failed during two reads at `cf_v2/health/components.py:136`. Both tests intentionally use a fresh heartbeat database per case, shared with the worker processes under test. Each store operation opens and closes its own connection. The reader has no open write transaction, and the writer commits or rolls back before closing. The failure is in the approved runtime read path. Review found no cross-test path reuse or leaked connection that would support a fixture-only correction. V8 history records the same failure mode before the npm changes. [Hosted failure](../baseline/v9-experimental/dependency-mybcml70/successor-integrity-failed.log) · [V8 history](V8_GATE_REPORT.md)

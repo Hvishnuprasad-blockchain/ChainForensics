@@ -6,7 +6,7 @@ test "$#" -ge 2
 out="$(cd "$1" && pwd)"
 lane="$2"
 root="$(cd "$(dirname "$0")/.." && pwd)"
-frozen=2ef9f947523fc5fd1511132c669599d8c089f296
+frozen=c8a962ff84545f7a9ad7c35b042588c0326fb5f2
 python="${CF_V9_PYTHON:-$HOME/chainforensics-v1-baseline/.venv/bin/python}"
 workspace="${CF_V2_CONTRACT_WORKSPACE:-/dev/shm/cf-controlled-20261231-myb1ir17-b}"
 scanner="${CF_V3_GITLEAKS:-$HOME/chainforensics-v0-gate.9ShnPn/tools/gitleaks}"
@@ -70,6 +70,17 @@ case "$lane" in
         mapfile -t contracts < <(git ls-tree -r --name-only v2-V8-approved -- contracts_v2)
         git -c core.safecrlf=false diff --exit-code v2-V8-approved -- "${paths[@]}" "${contracts[@]}" \
             baseline/manifest.sha256 baseline/v1-revised.sha256 baseline/ci-editor
+        heartbeat=cf_v2/health/components.py
+        original=cb6fc611262dabfcd2787784e64f27172b7671bf
+        amended=7609fa8518c4caa3ad89724e3e5a2557b84cacb7
+        test "$(git rev-parse 'v2-V7-approved^{commit}')" = ce3c649079985f5a0aa3cb68c20411f1e72d6193
+        test "$(git rev-parse 'v2-V8-approved^{commit}')" = b5f1e0cdf2150faf646bcc4b5290eb2ee3dadb40
+        test "$(git rev-parse "v2-V7-approved:$heartbeat")" = "$original"
+        test "$(git rev-parse "v2-V8-approved:$heartbeat")" = "$original"
+        test "$(git rev-parse "$candidate:$heartbeat")" = "$amended"
+        git -c core.safecrlf=false diff --exit-code v2-V8-approved -- cf_v2/health ":(exclude)$heartbeat"
+        git -c core.safecrlf=false diff --exit-code 71b8e77 -- cf_v2 ":(exclude)$heartbeat"
+        printf 'Authorized V7 protected amendment: %s %s -> %s\n' "$heartbeat" "$original" "$amended"
         ;;
     focused)
         echo 'Focused p95 exception: historical evidence at 253fa1d; one deselected benchmark receives no pass credit.'

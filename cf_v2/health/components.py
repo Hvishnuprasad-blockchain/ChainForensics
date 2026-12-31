@@ -107,8 +107,8 @@ class HeartbeatStore:
                 db.execute("PRAGMA journal_mode=WAL")
                 db.executescript(DB_SCHEMA)
 
-    def connect(self):
-        return sqlite3.connect(self.path, uri=True, timeout=.2)
+    def connect(self, *, timeout=.2):
+        return sqlite3.connect(self.path, uri=True, timeout=timeout)
 
     def record(self, beat):
         with closing(self.connect()) as db, db:
@@ -132,9 +132,19 @@ class HeartbeatStore:
                           LIMIT -1 OFFSET 2)""", (beat.component, beat.component))
 
     def latest(self, boot):
-        with closing(self.connect()) as db:
-            rows = db.execute("""SELECT payload FROM heartbeat
-                                 ORDER BY (boot=?) DESC, launched DESC, instance""", (boot,)).fetchall()
+        timeout = .2
+        deadline = monotonic() + timeout
+        for attempt in range(2):
+            try:
+                with closing(self.connect(timeout=timeout)) as db:
+                    rows = db.execute("""SELECT payload FROM heartbeat
+                                         ORDER BY (boot=?) DESC, launched DESC, instance""", (boot,)).fetchall()
+                break
+            except sqlite3.OperationalError as error:
+                timeout = deadline - monotonic()
+                if (attempt or timeout <= 0
+                        or getattr(error, "sqlite_errorcode", 0) & 0xff != sqlite3.SQLITE_BUSY):
+                    raise
         result = {}
         for (payload,) in rows:
             beat = Heartbeat.model_validate_json(payload)

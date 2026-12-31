@@ -1,0 +1,109 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/cf-v2-gate.tVC0RD/original
+configfile: pytest.ini
+plugins: hypothesis-6.154.0, cov-7.1.0, anyio-4.16.0
+collected 141 items
+
+tests/test_blockchain_duplicate.py .                                     [  0%]
+tests/test_blockchain_local.py .                                         [  1%]
+tests/test_blockchain_retry.py .                                         [  2%]
+tests/test_database_repository.py .....                                  [  5%]
+tests/test_event_builder.py .                                            [  6%]
+tests/test_explainability.py .......                                     [ 11%]
+tests/test_recovery.py ......                                            [ 15%]
+tests/test_sprint1_detection.py .......................                  [ 31%]
+tests/test_sprint2_blockchain.py ............                            [ 40%]
+tests/test_sprint3_integration.py .                                      [ 41%]
+tests/test_sprint4_integration.py .                                      [ 41%]
+tests/test_sprint5_real_persistence.py .                                 [ 42%]
+tests/test_sprint6_business_logic.py ..................................  [ 66%]
+tests/test_sprint6_coverage_gaps.py ..................                   [ 79%]
+tests/test_sprint6_e2e_pipeline.py .....                                 [ 82%]
+tests/test_v2_features.py ........                                       [ 88%]
+tests/test_v2_llm_recovery.py .......                                    [ 93%]
+tests/test_v2_simulator.py ........./usr/lib/python3.14/collections/__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x78e74fd25e40>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.14/collections/__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x78e74fd25f30>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.14/collections/__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x78e74fd4b880>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.14/collections/__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x78e74fdc32e0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.14/collections/__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x78e74fdc31f0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.14/collections/__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x78e74fc0b2e0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.14/collections/__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x78e74fc4d6c0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.14/collections/__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x78e74fc70400>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+                                     [100%]
+
+=============================== warnings summary ===============================
+../../../home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.4-final-0 ________________
+
+Name                                              Stmts   Miss  Cover
+---------------------------------------------------------------------
+chainforensics/__init__.py                            0      0   100%
+chainforensics/api/__init__.py                        0      0   100%
+chainforensics/api/dashboard.py                     122     58    52%
+chainforensics/api/dependencies.py                   22      4    82%
+chainforensics/api/errors.py                         14      0   100%
+chainforensics/api/incidents.py                      88      3    97%
+chainforensics/api/main.py                           66      5    92%
+chainforensics/api/prevention.py                     27     10    63%
+chainforensics/api/schemas.py                        96      2    98%
+chainforensics/api/simulator.py                      45      9    80%
+chainforensics/api/threats.py                        28     15    46%
+chainforensics/blockchain/__init__.py                 0      0   100%
+chainforensics/blockchain/abi.py                     14      2    86%
+chainforensics/blockchain/client.py                 112     13    88%
+chainforensics/cli.py                                54     54     0%
+chainforensics/database/__init__.py                   0      0   100%
+chainforensics/database/database.py                  20      4    80%
+chainforensics/database/init_db.py                    4      4     0%
+chainforensics/database/models.py                    46      0   100%
+chainforensics/database/repository.py                79      7    91%
+chainforensics/event_builder.py                      11      0   100%
+chainforensics/exceptions.py                          4      0   100%
+chainforensics/explainability/__init__.py             0      0   100%
+chainforensics/explainability/generator.py           66     12    82%
+chainforensics/explainability/knowledge_base.py      11      0   100%
+chainforensics/features.py                           60      2    97%
+chainforensics/forensics/__init__.py                  0      0   100%
+chainforensics/ingestion.py                          59      2    97%
+chainforensics/model.py                              94      7    93%
+chainforensics/prevention/__init__.py                 2      0   100%
+chainforensics/prevention/threat_registry.py         64     14    78%
+chainforensics/recovery/__init__.py                   0      0   100%
+chainforensics/recovery/enhanced_verifier.py        107     10    91%
+chainforensics/recovery/llm_provider.py             128     25    80%
+chainforensics/recovery/provider.py                  26      1    96%
+chainforensics/recovery/simulator.py                 49      0   100%
+chainforensics/recovery/verifier.py                  35      4    89%
+chainforensics/simulator/__init__.py                  0      0   100%
+chainforensics/simulator/cicids_scenarios.py         10      0   100%
+chainforensics/simulator/service.py                 123     25    80%
+chainforensics/threat_scoring.py                     35      3    91%
+---------------------------------------------------------------------
+TOTAL                                              1721    295    83%
+Coverage JSON written to file /mnt/d/project copy/ChainForensics/baseline/v9-experimental/heartbeat-amendment-mybdgkja/cumulative/lanes/original/python-v1-coverage.json
+Required test coverage of 80% reached. Total coverage: 82.86%
+======================= 141 passed, 1 warning in 36.94s ========================
+
+Exit code = 0

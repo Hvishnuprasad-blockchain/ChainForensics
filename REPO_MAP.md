@@ -391,7 +391,7 @@ V8's controlled experimental milestone approval is recorded at `v2-V8-approved`.
 | `baseline/v9-experimental/dependency-mybcml70/` | Dependency audit, compatibility checks, protected verification and successor hosted receipts |
 | `baseline/v9-experimental/sqlite-contention-mybdbd8z/` | Bounded V7 heartbeat contention probe and evidence |
 | `tests_v2/test_v7_heartbeat_contention.py` | Deterministic V7 heartbeat read retry regressions |
-| `baseline/v9-experimental/heartbeat-amendment-mybdgkja/` | V7 protected heartbeat amendment qualification receipts |
+| `baseline/v9-experimental/heartbeat-amendment-mybdgkja/` | V7 heartbeat amendment, protected verification and exact-candidate hosted receipts |
 | `docs_v2/V9_GATE_REPORT.md` | Owner milestone amendment, evidence map and final experimental gate |
 | `docs_v2/V9_SLICE_5_REPORT.md` | Implementation and focused qualification disposition |
 | `baseline/v9-slice5/workspace.txt` | Isolated Hardhat workspace identity |

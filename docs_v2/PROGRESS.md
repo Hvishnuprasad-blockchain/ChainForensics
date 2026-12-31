@@ -490,3 +490,7 @@ Candidate `71b8e77` resolved the hosted npm audit with zero findings under the o
 ## V7 contention remediation boundary
 
 - Hosted lock failure is in the approved heartbeat read path. Bounded reproduction did not trigger the CI failure. A runtime read-path change requires separate owner authorization. [Gate report](V9_GATE_REPORT.md)
+
+## V9 amended experimental candidate ready for final owner approval
+
+The authorized V7 heartbeat snapshot amendment passed the deterministic and affected regression checks. Candidate `a1ab472` passed all seven exact-candidate hosted checks and the zero-finding npm audit. Both protected manifests verified 107/107, with the authorized heartbeat delta pinned separately. Original V9 performance failures, the seven experimental exceptions and deferred requirements remain documented. [Gate report](V9_GATE_REPORT.md)

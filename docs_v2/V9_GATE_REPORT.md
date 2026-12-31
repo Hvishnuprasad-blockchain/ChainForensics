@@ -1,5 +1,20 @@
 # V9 controlled experimental qualification gate
 
+## Amended candidate experimental closure
+
+**V9 CONTROLLED EXPERIMENTAL MILESTONE COMPLETE — READY FOR FINAL OWNER APPROVAL**
+
+The exact candidate is `a1ab472b17c9a77f51ccfc05c30efbe2a19b32f0`. The V9 runtime remains `2ef9f94`; the separately authorized V7 heartbeat amendment is `c8a962f`. Draft PR #9 and its merge tree match the candidate. The earlier failed qualification and audit receipts remain preserved below. [Draft PR #9](https://github.com/Hvishnuprasad-blockchain/ChainForensics/pull/9) · [Hosted merge tree](../baseline/v9-experimental/heartbeat-amendment-mybdgkja/hosted-merge.json)
+
+**PASSED** all seven unchanged exact-candidate hosted checks: Lint, Full Test Suite + Coverage, Smart Contract Tests, regression, security, coverage-and-dependencies and V2 integrity. The hosted V2 integration suite recorded **111 passes and 3 skips**, with all eight V7 integration cases passing. Hosted cumulative V2 recorded **921 and 925 passes** with **88.15% coverage** in both baselines and four skips per baseline. Skips receive zero pass credit. [Final check rollup](../baseline/v9-experimental/heartbeat-amendment-mybdgkja/hosted-20261231-153719-005.json) · [V2 integrity](../baseline/v9-experimental/heartbeat-amendment-mybdgkja/hosted-v2/integration.log) · [Hosted cumulative](../baseline/v9-experimental/heartbeat-amendment-mybdgkja/hosted-regression/)
+
+**PASSED** locally. Twenty-two targeted tests passed, including six deterministic retry cases and the unchanged SQL guard. Both cumulative lanes passed the affected V7 integration tests and golden API. The original lane recorded **431 passes, 2 skips, 87.32% coverage**. The corrected lane recorded **435 passes, 2 skips, 87.34% coverage**. Skips receive zero pass credit. The npm audit reported **zero findings** using the original high-severity gate. [Targeted tests](../baseline/v9-experimental/heartbeat-amendment-mybdgkja/targeted.log) · [Cumulative receipt](../baseline/v9-experimental/heartbeat-amendment-mybdgkja/cumulative/raw.log) · [Audit](../baseline/v9-experimental/heartbeat-amendment-mybdgkja/npm-audit.json)
+
+**PASSED** protected integrity. Both historical manifests independently verified **107/107** before and after. The original V7 and V8 tags are preserved. The successor has the single authorized V7 heartbeat protected delta recorded below. All other checked protected paths matched their approved inputs. [Preflight](../baseline/v9-experimental/heartbeat-amendment-mybdgkja/protected-before/raw.log) · [Postflight](../baseline/v9-experimental/heartbeat-amendment-mybdgkja/protected-after/raw.log)
+
+The prior exact-input V9 decoder, independent rule and authorization, generated stateful, redemption and anchoring receipts retain their recorded scope. The authorized heartbeat snapshot handling does not change those V9 implementations. The hosted checks qualify the successor's affected integration paths. Historical performance receipts remain bound to the measured candidates. All seven accepted performance exceptions and associated independent-repeat misses stay documented as failed measurements accepted for the controlled experimental milestone only. Concurrency 8, original enforce and operational execution, further performance remediation, V8 genuine operational validation and production readiness remain **DEFERRED — NOT EXECUTED**. Operational execution controls remain disabled.
+
+
 ## Owner-authorized V7 heartbeat protected amendment
 
 The owner authorized the single runtime path `cf_v2/health/components.py` after evidence commit `d64be0f`. Implementation `c8a962ff84545f7a9ad7c35b042588c0326fb5f2` keeps the heartbeat snapshot query and write transactions. After closing the original connection, it retries a busy read at most once on a fresh connection with the remaining part of the original 200 ms SQLite wait budget. Persistent busy, exhausted budget and unrelated SQLite errors surface to the caller. [Targeted verification](../baseline/v9-experimental/heartbeat-amendment-mybdgkja/targeted.log)

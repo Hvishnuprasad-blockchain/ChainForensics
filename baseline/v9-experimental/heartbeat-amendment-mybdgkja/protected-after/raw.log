@@ -1,0 +1,67 @@
+started=2026-12-31T09:55:47,599220941+00:00
+Running as unit: run-p19843-i20497.service; invocation ID: 4022e7b9cb8a48d7a965431f550cda1a
+candidate=a1ab472b17c9a77f51ccfc05c30efbe2a19b32f0 tree=5ab26faeed4d714068a3a036b5d3431e32c730a3 runtime=c8a962ff84545f7a9ad7c35b042588c0326fb5f2 lane=protected-after
+200000 100000
+4294967296
+0
+Cpus_allowed_list:	0-1
+2026-12-31T09:55:50,761749944+00:00
+some avg10=6.56 avg60=4.01 avg300=3.10 total=213120005
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.03 total=16265091
+full avg10=0.00 avg60=0.00 avg300=0.02 total=16020440
+usage_usec 805529
+user_usec 72679
+system_usec 732850
+nice_usec 0
+nr_periods 31
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+2981888
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+scratch=/dev/shm/cf-v9-final.1KuUC3
+Prepared 107 checksum-verified protected files for the original baseline
+original verified 107/107
+Prepared 107 checksum-verified protected files for the corrected baseline
+corrected verified 107/107
+Authorized V7 protected amendment: cf_v2/health/components.py cb6fc611262dabfcd2787784e64f27172b7671bf -> 7609fa8518c4caa3ad89724e3e5a2557b84cacb7
+2026-12-31T09:56:23,331113568+00:00
+some avg10=2.32 avg60=3.18 avg300=2.98 total=213970775
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.02 total=16323537
+full avg10=0.00 avg60=0.00 avg300=0.02 total=16078837
+usage_usec 7271932
+user_usec 1472397
+system_usec 5799534
+nice_usec 0
+nr_periods 357
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+86548480
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+inner_exit=0
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 35.734s
+             CPU time consumed: 7.274s
+                   Memory peak: 82.5M (swap: 0B)
+finished=2026-12-31T09:56:23,379667175+00:00
+exit=0

@@ -1,0 +1,149 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/runner/work/_temp/chainforensics-v1-corrected
+configfile: pytest.ini
+plugins: anyio-4.16.0, cov-7.1.0, hypothesis-6.154.0
+collected 929 items
+
+tests_v2/test_coverage_matrix.py .....                                   [  0%]
+tests_v2/test_flags.py ................................................. [  5%]
+.                                                                        [  5%]
+tests_v2/test_gateway.py ............                                    [  7%]
+tests_v2/test_gateway_sql.py ..                                          [  7%]
+tests_v2/test_hashing_rule.py ..                                         [  7%]
+tests_v2/test_logging_strategy.py .........                              [  8%]
+tests_v2/test_regression.py .......                                      [  9%]
+tests_v2/test_security_event.py ........................................ [ 13%]
+.....                                                                    [ 14%]
+tests_v2/test_v2_integration.py ........................                 [ 16%]
+tests_v2/test_v2_integrity.py .......................................... [ 21%]
+.......................                                                  [ 23%]
+tests_v2/test_v2_integrity_properties.py ................                [ 25%]
+tests_v2/test_v3_experiment.py ...                                       [ 25%]
+tests_v2/test_v3_hash_study.py .                                         [ 25%]
+tests_v2/test_v3_report.py ...                                           [ 26%]
+tests_v2/test_v5_monitor.py ................                             [ 27%]
+tests_v2/test_v7_correlation.py ..........                               [ 29%]
+tests_v2/test_v7_coverage.py ..                                          [ 29%]
+tests_v2/test_v7_health.py ..............                                [ 30%]
+tests_v2/test_v7_heartbeat_contention.py ......                          [ 31%]
+tests_v2/test_v8_host_projection.py .......                              [ 32%]
+tests_v2/test_v8_recovery_api_migration.py ....                          [ 32%]
+tests_v2/test_v8_recovery_evidence.py ...................                [ 34%]
+tests_v2/test_v8_recovery_outbox.py ..............                       [ 36%]
+tests_v2/test_v8_recovery_verifier.py ...............s                   [ 37%]
+tests_v2/test_v8_threat_projection.py ........                           [ 38%]
+tests_v2/test_v8_threat_score.py ....................................... [ 42%]
+.......                                                                  [ 43%]
+tests_v2/test_v9_approval.py .........................                   [ 46%]
+tests_v2/test_v9_decoder.py ...............................              [ 49%]
+tests_v2/test_v9_experimental_oracle.py ................................ [ 53%]
+........................................................................ [ 60%]
+........................................................................ [ 68%]
+....                                                                     [ 69%]
+tests_v2/test_v9_journal.py ..................................           [ 72%]
+tests_v2/test_v9_policy.py ............................................. [ 77%]
+....                                                                     [ 78%]
+tests_v2/test_v9_proxy.py ...........................................    [ 82%]
+tests_v2/test_v9_rules.py .............................................. [ 87%]
+....................                                                     [ 89%]
+tests_v2/test_wallet_watcher.py ..........                               [ 90%]
+tests_v1_revision/test_corrections.py ....                               [ 91%]
+integration_v2/test_local_ledger.py ....                                 [ 91%]
+integration_v2/test_v7_local.py ........                                 [ 92%]
+integration_v2/test_v8_final_faults.py .                                 [ 92%]
+integration_v2/test_v8_recovery_local.py .s                              [ 92%]
+integration_v2/test_v9_experimental_chain.py ........................... [ 95%]
+.............................                                            [ 98%]
+integration_v2/test_v9_experimental_matched.py ss                        [ 99%]
+integration_v2/test_v9_local.py ......                                   [ 99%]
+integration_v2/test_wallet_local.py ..                                   [100%]
+
+=============================== warnings summary ===============================
+tests_v2/test_gateway.py:16
+  /home/runner/work/_temp/chainforensics-v1-corrected/tests_v2/test_gateway.py:16: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient
+
+integration_v2/test_v7_local.py: 64 warnings
+integration_v2/test_wallet_local.py: 1 warning
+  /opt/hostedtoolcache/Python/3.14.4/x64/lib/python3.14/multiprocessing/popen_fork.py:70: DeprecationWarning: This process (pid=5848) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.4-final-0 ________________
+
+Name                                Stmts   Miss  Cover
+-------------------------------------------------------
+cf_v2/__init__.py                       0      0   100%
+cf_v2/__main__.py                      31     11    65%
+cf_v2/alerts.py                       174     13    93%
+cf_v2/anchor_queue.py                 124      2    98%
+cf_v2/canonical.py                     95      6    94%
+cf_v2/cli.py                           54      7    87%
+cf_v2/correlation.py                  380     43    89%
+cf_v2/flags.py                         73      0   100%
+cf_v2/gateway/__init__.py               0      0   100%
+cf_v2/gateway/app.py                  500     97    81%
+cf_v2/gateway/auth.py                 115     13    89%
+cf_v2/gateway/dashboard.py             20      2    90%
+cf_v2/gateway/evidence.py              71     19    73%
+cf_v2/gateway/launch.py                87     24    72%
+cf_v2/gateway/policy.py                92     10    89%
+cf_v2/hash_chain.py                   104      7    93%
+cf_v2/hash_provider.py                 81      2    98%
+cf_v2/health/__init__.py                0      0   100%
+cf_v2/health/components.py            161      7    96%
+cf_v2/health/coverage.py               68      7    90%
+cf_v2/health/sentinel.py              239     29    88%
+cf_v2/host_integrity.py                38      1    97%
+cf_v2/ledger_client.py                162     29    82%
+cf_v2/legacy_sha256.py                 15      2    87%
+cf_v2/live_service.py                 313    106    66%
+cf_v2/logging_strategy.py             152      6    96%
+cf_v2/merkle.py                        78      1    99%
+cf_v2/migration.py                     26      0   100%
+cf_v2/monitoring.py                   174     10    94%
+cf_v2/notification_channels.py        157     27    83%
+cf_v2/reconcile.py                    119     16    87%
+cf_v2/recovery_api.py                  47      6    87%
+cf_v2/recovery_evidence.py             95      1    99%
+cf_v2/recovery_migration.py            33      1    97%
+cf_v2/recovery_outbox.py              216     29    87%
+cf_v2/recovery_transport.py           126     20    84%
+cf_v2/recovery_verifier.py            321     44    86%
+cf_v2/security_event.py                58      0   100%
+cf_v2/threat_projection.py            313     27    91%
+cf_v2/threat_score.py                  37      0   100%
+cf_v2/tx_firewall/__init__.py           0      0   100%
+cf_v2/tx_firewall/abi_registry.py      53      3    94%
+cf_v2/tx_firewall/anchor.py           329     37    89%
+cf_v2/tx_firewall/api.py              181     27    85%
+cf_v2/tx_firewall/approval.py         290     24    92%
+cf_v2/tx_firewall/decoder.py          115      8    93%
+cf_v2/tx_firewall/guardian.py         101     12    88%
+cf_v2/tx_firewall/journal.py          119     10    92%
+cf_v2/tx_firewall/launch.py            80     22    72%
+cf_v2/tx_firewall/migration.py         45      0   100%
+cf_v2/tx_firewall/policy.py            92      4    96%
+cf_v2/tx_firewall/proxy.py            339     36    89%
+cf_v2/tx_firewall/rate_limit.py        18      0   100%
+cf_v2/tx_firewall/rules.py            134      9    93%
+cf_v2/tx_firewall/simulation.py        55      2    96%
+cf_v2/v1_event_adapter.py              11      0   100%
+cf_v2/verification.py                  34      2    94%
+cf_v2/verification_request.py          79      6    92%
+cf_v2/verify_api.py                    36      5    86%
+cf_v2/wallet_detectors.py             291     37    87%
+cf_v2/wallet_watcher.py               255     32    87%
+-------------------------------------------------------
+TOTAL                                7606    901    88%
+Coverage JSON written to file /home/runner/work/_temp/v0-results/corrected/python-v2-coverage.json
+Required test coverage of 85% reached. Total coverage: 88.15%
+=========================== short test summary info ============================
+SKIPPED [1] tests_v2/test_v8_recovery_verifier.py:244: explicit 75-second wall-time fixture
+SKIPPED [1] integration_v2/test_v8_recovery_local.py:129: explicit twelve-attempt wall-clock qualification
+SKIPPED [2] integration_v2/test_v9_experimental_matched.py:199: Use the registered experimental qualification entry point
+=========== 925 passed, 4 skipped, 66 warnings in 192.94s (0:03:12) ============
+
+Exit code = 0

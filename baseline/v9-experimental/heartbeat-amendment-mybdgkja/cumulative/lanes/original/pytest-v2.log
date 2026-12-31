@@ -1,0 +1,116 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/cf-v2-gate.tVC0RD/original
+configfile: pytest.ini
+plugins: hypothesis-6.154.0, cov-7.1.0, anyio-4.16.0
+collected 433 items
+
+tests_v2/test_coverage_matrix.py .....                                   [  1%]
+tests_v2/test_flags.py ................................................. [ 12%]
+.                                                                        [ 12%]
+tests_v2/test_gateway.py ............                                    [ 15%]
+tests_v2/test_gateway_sql.py ..                                          [ 15%]
+tests_v2/test_hashing_rule.py ..                                         [ 16%]
+tests_v2/test_logging_strategy.py .........                              [ 18%]
+tests_v2/test_regression.py .......                                      [ 20%]
+tests_v2/test_security_event.py ........................................ [ 29%]
+.....                                                                    [ 30%]
+tests_v2/test_v2_integration.py ........................                 [ 36%]
+tests_v2/test_v2_integrity.py .......................................... [ 45%]
+.......................                                                  [ 51%]
+tests_v2/test_v2_integrity_properties.py ................                [ 54%]
+tests_v2/test_v3_experiment.py ...                                       [ 55%]
+tests_v2/test_v3_hash_study.py .                                         [ 55%]
+tests_v2/test_v3_report.py ...                                           [ 56%]
+tests_v2/test_v5_monitor.py ................                             [ 60%]
+tests_v2/test_v7_correlation.py ..........                               [ 62%]
+tests_v2/test_v7_coverage.py ..                                          [ 62%]
+tests_v2/test_v7_health.py ..............                                [ 66%]
+tests_v2/test_v7_heartbeat_contention.py ......                          [ 67%]
+tests_v2/test_v8_host_projection.py .......                              [ 69%]
+tests_v2/test_v8_recovery_api_migration.py ....                          [ 69%]
+tests_v2/test_v8_recovery_evidence.py ...................                [ 74%]
+tests_v2/test_v8_recovery_outbox.py ..............                       [ 77%]
+tests_v2/test_v8_recovery_verifier.py ...............s                   [ 81%]
+tests_v2/test_v8_threat_projection.py ........                           [ 83%]
+tests_v2/test_v8_threat_score.py ....................................... [ 92%]
+.......                                                                  [ 93%]
+tests_v2/test_wallet_watcher.py ..........                               [ 96%]
+integration_v2/test_local_ledger.py ....                                 [ 96%]
+integration_v2/test_v7_local.py ........                                 [ 98%]
+integration_v2/test_v8_final_faults.py .                                 [ 99%]
+integration_v2/test_v8_recovery_local.py .s                              [ 99%]
+integration_v2/test_wallet_local.py ..                                   [100%]
+
+=============================== warnings summary ===============================
+tests_v2/test_gateway.py:16
+  /tmp/cf-v2-gate.tVC0RD/original/tests_v2/test_gateway.py:16: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient
+
+integration_v2/test_v7_local.py: 64 warnings
+integration_v2/test_wallet_local.py: 1 warning
+  /usr/lib/python3.14/multiprocessing/popen_fork.py:70: DeprecationWarning: This process (pid=17930) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.4-final-0 ________________
+
+Name                             Stmts   Miss  Cover
+----------------------------------------------------
+cf_v2/__init__.py                    0      0   100%
+cf_v2/__main__.py                   31     11    65%
+cf_v2/alerts.py                    174     13    93%
+cf_v2/anchor_queue.py              124      3    98%
+cf_v2/canonical.py                  95      6    94%
+cf_v2/cli.py                        54      7    87%
+cf_v2/correlation.py               380     43    89%
+cf_v2/flags.py                      73      0   100%
+cf_v2/gateway/__init__.py            0      0   100%
+cf_v2/gateway/app.py               500    104    79%
+cf_v2/gateway/auth.py              115     13    89%
+cf_v2/gateway/dashboard.py          20      3    85%
+cf_v2/gateway/evidence.py           71     20    72%
+cf_v2/gateway/launch.py             87     24    72%
+cf_v2/gateway/policy.py             92     10    89%
+cf_v2/hash_chain.py                104      7    93%
+cf_v2/hash_provider.py              81      2    98%
+cf_v2/health/__init__.py             0      0   100%
+cf_v2/health/components.py         161      7    96%
+cf_v2/health/coverage.py            68      7    90%
+cf_v2/health/sentinel.py           239     29    88%
+cf_v2/host_integrity.py             38      1    97%
+cf_v2/ledger_client.py             162     29    82%
+cf_v2/legacy_sha256.py              15      2    87%
+cf_v2/live_service.py              313    106    66%
+cf_v2/logging_strategy.py          152      6    96%
+cf_v2/merkle.py                     78      1    99%
+cf_v2/migration.py                  26      0   100%
+cf_v2/monitoring.py                174     10    94%
+cf_v2/notification_channels.py     157     27    83%
+cf_v2/reconcile.py                 119     16    87%
+cf_v2/recovery_api.py               47      6    87%
+cf_v2/recovery_evidence.py          95      1    99%
+cf_v2/recovery_migration.py         33      1    97%
+cf_v2/recovery_outbox.py           216     29    87%
+cf_v2/recovery_transport.py        126     20    84%
+cf_v2/recovery_verifier.py         321     44    86%
+cf_v2/security_event.py             58      0   100%
+cf_v2/threat_projection.py         313     27    91%
+cf_v2/threat_score.py               37      0   100%
+cf_v2/v1_event_adapter.py           11      0   100%
+cf_v2/verification.py               34      2    94%
+cf_v2/verification_request.py       79      6    92%
+cf_v2/verify_api.py                 36      5    86%
+cf_v2/wallet_detectors.py          291     37    87%
+cf_v2/wallet_watcher.py            255     32    87%
+----------------------------------------------------
+TOTAL                             5655    717    87%
+Coverage JSON written to file /mnt/d/project copy/ChainForensics/baseline/v9-experimental/heartbeat-amendment-mybdgkja/cumulative/lanes/original/python-v2-coverage.json
+Required test coverage of 85% reached. Total coverage: 87.32%
+=========================== short test summary info ============================
+SKIPPED [1] tests_v2/test_v8_recovery_verifier.py:244: explicit 75-second wall-time fixture
+SKIPPED [1] integration_v2/test_v8_recovery_local.py:129: explicit twelve-attempt wall-clock qualification
+=========== 431 passed, 2 skipped, 66 warnings in 200.60s (0:03:20) ============
+
+Exit code = 0

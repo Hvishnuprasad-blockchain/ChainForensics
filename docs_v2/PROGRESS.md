@@ -478,3 +478,7 @@
 ## V9 successor matched-latency gate
 
 Candidate `397ea93` passed both cumulative baselines and completed the registered concurrency-1 lane. Monitor p95/p99 were 83.259/173.012 ms and anchoring p95/p99 were 39.871/82.226 ms. The successor stopped at the latency gate. Both protected manifests verified 107/107 after execution. Concurrency 8 and hosted qualification remain open. [Gate report](V9_GATE_REPORT.md)
+
+## V9 experimental closure owner decision
+
+The owner accepted the listed historical focused and matched performance exceptions for the January 10 experimental milestone. Concurrency 8 and original operational qualification remain deferred. Candidate `397ea93` had six of seven exact-candidate hosted checks pass. The hosted npm audit failed with 10 high-severity findings, so closure remains blocked. Monitor median and maximum remain outside the listed exceptions. Both protected manifests verified 107/107. [Gate report](V9_GATE_REPORT.md)

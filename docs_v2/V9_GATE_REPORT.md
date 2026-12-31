@@ -1,5 +1,33 @@
 # V9 controlled experimental qualification gate
 
+## January 10 experimental release closure decision
+
+**V9 EXPERIMENTAL MILESTONE CLOSURE BLOCKED — OWNER DECISION REQUIRED**
+
+Runtime `2ef9f947523fc5fd1511132c669599d8c089f296`, candidate `397ea93df5615821d166f1a3427d9141e1d82a9c`, and local evidence `5b9c8d15c9c8281a17043cf3114e199e3d5ec29c` are bound to the recorded results. PR #9 ran the existing checks on attempt 1. The hosted merge tree matched the candidate tree `943f27908a78b92be0c2d74a301efa4c3ab5b68a`. [Draft PR #9](https://github.com/Hvishnuprasad-blockchain/ChainForensics/pull/9) · [Hosted binding](../baseline/v9-experimental/closure-mybc1aff/hosted-merge.json)
+
+**PASSED** locally for the frozen candidate are the SQL safety guard, 433 focused tests at 90.06% V9 coverage, 19,200 generated stateful operations, 56 local-chain and redemption tests, finality p95 and maximum 3.113 s, and both cumulative and golden API baselines at 87.30% coverage. The two cumulative skips per baseline receive zero pass credit. The earlier 20,000 decoder cases and 21 contract cases retain their exact-input credit. Exact-candidate local secret scans reported zero unresolved findings. Both protected manifests independently verified 107/107 at closure with an empty V8 protected diff. [Local successor evidence](../baseline/v9-experimental/successor-20261231-myb4fxhv/registration.log) · [Closure integrity](../baseline/v9-experimental/closure-mybc1aff/integrity.log) · [Evidence input comparison](../baseline/v9-experimental/closure-mybc1aff/retained-evidence-binding.log)
+
+### Hosted checks
+
+Six of seven required checks **PASSED**: Lint, Full Test Suite + Coverage, Smart Contract Tests, regression, security, and integrity. **FAILED**: coverage-and-dependencies. The locked npm audit exited 1 with 24 findings (9 low, 5 moderate, and 10 high). The earlier local dependency audit receipts used identical inputs and a prior advisory snapshot. The current hosted failure is a mandatory blocker. [Final hosted results](../baseline/v9-experimental/closure-mybc1aff/poll-276dd45627f44f82967af8db686c8a3b.json) · [Failed audit log](../baseline/v9-experimental/closure-mybc1aff/coverage-and-dependencies-failed.log)
+
+### Measured performance and owner disposition
+
+| Requirement | Measured against original limit | Disposition |
+| --- | --- | --- |
+| Historical focused anchoring p95 | 21.369, 21.491 and 19.569 ms against 15 ms | FAILED — OWNER EXCEPTION ACCEPTED FOR EXPERIMENTAL MILESTONE ONLY |
+| Concurrency-1 monitor p95 | 83.259 ms against 25 ms | FAILED — OWNER EXCEPTION ACCEPTED FOR EXPERIMENTAL MILESTONE ONLY |
+| Concurrency-1 monitor p99 | 173.012 ms against 50 ms | FAILED — OWNER EXCEPTION ACCEPTED FOR EXPERIMENTAL MILESTONE ONLY |
+| Concurrency-1 anchoring p95 | 39.871 ms against 15 ms | FAILED — OWNER EXCEPTION ACCEPTED FOR EXPERIMENTAL MILESTONE ONLY |
+| Concurrency-1 anchoring p99 | 82.226 ms against 40 ms | FAILED — OWNER EXCEPTION ACCEPTED FOR EXPERIMENTAL MILESTONE ONLY |
+| Concurrency-1 monitor median | 53.991 ms against 10 ms | FAILED — no explicit owner exception |
+| Concurrency-1 monitor maximum | 662.811 ms against 150 ms | FAILED — no explicit owner exception |
+| Concurrency-1 simulation | 3.490 / 30.980 / 83.862 / 282.007 ms against 15 / 50 / 125 / 300 ms | PASSED |
+
+**DEFERRED — NOT EXECUTED** for the January 10 milestone are concurrency-8 matched qualification, further performance remediation, original enforce-mode implementation and qualification, operational action execution qualification, V8 genuine operational validation, and production deployment qualification. Historical failed and successful qualification receipts remain preserved below. Before future full V9 qualification, resolve the performance failures under the original thresholds, qualify both matched concurrency lanes and separately authorize and verify enforce behavior. Operational enrollment requires verified chain, contract and wallet scope, role-separated credentials, trusted checkpoints, and tested recovery and hold procedures. The experimental scope is enrolled disposable loopback monitoring and evidence validation. Operational enforcement, guardian execution and wallet transaction execution remain disabled.
+
+
 ## Successor qualification disposition
 
 **V9 CONTROLLED EXPERIMENTAL QUALIFICATION BLOCKED — OWNER DECISION REQUIRED**

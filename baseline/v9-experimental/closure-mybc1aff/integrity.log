@@ -1,0 +1,7 @@
+2026-12-31T14:29:37.2318484+05:30 candidate=397ea93df5615821d166f1a3427d9141e1d82a9c tree=943f27908a78b92be0c2d74a301efa4c3ab5b68a evidence=5b9c8d15c9c8281a17043cf3114e199e3d5ec29c runtime=2ef9f947523fc5fd1511132c669599d8c089f296
+Candidate protected diff against V8 and runtime diff against 2ef9f94 are empty.
+Prepared 107 checksum-verified protected files for the original baseline
+original independent read-back 107/107
+Prepared 107 checksum-verified protected files for the corrected baseline
+corrected independent read-back 107/107
+2026-12-31T14:30:05.6397750+05:30 exit=0

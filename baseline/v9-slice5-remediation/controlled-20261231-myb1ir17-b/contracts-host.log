@@ -1,0 +1,35 @@
+﻿2026-12-31T09:41:36.3530223+05:30
+Stage=contracts before
+
+
+PowerLineStatus    : Online
+BatteryLifePercent : 0.91
+
+
+
+
+
+ProcessName    Id WorkingSet64
+-----------    -- ------------
+vmmemWSL    13508   1437560832
+
+
+
+WSL exit=0
+2026-12-31T09:41:45.8112336+05:30
+Stage=contracts after
+
+
+PowerLineStatus    : Online
+BatteryLifePercent : 0.91
+
+
+
+
+
+ProcessName    Id WorkingSet64
+-----------    -- ------------
+vmmemWSL    13508   1815699456
+
+
+

@@ -1,0 +1,293 @@
+Running as unit: cf-controlled-20261231-myb1ir17-b-repeat-4.service; invocation ID: 73c2b68db43f42a4a46677de4353e7c5
+lane=repeat-4 date=2026-12-31T04:10:49,279266676+00:00 cgroup=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/cf-controlled-20261231-myb1ir17-b-repeat-4.service
+cpu.max=200000 100000
+memory.max=4294967296
+memory.swap.max=0
+Cpus_allowed_list:	0-1
+RuntimeMaxUSec=30min
+2026-12-31T04:10:49,366344063+00:00
+0.86 0.50 0.26 2/217 1766
+some avg10=6.53 avg60=4.84 avg300=2.12 total=11232655
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.28 avg300=0.25 total=2102502
+full avg10=0.00 avg60=0.26 avg300=0.23 total=2024880
+usage_usec 130165
+user_usec 34710
+system_usec 95454
+nice_usec 0
+nr_periods 2
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+2916352
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+7161e50972baba8782f5753d200cbecba07d4cdd
+warning: in the working copy of 'cf_v2/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/__main__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/alerts.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/anchor_queue.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/canonical.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/cli.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/correlation.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/flags.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/gateway/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/gateway/app.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/gateway/auth.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/gateway/dashboard.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/gateway/dashboard.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/gateway/evidence.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/gateway/launch.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/gateway/policy.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/gateway/policy_dashboard.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/hash_chain.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/hash_provider.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/health/components.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/health/coverage.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/health/sentinel.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/host_integrity.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/ledger_client.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/legacy_sha256.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/live_service.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/logging_strategy.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/merkle.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/migration.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/monitoring.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/notification_channels.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/reconcile.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/recovery_api.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/recovery_evidence.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/recovery_migration.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/recovery_outbox.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/recovery_transport.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/recovery_verifier.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/security_event.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/threat_projection.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/threat_score.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/tx_firewall/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/tx_firewall/abi_registry.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/tx_firewall/anchor.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/tx_firewall/api.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/tx_firewall/approval.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/tx_firewall/decoder.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/tx_firewall/guardian.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/tx_firewall/journal.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/tx_firewall/launch.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/tx_firewall/migration.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/tx_firewall/policy.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/tx_firewall/proxy.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/tx_firewall/rate_limit.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/tx_firewall/rules.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/tx_firewall/simulation.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/v1_event_adapter.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/verification.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/verification_request.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/verify_api.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/wallet_detectors.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/wallet_watcher.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'conftest.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'contracts_v2/ForensicLedgerV2.sol', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'contracts_v2/PolicyLedger.sol', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'contracts_v2/RecoveryRegistryV2.sol', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'contracts_v2/fixtures/V9PauseFixture.sol', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'hardhat.v2.config.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'integration_v2/test_local_ledger.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'integration_v2/test_v7_local.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'integration_v2/test_v8_final_faults.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'integration_v2/test_v8_recovery_local.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'integration_v2/test_v9_local.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'integration_v2/test_wallet_local.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pytest.ini', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'test_v2/ForensicLedgerV2.test.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'test_v2/PolicyLedger.test.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'test_v2/RecoveryRegistryV2.test.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/golden.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/import_boundary.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/integrity.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_coverage_matrix.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_flags.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_gateway.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_gateway_sql.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_hashing_rule.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_logging_strategy.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_regression.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_security_event.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v2_integration.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v2_integrity.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v2_integrity_properties.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v3_experiment.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v3_hash_study.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v3_report.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v5_monitor.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v7_correlation.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v7_coverage.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v7_health.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v8_host_projection.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v8_recovery_api_migration.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v8_recovery_evidence.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v8_recovery_outbox.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v8_recovery_verifier.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v8_threat_projection.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v8_threat_score.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v9_approval.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v9_decoder.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v9_journal.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v9_policy.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v9_proxy.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v9_rules.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_wallet_watcher.py', LF will be replaced by CRLF the next time Git touches it
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________________ test_anchor_background_read_overhead _____________________
+
+live = namespace(node=<web3.main.Web3 object at 0x7dc9c3cf2900>, ledger=<web3._utils.datatypes.Contract object at 0x7dc9c3cb2....AnchorWorker object at 0x7dc9c3af8c20>, transport=<cf_v2.tx_firewall.anchor.PolicyTransport object at 0x7dc9c3cb30e0>)
+
+    def test_anchor_background_read_overhead(live):
+        async def run():
+            enrollment = replace(ENROLL, genesis=live.journal.scope['genesis'],
+                                 managed=frozenset(address.lower() for address in live.node.eth.accounts))
+            upstream = LocalUpstream(live.node.provider.endpoint_uri)
+            proxy = MonitorProxy(upstream, enrollment, AbiRegistry('fixture', {}), b'127.0.0.1:18546',
+                                 journal=live.journal)
+            await proxy.start()
+            try:
+                transport = httpx.ASGITransport(app=proxy, client=('127.0.0.1', 10001))
+                async with httpx.AsyncClient(base_url=PROXY, transport=transport, headers=HEADERS) as client:
+                    async def sample():
+                        times = []
+                        for request in range(40):
+                            before = monotonic()
+                            response = await client.post('/', json=envelope('eth_blockNumber', request_id=request))
+                            times.append((monotonic() - before) * 1000)
+                            assert response.json()['id'] == request and 'result' in response.json()
+                        return times
+    
+                    await client.post('/', json=envelope('eth_chainId'))
+                    baseline = await sample()
+                    record(live, 'overhead', critical=True)
+                    started = asyncio.Event()
+    
+                    async def advance():
+                        started.set()
+                        for expected in ('prepared', 'submitted', 'included'):
+                            assert await asyncio.to_thread(live.worker.step) == expected
+    
+                    busy = asyncio.create_task(advance())
+                    await asyncio.wait_for(started.wait(), 2)
+                    active = await sample()
+                    await asyncio.wait_for(busy, 6)
+                    overhead = sorted(with_anchor - direct for with_anchor, direct in zip(active, baseline, strict=True))
+                    p95, p99 = overhead[math.ceil(len(overhead) * .95) - 1], overhead[math.ceil(len(overhead) * .99) - 1]
+                    print(f'anchor-overhead loopback read-only n={len(overhead)} per arm '
+                          f'median={median(overhead):.3f}ms p95={p95:.3f}ms p99={p99:.3f}ms '
+                          f'max={max(overhead):.3f}ms errors=0')
+                    assert p95 <= 15 and p99 <= 40
+            finally:
+                proxy.worker.cancel()
+                await asyncio.gather(proxy.worker, return_exceptions=True)
+                await upstream.session.aclose()
+>       asyncio.run(run())
+
+integration_v2/test_v9_local.py:209: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.14/asyncio/runners.py:204: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/runners.py:127: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/base_events.py:719: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def run():
+        enrollment = replace(ENROLL, genesis=live.journal.scope['genesis'],
+                             managed=frozenset(address.lower() for address in live.node.eth.accounts))
+        upstream = LocalUpstream(live.node.provider.endpoint_uri)
+        proxy = MonitorProxy(upstream, enrollment, AbiRegistry('fixture', {}), b'127.0.0.1:18546',
+                             journal=live.journal)
+        await proxy.start()
+        try:
+            transport = httpx.ASGITransport(app=proxy, client=('127.0.0.1', 10001))
+            async with httpx.AsyncClient(base_url=PROXY, transport=transport, headers=HEADERS) as client:
+                async def sample():
+                    times = []
+                    for request in range(40):
+                        before = monotonic()
+                        response = await client.post('/', json=envelope('eth_blockNumber', request_id=request))
+                        times.append((monotonic() - before) * 1000)
+                        assert response.json()['id'] == request and 'result' in response.json()
+                    return times
+    
+                await client.post('/', json=envelope('eth_chainId'))
+                baseline = await sample()
+                record(live, 'overhead', critical=True)
+                started = asyncio.Event()
+    
+                async def advance():
+                    started.set()
+                    for expected in ('prepared', 'submitted', 'included'):
+                        assert await asyncio.to_thread(live.worker.step) == expected
+    
+                busy = asyncio.create_task(advance())
+                await asyncio.wait_for(started.wait(), 2)
+                active = await sample()
+                await asyncio.wait_for(busy, 6)
+                overhead = sorted(with_anchor - direct for with_anchor, direct in zip(active, baseline, strict=True))
+                p95, p99 = overhead[math.ceil(len(overhead) * .95) - 1], overhead[math.ceil(len(overhead) * .99) - 1]
+                print(f'anchor-overhead loopback read-only n={len(overhead)} per arm '
+                      f'median={median(overhead):.3f}ms p95={p95:.3f}ms p99={p99:.3f}ms '
+                      f'max={max(overhead):.3f}ms errors=0')
+>               assert p95 <= 15 and p99 <= 40
+E               assert (19.568742000274142 <= 15)
+
+integration_v2/test_v9_local.py:204: AssertionError
+----------------------------- Captured stdout call -----------------------------
+anchor-overhead loopback read-only n=40 per arm median=1.499ms p95=19.569ms p99=21.980ms max=21.980ms errors=0
+=============================== warnings summary ===============================
+../../../../home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 failed, 1 warning in 7.93s
+lane=repeat-4 elapsed_s=37 exit=1
+2026-12-31T04:11:26,638585646+00:00
+1.33 0.66 0.32 1/214 1802
+some avg10=4.77 avg60=4.20 avg300=2.26 total=12604043
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.14 avg300=0.22 total=2196981
+full avg10=0.00 avg60=0.13 avg300=0.20 total=2119309
+usage_usec 13440037
+user_usec 9214459
+system_usec 4225578
+nice_usec 0
+nr_periods 374
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+255406080
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+          Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+               Service runtime: 37.473s
+             CPU time consumed: 13.442s
+                   Memory peak: 243.5M (swap: 0B)

@@ -1,0 +1,99 @@
+Running as unit: cf-controlled-20261231-myb1ir17-b-contracts.service; invocation ID: 5d724a43f1ad4b59a3bf1f579b2a5caf
+lane=contracts date=2026-12-31T04:11:36,589676618+00:00 cgroup=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/cf-controlled-20261231-myb1ir17-b-contracts.service
+cpu.max=200000 100000
+memory.max=4294967296
+memory.swap.max=0
+Cpus_allowed_list:	0-1
+RuntimeMaxUSec=30min
+2026-12-31T04:11:36,692855357+00:00
+1.28 0.67 0.33 1/218 1891
+some avg10=6.11 avg60=4.53 avg300=2.40 total=13272826
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.12 avg300=0.21 total=2197219
+full avg10=0.00 avg60=0.11 avg300=0.19 total=2119547
+usage_usec 132077
+user_usec 44025
+system_usec 88051
+nice_usec 0
+nr_periods 2
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+2879488
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+7161e50972baba8782f5753d200cbecba07d4cdd
+No contracts to compile
+
+Running Mocha tests
+
+
+  ForensicLedgerV2
+    ✔ checks constructor policy and emits genesis configuration (148ms)
+    ✔ separates roles, emits writer transitions and enforces pause (131ms)
+    ✔ compares full event and batch heads atomically and rejects duplicates (142ms)
+    ✔ rejects unknown IDs, invalid layouts and mismatched stream policies (131ms)
+    ✔ checks both sequence guards using local forced storage
+    ✔ accepts Python native proofs including odd levels and historical roots (632ms)
+    ✔ rejects every malformed or unsupported proof class (2437ms)
+    ✔ captures gas for ledger state transitions and head reads (54ms)
+
+  PolicyLedger and disposable guardian
+    ✔ commits both SHA-512 words and the enrolled writer in the canonical event
+    ✔ rejects the admin as a ledger writer
+    ✔ rejects the guardian as a ledger writer
+    ✔ rejects the guest as a ledger writer
+    ✔ rejects skipped position
+    ✔ rejects wrong genesis digest
+    ✔ rejects duplicate full identities while allowing a distinct low word
+    ✔ rejects mismatched algorithm and rejects a nonzero low word for SHA-256
+    ✔ requires separate, nonzero enrolled roles
+    ✔ restricts pause to guardian and unpause to ADMIN
+
+  RecoveryRegistryV2
+    ✔ binds the companion and separates administrator, guardian and writers (64ms)
+    ✔ emits a receipt-bound event and preserves each full tagged identity (39ms)
+    ✔ rejects configuration and input layout mismatches (47ms)
+
+
+  21 passing (4s)
+
+
+WARNING: hre.network.connect() is deprecated and will be removed in a future version. Use hre.network.create() or hre.network.getOrCreate() instead.
+lane=contracts elapsed_s=9 exit=0
+2026-12-31T04:11:45,743195245+00:00
+1.24 0.68 0.34 1/218 1929
+some avg10=6.90 avg60=4.95 avg300=2.55 total=13952026
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.36 avg60=0.19 avg300=0.22 total=2275775
+full avg10=0.36 avg60=0.19 avg300=0.21 total=2189533
+usage_usec 10696607
+user_usec 8663435
+system_usec 2033171
+nice_usec 0
+nr_periods 93
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+662282240
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 9.234s
+             CPU time consumed: 10.699s
+                   Memory peak: 631.6M (swap: 0B)

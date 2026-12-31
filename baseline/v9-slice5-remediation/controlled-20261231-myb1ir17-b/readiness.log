@@ -1,0 +1,65 @@
+Running as unit: cf-controlled-20261231-myb1ir17-b-readiness.service; invocation ID: e7e8e8cfcdc741b097ab9bdac8216daf
+lane=readiness date=2026-12-31T04:07:55,489132670+00:00 cgroup=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/cf-controlled-20261231-myb1ir17-b-readiness.service
+cpu.max=200000 100000
+memory.max=4294967296
+memory.swap.max=0
+Cpus_allowed_list:	0-1
+RuntimeMaxUSec=30min
+2026-12-31T04:07:55,572064872+00:00
+0.64 0.21 0.13 2/217 952
+some avg10=3.26 avg60=1.15 avg300=0.30 total=3538520
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=3.36 avg60=0.77 avg300=0.16 total=1243723
+full avg10=3.18 avg60=0.74 avg300=0.16 total=1197601
+usage_usec 113837
+user_usec 22033
+system_usec 91804
+nice_usec 0
+nr_periods 1
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+2904064
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+7161e50972baba8782f5753d200cbecba07d4cdd
+/home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+Fixture chain ready; TMPDIR=/dev/shm/cf-controlled-20261231-myb1ir17-b/tmp; charged tmpfs shmem=8482816 bytes
+lane=readiness elapsed_s=7 exit=0
+2026-12-31T04:08:02,009849761+00:00
+0.67 0.23 0.14 2/213 978
+some avg10=6.05 avg60=2.01 avg300=0.51 total=4035029
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=2.56 avg60=0.87 avg300=0.20 total=1367337
+full avg10=2.15 avg60=0.78 avg300=0.18 total=1306080
+usage_usec 7012341
+user_usec 5879888
+system_usec 1132452
+nice_usec 0
+nr_periods 66
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+242278400
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 6.607s
+             CPU time consumed: 7.015s
+                   Memory peak: 231M (swap: 0B)

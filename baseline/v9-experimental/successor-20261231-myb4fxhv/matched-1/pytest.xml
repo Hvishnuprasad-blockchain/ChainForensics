@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="976.383" timestamp="2026-12-31T05:44:40.776767+00:00" hostname="LAPTOP-3Q3I4SKJ"><testcase classname="integration_v2.test_v9_experimental_matched" name="test_matched_experimental[1]" time="972.598"><failure message="AssertionError: ('monitor', 'median', {'direct': {'raw_ms': {'median': 13.710048000120878, 'p95': 25.758117999430397, 'p99': 66.801981...ms': {'median': 7.526851999955397, 'p95': 39.87078499994823, 'p99': 82.22601899979054, 'maximum': 288.0964500000118}}})&#10;assert 53.99112899931424 &lt;= 10">live = namespace(node=&lt;web3.main.Web3 object at 0x7a4ff6f06510&gt;, ledger=&lt;web3._utils.datatypes.Contract object at 0x7a4ff6dca....AnchorWorker object at 0x7a4ff6df57f0&gt;, transport=&lt;cf_v2.tx_firewall.anchor.PolicyTransport object at 0x7a4ff6dcbcb0&gt;)
+tmp_path = PosixPath('/dev/shm/cf-v9-final.R1TQs2/pytest-of-vishnu_prasad/pytest-0/test_matched_experimental_1_0')
+concurrency = 1
+
+    @pytest.mark.parametrize('concurrency', [1, 8])
+    def test_matched_experimental(live, tmp_path, concurrency):  # noqa: F811
+        preflight = os.environ.get('CF_V9_MATCHED_PREFLIGHT') == '1'
+        if not preflight and not os.environ.get('CF_V9_MATCHED_RECEIPTS'):
+            pytest.skip('Use the registered experimental qualification entry point')
+        out = tmp_path if preflight else Path(os.environ['CF_V9_MATCHED_RECEIPTS'])
+        node = live.node
+        managed = tuple(node.eth.accounts[1:9])
+        signing = tuple(Account.from_key((1001 + index).to_bytes(32, 'big')) for index in range(8))
+        for account in signing:
+            rpc(node, 'hardhat_setBalance', (account.address, hex(10**20)))
+        enrolled = replace(ENROLL, genesis=live.journal.scope['genesis'],
+                           managed=frozenset(account.lower() for account in node.eth.accounts),
+                           senders=frozenset(account.address.lower() for account in signing)
+                           | frozenset(account.lower() for account in node.eth.accounts))
+        warmups, timed, repetitions = (4, 8, 1) if preflight else (50, 400, 5)
+        inputs = tuple(workload(managed, signing, warmups + timed))
+        series = {mode: [] for mode in ARMS}
+        for repeat in range(repetitions):
+            order = ARMS if repeat % 2 == 0 else tuple(reversed(ARMS))
+            for mode in order:
+                state = rpc(node, 'evm_snapshot')
+                try:
+                    receipt = out / f'matched-c{concurrency}-r{repeat + 1}-{mode}.json'
+                    rows, audit = asyncio.run(arm(live, mode, concurrency, warmups, inputs, enrolled,
+                                                  tmp_path / f'{mode}-{repeat}.sqlite', receipt, preflight))
+                    if audit:
+                        with receipt.with_suffix('.audit.json').open('x', encoding='utf-8') as stream:
+                            json.dump(audit, stream)
+                        assert audit['decisions'] == audit['expected_decisions'] and audit['gaps'] == 0, audit
+                        assert audit['canonical_submissions'] == audit['expected_submissions'], audit
+                        if mode == 'anchoring':
+                            assert audit['finalized'] == audit['expected_decisions'], audit
+                    series[mode].extend(rows[warmups:])
+                finally:
+                    assert rpc(node, 'evm_revert', (state,)) is True
+        report = {}
+        for mode, rows in series.items():
+            assert len(rows) == timed * repetitions
+            report[mode] = {
+                'raw_ms': distribution([row['elapsed_ms'] for row in rows]),
+                'errors': sum(not row['ok'] for row in rows),
+                'timed': len(rows),
+            }
+        for measured, baseline in (('monitor', 'direct'), ('simulation', 'monitor'), ('anchoring', 'monitor')):
+            pairs = zip(series[measured], series[baseline], strict=True)
+            report[measured]['additional_ms'] = distribution([a['elapsed_ms']-b['elapsed_ms'] for a, b in pairs])
+        with (out / f'matched-c{concurrency}-summary.json').open('x', encoding='utf-8') as stream:
+            json.dump({'preflight': preflight, 'results': report}, stream, sort_keys=True)
+        print(json.dumps({'preflight': preflight, 'results': report}, sort_keys=True))
+        for result in report.values():
+            assert result['errors'] / result['timed'] &lt;= .001
+        if not preflight:
+            limits = {'monitor': dict(median=10, p95=25, p99=50, maximum=150),
+                      'simulation': dict(median=15, p95=50, p99=125, maximum=300),
+                      'anchoring': dict(p95=15, p99=40)}
+            for mode, gates in limits.items():
+                for metric, limit in gates.items():
+&gt;                   assert report[mode]['additional_ms'][metric] &lt;= limit, (mode, metric, report)
+E                   AssertionError: ('monitor', 'median', {'direct': {'raw_ms': {'median': 13.710048000120878, 'p95': 25.758117999430397, 'p99': 66.801981...ms': {'median': 7.526851999955397, 'p95': 39.87078499994823, 'p99': 82.22601899979054, 'maximum': 288.0964500000118}}})
+E                   assert 53.99112899931424 &lt;= 10
+
+integration_v2/test_v9_experimental_matched.py:253: AssertionError</failure></testcase></testsuite></testsuites>

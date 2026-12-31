@@ -474,3 +474,7 @@
 ## V9 targeted SQL and cumulative scope remediation
 
 - Runtime refrozen at 2ef9f94 after the unchanged SQL guard and journal readiness passed. Cumulative and V9 coverage retain separate 85% gates. The failed predecessor campaign remains documented. [Gate report](V9_GATE_REPORT.md)
+
+## V9 successor matched-latency gate
+
+Candidate `397ea93` passed both cumulative baselines and completed the registered concurrency-1 lane. Monitor p95/p99 were 83.259/173.012 ms and anchoring p95/p99 were 39.871/82.226 ms. The successor stopped at the latency gate. Both protected manifests verified 107/107 after execution. Concurrency 8 and hosted qualification remain open. [Gate report](V9_GATE_REPORT.md)

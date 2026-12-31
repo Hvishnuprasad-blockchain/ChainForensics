@@ -1,0 +1,89 @@
+started=2026-12-31T05:33:04,445078073+00:00
+Running as unit: run-p10424-i10706.service; invocation ID: 91a385ae1643497799cb6f6b8d11d9b4
+candidate=397ea93df5615821d166f1a3427d9141e1d82a9c tree=943f27908a78b92be0c2d74a301efa4c3ab5b68a runtime=2ef9f947523fc5fd1511132c669599d8c089f296 lane=cumulative
+200000 100000
+4294967296
+0
+Cpus_allowed_list:	0-1
+2026-12-31T05:33:08,370699625+00:00
+some avg10=4.32 avg60=10.85 avg300=6.29 total=110772107
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.01 avg300=0.08 total=10558200
+full avg10=0.00 avg60=0.01 avg300=0.08 total=10357885
+usage_usec 779695
+user_usec 61414
+system_usec 718280
+nice_usec 0
+nr_periods 39
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+3072000
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+scratch=/dev/shm/cf-v9-final.u4yvrS
+Pinned cumulative test overlay verified
+V1–V8 coverage configuration: /mnt/d/project copy/ChainForensics/scripts_v2/v9_cumulative.coveragerc
+[run]
+# V9 has its own measured lane. Keep all earlier modules, including shared code.
+omit =
+    */cf_v2/tx_firewall/*
+    cf_v2/tx_firewall/*
+| Suite | Result | Exit code |
+| --- | --- | ---: |
+| Frozen manifest (before) | PASS | 0 |
+| Hardhat v1 | PASS | 0 |
+| Loopback ledger setup | PASS | 0 |
+| Pytest v1 | PASS | 0 |
+| Golden API | PASS | 0 |
+| All v2 suites | PASS | 0 |
+| Frozen manifest (after) | PASS | 0 |
+| Suite | Result | Exit code |
+| --- | --- | ---: |
+| Frozen manifest (before) | PASS | 0 |
+| Hardhat v1 | PASS | 0 |
+| Loopback ledger setup | PASS | 0 |
+| Pytest v1 | PASS | 0 |
+| Golden API | PASS | 0 |
+| All v2 suites | PASS | 0 |
+| Frozen manifest (after) | PASS | 0 |
+original V1–V8 cumulative coverage: 87.30%
+corrected V1–V8 cumulative coverage: 87.30%
+2026-12-31T05:43:21,771910183+00:00
+some avg10=5.55 avg60=3.99 avg300=3.79 total=133894624
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=11556683
+full avg10=0.00 avg60=0.00 avg300=0.00 total=11351123
+usage_usec 393864256
+user_usec 326141322
+system_usec 67722933
+nice_usec 0
+nr_periods 6052
+nr_throttled 17
+throttled_usec 33448
+nr_bursts 0
+burst_usec 0
+1276846080
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+inner_exit=0
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 10min 17.409s
+             CPU time consumed: 6min 33.868s
+                   Memory peak: 1.1G (swap: 0B)
+finished=2026-12-31T05:43:21,924463447+00:00
+exit=0

@@ -1,5 +1,28 @@
 # V9 controlled experimental qualification gate
 
+## Successor qualification disposition
+
+**V9 CONTROLLED EXPERIMENTAL QUALIFICATION BLOCKED — OWNER DECISION REQUIRED**
+
+Candidate `397ea93df5615821d166f1a3427d9141e1d82a9c` used frozen SQL-only runtime `2ef9f947523fc5fd1511132c669599d8c089f296`. The registered concurrency-1 lane survived the session interruption and completed all five rounds without a restart. The lane recorded 2,000 timed requests and zero unexpected errors per arm, with 50 warmups excluded per arm per round. All 15 proxy-arm audits accounted for their expected decisions and canonical submissions without evidence gaps. Each of the five anchoring arms finalized all 224 decisions including warmups. The service elapsed time was 16 min 21.217 s, inside the shared 2-vCPU, 4-GiB, 30-minute envelope. [Registration](../baseline/v9-experimental/successor-20261231-myb4fxhv/registration.log) · [Matched results](../baseline/v9-experimental/successor-20261231-myb4fxhv/matched-1/matched-c1-summary.json) · [Raw receipt](../baseline/v9-experimental/successor-20261231-myb4fxhv/matched-1/raw.log)
+
+| Concurrency-1 additional latency | Median (ms) | p95 (ms) | p99 (ms) | Maximum (ms) | Disposition |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Monitor vs. direct | 53.991 | 83.259 | 173.012 | 662.811 | **FAILED** against 10 / 25 / 50 / 150 |
+| Simulation vs. monitor | 3.490 | 30.980 | 83.862 | 282.007 | **PASSED** against 15 / 50 / 125 / 300 |
+| Anchoring vs. monitor | 7.527 | 39.871 | 82.226 | 288.096 | **FAILED** against p95 15 and p99 40 |
+
+The historical focused p95 exception remains **EXCEPTED** for its recorded evidence only. The new monitor and anchoring failures require owner disposition. The registered stop condition left concurrency-8 and exact-candidate hosted checks **unexecuted and required**.
+
+- **PASSED** SQL readiness 36, focused 433 at 90.06% V9 coverage, 19,200 stateful operations, 56 local-chain and redemption tests, and finality p95 and maximum 3.113 s. The focused historical p95 case was deselected and received zero pass credit. [Focused](../baseline/v9-experimental/successor-20261231-myb4fxhv/focused/raw.log) · [Stateful](../baseline/v9-experimental/successor-20261231-myb4fxhv/stateful/raw.log) · [Chain and races](../baseline/v9-experimental/successor-20261231-myb4fxhv/chains/raw.log)
+- **PASSED** both cumulative baselines at 87.30%, including the unchanged SQL guard and golden API. V2 recorded 425 and 429 passes, respectively, with two skips each. [Cumulative](../baseline/v9-experimental/successor-20261231-myb4fxhv/cumulative/raw.log)
+- **PASSED** exact-candidate local history and tree scans with zero unresolved findings. The four prior dependency checks, 20,000 decoder cases and 21 contract cases were carried forward on identical relevant inputs. [Security and dependency receipt](../baseline/v9-experimental/successor-20261231-myb4fxhv/security/raw.log)
+- **PASSED** both manifests independently at 107/107 before and after, with an empty protected diff against V8. [Before](../baseline/v9-experimental/successor-20261231-myb4fxhv/protected-before/raw.log) · [After](../baseline/v9-experimental/successor-20261231-myb4fxhv/protected-after/raw.log)
+
+Operational enforcement, guardian execution and wallet transaction execution remain disabled. V8 genuine operational validation remains deferred.
+
+
+
 ## Authorized SQL and coverage-scope successor
 
 The owner authorized three SQL-only runtime files and correction of the declared V1–V8 cumulative coverage scope. Runtime refrozen at `2ef9f947523fc5fd1511132c669599d8c089f296`. Journal write admission keeps the original 100 ms bound with an integer-indexed set of bounded SQLite PRAGMA statements. Migration, rollback and worker selections use fixed SQL. The existing guard and journal readiness run passed 36 tests. [Readiness receipt](../baseline/v9-experimental/sql-scope-myb4dq3t/targeted-readiness.log)

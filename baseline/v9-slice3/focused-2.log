@@ -1,0 +1,42 @@
+﻿wsl.exe : /usr/lib/python3.14/collections/__init__.py:453: ResourceWarning: unclosed database in <sqlite3.Connection 
+object at 0x7602e7d09210>
+At line:2 char:1
++ wsl.exe -d Ubuntu -- env HARDHAT_DISABLE_TELEMETRY=true CF_V2_CONTRAC ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (/usr/lib/python...0x7602e7d09210>:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.14/collections/__init__.py:453: ResourceWarning: unclosed database in <sqlite3.Connection object at 
+0x7602e7b466b0>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.14/collections/__init__.py:453: ResourceWarning: unclosed database in <sqlite3.Connection object at 
+0x7602e7b47e20>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+....................................................................     [100%]
+=============================== warnings summary ===============================
+../../../../home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.4-final-0 ________________
+
+Name                              Stmts   Miss  Cover   Missing
+---------------------------------------------------------------
+cf_v2/tx_firewall/journal.py        116     10    91%   50-52, 58, 63, 73, 94-95, 97, 108
+cf_v2/tx_firewall/rate_limit.py      18      0   100%
+cf_v2/tx_firewall/rules.py          134     10    93%   34, 40, 46, 55, 66, 73, 101, 106, 143-144
+cf_v2/tx_firewall/simulation.py      55      2    96%   29, 74
+---------------------------------------------------------------
+TOTAL                               323     22    93%
+============================= slowest 3 durations ==============================
+3.31s setup    tests_v2/test_v9_rules.py::test_real_loopback_simulation_and_state_recheck
+0.51s call     tests_v2/test_hashing_rule.py::test_v2_hashing_rule
+0.25s call     tests_v2/test_v9_rules.py::test_simulation_bound_and_post_increase
+68 passed, 1 warning in 10.02s
+Exit code 0

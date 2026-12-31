@@ -1,0 +1,77 @@
+Running as unit: run-p5983-i6246.service; invocation ID: b60adc6d825a42988497fd0dd0048a69
+candidate=afaf633d09296455a7758b9f7e7c4e21bfaf5f70 tree=ca749fed264007a5ab2afdf5dc9460183a6b32c2 runtime=7161e50972baba8782f5753d200cbecba07d4cdd lane=cumulative
+200000 100000
+4294967296
+0
+Cpus_allowed_list:	0-1
+2026-12-31T05:04:15,028062185+00:00
+some avg10=1.95 avg60=1.87 avg300=4.11 total=58041094
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.16 avg60=0.77 avg300=0.43 total=8064066
+full avg10=0.16 avg60=0.77 avg300=0.43 total=7886036
+usage_usec 654625
+user_usec 55820
+system_usec 598804
+nice_usec 0
+nr_periods 31
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+2912256
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+scratch=/dev/shm/cf-v9-final.BqXono
+| Suite | Result | Exit code |
+| --- | --- | ---: |
+| Frozen manifest (before) | PASS | 0 |
+| Hardhat v1 | PASS | 0 |
+| Loopback ledger setup | PASS | 0 |
+| Pytest v1 | PASS | 0 |
+| Golden API | PASS | 0 |
+| All v2 suites | FAIL | 1 |
+| Frozen manifest (after) | PASS | 0 |
+| Suite | Result | Exit code |
+| --- | --- | ---: |
+| Frozen manifest (before) | PASS | 0 |
+| Hardhat v1 | PASS | 0 |
+| Loopback ledger setup | PASS | 0 |
+| Pytest v1 | PASS | 0 |
+| Golden API | PASS | 0 |
+| All v2 suites | FAIL | 1 |
+| Frozen manifest (after) | PASS | 0 |
+2026-12-31T05:14:23,019107888+00:00
+some avg10=5.27 avg60=3.66 avg300=3.40 total=80278264
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.05 total=9040009
+full avg10=0.00 avg60=0.00 avg300=0.05 total=8860191
+usage_usec 390564179
+user_usec 325207254
+system_usec 65356924
+nice_usec 0
+nr_periods 5985
+nr_throttled 9
+throttled_usec 16564
+nr_bursts 0
+burst_usec 0
+1256136704
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+inner_exit=1
+          Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+               Service runtime: 10min 11.076s
+             CPU time consumed: 6min 30.566s
+                   Memory peak: 1.1G (swap: 0B)

@@ -1,0 +1,32 @@
+﻿No contracts to compile
+Running Mocha tests
+wsl.exe : An unexpected error occurred:
+At line:9 char:31
++ ... source -replace [char]13) | wsl.exe -d Ubuntu -- bash -s 2>&1 | Out-F ...
++                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (An unexpected error occurred::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/dev/shm/cf-v9-s5.OrOpF0/mocha
+' imported from /home/vishnu_prasad/chainforensics-zod-test.xtikvk/node_modules/mocha/lib/nodejs/esm-utils.cjs
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:861:10)
+    at defaultResolve (node:internal/modules/esm/resolve:985:11)
+    at nextResolve (node:internal/modules/esm/hooks:748:28)
+    at resolveBase 
+(file:///home/vishnu_prasad/chainforensics-zod-test.xtikvk/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:10494)
+    at resolveDirectory 
+(file:///home/vishnu_prasad/chainforensics-zod-test.xtikvk/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:11581)
+    at resolveTsPaths 
+(file:///home/vishnu_prasad/chainforensics-zod-test.xtikvk/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:13222)
+    at resolve 
+(file:///home/vishnu_prasad/chainforensics-zod-test.xtikvk/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:15453)
+    at nextResolve (node:internal/modules/esm/hooks:748:28)
+    at Hooks.resolve (node:internal/modules/esm/hooks:240:30) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///dev/shm/cf-v9-s5.OrOpF0/mocha%0D'
+}
+
+If you think this is a bug in Hardhat, please report it here: https://hardhat.org/report-bug
+Exit code 1

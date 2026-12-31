@@ -1,0 +1,13 @@
+{
+  "receipt_before_deep_reorganization": {
+    "block": 6,
+    "block_hash": "0x79fbd2e3a2a16394ce3a07c0dd183b8562f838a72c3795378f61bb28a7397c69",
+    "log_index": 0,
+    "tx": "0x9a81269cf1fc225d46221352bb980c1fed03ec12205d83eea30babfd07ca23a0"
+  },
+  "rpc_recovery_seconds": 2.666872899979353,
+  "post_reorg_head": 40,
+  "retained_application_submissions": 1,
+  "canonical_writes_after_deep_reorganization": 0,
+  "status": "deep_reorganization"
+}

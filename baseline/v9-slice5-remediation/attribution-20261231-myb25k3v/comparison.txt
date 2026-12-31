@@ -1,0 +1,15 @@
+Measured diagnostic comparison (not qualification)
+Runtime: 7161e50972baba8782f5753d200cbecba07d4cdd.
+Mode                 p95 ms   p99 ms   Service seconds   Active sample ms   Include done ms from sample start
+baseline-measured-1  14.430   17.377    9.139            752.8               163.5
+baseline-measured-2  11.905   21.217    9.617            764.2               173.2
+intervention-1       16.798   22.957   10.681            728.5               188.6
+intervention-2       16.064   19.556    9.650            635.0               171.5
+
+Each lane correlated 80 proxy requests and all 18 worker HTTP requests. All three ordered step spans were fully contained in the active sampled interval in each lane.
+Among the six largest paired increases in the two baselines, five added 0.141 to 2.926 ms of tagged node service. The other added 6.894 ms of node service against 11.910 ms of instrumented proxy increase. Proxy time spent before request-body-send completion increased 4.961 to 11.422 ms across those tails. Python runnable delay rose by up to 6.174 ms, and timer lag by 4.909 to 11.353 ms.
+Thread placement lowered the largest observed Python runnable-delay increment in the six top samples to 2.379 ms, but p95 rose in both lanes. Timer lag increases still reached 12.743 ms. The two descriptive p95 means were 13.168 and 16.431 ms. No causal or generalizable improvement was established.
+Quotas and placement operated within one cgroup per lane. One CPU quota throttle event appeared in the second lane of each mode, and none in the first lane of each mode. No OOM was observed. Measurements cannot separate interpreter contention, event-loop runnable work, socket progress, and host scheduling. Tagged node service covers handler entry through response-ready and does not include pre-handler waiting. Thread schedstat does not expose all node native threads or the Windows scheduler. Signed boundary residuals can be negative because the server can begin reading before the client reports body-send completion.
+Median individual Python sampling overhead was 0.090 to 0.096 ms. Median recorded node sampling hook overhead was 0.176 to 0.187 ms. These exclude some tracing, JSON logging and append effects. Official percentile receipts remain independent.
+Two original launch receipts and a later readiness fault contain no measured requests. The corrected hook passed a one-request local readiness check before the two measured baselines. No measured trial was repeated.
+Decision: no runtime changed-file scope or supported improvement estimate. Do not recommend affinity remediation from these measurements.

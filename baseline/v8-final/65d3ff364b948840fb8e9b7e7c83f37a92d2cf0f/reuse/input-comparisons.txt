@@ -1,0 +1,7 @@
+candidate=65d3ff364b948840fb8e9b7e7c83f37a92d2cf0f
+audit_source=3b7ba29b11b36b470c022b7a517571f88ac927c1
+audit_input_diff_exit=0
+audit_inputs=baseline/linux-pip-freeze.txt dependencies_v2 scripts_v2/qualify_v5_local.sh package.json package-lock.json requirements.txt
+timing_source=c493a265cb4a25ad8848719b5f7b565b84616b5f
+timing_input_diff_exit=0
+timing_inputs=production code contracts V2 configuration loopback timing test and imported fixtures pinned dependencies

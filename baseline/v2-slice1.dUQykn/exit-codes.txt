@@ -1,0 +1,6 @@
+preflight=0
+dependency-install=0
+dependency-check=0
+pytest=1
+pip-audit=0
+qualification=1

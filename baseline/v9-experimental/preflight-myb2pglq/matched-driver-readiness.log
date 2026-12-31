@@ -1,0 +1,13 @@
+started 2026-12-31T04:44:50,884918298+00:00 frozen 7161e50972baba8782f5753d200cbecba07d4cdd
+fixture scratch=/dev/shm/cf-v9-driver.QVJZg9
+Running as unit: run-p3849-i4095.service; invocation ID: 04ea7e18caa64d2089e1d4395f719e03
+ERROR: file or directory not found: integration_v2/test_v9_experimental_matched.py::test_matched_experimental[8]
+
+
+no tests ran in 0.00s
+          Finished with result: exit-code
+Main processes terminated with: code=exited, status=4/NOPERMISSION
+               Service runtime: 673ms
+             CPU time consumed: 596ms
+                   Memory peak: 31.8M (swap: 0B)
+ended 2026-12-31T04:44:51,643811266+00:00 exit=4

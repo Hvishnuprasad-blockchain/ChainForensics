@@ -1,0 +1,71 @@
+started=2026-12-31T04:57:07,809611380+00:00
+Running as unit: run-p4587-i4843.service; invocation ID: e7df5c6604104ccdb4a16554d8b7c441
+candidate=afaf633d09296455a7758b9f7e7c4e21bfaf5f70 tree=ca749fed264007a5ab2afdf5dc9460183a6b32c2 runtime=7161e50972baba8782f5753d200cbecba07d4cdd lane=decoder
+200000 100000
+4294967296
+0
+Cpus_allowed_list:	0-1
+2026-12-31T04:57:11,023249234+00:00
+some avg10=1.77 avg60=3.10 avg300=1.73 total=35107502
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.25 avg300=0.13 total=6336067
+full avg10=0.00 avg60=0.25 avg300=0.13 total=6165404
+usage_usec 677683
+user_usec 41611
+system_usec 636071
+nice_usec 0
+nr_periods 32
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+3670016
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+scratch=/dev/shm/cf-v9-final.yd1qxj
+2026-12-31T04:57:23,227831328+00:00 91601 exit=0
+2026-12-31T04:57:35,709556901+00:00 91602 exit=0
+2026-12-31T04:57:47,873942669+00:00 91603 exit=0
+2026-12-31T04:58:01,606877446+00:00 91604 exit=0
+2026-12-31T04:58:14,573508116+00:00 91605 exit=0
+2026-12-31T04:58:26,733956556+00:00 91606 exit=0
+2026-12-31T04:58:40,460279999+00:00 91607 exit=0
+2026-12-31T04:58:53,401072122+00:00 91608 exit=0
+{"json_rpc": 6672, "registered_abi": 6664, "signed_envelope": 6664}
+2026-12-31T04:58:53,541213593+00:00
+some avg10=0.33 avg60=0.81 avg300=1.30 total=35996240
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.04 avg300=0.08 total=6347040
+full avg10=0.00 avg60=0.04 avg300=0.08 total=6176376
+usage_usec 88493752
+user_usec 83029979
+system_usec 5463772
+nice_usec 0
+nr_periods 1057
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+80850944
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+inner_exit=0
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 1min 45.723s
+             CPU time consumed: 1min 28.496s
+                   Memory peak: 77.1M (swap: 0B)
+finished=2026-12-31T04:58:53,598299985+00:00
+exit=0

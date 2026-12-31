@@ -1,0 +1,187 @@
+Running as unit: cf-controlled-20261231-myb1ir17-b-setup.service; invocation ID: 71d9ddfc2d3f4405b18dd3e15fe5330e
+lane=setup date=2026-12-31T04:07:11,787469921+00:00 cgroup=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/cf-controlled-20261231-myb1ir17-b-setup.service
+cpu.max=200000 100000
+memory.max=4294967296
+memory.swap.max=0
+Cpus_allowed_list:	0-1
+RuntimeMaxUSec=30min
+2026-12-31T04:07:11,901946262+00:00
+0.06 0.06 0.08 2/216 875
+some avg10=0.00 avg60=0.00 avg300=0.00 total=2145504
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=602836
+full avg10=0.00 avg60=0.00 avg300=0.00 total=568365
+usage_usec 146868
+user_usec 36717
+system_usec 110151
+nice_usec 0
+nr_periods 2
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+5619712
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+7161e50972baba8782f5753d200cbecba07d4cdd
+warning: in the working copy of 'cf_v2/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/__main__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/alerts.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/anchor_queue.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/canonical.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/cli.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/correlation.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/flags.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/gateway/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/gateway/app.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/gateway/auth.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/gateway/dashboard.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/gateway/dashboard.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/gateway/evidence.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/gateway/launch.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/gateway/policy.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/gateway/policy_dashboard.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/hash_chain.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/hash_provider.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/health/components.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/health/coverage.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/health/sentinel.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/host_integrity.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/ledger_client.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/legacy_sha256.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/live_service.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/logging_strategy.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/merkle.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/migration.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/monitoring.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/notification_channels.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/reconcile.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/recovery_api.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/recovery_evidence.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/recovery_migration.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/recovery_outbox.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/recovery_transport.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/recovery_verifier.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/security_event.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/threat_projection.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/threat_score.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/tx_firewall/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/tx_firewall/abi_registry.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/tx_firewall/anchor.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/tx_firewall/api.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/tx_firewall/approval.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/tx_firewall/decoder.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/tx_firewall/guardian.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/tx_firewall/journal.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/tx_firewall/launch.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/tx_firewall/migration.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/tx_firewall/policy.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/tx_firewall/proxy.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/tx_firewall/rate_limit.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/tx_firewall/rules.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/tx_firewall/simulation.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/v1_event_adapter.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/verification.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/verification_request.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/verify_api.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/wallet_detectors.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cf_v2/wallet_watcher.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'conftest.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'contracts_v2/ForensicLedgerV2.sol', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'contracts_v2/PolicyLedger.sol', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'contracts_v2/RecoveryRegistryV2.sol', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'contracts_v2/fixtures/V9PauseFixture.sol', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'hardhat.v2.config.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'integration_v2/test_local_ledger.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'integration_v2/test_v7_local.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'integration_v2/test_v8_final_faults.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'integration_v2/test_v8_recovery_local.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'integration_v2/test_v9_local.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'integration_v2/test_wallet_local.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pytest.ini', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'test_v2/ForensicLedgerV2.test.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'test_v2/PolicyLedger.test.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'test_v2/RecoveryRegistryV2.test.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/golden.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/import_boundary.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/integrity.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_coverage_matrix.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_flags.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_gateway.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_gateway_sql.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_hashing_rule.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_logging_strategy.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_regression.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_security_event.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v2_integration.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v2_integrity.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v2_integrity_properties.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v3_experiment.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v3_hash_study.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v3_report.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v5_monitor.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v7_correlation.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v7_coverage.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v7_health.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v8_host_projection.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v8_recovery_api_migration.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v8_recovery_evidence.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v8_recovery_outbox.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v8_recovery_verifier.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v8_threat_projection.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v8_threat_score.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v9_approval.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v9_decoder.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v9_journal.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v9_policy.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v9_proxy.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_v9_rules.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests_v2/test_wallet_watcher.py', LF will be replaced by CRLF the next time Git touches it
+Python 3.14.4
+Exact patched helper already present.
+Filesystem     Type   Size  Used Avail Use% Mounted on
+none           tmpfs  5.8G     0  5.8G   0% /dev/shm
+tmpfs          tmpfs  5.8G     0  5.8G   0% /tmp
+D:\            9p     201G  4.5G  196G   3% /mnt/d
+/home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+
+Compiled 4 Solidity files with solc 0.8.19 (evm target: paris)
+lane=setup elapsed_s=43 exit=0
+2026-12-31T04:07:54,772272581+00:00
+0.64 0.21 0.13 2/212 921
+some avg10=3.26 avg60=1.15 avg300=0.30 total=3535086
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=3.36 avg60=0.77 avg300=0.16 total=1243723
+full avg10=3.18 avg60=0.74 avg300=0.16 total=1197601
+usage_usec 14906189
+user_usec 9674159
+system_usec 5232030
+nice_usec 0
+nr_periods 431
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+388009984
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 43.102s
+             CPU time consumed: 14.909s
+                   Memory peak: 370M (swap: 0B)

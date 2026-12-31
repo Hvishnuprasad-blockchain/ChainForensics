@@ -1,0 +1,35 @@
+﻿2026-12-31T09:41:26.7278133+05:30
+Stage=repeat-5 before
+
+
+PowerLineStatus    : Online
+BatteryLifePercent : 0.91
+
+
+
+
+
+ProcessName    Id WorkingSet64
+-----------    -- ------------
+vmmemWSL    13508   1415397376
+
+
+
+WSL exit=0
+2026-12-31T09:41:36.3287334+05:30
+Stage=repeat-5 after
+
+
+PowerLineStatus    : Online
+BatteryLifePercent : 0.91
+
+
+
+
+
+ProcessName    Id WorkingSet64
+-----------    -- ------------
+vmmemWSL    13508   1437560832
+
+
+

@@ -1,0 +1,536 @@
+﻿integrity	Test the V2 integrity library	﻿2026-12-31T09:21:42.0900391Z ##[group]Run mkdir -p "$RUNNER_TEMP/v2-results"
+integrity	Test the V2 integrity library	2026-12-31T09:21:42.0900785Z [36;1mmkdir -p "$RUNNER_TEMP/v2-results"[0m
+integrity	Test the V2 integrity library	2026-12-31T09:21:42.0901236Z [36;1mpython -m pytest tests_v2/test_v2_integrity.py tests_v2/test_v2_integrity_properties.py \[0m
+integrity	Test the V2 integrity library	2026-12-31T09:21:42.0901775Z [36;1m  tests_v2/test_hashing_rule.py --hypothesis-show-statistics \[0m
+integrity	Test the V2 integrity library	2026-12-31T09:21:42.0902234Z [36;1m  --cov=cf_v2.canonical --cov=cf_v2.hash_provider --cov=cf_v2.hash_chain \[0m
+integrity	Test the V2 integrity library	2026-12-31T09:21:42.0902696Z [36;1m  --cov=cf_v2.legacy_sha256 --cov=cf_v2.merkle --cov=cf_v2.verification \[0m
+integrity	Test the V2 integrity library	2026-12-31T09:21:42.0903078Z [36;1m  --cov-fail-under=85 --cov-report=term \[0m
+integrity	Test the V2 integrity library	2026-12-31T09:21:42.0903427Z [36;1m  --cov-report="json:$RUNNER_TEMP/v2-results/coverage.json" \[0m
+integrity	Test the V2 integrity library	2026-12-31T09:21:42.0903815Z [36;1m  | tee "$RUNNER_TEMP/v2-results/pytest.log"[0m
+integrity	Test the V2 integrity library	2026-12-31T09:21:42.0904244Z [36;1mCF_V2_CONTRACT_WORKSPACE="$(cat "$RUNNER_TEMP/v2-results/contract/workspace.txt")" \[0m
+integrity	Test the V2 integrity library	2026-12-31T09:21:42.0904841Z [36;1m  python -m pytest tests_v2/test_v2_integration.py tests_v2/test_logging_strategy.py integration_v2 -ra \[0m
+integrity	Test the V2 integrity library	2026-12-31T09:21:42.0905370Z [36;1m  | tee "$RUNNER_TEMP/v2-results/integration.log"[0m
+integrity	Test the V2 integrity library	2026-12-31T09:21:42.0950308Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+integrity	Test the V2 integrity library	2026-12-31T09:21:42.0950651Z env:
+integrity	Test the V2 integrity library	2026-12-31T09:21:42.0950901Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.4/x64
+integrity	Test the V2 integrity library	2026-12-31T09:21:42.0951289Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.4/x64/lib/pkgconfig
+integrity	Test the V2 integrity library	2026-12-31T09:21:42.0951682Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.4/x64
+integrity	Test the V2 integrity library	2026-12-31T09:21:42.0952050Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.4/x64
+integrity	Test the V2 integrity library	2026-12-31T09:21:42.0952398Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.4/x64
+integrity	Test the V2 integrity library	2026-12-31T09:21:42.0952748Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.4/x64/lib
+integrity	Test the V2 integrity library	2026-12-31T09:21:42.0953056Z ##[endgroup]
+integrity	Test the V2 integrity library	2026-12-31T09:21:43.6599956Z ============================= test session starts ==============================
+integrity	Test the V2 integrity library	2026-12-31T09:21:43.6600615Z platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0
+integrity	Test the V2 integrity library	2026-12-31T09:21:43.6601105Z rootdir: /home/runner/work/ChainForensics/ChainForensics
+integrity	Test the V2 integrity library	2026-12-31T09:21:43.6601461Z configfile: pytest.ini
+integrity	Test the V2 integrity library	2026-12-31T09:21:43.6601794Z plugins: anyio-4.16.0, cov-7.1.0, hypothesis-6.154.0
+integrity	Test the V2 integrity library	2026-12-31T09:21:43.6602337Z collected 83 items
+integrity	Test the V2 integrity library	2026-12-31T09:21:43.6602472Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:43.6848965Z tests_v2/test_v2_integrity.py .......................................... [ 50%]
+integrity	Test the V2 integrity library	2026-12-31T09:21:43.7326465Z .......................                                                  [ 78%]
+integrity	Test the V2 integrity library	2026-12-31T09:21:58.9086544Z tests_v2/test_v2_integrity_properties.py ................                [ 97%]
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2723208Z tests_v2/test_hashing_rule.py ..                                         [100%]
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2723795Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2724125Z ================================ tests coverage ================================
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2724852Z _______________ coverage: platform linux, python 3.14.4-final-0 ________________
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2725295Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2725518Z Name                     Stmts   Miss  Cover
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2725959Z --------------------------------------------
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2726632Z cf_v2/canonical.py          95      6    94%
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2727088Z cf_v2/hash_chain.py        104      9    91%
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2727552Z cf_v2/hash_provider.py      81      3    96%
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2727988Z cf_v2/legacy_sha256.py      15      2    87%
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2728445Z cf_v2/merkle.py             78      1    99%
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2728877Z cf_v2/verification.py       34      2    94%
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2729309Z --------------------------------------------
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2729748Z TOTAL                      407     23    94%
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2730384Z Coverage JSON written to file /home/runner/work/_temp/v2-results/coverage.json
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2731101Z Required test coverage of 85% reached. Total coverage: 94.35%
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2732159Z ============================ Hypothesis Statistics =============================
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2732977Z tests_v2/test_v2_integrity_properties.py::test_canonical_serialization_is_deterministic:
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2733451Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2733637Z   - during generate phase (0.80 seconds):
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2734193Z     - Typical runtimes: ~ 0-15 ms, of which ~ 0-12 ms in data generation
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2734830Z     - 100 passing examples, 0 failing examples, 11 invalid examples
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2735287Z     - Events:
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2735895Z       * 26.13%, Retried draw from text(max_size=12).filter(not_yet_in_unique_list) to satisfy filter
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2738431Z       * 7.21%, Draw for recursive(one_of(none(), booleans(), integers(), floats(allow_nan=False, allow_infinity=False), text(alphabet=characters(exclude_categories=('Cs',)), max_size=12)), lambda children: st.lists(children, max_size=4) | st.dictionaries(KEYS, children, max_size=4), min_leaves=None, max_leaves=20) exceeded max_leaves=20 and had to be retried
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2740174Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2740407Z   - Stopped because settings.max_examples=100
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2740709Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2740719Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2741286Z tests_v2/test_v2_integrity_properties.py::test_single_byte_tampering_fails[sha512]:
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2741795Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2741981Z   - during generate phase (0.08 seconds):
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2742519Z     - Typical runtimes: < 1ms, of which < 1ms in data generation
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2743176Z     - 100 passing examples, 0 failing examples, 0 invalid examples
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2743544Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2743749Z   - Stopped because settings.max_examples=100
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2744036Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2744045Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2744664Z tests_v2/test_v2_integrity_properties.py::test_chain_detects_edit_deletion_insertion_and_reordering[sha512]:
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2745264Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2745445Z   - during generate phase (2.99 seconds):
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2746028Z     - Typical runtimes: ~ 2-85 ms, of which ~ 0-8 ms in data generation
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2746857Z     - 100 passing examples, 0 failing examples, 7 invalid examples
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2747310Z     - Events:
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2747882Z       * 26.17%, Retried draw from text(max_size=12).filter(not_yet_in_unique_list) to satisfy filter
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2750460Z       * 3.74%, Draw for recursive(one_of(none(), booleans(), integers(), floats(allow_nan=False, allow_infinity=False), text(alphabet=characters(exclude_categories=('Cs',)), max_size=12)), lambda children: st.lists(children, max_size=4) | st.dictionaries(KEYS, children, max_size=4), min_leaves=None, max_leaves=20) exceeded max_leaves=20 and had to be retried
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2752111Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2752329Z   - Stopped because settings.max_examples=100
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2752616Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2752624Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2753196Z tests_v2/test_v2_integrity_properties.py::test_merkle_rejects_wrong_leaf_and_internal_node[sha512]:
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2753766Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2753963Z   - during generate phase (0.56 seconds):
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2754534Z     - Typical runtimes: ~ 1-9 ms, of which ~ 0-6 ms in data generation
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2755197Z     - 100 passing examples, 0 failing examples, 13 invalid examples
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2755681Z     - Events:
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2756251Z       * 6.19%, Retried draw from text(max_size=12).filter(not_yet_in_unique_list) to satisfy filter
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2758653Z       * 5.31%, Draw for recursive(one_of(none(), booleans(), integers(), floats(allow_nan=False, allow_infinity=False), text(alphabet=characters(exclude_categories=('Cs',)), max_size=12)), lambda children: st.lists(children, max_size=4) | st.dictionaries(KEYS, children, max_size=4), min_leaves=None, max_leaves=20) exceeded max_leaves=20 and had to be retried
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2760297Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2760505Z   - Stopped because settings.max_examples=100
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2760793Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2761010Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2761470Z tests_v2/test_v2_integrity_properties.py::test_single_byte_tampering_fails[sha256]:
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2761931Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2762123Z   - during generate phase (0.07 seconds):
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2762641Z     - Typical runtimes: < 1ms, of which < 1ms in data generation
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2763268Z     - 100 passing examples, 0 failing examples, 0 invalid examples
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2763626Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2763818Z   - Stopped because settings.max_examples=100
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2764099Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2764108Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2764714Z tests_v2/test_v2_integrity_properties.py::test_chain_detects_edit_deletion_insertion_and_reordering[sha256]:
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2765273Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2765454Z   - during generate phase (1.66 seconds):
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2765987Z     - Typical runtimes: ~ 1-29 ms, of which ~ 0-7 ms in data generation
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2766827Z     - 100 passing examples, 0 failing examples, 13 invalid examples
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2767314Z     - Events:
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2767878Z       * 11.50%, Retried draw from text(max_size=12).filter(not_yet_in_unique_list) to satisfy filter
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2770222Z       * 0.88%, Draw for recursive(one_of(none(), booleans(), integers(), floats(allow_nan=False, allow_infinity=False), text(alphabet=characters(exclude_categories=('Cs',)), max_size=12)), lambda children: st.lists(children, max_size=4) | st.dictionaries(KEYS, children, max_size=4), min_leaves=None, max_leaves=20) exceeded max_leaves=20 and had to be retried
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2771895Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2772119Z   - Stopped because settings.max_examples=100
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2772393Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2772401Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2772963Z tests_v2/test_v2_integrity_properties.py::test_merkle_rejects_wrong_leaf_and_internal_node[sha256]:
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2773492Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2773684Z   - during generate phase (0.54 seconds):
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2774252Z     - Typical runtimes: ~ 0-10 ms, of which ~ 0-7 ms in data generation
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2774933Z     - 100 passing examples, 0 failing examples, 14 invalid examples
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2775425Z     - Events:
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2776006Z       * 22.81%, Retried draw from text(max_size=12).filter(not_yet_in_unique_list) to satisfy filter
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2778672Z       * 6.14%, Draw for recursive(one_of(none(), booleans(), integers(), floats(allow_nan=False, allow_infinity=False), text(alphabet=characters(exclude_categories=('Cs',)), max_size=12)), lambda children: st.lists(children, max_size=4) | st.dictionaries(KEYS, children, max_size=4), min_leaves=None, max_leaves=20) exceeded max_leaves=20 and had to be retried
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2780396Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2780609Z   - Stopped because settings.max_examples=100
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2780935Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2780943Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2781403Z tests_v2/test_v2_integrity_properties.py::test_single_byte_tampering_fails[sha3_256]:
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2781849Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2782025Z   - during generate phase (0.07 seconds):
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2782520Z     - Typical runtimes: < 1ms, of which < 1ms in data generation
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2783154Z     - 100 passing examples, 0 failing examples, 0 invalid examples
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2783536Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2783734Z   - Stopped because settings.max_examples=100
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2784019Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2784027Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2784639Z tests_v2/test_v2_integrity_properties.py::test_chain_detects_edit_deletion_insertion_and_reordering[sha3_256]:
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2785207Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2785390Z   - during generate phase (2.40 seconds):
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2785934Z     - Typical runtimes: ~ 2-64 ms, of which ~ 0-9 ms in data generation
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2786750Z     - 100 passing examples, 0 failing examples, 11 invalid examples
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2787202Z     - Events:
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2787745Z       * 10.81%, Retried draw from text(max_size=12).filter(not_yet_in_unique_list) to satisfy filter
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2790223Z       * 2.70%, Draw for recursive(one_of(none(), booleans(), integers(), floats(allow_nan=False, allow_infinity=False), text(alphabet=characters(exclude_categories=('Cs',)), max_size=12)), lambda children: st.lists(children, max_size=4) | st.dictionaries(KEYS, children, max_size=4), min_leaves=None, max_leaves=20) exceeded max_leaves=20 and had to be retried
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2791761Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2791953Z   - Stopped because settings.max_examples=100
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2792226Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2792240Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2792784Z tests_v2/test_v2_integrity_properties.py::test_merkle_rejects_wrong_leaf_and_internal_node[sha3_256]:
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2793462Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2793643Z   - during generate phase (0.68 seconds):
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2794167Z     - Typical runtimes: ~ 1-13 ms, of which ~ 0-11 ms in data generation
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2794785Z     - 100 passing examples, 0 failing examples, 11 invalid examples
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2795231Z     - Events:
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2795785Z       * 5.41%, Retried draw from text(max_size=12).filter(not_yet_in_unique_list) to satisfy filter
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2796250Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2796609Z   - Stopped because settings.max_examples=100
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2796890Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2796905Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2797393Z tests_v2/test_v2_integrity_properties.py::test_single_byte_tampering_fails[keccak256]:
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2797867Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2798042Z   - during generate phase (0.08 seconds):
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2798550Z     - Typical runtimes: < 1ms, of which < 1ms in data generation
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2799146Z     - 100 passing examples, 0 failing examples, 0 invalid examples
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2799475Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2799672Z   - Stopped because settings.max_examples=100
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2799938Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2799947Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2800547Z tests_v2/test_v2_integrity_properties.py::test_chain_detects_edit_deletion_insertion_and_reordering[keccak256]:
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2801112Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2801296Z   - during generate phase (1.58 seconds):
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2801815Z     - Typical runtimes: ~ 1-32 ms, of which ~ 0-8 ms in data generation
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2802437Z     - 100 passing examples, 0 failing examples, 10 invalid examples
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2803236Z     - Events:
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2803782Z       * 15.45%, Retried draw from text(max_size=12).filter(not_yet_in_unique_list) to satisfy filter
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2806011Z       * 1.82%, Draw for recursive(one_of(none(), booleans(), integers(), floats(allow_nan=False, allow_infinity=False), text(alphabet=characters(exclude_categories=('Cs',)), max_size=12)), lambda children: st.lists(children, max_size=4) | st.dictionaries(KEYS, children, max_size=4), min_leaves=None, max_leaves=20) exceeded max_leaves=20 and had to be retried
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2807759Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2807975Z   - Stopped because settings.max_examples=100
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2808271Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2808281Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2808878Z tests_v2/test_v2_integrity_properties.py::test_merkle_rejects_wrong_leaf_and_internal_node[keccak256]:
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2809412Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2809608Z   - during generate phase (0.47 seconds):
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2810174Z     - Typical runtimes: ~ 1-7 ms, of which ~ 0-5 ms in data generation
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2810827Z     - 100 passing examples, 0 failing examples, 10 invalid examples
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2811294Z     - Events:
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2811867Z       * 9.09%, Retried draw from text(max_size=12).filter(not_yet_in_unique_list) to satisfy filter
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2812330Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2812533Z   - Stopped because settings.max_examples=100
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2812795Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2812812Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2813295Z tests_v2/test_v2_integrity_properties.py::test_single_byte_tampering_fails[sha512_256]:
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2813769Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2813933Z   - during generate phase (0.08 seconds):
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2814459Z     - Typical runtimes: < 1ms, of which < 1ms in data generation
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2815218Z     - 100 passing examples, 0 failing examples, 0 invalid examples
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2815543Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2815741Z   - Stopped because settings.max_examples=100
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2816006Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2816014Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2816769Z tests_v2/test_v2_integrity_properties.py::test_chain_detects_edit_deletion_insertion_and_reordering[sha512_256]:
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2817341Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2817537Z   - during generate phase (2.35 seconds):
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2818153Z     - Typical runtimes: ~ 1-54 ms, of which ~ 0-9 ms in data generation
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2818841Z     - 100 passing examples, 0 failing examples, 9 invalid examples
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2819292Z     - Events:
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2819845Z       * 17.43%, Retried draw from text(max_size=12).filter(not_yet_in_unique_list) to satisfy filter
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2822067Z       * 0.92%, Draw for recursive(one_of(none(), booleans(), integers(), floats(allow_nan=False, allow_infinity=False), text(alphabet=characters(exclude_categories=('Cs',)), max_size=12)), lambda children: st.lists(children, max_size=4) | st.dictionaries(KEYS, children, max_size=4), min_leaves=None, max_leaves=20) exceeded max_leaves=20 and had to be retried
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2823622Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2823817Z   - Stopped because settings.max_examples=100
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2824088Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2824098Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2824645Z tests_v2/test_v2_integrity_properties.py::test_merkle_rejects_wrong_leaf_and_internal_node[sha512_256]:
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2825161Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2825343Z   - during generate phase (0.54 seconds):
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2825861Z     - Typical runtimes: ~ 1-9 ms, of which ~ 0-6 ms in data generation
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2826637Z     - 100 passing examples, 0 failing examples, 14 invalid examples
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2827067Z     - Events:
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2827599Z       * 19.30%, Retried draw from text(max_size=12).filter(not_yet_in_unique_list) to satisfy filter
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2829848Z       * 2.63%, Draw for recursive(one_of(none(), booleans(), integers(), floats(allow_nan=False, allow_infinity=False), text(alphabet=characters(exclude_categories=('Cs',)), max_size=12)), lambda children: st.lists(children, max_size=4) | st.dictionaries(KEYS, children, max_size=4), min_leaves=None, max_leaves=20) exceeded max_leaves=20 and had to be retried
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2831821Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2832032Z   - Stopped because settings.max_examples=100
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2832325Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2832334Z 
+integrity	Test the V2 integrity library	2026-12-31T09:21:59.2832670Z ============================= 83 passed in 15.72s ==============================
+integrity	Test the V2 integrity library	2026-12-31T09:22:01.3249913Z ============================= test session starts ==============================
+integrity	Test the V2 integrity library	2026-12-31T09:22:01.3250861Z platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0
+integrity	Test the V2 integrity library	2026-12-31T09:22:01.3251616Z rootdir: /home/runner/work/ChainForensics/ChainForensics
+integrity	Test the V2 integrity library	2026-12-31T09:22:01.3252166Z configfile: pytest.ini
+integrity	Test the V2 integrity library	2026-12-31T09:22:01.3252743Z plugins: anyio-4.16.0, cov-7.1.0, hypothesis-6.154.0
+integrity	Test the V2 integrity library	2026-12-31T09:22:01.3253278Z collected 114 items
+integrity	Test the V2 integrity library	2026-12-31T09:22:01.3253492Z 
+integrity	Test the V2 integrity library	2026-12-31T09:22:01.7476024Z tests_v2/test_v2_integration.py ........................                 [ 21%]
+integrity	Test the V2 integrity library	2026-12-31T09:22:02.0610396Z tests_v2/test_logging_strategy.py .........                              [ 28%]
+integrity	Test the V2 integrity library	2026-12-31T09:22:08.1624290Z integration_v2/test_local_ledger.py ....                                 [ 32%]
+integrity	Test the V2 integrity library	2026-12-31T09:23:44.1193105Z integration_v2/test_v7_local.py ....F.F.                                 [ 39%]
+integrity	Test the V2 integrity library	2026-12-31T09:23:47.5055996Z integration_v2/test_v8_final_faults.py .                                 [ 40%]
+integrity	Test the V2 integrity library	2026-12-31T09:23:48.9311731Z integration_v2/test_v8_recovery_local.py .s                              [ 42%]
+integrity	Test the V2 integrity library	2026-12-31T09:24:02.7965942Z integration_v2/test_v9_experimental_chain.py ........................... [ 65%]
+integrity	Test the V2 integrity library	2026-12-31T09:24:31.5787275Z .............................                                            [ 91%]
+integrity	Test the V2 integrity library	2026-12-31T09:24:33.2649689Z integration_v2/test_v9_experimental_matched.py ss                        [ 92%]
+integrity	Test the V2 integrity library	2026-12-31T09:24:46.6610819Z integration_v2/test_v9_local.py ......                                   [ 98%]
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6930801Z integration_v2/test_wallet_local.py ..                                   [100%]
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6931410Z 
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6931661Z =================================== FAILURES ===================================
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6932419Z ___ test_enabled_ingestion_delivery_and_correlation_worker_cohort[0-capture] ___
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6932925Z 
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6933962Z local_node = (<web3.main.Web3 object at 0x7f505f343790>, PosixPath('/tmp/cf-v2-ledger.7bm8Ay/artifacts_v2/contracts_v2/ForensicLedgerV2.sol/ForensicLedgerV2.json'))
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6934878Z tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-1/test_enabled_ingestion_deliver1')
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6935345Z variant = 'capture', trial = 0
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6935782Z monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f505f320830>
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6936085Z 
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6936288Z     @pytest.mark.parametrize("variant", ["file", "capture"])
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6937322Z     @pytest.mark.parametrize("trial", MEASUREMENT_TRIALS)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6937982Z     def test_enabled_ingestion_delivery_and_correlation_worker_cohort(local_node, tmp_path, variant, trial, monkeypatch):
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6938631Z         """Run each selected real worker loop in its own killable process."""
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6939057Z         from datetime import datetime, timezone
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6939347Z     
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6939563Z         import cf_v2.live_service
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6939857Z         from cf_v2.flags import LoggingMode
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6940215Z         from cf_v2.health.sentinel import SentinelImporter
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6940601Z         from cf_v2.monitoring import Ingestion, RPCTelemetry
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6940983Z         from cf_v2.wallet_detectors import WalletDetectors
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6941399Z         from cf_v2.wallet_watcher import RPC, WalletWatcher, WatchConfig
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6941826Z         from chainforensics.features import FEATURE_COLUMNS
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6942190Z         from tests_v2.test_v7_correlation import IP
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6942832Z     
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6943028Z         web3, _ = local_node
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6943335Z         evidence_path = tmp_path / "evidence.sqlite3"
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6943665Z         provider = HashProvider()
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6943952Z         migrate_up(evidence_path, provider)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6944288Z         from tests_v2.test_logging_strategy import Ledger
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6944573Z     
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6944914Z         logger = EvidenceLogger(evidence_path, provider, Ledger(), Synchronous())
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6945326Z         evidence = Evidence(logger)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6945604Z         file = tmp_path / "rpc.jsonl"
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6946115Z         sample = RPCTelemetry(id="benign-fixture", ts=datetime.now(timezone.utc), source=IP, kind="rpc_request",
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6946858Z                               method="eth_chainId")
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6947268Z         file.write_text(sample.model_dump_json() + "\n", encoding="utf-8")
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6947631Z         env = {
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6947924Z             "CF_V5_ALERT_DB": str(tmp_path / "alerts.sqlite3"),
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6948295Z             "CF_GATEWAY_EVIDENCE_DB": str(evidence_path),
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6948696Z             "CF_V7_CORRELATION_DB": str(tmp_path / "correlation.sqlite3"),
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6949091Z             "V2_TELEGRAM_BOT_TOKEN": "1:fixture-only",
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6949434Z             "V2_TELEGRAM_ALLOWED_CHAT_IDS": "1",
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6949831Z             "CF_V5_SMTP_HOST": "example.invalid", "CF_V5_SMTP_USER": "fixture",
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6950310Z             "CF_V5_SMTP_PASSWORD": "fixture", "CF_V5_SMTP_FROM": "a@example.invalid",
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6950802Z             "CF_V5_SMTP_RECIPIENTS": "b@example.invalid", "CF_V5_DESKTOP": "on",
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6951322Z         }
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6951550Z         if variant == "capture":
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6951979Z             env |= {"CF_V5_CAPTURE_INTERFACE": "fixture", "CF_V5_CAPTURE_NETWORK": "192.0.2.0/24"}
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6952366Z     
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6952583Z             def capture_fixture(*_args):
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6952851Z                 sleep(.2)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6953073Z                 return ()
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6953285Z     
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6953619Z             monkeypatch.setattr(cf_v2.live_service, "capture_lab", capture_fixture)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6953980Z         else:
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6954220Z             env["CF_V5_RPC_JSONL"] = str(file)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6954703Z         service = LiveService(Flags(alerts=Switch.ON, correlation=Switch.ON, rpc_monitor=Switch.ON,
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6955266Z                                    logging_mode=LoggingMode.SYNCHRONOUS), env, evidence)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6955656Z         flow_file = tmp_path / "flow.csv"
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6956145Z         flow_file.write_text(",".join(FEATURE_COLUMNS) + "\n" + ",".join("0" for _ in FEATURE_COLUMNS) + "\n",
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6956808Z                              encoding="utf-8")
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6957110Z         service.replay_path = flow_file
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6957483Z         service.flow = Ingestion(8, lambda _row: (), service.submit)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6957930Z         service.ingestions.append((service.flow, service.replay_flow))
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6958298Z         service.rpc.offer(sample)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6958707Z         config = WatchConfig.model_validate_json(json.dumps({
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6959193Z             "chain_id": web3.eth.chain_id, "genesis": web3.to_hex(web3.eth.get_block(0)["hash"]),
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6959638Z             "watched": {web3.eth.accounts[0]: {}},
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6959907Z         }))
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6960162Z         rpc = RPC(web3.provider.endpoint_uri, config)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6960699Z         service.wallet = WalletWatcher(tmp_path / "wallet.sqlite3", config, rpc, WalletDetectors(config, rpc))
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6961149Z     
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6961377Z         async def provider_fixture(_message):
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6961825Z             await asyncio.sleep(.01)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6962064Z     
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6962307Z         async def telegram_fixture(_method, _payload):
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6962620Z             await asyncio.sleep(.25)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6962865Z             return []
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6963058Z     
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6963289Z         service.telegram.api = telegram_fixture
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6963616Z         for name in service.workers.providers:
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6963972Z             service.workers.providers[name] = provider_fixture
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6964323Z         service.workers.health_enabled = True
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6964646Z         health_path = tmp_path / "beats.sqlite3"
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6964981Z         sentinel_path = tmp_path / "sentinel.sqlite3"
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6965377Z         service.sentinel = SentinelImporter(sentinel_path, logger)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6965735Z         specs = list(service.worker_specs())
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6966179Z         profile = Deployment(enabled=frozenset(component for component, _, _, _ in specs))
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6966739Z         beats = HeartbeatStore(health_path)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6967054Z         ctx = multiprocessing.get_context("fork")
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6967463Z         stop, ready_signal, receipts = ctx.Event(), ctx.Event(), ctx.Queue()
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6967806Z         children = {}
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6968098Z         def launch(component, job, probe, finite):
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6968370Z             def run():
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6968606Z                 async def isolated():
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6969082Z                     helper = asyncio.create_task(service.flow.run()) if component == "flow_replay" else None
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6969647Z                     try:
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6970126Z                         await Reporter(HeartbeatStore(health_path), profile).track(component, job, probe, finite=finite)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6970603Z                     finally:
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6970855Z                         if helper:
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6971135Z                             helper.cancel()
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6971498Z                             await asyncio.gather(helper, return_exceptions=True)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6971856Z                 asyncio.run(isolated())
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6972162Z             process = ctx.Process(target=run)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6972436Z             process.start()
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6972669Z             return process
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6972874Z     
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6973062Z         def build_workers():
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6973348Z             for component, job, probe, finite in specs:
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6973752Z                 children[component] = launch(component, job, probe, finite)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6974080Z     
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6974302Z         with local_sink(receipts) as endpoint:
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6974655Z             sentinel = ctx.Process(target=standalone_sentinel,
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6975142Z                                    args=(health_path, sentinel_path, profile, endpoint, stop, ready_signal))
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6975556Z             sentinel.start()
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6975778Z             try:
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6976002Z                 build_workers()
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6976302Z                 await_sentinel_ready(sentinel, ready_signal)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6976801Z                 def healthy_instances():
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6977111Z                     latest = beats.latest(local_boot())
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6977625Z                     if all(name in latest and latest[name].status == "healthy" for name in profile.enabled):
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6978163Z                         return {name: latest[name].instance for name in profile.enabled}
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6978534Z                     return None
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6978748Z     
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6979026Z                 original = observed(healthy_instances, monotonic() + 15)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6979359Z                 killed = {}
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6979639Z                 for name, process in children.items():
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6980100Z                     assert process.is_alive(), name
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6980410Z                     killed[name] = monotonic()
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6980688Z                     process.kill()
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6980968Z                 for process in children.values():
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6981294Z                     process.join(4)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6981626Z                     assert process.exitcode == -signal.SIGKILL
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6981922Z                 acquired = {}
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6982197Z                 deadline = max(killed.values()) + 12
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6982597Z                 while monotonic() < deadline and acquired.keys() != killed.keys():
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6982953Z                     try:
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6983231Z                         stamp, alert = receipts.get(timeout=.1)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6983544Z                     except Empty:
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6983809Z                         continue
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6984081Z                     name = alert["component"]
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6984522Z                     if name in killed and alert["reason"] == "stale" and alert["transition"] == "open":
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6984951Z                         acquired[name] = (stamp, alert)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6985398Z                 assert acquired.keys() == killed.keys(), sorted(killed.keys() - acquired.keys())
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6985817Z                 assert sentinel.is_alive()
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6986091Z                 build_workers()
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6986589Z >               observed(lambda: healthy_instances() and all(
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6987124Z                     instance != original[name] for name, instance in healthy_instances().items()), monotonic() + 12)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6987622Z 
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6987779Z integration_v2/test_v7_local.py:408: 
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6988175Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6988580Z integration_v2/test_v7_local.py:38: in observed
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6988872Z     result = predicate()
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6989091Z              ^^^^^^^^^^^
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6989390Z integration_v2/test_v7_local.py:408: in <lambda>
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6989735Z     observed(lambda: healthy_instances() and all(
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6990038Z                      ^^^^^^^^^^^^^^^^^^^
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6990392Z integration_v2/test_v7_local.py:381: in healthy_instances
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6990729Z     latest = beats.latest(local_boot())
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6990999Z              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6991354Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6991586Z 
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6991847Z self = <cf_v2.health.components.HeartbeatStore object at 0x7f505f491a70>
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6992265Z boot = '275ed84a-bc92-4057-9317-cd62ea72f680'
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6992448Z 
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6992541Z     def latest(self, boot):
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6992815Z         with closing(self.connect()) as db:
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6993178Z >           rows = db.execute("""SELECT payload FROM heartbeat
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6993651Z                                  ORDER BY (boot=?) DESC, launched DESC, instance""", (boot,)).fetchall()
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6994110Z E           sqlite3.OperationalError: database is locked
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6994319Z 
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6994486Z cf_v2/health/components.py:136: OperationalError
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6994932Z ______________ test_gateway_and_upstream_process_loss[0-upstream] ______________
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6995203Z 
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6995514Z tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-1/test_gateway_and_upstream_proc1')
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6995950Z target = 'upstream', trial = 0
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6996092Z 
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6996283Z     @pytest.mark.parametrize("target", ["gateway", "upstream"])
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6996789Z     @pytest.mark.parametrize("trial", MEASUREMENT_TRIALS)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6997356Z     def test_gateway_and_upstream_process_loss(tmp_path, target, trial):
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6997706Z         from time import time
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6997921Z     
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6998173Z         from cf_v2.alerts import AlertConfig, AlertStore
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6998539Z         from cf_v2.gateway.auth import Credentials, SigningKey
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6998897Z         from tests_v2.golden import API_KEY, DETECTION
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6999161Z     
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6999382Z         file = tmp_path / "beats.sqlite3"
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.6999675Z         state = tmp_path / "sentinel.sqlite3"
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7000200Z         active = frozenset({"gateway", "upstream", "v1_detector", "alert_stream", "gateway_evidence", "anchoring_writer",
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7000691Z                             "main_alerts"})
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7000986Z         profile = Deployment(enabled=active)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7001287Z         beats = HeartbeatStore(file)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7001637Z         migrate_up(tmp_path / "evidence.sqlite3", HashProvider())
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7002057Z         AlertStore(tmp_path / "alerts.sqlite3", AlertConfig())
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7002451Z         public_port, upstream_port = free_port(), free_port()
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7002823Z         ctx = multiprocessing.get_context("spawn")
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7003258Z         stop, ready_signal, receipts = ctx.Event(), ctx.Event(), ctx.Queue()
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7003613Z         processes = {}
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7003850Z         current = int(time())
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7004166Z         credentials = Credentials("v7-fixture", "v7-fixture",
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7004646Z                                   SigningKey("active", bytes(range(64)), current - 30, current + 600))
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7005447Z         headers = {"Host": "gateway.test", "Authorization": "Bearer " + credentials.issue("fixture", {"read"}),
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7005942Z                    "X-API-Key": API_KEY}
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7006198Z     
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7006492Z         def launch(name):
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7006958Z             function, args = ((run_fixture_upstream, (upstream_port, str(tmp_path))) if name == "upstream" else
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7007609Z                               (run_fixture_gateway, (public_port, upstream_port, file, profile, str(tmp_path))))
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7008116Z             process = ctx.Process(target=function, args=args)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7008427Z             process.start()
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7008697Z             processes[name] = process
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7008950Z     
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7009187Z         def observe_request(path, body=None):
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7009460Z             try:
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7009789Z                 with httpx.Client(trust_env=False, timeout=1) as client:
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7010227Z                     address = f"http://127.0.0.1:{public_port}{path}"
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7010801Z                     result = client.get(address, headers=headers) if body is None else client.post(address, json=body,
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7011391Z                                                                                                   headers=headers)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7011799Z                 return 200 <= result.status_code < 300
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7012129Z             except httpx.HTTPError:
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7012405Z                 return False
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7012643Z     
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7012845Z         def ready(name):
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7013142Z             beat = beats.latest(local_boot()).get(name)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7013507Z             return beat and beat.status == "healthy"
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7013788Z     
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7014032Z         with local_sink(receipts) as endpoint:
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7014605Z             watcher = ctx.Process(target=standalone_sentinel, args=(file, state, profile, endpoint, stop, ready_signal))
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7015088Z             try:
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7015326Z                 launch("upstream")
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7015748Z                 launch("gateway")
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7016200Z                 observed(lambda: observe_request("/_gateway/healthz"), monotonic() + 15, interval=.5)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7017009Z                 observed(lambda: ready("upstream") and ready("alert_stream"), monotonic() + 15)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7017664Z                 assert observe_request("/detect", DETECTION), "V1 detector boundary did not complete a fixture request"
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7018312Z >               observed(lambda: all(ready(name) for name in active), monotonic() + 10)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7018601Z 
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7018767Z integration_v2/test_v7_local.py:559: 
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7019156Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7019559Z integration_v2/test_v7_local.py:38: in observed
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7019846Z     result = predicate()
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7020065Z              ^^^^^^^^^^^
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7020359Z integration_v2/test_v7_local.py:559: in <lambda>
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7020767Z     observed(lambda: all(ready(name) for name in active), monotonic() + 10)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7021105Z                      ^^^
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7021387Z integration_v2/test_v7_local.py:559: in <genexpr>
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7021783Z     observed(lambda: all(ready(name) for name in active), monotonic() + 10)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7022141Z                          ^^^^^^^^^^^
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7022449Z integration_v2/test_v7_local.py:548: in ready
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7022757Z     beat = beats.latest(local_boot()).get(name)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7023038Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7023393Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7023730Z 
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7023992Z self = <cf_v2.health.components.HeartbeatStore object at 0x7f505f363ac0>
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7024407Z boot = '275ed84a-bc92-4057-9317-cd62ea72f680'
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7024586Z 
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7024680Z     def latest(self, boot):
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7024955Z         with closing(self.connect()) as db:
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7025320Z >           rows = db.execute("""SELECT payload FROM heartbeat
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7025778Z                                  ORDER BY (boot=?) DESC, launched DESC, instance""", (boot,)).fetchall()
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7026231Z E           sqlite3.OperationalError: database is locked
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7026631Z 
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7026801Z cf_v2/health/components.py:136: OperationalError
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7027235Z ----------------------------- Captured stderr call -----------------------------
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7028291Z /opt/hostedtoolcache/Python/3.14.4/x64/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7029170Z   from starlette.testclient import TestClient as TestClient  # noqa
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7030172Z /opt/hostedtoolcache/Python/3.14.4/x64/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7031023Z   from starlette.testclient import TestClient as TestClient  # noqa
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7031408Z INFO:     Started server process [2903]
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7031724Z INFO:     Waiting for application startup.
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7032041Z INFO:     Application startup complete.
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7032455Z INFO:     Uvicorn running on http://127.0.0.1:41703 (Press CTRL+C to quit)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7033185Z 2026-12-31 09:23:35,388 | INFO | chainforensics.recovery.provider | Using RuleBasedRecoveryProvider (RECOVERY_ENGINE=rule_based)
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7033711Z INFO:     Shutting down
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7033986Z INFO:     Waiting for application shutdown.
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7034306Z INFO:     Application shutdown complete.
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7034611Z INFO:     Finished server process [2903]
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7034980Z =============================== warnings summary ===============================
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7035714Z ../../../../../opt/hostedtoolcache/Python/3.14.4/x64/lib/python3.14/site-packages/fastapi/testclient.py:1
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7036848Z   /opt/hostedtoolcache/Python/3.14.4/x64/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7037726Z     from starlette.testclient import TestClient as TestClient  # noqa
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7037990Z 
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7038145Z integration_v2/test_v7_local.py: 64 warnings
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7038482Z integration_v2/test_wallet_local.py: 1 warning
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7039343Z   /opt/hostedtoolcache/Python/3.14.4/x64/lib/python3.14/multiprocessing/popen_fork.py:70: DeprecationWarning: This process (pid=2392) is multi-threaded, use of fork() may lead to deadlocks in the child.
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7040070Z     self.pid = os.fork()
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7040222Z 
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7040479Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7040963Z =========================== short test summary info ============================
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7041588Z SKIPPED [1] integration_v2/test_v8_recovery_local.py:129: explicit twelve-attempt wall-clock qualification
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7042387Z SKIPPED [2] integration_v2/test_v9_experimental_matched.py:199: Use the registered experimental qualification entry point
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7043421Z FAILED integration_v2/test_v7_local.py::test_enabled_ingestion_delivery_and_correlation_worker_cohort[0-capture] - sqlite3.OperationalError: database is locked
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7044437Z FAILED integration_v2/test_v7_local.py::test_gateway_and_upstream_process_loss[0-upstream] - sqlite3.OperationalError: database is locked
+integrity	Test the V2 integrity library	2026-12-31T09:24:50.7045287Z ====== 2 failed, 109 passed, 3 skipped, 66 warnings in 170.71s (0:02:50) =======
+integrity	Test the V2 integrity library	2026-12-31T09:24:51.2357076Z ##[error]Process completed with exit code 1.

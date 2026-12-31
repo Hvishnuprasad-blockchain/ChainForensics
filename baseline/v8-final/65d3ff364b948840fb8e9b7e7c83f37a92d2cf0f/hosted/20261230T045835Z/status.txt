@@ -1,0 +1,8 @@
+https://github.com/Hvishnuprasad-blockchain/ChainForensics/pull/8 65d3ff364b948840fb8e9b7e7c83f37a92d2cf0f
+Lint (flake8) COMPLETED SUCCESS https://github.com/Hvishnuprasad-blockchain/ChainForensics/actions/runs/52681998159/job/163038065413
+regression COMPLETED SUCCESS https://github.com/Hvishnuprasad-blockchain/ChainForensics/actions/runs/52681998272/job/163038065564
+coverage-and-dependencies COMPLETED SUCCESS https://github.com/Hvishnuprasad-blockchain/ChainForensics/actions/runs/52681998086/job/163038065156
+Smart Contract Tests (Hardhat) COMPLETED SUCCESS https://github.com/Hvishnuprasad-blockchain/ChainForensics/actions/runs/52681998159/job/163038065022
+security COMPLETED SUCCESS https://github.com/Hvishnuprasad-blockchain/ChainForensics/actions/runs/52681998272/job/163038065197
+Full Test Suite + Coverage COMPLETED SUCCESS https://github.com/Hvishnuprasad-blockchain/ChainForensics/actions/runs/52681998159/job/163038166921
+integrity COMPLETED SUCCESS https://github.com/Hvishnuprasad-blockchain/ChainForensics/actions/runs/52681998104/job/163038065015

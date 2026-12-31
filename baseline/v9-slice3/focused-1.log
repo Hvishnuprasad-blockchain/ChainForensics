@@ -1,0 +1,101 @@
+﻿wsl.exe : /usr/lib/python3.14/collections/__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection 
+object at 0x70d3c2922890>
+At line:2 char:74
++ ... | Out-Null; wsl.exe -d Ubuntu -- env HARDHAT_DISABLE_TELEMETRY=true C ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (/usr/lib/python...0x70d3c2922890>:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.14/collections/__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 
+0x70d3c0f644f0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..................................................F................      [100%]
+=================================== FAILURES ===================================
+___________________ test_concurrent_journal_and_rate_restart ___________________
+
+tmp_path = PosixPath('/var/tmp/pytest-of-vishnu_prasad/pytest-2/test_concurrent_journal_and_ra0')
+
+    def test_concurrent_journal_and_rate_restart(tmp_path):
+        now = WINDOW_NS * 2
+        path = tmp_path / 'journal.db'
+        journal = DecisionJournal(path, ENROLL, ENROLL.principal, clock=lambda: now, elapsed_clock=lambda: now)
+        policy = RulePolicy.load(policy_config())
+        journal.initialize()
+        ready = threading.Barrier(8, timeout=4)
+    
+        def write(index):
+            ready.wait()
+            return journal.append({'correlation': f'attempt-{index}'}, policy, TX, NATIVE, source=SOURCE)
+    
+        with ThreadPoolExecutor(max_workers=8) as pool:
+>           records = sorted(pool.map(write, range(8)), key=lambda item: item['position'])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests_v2/test_v9_rules.py:153: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.14/concurrent/futures/_base.py:639: in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/concurrent/futures/_base.py:311: in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/concurrent/futures/_base.py:450: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/concurrent/futures/_base.py:395: in __get_result
+    raise self._exception
+/usr/lib/python3.14/concurrent/futures/thread.py:86: in run
+    result = ctx.run(self.task)
+             ^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/concurrent/futures/thread.py:73: in run
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+tests_v2/test_v9_rules.py:150: in write
+    return journal.append({'correlation': f'attempt-{index}'}, policy, TX, NATIVE, source=SOURCE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <cf_v2.tx_firewall.journal.DecisionJournal object at 0x70d3c2a352b0>
+observation = {'correlation': 'attempt-0'}
+policy = RulePolicy(version='fixture-1', allow=mappingproxy({'target': frozenset(), 'spender': frozenset(), 'recipient': frozen...434': 20}), rate_limit=4, simulation='off', references=<cf_v2.tx_firewall.rules.V6References object at 0x70d3c2ab9070>)
+tx = Submission(signing_boundary='before_node_signing', sender='0x1212121212121212121212121212121212121212', target='0x3434343434343434343434343434343434343434', value=0, calldata=b'', tx_type=0)
+call = DecodedCall(standard='native', operation='transfer', arguments=(('recipient', '0x123400000000000000000000000000000000a..., 0)), block_hash='0x5656565656565656565656565656565656565656565656565656565656565656', registry_version='abi-fixture')
+source = Source(deployment='disposable', chain_id=31337, genesis='0x5656565656565656565656565656565656565656565656565656565656565656', principal='local-client', sender='0x1212121212121212121212121212121212121212')
+allowance = None, simulation = None, faults = ()
+
+    def append(self, observation, policy, tx=None, call=None, *, source=None, allowance=None, simulation=None,
+               faults=()):
+        """Atomically commit rate accounting and the corresponding decision."""
+        with closing(self._connect()) as db, db:
+>           db.execute('BEGIN IMMEDIATE')
+E           sqlite3.OperationalError: database is locked
+
+cf_v2/tx_firewall/journal.py:83: OperationalError
+=============================== warnings summary ===============================
+../../../../home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.4-final-0 ________________
+
+Name                              Stmts   Miss  Cover   Missing
+---------------------------------------------------------------
+cf_v2/tx_firewall/journal.py        100      8    92%   46-48, 53, 74-75, 77, 89
+cf_v2/tx_firewall/rate_limit.py      18      1    94%   33
+cf_v2/tx_firewall/rules.py          134     10    93%   34, 40, 46, 55, 66, 73, 101, 106, 143-144
+cf_v2/tx_firewall/simulation.py      55      2    96%   29, 74
+---------------------------------------------------------------
+TOTAL                               307     21    93%
+============================= slowest 3 durations ==============================
+3.32s setup    tests_v2/test_v9_rules.py::test_real_loopback_simulation_and_state_recheck
+0.55s call     tests_v2/test_hashing_rule.py::test_v2_hashing_rule
+0.25s call     tests_v2/test_v9_rules.py::test_simulation_bound_and_post_increase
+=========================== short test summary info ============================
+FAILED tests_v2/test_v9_rules.py::test_concurrent_journal_and_rate_restart - ...
+1 failed, 66 passed, 1 warning in 10.71s
+Exit code 1

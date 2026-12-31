@@ -1,0 +1,8 @@
+Diagnostic-only registration attribution-20261231-myb25k3v
+Reference checkpoints: 7161e50, 253fa1d, a5dd021.
+Exactly baseline-1 and baseline-2, followed by intervention-1 and intervention-2 with the same single intervention.
+All use the unchanged focused fixture and active worker, 40 paired sequential reads per arm and existing nearest-rank percentiles. Separate fresh node and SQLite fixture per trial.
+Use one shared WSL2 cgroup per lane, inherited affinity CPUs 0-1, quota 200%, memory cap 4294967296 bytes, no swap, deadline 1800s.
+Use the same node timing and Python instrumentation on both arms. Report signed alignment residuals, timer lag, thread-level scheduler accounting and cgroup snapshots, with instrumentation cost and active-work timestamps.
+Select smaller read RPC batches if baseline tails show substantial node-side service contribution. Select proxy/worker thread placement if Python residual and scheduler delays instead dominate. If attribution is mixed, select the placement discriminator only if scheduling signals support it and describe the ambiguity. Record rationale and selected mode before intervention trials. No retries or official runs.
+ Registered at 2026-12-31T09:52:43.5154544+05:30

@@ -1,0 +1,1291 @@
+{
+  "active_seconds": 61.134,
+  "compressed_bytes": 451109,
+  "dataset_doi": "10.17632/nt4p9zsv5k.1",
+  "strata": [
+    {
+      "day": "2024-06-03",
+      "files": {
+        "conn": {
+          "auth_fields": {},
+          "bytes": 26093,
+          "content_length": "26093",
+          "counts": {
+            "records": 529,
+            "timestamp_outside_hour": 2
+          },
+          "etag": "\"65ed-620c5c4b544c1\"",
+          "last_modified": "Wed, 28 Aug 2024 22:20:41 GMT",
+          "publisher_digest": null,
+          "schema": {
+            "conn_state": [
+              "str"
+            ],
+            "duration": [
+              "float"
+            ],
+            "history": [
+              "str"
+            ],
+            "id.orig_h": [
+              "str"
+            ],
+            "id.orig_p": [
+              "int"
+            ],
+            "id.resp_h": [
+              "str"
+            ],
+            "id.resp_p": [
+              "int"
+            ],
+            "local_orig": [
+              "bool"
+            ],
+            "local_resp": [
+              "bool"
+            ],
+            "missed_bytes": [
+              "int"
+            ],
+            "orig_bytes": [
+              "int"
+            ],
+            "orig_ip_bytes": [
+              "int"
+            ],
+            "orig_pkts": [
+              "int"
+            ],
+            "proto": [
+              "str"
+            ],
+            "resp_bytes": [
+              "int"
+            ],
+            "resp_ip_bytes": [
+              "int"
+            ],
+            "resp_pkts": [
+              "int"
+            ],
+            "service": [
+              "str"
+            ],
+            "ts": [
+              "float"
+            ],
+            "tunnel_parents": [
+              "list"
+            ],
+            "uid": [
+              "str"
+            ]
+          },
+          "sha256": "155a1c12f59999d4762d4a9fd859570b01da1b52075751221963d25fea1ea33c",
+          "status": "verified_stream",
+          "url": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-1/2024-06-03/conn.00%3A00%3A00-01%3A00%3A00.log.gz"
+        },
+        "ssh": {
+          "status": "not_listed"
+        }
+      },
+      "geo": 1,
+      "listing": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-1/2024-06-03/",
+      "listing_error": null,
+      "utc_hour": 0
+    },
+    {
+      "day": "2024-06-04",
+      "files": {
+        "conn": {
+          "auth_fields": {},
+          "bytes": 25971,
+          "content_length": "25971",
+          "counts": {
+            "records": 549,
+            "timestamp_outside_hour": 1
+          },
+          "etag": "\"6573-620c30687ab96\"",
+          "last_modified": "Wed, 28 Aug 2024 19:04:20 GMT",
+          "publisher_digest": null,
+          "schema": {
+            "conn_state": [
+              "str"
+            ],
+            "duration": [
+              "float"
+            ],
+            "history": [
+              "str"
+            ],
+            "id.orig_h": [
+              "str"
+            ],
+            "id.orig_p": [
+              "int"
+            ],
+            "id.resp_h": [
+              "str"
+            ],
+            "id.resp_p": [
+              "int"
+            ],
+            "local_orig": [
+              "bool"
+            ],
+            "local_resp": [
+              "bool"
+            ],
+            "missed_bytes": [
+              "int"
+            ],
+            "orig_bytes": [
+              "int"
+            ],
+            "orig_ip_bytes": [
+              "int"
+            ],
+            "orig_pkts": [
+              "int"
+            ],
+            "proto": [
+              "str"
+            ],
+            "resp_bytes": [
+              "int"
+            ],
+            "resp_ip_bytes": [
+              "int"
+            ],
+            "resp_pkts": [
+              "int"
+            ],
+            "service": [
+              "str"
+            ],
+            "ts": [
+              "float"
+            ],
+            "uid": [
+              "str"
+            ]
+          },
+          "sha256": "bebe5e0a92d9ef2198258c0587e737145d8edc3554ae1ba4976e026a31729195",
+          "status": "verified_stream",
+          "url": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-1/2024-06-04/conn.03%3A00%3A00-04%3A00%3A00.log.gz"
+        },
+        "ssh": {
+          "status": "not_listed"
+        }
+      },
+      "geo": 1,
+      "listing": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-1/2024-06-04/",
+      "listing_error": null,
+      "utc_hour": 3
+    },
+    {
+      "day": "2024-06-05",
+      "files": {
+        "conn": {
+          "error": "TimeoutError",
+          "status": "unverified",
+          "url": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-1/2024-06-05/conn.06%3A00%3A00-07%3A00%3A00.log.gz"
+        },
+        "ssh": {
+          "status": "not_listed"
+        }
+      },
+      "geo": 1,
+      "listing": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-1/2024-06-05/",
+      "listing_error": null,
+      "utc_hour": 6
+    },
+    {
+      "day": "2024-06-06",
+      "files": {
+        "conn": {
+          "auth_fields": {},
+          "bytes": 29450,
+          "content_length": "29450",
+          "counts": {
+            "records": 609,
+            "timestamp_outside_hour": 1
+          },
+          "etag": "\"730a-620c46e521a06\"",
+          "last_modified": "Wed, 28 Aug 2024 20:44:56 GMT",
+          "publisher_digest": null,
+          "schema": {
+            "conn_state": [
+              "str"
+            ],
+            "duration": [
+              "float"
+            ],
+            "history": [
+              "str"
+            ],
+            "id.orig_h": [
+              "str"
+            ],
+            "id.orig_p": [
+              "int"
+            ],
+            "id.resp_h": [
+              "str"
+            ],
+            "id.resp_p": [
+              "int"
+            ],
+            "local_orig": [
+              "bool"
+            ],
+            "local_resp": [
+              "bool"
+            ],
+            "missed_bytes": [
+              "int"
+            ],
+            "orig_bytes": [
+              "int"
+            ],
+            "orig_ip_bytes": [
+              "int"
+            ],
+            "orig_pkts": [
+              "int"
+            ],
+            "proto": [
+              "str"
+            ],
+            "resp_bytes": [
+              "int"
+            ],
+            "resp_ip_bytes": [
+              "int"
+            ],
+            "resp_pkts": [
+              "int"
+            ],
+            "service": [
+              "str"
+            ],
+            "ts": [
+              "float"
+            ],
+            "uid": [
+              "str"
+            ]
+          },
+          "sha256": "ec21e52bcb21245bb96334a7fa23699ce8664fd9f9e79dcfe2cd7759580726a0",
+          "status": "verified_stream",
+          "url": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-1/2024-06-06/conn.09%3A00%3A00-10%3A00%3A00.log.gz"
+        },
+        "ssh": {
+          "status": "not_listed"
+        }
+      },
+      "geo": 1,
+      "listing": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-1/2024-06-06/",
+      "listing_error": null,
+      "utc_hour": 9
+    },
+    {
+      "day": "2024-06-07",
+      "files": {
+        "conn": {
+          "error": "TimeoutError",
+          "status": "unverified",
+          "url": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-1/2024-06-07/conn.12%3A00%3A00-13%3A00%3A00.log.gz"
+        },
+        "ssh": {
+          "status": "not_listed"
+        }
+      },
+      "geo": 1,
+      "listing": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-1/2024-06-07/",
+      "listing_error": null,
+      "utc_hour": 12
+    },
+    {
+      "day": "2024-06-08",
+      "files": {
+        "conn": {
+          "auth_fields": {},
+          "bytes": 39346,
+          "content_length": "39346",
+          "counts": {
+            "records": 798,
+            "timestamp_outside_hour": 1
+          },
+          "etag": "\"99b2-620c2140c3091\"",
+          "last_modified": "Wed, 28 Aug 2024 17:56:32 GMT",
+          "publisher_digest": null,
+          "schema": {
+            "conn_state": [
+              "str"
+            ],
+            "duration": [
+              "float"
+            ],
+            "history": [
+              "str"
+            ],
+            "id.orig_h": [
+              "str"
+            ],
+            "id.orig_p": [
+              "int"
+            ],
+            "id.resp_h": [
+              "str"
+            ],
+            "id.resp_p": [
+              "int"
+            ],
+            "local_orig": [
+              "bool"
+            ],
+            "local_resp": [
+              "bool"
+            ],
+            "missed_bytes": [
+              "int"
+            ],
+            "orig_bytes": [
+              "int"
+            ],
+            "orig_ip_bytes": [
+              "int"
+            ],
+            "orig_pkts": [
+              "int"
+            ],
+            "proto": [
+              "str"
+            ],
+            "resp_bytes": [
+              "int"
+            ],
+            "resp_ip_bytes": [
+              "int"
+            ],
+            "resp_pkts": [
+              "int"
+            ],
+            "service": [
+              "str"
+            ],
+            "ts": [
+              "float"
+            ],
+            "uid": [
+              "str"
+            ]
+          },
+          "sha256": "eae7e00a19c9d2f50167077566247bccc7de3fc79cfd2ab5192fe1be5e2b2c77",
+          "status": "verified_stream",
+          "url": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-1/2024-06-08/conn.15%3A00%3A00-16%3A00%3A00.log.gz"
+        },
+        "ssh": {
+          "status": "not_listed"
+        }
+      },
+      "geo": 1,
+      "listing": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-1/2024-06-08/",
+      "listing_error": null,
+      "utc_hour": 15
+    },
+    {
+      "day": "2024-06-09",
+      "files": {
+        "conn": {
+          "auth_fields": {},
+          "bytes": 39219,
+          "content_length": "39219",
+          "counts": {
+            "records": 791,
+            "timestamp_outside_hour": 6
+          },
+          "etag": "\"9933-620c4b50f3048\"",
+          "last_modified": "Wed, 28 Aug 2024 21:04:43 GMT",
+          "publisher_digest": null,
+          "schema": {
+            "conn_state": [
+              "str"
+            ],
+            "duration": [
+              "float"
+            ],
+            "history": [
+              "str"
+            ],
+            "id.orig_h": [
+              "str"
+            ],
+            "id.orig_p": [
+              "int"
+            ],
+            "id.resp_h": [
+              "str"
+            ],
+            "id.resp_p": [
+              "int"
+            ],
+            "local_orig": [
+              "bool"
+            ],
+            "local_resp": [
+              "bool"
+            ],
+            "missed_bytes": [
+              "int"
+            ],
+            "orig_bytes": [
+              "int"
+            ],
+            "orig_ip_bytes": [
+              "int"
+            ],
+            "orig_pkts": [
+              "int"
+            ],
+            "proto": [
+              "str"
+            ],
+            "resp_bytes": [
+              "int"
+            ],
+            "resp_ip_bytes": [
+              "int"
+            ],
+            "resp_pkts": [
+              "int"
+            ],
+            "service": [
+              "str"
+            ],
+            "ts": [
+              "float"
+            ],
+            "tunnel_parents": [
+              "list"
+            ],
+            "uid": [
+              "str"
+            ]
+          },
+          "sha256": "afecd9176915f77f09f92851201aefba80d71d509068c4421dcfa4d9d0cb4b36",
+          "status": "verified_stream",
+          "url": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-1/2024-06-09/conn.18%3A00%3A00-19%3A00%3A00.log.gz"
+        },
+        "ssh": {
+          "status": "not_listed"
+        }
+      },
+      "geo": 1,
+      "listing": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-1/2024-06-09/",
+      "listing_error": null,
+      "utc_hour": 18
+    },
+    {
+      "day": "2024-06-03",
+      "files": {
+        "conn": {
+          "auth_fields": {},
+          "bytes": 38751,
+          "content_length": "38751",
+          "counts": {
+            "records": 801,
+            "timestamp_outside_hour": 1
+          },
+          "etag": "\"975f-620ba0d0ec68d\"",
+          "last_modified": "Wed, 28 Aug 2024 08:21:55 GMT",
+          "publisher_digest": null,
+          "schema": {
+            "conn_state": [
+              "str"
+            ],
+            "duration": [
+              "float"
+            ],
+            "history": [
+              "str"
+            ],
+            "id.orig_h": [
+              "str"
+            ],
+            "id.orig_p": [
+              "int"
+            ],
+            "id.resp_h": [
+              "str"
+            ],
+            "id.resp_p": [
+              "int"
+            ],
+            "local_orig": [
+              "bool"
+            ],
+            "local_resp": [
+              "bool"
+            ],
+            "missed_bytes": [
+              "int"
+            ],
+            "orig_bytes": [
+              "int"
+            ],
+            "orig_ip_bytes": [
+              "int"
+            ],
+            "orig_pkts": [
+              "int"
+            ],
+            "proto": [
+              "str"
+            ],
+            "resp_bytes": [
+              "int"
+            ],
+            "resp_ip_bytes": [
+              "int"
+            ],
+            "resp_pkts": [
+              "int"
+            ],
+            "service": [
+              "str"
+            ],
+            "ts": [
+              "float"
+            ],
+            "uid": [
+              "str"
+            ]
+          },
+          "sha256": "87aa9ec3095e477043ce1ff0a47b5878c1c3b2341a495817c61b0aba25f9646e",
+          "status": "verified_stream",
+          "url": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-4/2024-06-03/conn.08%3A00%3A00-09%3A00%3A00.log.gz"
+        },
+        "ssh": {
+          "status": "not_listed"
+        }
+      },
+      "geo": 4,
+      "listing": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-4/2024-06-03/",
+      "listing_error": null,
+      "utc_hour": 8
+    },
+    {
+      "day": "2024-06-04",
+      "files": {
+        "conn": {
+          "auth_fields": {},
+          "bytes": 35599,
+          "content_length": "35599",
+          "counts": {
+            "records": 752
+          },
+          "etag": "\"8b0f-620b75ab991d5\"",
+          "last_modified": "Wed, 28 Aug 2024 05:08:53 GMT",
+          "publisher_digest": null,
+          "schema": {
+            "conn_state": [
+              "str"
+            ],
+            "duration": [
+              "float"
+            ],
+            "history": [
+              "str"
+            ],
+            "id.orig_h": [
+              "str"
+            ],
+            "id.orig_p": [
+              "int"
+            ],
+            "id.resp_h": [
+              "str"
+            ],
+            "id.resp_p": [
+              "int"
+            ],
+            "local_orig": [
+              "bool"
+            ],
+            "local_resp": [
+              "bool"
+            ],
+            "missed_bytes": [
+              "int"
+            ],
+            "orig_bytes": [
+              "int"
+            ],
+            "orig_ip_bytes": [
+              "int"
+            ],
+            "orig_pkts": [
+              "int"
+            ],
+            "proto": [
+              "str"
+            ],
+            "resp_bytes": [
+              "int"
+            ],
+            "resp_ip_bytes": [
+              "int"
+            ],
+            "resp_pkts": [
+              "int"
+            ],
+            "service": [
+              "str"
+            ],
+            "ts": [
+              "float"
+            ],
+            "uid": [
+              "str"
+            ]
+          },
+          "sha256": "79fd74eae69528d6ddb1acbac0aa6a0871d8df91bfd2f7bd92c4e9dd9ef37eda",
+          "status": "verified_stream",
+          "url": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-4/2024-06-04/conn.11%3A00%3A00-12%3A00%3A00.log.gz"
+        },
+        "ssh": {
+          "status": "not_listed"
+        }
+      },
+      "geo": 4,
+      "listing": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-4/2024-06-04/",
+      "listing_error": null,
+      "utc_hour": 11
+    },
+    {
+      "day": "2024-06-05",
+      "files": {
+        "conn": {
+          "auth_fields": {},
+          "bytes": 32745,
+          "content_length": "32745",
+          "counts": {
+            "records": 670,
+            "timestamp_outside_hour": 6
+          },
+          "etag": "\"7fe9-620b79b920765\"",
+          "last_modified": "Wed, 28 Aug 2024 05:27:01 GMT",
+          "publisher_digest": null,
+          "schema": {
+            "conn_state": [
+              "str"
+            ],
+            "duration": [
+              "float"
+            ],
+            "history": [
+              "str"
+            ],
+            "id.orig_h": [
+              "str"
+            ],
+            "id.orig_p": [
+              "int"
+            ],
+            "id.resp_h": [
+              "str"
+            ],
+            "id.resp_p": [
+              "int"
+            ],
+            "local_orig": [
+              "bool"
+            ],
+            "local_resp": [
+              "bool"
+            ],
+            "missed_bytes": [
+              "int"
+            ],
+            "orig_bytes": [
+              "int"
+            ],
+            "orig_ip_bytes": [
+              "int"
+            ],
+            "orig_pkts": [
+              "int"
+            ],
+            "proto": [
+              "str"
+            ],
+            "resp_bytes": [
+              "int"
+            ],
+            "resp_ip_bytes": [
+              "int"
+            ],
+            "resp_pkts": [
+              "int"
+            ],
+            "service": [
+              "str"
+            ],
+            "ts": [
+              "float"
+            ],
+            "uid": [
+              "str"
+            ]
+          },
+          "sha256": "327517bece8878020411851a8d9c349a7b918579d5ce8ae42efed1a62c61f5df",
+          "status": "verified_stream",
+          "url": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-4/2024-06-05/conn.14%3A00%3A00-15%3A00%3A00.log.gz"
+        },
+        "ssh": {
+          "status": "not_listed"
+        }
+      },
+      "geo": 4,
+      "listing": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-4/2024-06-05/",
+      "listing_error": null,
+      "utc_hour": 14
+    },
+    {
+      "day": "2024-06-06",
+      "files": {
+        "conn": {
+          "auth_fields": {},
+          "bytes": 39418,
+          "content_length": "39418",
+          "counts": {
+            "records": 847,
+            "timestamp_outside_hour": 3
+          },
+          "etag": "\"99fa-620b8c8f09df8\"",
+          "last_modified": "Wed, 28 Aug 2024 06:51:17 GMT",
+          "publisher_digest": null,
+          "schema": {
+            "conn_state": [
+              "str"
+            ],
+            "duration": [
+              "float"
+            ],
+            "history": [
+              "str"
+            ],
+            "id.orig_h": [
+              "str"
+            ],
+            "id.orig_p": [
+              "int"
+            ],
+            "id.resp_h": [
+              "str"
+            ],
+            "id.resp_p": [
+              "int"
+            ],
+            "local_orig": [
+              "bool"
+            ],
+            "local_resp": [
+              "bool"
+            ],
+            "missed_bytes": [
+              "int"
+            ],
+            "orig_bytes": [
+              "int"
+            ],
+            "orig_ip_bytes": [
+              "int"
+            ],
+            "orig_pkts": [
+              "int"
+            ],
+            "proto": [
+              "str"
+            ],
+            "resp_bytes": [
+              "int"
+            ],
+            "resp_ip_bytes": [
+              "int"
+            ],
+            "resp_pkts": [
+              "int"
+            ],
+            "service": [
+              "str"
+            ],
+            "ts": [
+              "float"
+            ],
+            "uid": [
+              "str"
+            ]
+          },
+          "sha256": "ba72974c8e6e8a113789594739baa4d3a0d5cbb1d36776a7e49dbe7dfa3c3b6b",
+          "status": "verified_stream",
+          "url": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-4/2024-06-06/conn.17%3A00%3A00-18%3A00%3A00.log.gz"
+        },
+        "ssh": {
+          "status": "not_listed"
+        }
+      },
+      "geo": 4,
+      "listing": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-4/2024-06-06/",
+      "listing_error": null,
+      "utc_hour": 17
+    },
+    {
+      "day": "2024-06-07",
+      "files": {
+        "conn": {
+          "auth_fields": {},
+          "bytes": 39131,
+          "content_length": "39131",
+          "counts": {
+            "records": 831
+          },
+          "etag": "\"98db-620b73efcb2bb\"",
+          "last_modified": "Wed, 28 Aug 2024 05:01:08 GMT",
+          "publisher_digest": null,
+          "schema": {
+            "conn_state": [
+              "str"
+            ],
+            "duration": [
+              "float"
+            ],
+            "history": [
+              "str"
+            ],
+            "id.orig_h": [
+              "str"
+            ],
+            "id.orig_p": [
+              "int"
+            ],
+            "id.resp_h": [
+              "str"
+            ],
+            "id.resp_p": [
+              "int"
+            ],
+            "local_orig": [
+              "bool"
+            ],
+            "local_resp": [
+              "bool"
+            ],
+            "missed_bytes": [
+              "int"
+            ],
+            "orig_bytes": [
+              "int"
+            ],
+            "orig_ip_bytes": [
+              "int"
+            ],
+            "orig_pkts": [
+              "int"
+            ],
+            "proto": [
+              "str"
+            ],
+            "resp_bytes": [
+              "int"
+            ],
+            "resp_ip_bytes": [
+              "int"
+            ],
+            "resp_pkts": [
+              "int"
+            ],
+            "service": [
+              "str"
+            ],
+            "ts": [
+              "float"
+            ],
+            "uid": [
+              "str"
+            ]
+          },
+          "sha256": "a908d58eb78151b953b09c6018c927b6d22341d31bbbc33848abfb47216d1a94",
+          "status": "verified_stream",
+          "url": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-4/2024-06-07/conn.20%3A00%3A00-21%3A00%3A00.log.gz"
+        },
+        "ssh": {
+          "status": "not_listed"
+        }
+      },
+      "geo": 4,
+      "listing": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-4/2024-06-07/",
+      "listing_error": null,
+      "utc_hour": 20
+    },
+    {
+      "day": "2024-06-08",
+      "files": {
+        "conn": {
+          "auth_fields": {},
+          "bytes": 38480,
+          "content_length": "38480",
+          "counts": {
+            "records": 807,
+            "timestamp_outside_hour": 2
+          },
+          "etag": "\"9650-620b66af818e4\"",
+          "last_modified": "Wed, 28 Aug 2024 04:01:51 GMT",
+          "publisher_digest": null,
+          "schema": {
+            "conn_state": [
+              "str"
+            ],
+            "duration": [
+              "float"
+            ],
+            "history": [
+              "str"
+            ],
+            "id.orig_h": [
+              "str"
+            ],
+            "id.orig_p": [
+              "int"
+            ],
+            "id.resp_h": [
+              "str"
+            ],
+            "id.resp_p": [
+              "int"
+            ],
+            "local_orig": [
+              "bool"
+            ],
+            "local_resp": [
+              "bool"
+            ],
+            "missed_bytes": [
+              "int"
+            ],
+            "orig_bytes": [
+              "int"
+            ],
+            "orig_ip_bytes": [
+              "int"
+            ],
+            "orig_pkts": [
+              "int"
+            ],
+            "proto": [
+              "str"
+            ],
+            "resp_bytes": [
+              "int"
+            ],
+            "resp_ip_bytes": [
+              "int"
+            ],
+            "resp_pkts": [
+              "int"
+            ],
+            "service": [
+              "str"
+            ],
+            "ts": [
+              "float"
+            ],
+            "uid": [
+              "str"
+            ]
+          },
+          "sha256": "06d5d2615bea51e976d71c86739fb5c778c461eace01d3f101c55b4500d9b53b",
+          "status": "verified_stream",
+          "url": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-4/2024-06-08/conn.23%3A00%3A00-00%3A00%3A00.log.gz"
+        },
+        "ssh": {
+          "status": "not_listed"
+        }
+      },
+      "geo": 4,
+      "listing": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-4/2024-06-08/",
+      "listing_error": null,
+      "utc_hour": 23
+    },
+    {
+      "day": "2024-06-09",
+      "files": {
+        "conn": {
+          "auth_fields": {},
+          "bytes": 43415,
+          "content_length": "43415",
+          "counts": {
+            "records": 954,
+            "timestamp_outside_hour": 25
+          },
+          "etag": "\"a997-620b91a23e77e\"",
+          "last_modified": "Wed, 28 Aug 2024 07:13:59 GMT",
+          "publisher_digest": null,
+          "schema": {
+            "conn_state": [
+              "str"
+            ],
+            "duration": [
+              "float"
+            ],
+            "history": [
+              "str"
+            ],
+            "id.orig_h": [
+              "str"
+            ],
+            "id.orig_p": [
+              "int"
+            ],
+            "id.resp_h": [
+              "str"
+            ],
+            "id.resp_p": [
+              "int"
+            ],
+            "local_orig": [
+              "bool"
+            ],
+            "local_resp": [
+              "bool"
+            ],
+            "missed_bytes": [
+              "int"
+            ],
+            "orig_bytes": [
+              "int"
+            ],
+            "orig_ip_bytes": [
+              "int"
+            ],
+            "orig_pkts": [
+              "int"
+            ],
+            "proto": [
+              "str"
+            ],
+            "resp_bytes": [
+              "int"
+            ],
+            "resp_ip_bytes": [
+              "int"
+            ],
+            "resp_pkts": [
+              "int"
+            ],
+            "service": [
+              "str"
+            ],
+            "ts": [
+              "float"
+            ],
+            "uid": [
+              "str"
+            ]
+          },
+          "sha256": "293e3fe7418983da495d6494cc1c59f321048c7fef0584bad23d6b7f40725953",
+          "status": "verified_stream",
+          "url": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-4/2024-06-09/conn.02%3A00%3A00-03%3A00%3A00.log.gz"
+        },
+        "ssh": {
+          "status": "not_listed"
+        }
+      },
+      "geo": 4,
+      "listing": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-4/2024-06-09/",
+      "listing_error": null,
+      "utc_hour": 2
+    },
+    {
+      "day": "2024-06-03",
+      "files": {
+        "conn": {
+          "auth_fields": {},
+          "bytes": 23491,
+          "content_length": "23491",
+          "counts": {
+            "records": 471
+          },
+          "etag": "\"5bc3-620d75f7edc7a\"",
+          "last_modified": "Thu, 29 Aug 2024 19:20:52 GMT",
+          "publisher_digest": null,
+          "schema": {
+            "conn_state": [
+              "str"
+            ],
+            "duration": [
+              "float"
+            ],
+            "history": [
+              "str"
+            ],
+            "id.orig_h": [
+              "str"
+            ],
+            "id.orig_p": [
+              "int"
+            ],
+            "id.resp_h": [
+              "str"
+            ],
+            "id.resp_p": [
+              "int"
+            ],
+            "local_orig": [
+              "bool"
+            ],
+            "local_resp": [
+              "bool"
+            ],
+            "missed_bytes": [
+              "int"
+            ],
+            "orig_bytes": [
+              "int"
+            ],
+            "orig_ip_bytes": [
+              "int"
+            ],
+            "orig_pkts": [
+              "int"
+            ],
+            "proto": [
+              "str"
+            ],
+            "resp_bytes": [
+              "int"
+            ],
+            "resp_ip_bytes": [
+              "int"
+            ],
+            "resp_pkts": [
+              "int"
+            ],
+            "service": [
+              "str"
+            ],
+            "ts": [
+              "float"
+            ],
+            "uid": [
+              "str"
+            ]
+          },
+          "sha256": "2ed2732930c5060217972788c9315178b481c115625555612ea6cf15a863c46e",
+          "status": "verified_stream",
+          "url": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-9/2024-06-03/conn.16%3A00%3A00-17%3A00%3A00.log.gz"
+        },
+        "ssh": {
+          "status": "not_listed"
+        }
+      },
+      "geo": 9,
+      "listing": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-9/2024-06-03/",
+      "listing_error": null,
+      "utc_hour": 16
+    },
+    {
+      "day": "2024-06-04",
+      "files": {
+        "conn": {
+          "status": "listing_unavailable"
+        },
+        "ssh": {
+          "status": "listing_unavailable"
+        }
+      },
+      "geo": 9,
+      "listing": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-9/2024-06-04/",
+      "listing_error": "TimeoutError",
+      "utc_hour": 19
+    },
+    {
+      "day": "2024-06-05",
+      "files": {
+        "conn": {
+          "status": "listing_unavailable"
+        },
+        "ssh": {
+          "status": "listing_unavailable"
+        }
+      },
+      "geo": 9,
+      "listing": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-9/2024-06-05/",
+      "listing_error": "TimeoutError",
+      "utc_hour": 22
+    },
+    {
+      "day": "2024-06-06",
+      "files": {
+        "conn": {
+          "status": "listing_unavailable"
+        },
+        "ssh": {
+          "status": "listing_unavailable"
+        }
+      },
+      "geo": 9,
+      "listing": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-9/2024-06-06/",
+      "listing_error": "TimeoutError",
+      "utc_hour": 1
+    },
+    {
+      "day": "2024-06-07",
+      "files": {
+        "conn": {
+          "status": "listing_unavailable"
+        },
+        "ssh": {
+          "status": "listing_unavailable"
+        }
+      },
+      "geo": 9,
+      "listing": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-9/2024-06-07/",
+      "listing_error": "TimeoutError",
+      "utc_hour": 4
+    },
+    {
+      "day": "2024-06-08",
+      "files": {
+        "conn": {
+          "status": "listing_unavailable"
+        },
+        "ssh": {
+          "status": "listing_unavailable"
+        }
+      },
+      "geo": 9,
+      "listing": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-9/2024-06-08/",
+      "listing_error": "TimeoutError",
+      "utc_hour": 7
+    },
+    {
+      "day": "2024-06-09",
+      "files": {
+        "conn": {
+          "status": "listing_unavailable"
+        },
+        "ssh": {
+          "status": "listing_unavailable"
+        }
+      },
+      "geo": 9,
+      "listing": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Hornet-65-Niner/zeek/Honeypot-Cloud-DigitalOcean-Geo-9/2024-06-09/",
+      "listing_error": "TimeoutError",
+      "utc_hour": 10
+    }
+  ]
+}

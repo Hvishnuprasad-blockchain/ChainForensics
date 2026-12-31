@@ -1,0 +1,28 @@
+........................................................................ [ 57%]
+......................................................                   [100%]
+=============================== warnings summary ===============================
+../../../../home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.4-final-0 ________________
+
+Name                                Stmts   Miss  Cover   Missing
+-----------------------------------------------------------------
+cf_v2/tx_firewall/__init__.py           0      0   100%
+cf_v2/tx_firewall/abi_registry.py      53      3    94%   70, 76, 94
+cf_v2/tx_firewall/decoder.py          115      8    93%   62, 65, 73, 114, 122, 133, 146, 152
+cf_v2/tx_firewall/launch.py            66     20    70%   24, 29, 31, 37, 39, 44, 48, 63-64, 69-83, 87
+cf_v2/tx_firewall/proxy.py            294     33    89%   46, 70, 97, 121, 131, 139, 184, 186, 208-215, 223, 234-235, 289, 302-303, 321-322, 335, 342-343, 357-360, 372-373
+-----------------------------------------------------------------
+TOTAL                                 528     64    88%
+============================= slowest 5 durations ==============================
+3.56s setup    tests_v2/test_v9_proxy.py::test_web3_client_against_disposable_hardhat
+0.81s call     tests_v2/test_v9_proxy.py::test_web3_client_against_disposable_hardhat
+0.50s call     tests_v2/test_hashing_rule.py::test_v2_hashing_rule
+0.03s teardown tests_v2/test_v9_proxy.py::test_web3_client_against_disposable_hardhat
+0.03s call     tests_v2/test_v9_proxy.py::test_failures_are_correlated_without_retry[oversized]
+126 passed, 1 warning in 11.40s
+Exit code 0

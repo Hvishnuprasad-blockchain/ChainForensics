@@ -1,0 +1,31 @@
+{
+  "golden_cases": 10,
+  "golden_match": true,
+  "dashboard": {
+    "session": 204,
+    "trigger": 200,
+    "poll": 200,
+    "incident_fields_preserved": true
+  },
+  "latency": {
+    "environment": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "workload": "persistent loopback HTTP/1.1 GET /health, alternating order, one request at a time",
+    "samples_per_lane": 80,
+    "warmup_per_lane": 20,
+    "milliseconds": {
+      "direct": {
+        "mean": 24.7258534875,
+        "p95": 46.859939
+      },
+      "proxied": {
+        "mean": 50.7068183125,
+        "p95": 95.140761
+      },
+      "added": {
+        "mean": 25.980964824999997,
+        "p95": 90.50172400000001
+      }
+    }
+  }
+}

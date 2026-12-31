@@ -1,0 +1,548 @@
+started=2026-12-31T05:28:59,779488806+00:00
+Running as unit: run-p9128-i9406.service; invocation ID: a87575f6810b4259973a4c45222896c8
+candidate=397ea93df5615821d166f1a3427d9141e1d82a9c tree=943f27908a78b92be0c2d74a301efa4c3ab5b68a runtime=2ef9f947523fc5fd1511132c669599d8c089f296 lane=focused
+200000 100000
+4294967296
+0
+Cpus_allowed_list:	0-1
+2026-12-31T05:29:03,557483023+00:00
+some avg10=3.79 avg60=2.18 avg300=1.01 total=86343191
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.03 avg60=0.09 avg300=0.06 total=9959357
+full avg10=0.03 avg60=0.09 avg300=0.06 total=9775080
+usage_usec 760372
+user_usec 59804
+system_usec 700568
+nice_usec 0
+nr_periods 38
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+5177344
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+scratch=/dev/shm/cf-v9-final.KZeFa8
+Focused p95 exception: historical evidence at 253fa1d; one deselected benchmark receives no pass credit.
+........................................................................ [ 16%]
+........................................................................ [ 33%]
+........................................................................ [ 49%]
+........................................................................ [ 66%]
+........................................................................ [ 83%]
+........................................................................ [ 99%]
+.                                                                        [100%]
+=============================== warnings summary ===============================
+../../../../home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+____________ test_default_off_remains_inert_and_enforce_unavailable ____________
+----------------------------- Captured stderr call -----------------------------
+Enforce unavailable: V9 authorization, policy execution and anchoring are incomplete.
+________________ test_sixteen_parallel_redemptions_and_restart _________________
+----------------------------- Captured stdout call -----------------------------
+16-way approval fixture: 1 consumed, 15 replay rejections, 0 admission gaps
+______________ test_launcher_explicit_enrollment_and_default_off _______________
+----------------------------- Captured stderr call -----------------------------
+Enforce unavailable: V9 authorization, policy execution and anchoring are incomplete.
+_____________________ test_actual_chain_anchor_tick_budget _____________________
+----------------------------- Captured stdout call -----------------------------
+anchor finality n=5 at 1 decision/s and 1 s blocks, median=3.066s p95=3.113s p99=3.113s max=3.113s max_worker_step=0.055s errors=0
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.4-final-0 ________________
+
+Name                                Stmts   Miss  Cover
+-------------------------------------------------------
+cf_v2/tx_firewall/__init__.py           0      0   100%
+cf_v2/tx_firewall/abi_registry.py      53      3    94%
+cf_v2/tx_firewall/anchor.py           329     37    89%
+cf_v2/tx_firewall/api.py              181     27    85%
+cf_v2/tx_firewall/approval.py         290     24    92%
+cf_v2/tx_firewall/decoder.py          115      8    93%
+cf_v2/tx_firewall/guardian.py         101     12    88%
+cf_v2/tx_firewall/journal.py          119     10    92%
+cf_v2/tx_firewall/launch.py            80     22    72%
+cf_v2/tx_firewall/migration.py         45      0   100%
+cf_v2/tx_firewall/policy.py            92      4    96%
+cf_v2/tx_firewall/proxy.py            339     36    89%
+cf_v2/tx_firewall/rate_limit.py        18      0   100%
+cf_v2/tx_firewall/rules.py            134      9    93%
+cf_v2/tx_firewall/simulation.py        55      2    96%
+-------------------------------------------------------
+TOTAL                                1951    194    90%
+Coverage JSON written to file /mnt/d/project copy/ChainForensics/baseline/v9-experimental/successor-20261231-myb4fxhv/focused/coverage.json
+Required test coverage of 85% reached. Total coverage: 90.06%
+=========================== short test summary info ============================
+PASSED tests_v2/test_v9_proxy.py::test_unavailable_enforce_and_default_off
+PASSED tests_v2/test_v9_proxy.py::test_upstream_must_be_numeric_loopback[https://127.0.0.1:8545]
+PASSED tests_v2/test_v9_proxy.py::test_upstream_must_be_numeric_loopback[http://localhost:8545]
+PASSED tests_v2/test_v9_proxy.py::test_upstream_must_be_numeric_loopback[http://192.0.2.1:8545]
+PASSED tests_v2/test_v9_proxy.py::test_upstream_must_be_numeric_loopback[http://127.0.0.1:8545/path]
+PASSED tests_v2/test_v9_proxy.py::test_upstream_must_be_numeric_loopback[http://127.0.0.1:8545/?redirect=x]
+PASSED tests_v2/test_v9_proxy.py::test_transport_batch_and_notifications
+PASSED tests_v2/test_v9_proxy.py::test_malformed_and_oversized_requests[{--32700-200]
+PASSED tests_v2/test_v9_proxy.py::test_malformed_and_oversized_requests[{"id":1,"id":2}--32700-200]
+PASSED tests_v2/test_v9_proxy.py::test_malformed_and_oversized_requests[[]--32600-200]
+PASSED tests_v2/test_v9_proxy.py::test_malformed_and_oversized_requests[{"jsonrpc":"2.0","method":"eth_call","id":true}--32600-200]
+PASSED tests_v2/test_v9_proxy.py::test_malformed_and_oversized_requests[{"jsonrpc":"2.0","method":"eth_call","id":1,"params":4}--32602-200]
+PASSED tests_v2/test_v9_proxy.py::test_malformed_and_oversized_requests[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]--32700-200]
+PASSED tests_v2/test_v9_proxy.py::test_malformed_and_oversized_requests[raw6--32600-413]
+PASSED tests_v2/test_v9_proxy.py::test_malformed_and_oversized_requests[[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]--32600-413]
+PASSED tests_v2/test_v9_proxy.py::test_failures_are_correlated_without_retry[mismatch]
+PASSED tests_v2/test_v9_proxy.py::test_failures_are_correlated_without_retry[redirect]
+PASSED tests_v2/test_v9_proxy.py::test_failures_are_correlated_without_retry[oversized]
+PASSED tests_v2/test_v9_proxy.py::test_failures_are_correlated_without_retry[transport]
+PASSED tests_v2/test_v9_proxy.py::test_failures_are_correlated_without_retry[rpc_error]
+PASSED tests_v2/test_v9_proxy.py::test_authentication_host_and_method_isolation
+PASSED tests_v2/test_v9_proxy.py::test_monitor_never_waits_for_observation_and_reports_gap
+PASSED tests_v2/test_v9_proxy.py::test_pass_through_inventory[eth_accounts]
+PASSED tests_v2/test_v9_proxy.py::test_pass_through_inventory[eth_blockNumber]
+PASSED tests_v2/test_v9_proxy.py::test_pass_through_inventory[eth_call]
+PASSED tests_v2/test_v9_proxy.py::test_pass_through_inventory[eth_chainId]
+PASSED tests_v2/test_v9_proxy.py::test_pass_through_inventory[eth_estimateGas]
+PASSED tests_v2/test_v9_proxy.py::test_pass_through_inventory[eth_feeHistory]
+PASSED tests_v2/test_v9_proxy.py::test_pass_through_inventory[eth_gasPrice]
+PASSED tests_v2/test_v9_proxy.py::test_pass_through_inventory[eth_getBalance]
+PASSED tests_v2/test_v9_proxy.py::test_pass_through_inventory[eth_getBlockByHash]
+PASSED tests_v2/test_v9_proxy.py::test_pass_through_inventory[eth_getBlockByNumber]
+PASSED tests_v2/test_v9_proxy.py::test_pass_through_inventory[eth_getCode]
+PASSED tests_v2/test_v9_proxy.py::test_pass_through_inventory[eth_getLogs]
+PASSED tests_v2/test_v9_proxy.py::test_pass_through_inventory[eth_getTransactionByHash]
+PASSED tests_v2/test_v9_proxy.py::test_pass_through_inventory[eth_getTransactionCount]
+PASSED tests_v2/test_v9_proxy.py::test_pass_through_inventory[eth_getTransactionReceipt]
+PASSED tests_v2/test_v9_proxy.py::test_pass_through_inventory[eth_maxPriorityFeePerGas]
+PASSED tests_v2/test_v9_proxy.py::test_pass_through_inventory[net_version]
+PASSED tests_v2/test_v9_proxy.py::test_pass_through_inventory[web3_clientVersion]
+PASSED tests_v2/test_v9_proxy.py::test_upstream_startup_enrollment_and_stale_state[False]
+PASSED tests_v2/test_v9_proxy.py::test_upstream_startup_enrollment_and_stale_state[True]
+PASSED tests_v2/test_v9_proxy.py::test_web3_client_against_disposable_hardhat
+PASSED tests_v2/test_v9_decoder.py::test_raw_and_managed_types[0]
+PASSED tests_v2/test_v9_decoder.py::test_raw_and_managed_types[1]
+PASSED tests_v2/test_v9_decoder.py::test_raw_and_managed_types[2]
+PASSED tests_v2/test_v9_decoder.py::test_managed_rejections[field0-DECODE_AMBIGUOUS]
+PASSED tests_v2/test_v9_decoder.py::test_managed_rejections[field1-UNSUPPORTED_FORMAT]
+PASSED tests_v2/test_v9_decoder.py::test_managed_rejections[field2-DECODE_AMBIGUOUS]
+PASSED tests_v2/test_v9_decoder.py::test_managed_rejections[field3-DECODE_MALFORMED]
+PASSED tests_v2/test_v9_decoder.py::test_managed_rejections[field4-DECODE_MALFORMED]
+PASSED tests_v2/test_v9_decoder.py::test_managed_rejections[field5-CHAIN_SCOPE_MISMATCH]
+PASSED tests_v2/test_v9_decoder.py::test_managed_rejections[field6-DECODE_MALFORMED]
+PASSED tests_v2/test_v9_decoder.py::test_managed_rejections[field7-UNSUPPORTED_INTERACTION]
+PASSED tests_v2/test_v9_decoder.py::test_managed_rejections[field8-UNSUPPORTED_FORMAT]
+PASSED tests_v2/test_v9_decoder.py::test_raw_rejections[0x03ff-UNSUPPORTED_FORMAT]
+PASSED tests_v2/test_v9_decoder.py::test_raw_rejections[0x04ff-UNSUPPORTED_FORMAT]
+PASSED tests_v2/test_v9_decoder.py::test_raw_rejections[0x-DECODE_MALFORMED]
+PASSED tests_v2/test_v9_decoder.py::test_raw_rejections[0x0123-DECODE_MALFORMED]
+PASSED tests_v2/test_v9_decoder.py::test_raw_rejections[0x80-DECODE_MALFORMED]
+PASSED tests_v2/test_v9_decoder.py::test_raw_rejections[0x c0-DECODE_MALFORMED]
+PASSED tests_v2/test_v9_decoder.py::test_raw_chain_unbound
+PASSED tests_v2/test_v9_decoder.py::test_registered_selectors[erc20-approve(address,uint256)-values0-roles0]
+PASSED tests_v2/test_v9_decoder.py::test_registered_selectors[erc20-increaseAllowance(address,uint256)-values1-roles1]
+PASSED tests_v2/test_v9_decoder.py::test_registered_selectors[erc20-transfer(address,uint256)-values2-roles2]
+PASSED tests_v2/test_v9_decoder.py::test_registered_selectors[erc20-transferFrom(address,address,uint256)-values3-roles3]
+PASSED tests_v2/test_v9_decoder.py::test_registered_selectors[erc721-transferFrom(address,address,uint256)-values4-roles4]
+PASSED tests_v2/test_v9_decoder.py::test_registered_selectors[erc721-approve(address,uint256)-values5-roles5]
+PASSED tests_v2/test_v9_decoder.py::test_registered_selectors[erc721-setApprovalForAll(address,bool)-values6-roles6]
+PASSED tests_v2/test_v9_decoder.py::test_registered_selectors[erc1155-setApprovalForAll(address,bool)-values7-roles7]
+PASSED tests_v2/test_v9_decoder.py::test_registered_selectors[erc721-safeTransferFrom(address,address,uint256)-values8-roles8]
+PASSED tests_v2/test_v9_decoder.py::test_registered_selectors[erc721-safeTransferFrom(address,address,uint256,bytes)-values9-roles9]
+PASSED tests_v2/test_v9_decoder.py::test_registered_selectors[erc1155-safeTransferFrom(address,address,uint256,uint256,bytes)-values10-roles10]
+PASSED tests_v2/test_v9_decoder.py::test_native_and_unsupported_interactions
+PASSED tests_v2/test_v9_rules.py::test_verdict_oracle[changes0-typed0-10-4-None-None-allow-reasons0-faults0]
+PASSED tests_v2/test_v9_rules.py::test_verdict_oracle[changes1-typed1-0-1-None-None-block-reasons1-faults1]
+PASSED tests_v2/test_v9_rules.py::test_verdict_oracle[changes2-typed2-0-1-None-None-block-reasons2-faults2]
+PASSED tests_v2/test_v9_rules.py::test_verdict_oracle[changes3-typed3-0-1-None-None-block-reasons3-faults3]
+PASSED tests_v2/test_v9_rules.py::test_verdict_oracle[changes4-typed4-0-1-None-None-block-reasons4-faults4]
+PASSED tests_v2/test_v9_rules.py::test_verdict_oracle[changes5-typed5-0-1-None-None-block-reasons5-faults5]
+PASSED tests_v2/test_v9_rules.py::test_verdict_oracle[changes6-typed6-0-1-None-None-block-reasons6-faults6]
+PASSED tests_v2/test_v9_rules.py::test_verdict_oracle[changes7-typed7-0-1-None-None-allow-reasons7-faults7]
+PASSED tests_v2/test_v9_rules.py::test_verdict_oracle[changes8-typed8-0-1-None-None-block-reasons8-faults8]
+PASSED tests_v2/test_v9_rules.py::test_verdict_oracle[changes9-typed9-0-1-None-None-allow-reasons9-faults9]
+PASSED tests_v2/test_v9_rules.py::test_verdict_oracle[changes10-typed10-0-1-None-None-allow-reasons10-faults10]
+PASSED tests_v2/test_v9_rules.py::test_verdict_oracle[changes11-typed11-0-1-115792089237316195423570985008687907853269984665640564039457584007913129639935-None-block-reasons11-faults11]
+PASSED tests_v2/test_v9_rules.py::test_verdict_oracle[changes12-typed12-0-1-None-None-None-reasons12-faults12]
+PASSED tests_v2/test_v9_rules.py::test_verdict_oracle[changes13-typed13-0-1-None-None-None-reasons13-faults13]
+PASSED tests_v2/test_v9_rules.py::test_verdict_oracle[changes14-typed14-0-1-None-None-warn-reasons14-faults14]
+PASSED tests_v2/test_v9_rules.py::test_verdict_oracle[changes15-typed15-0-1-None-None-allow-reasons15-faults15]
+PASSED tests_v2/test_v9_rules.py::test_verdict_oracle[changes16-typed16-0-1-None-None-allow-reasons16-faults16]
+PASSED tests_v2/test_v9_rules.py::test_verdict_oracle[changes17-typed17-0-1-None-None-None-reasons17-faults17]
+PASSED tests_v2/test_v9_rules.py::test_verdict_oracle[changes18-typed18-11-1-None-None-block-reasons18-faults18]
+PASSED tests_v2/test_v9_rules.py::test_verdict_oracle[changes19-typed19-0-1-None-None-block-reasons19-faults19]
+PASSED tests_v2/test_v9_rules.py::test_verdict_oracle[changes20-typed20-0-1-None-None-allow-reasons20-faults20]
+PASSED tests_v2/test_v9_rules.py::test_verdict_oracle[changes21-typed21-0-1-None-None-None-reasons21-faults21]
+PASSED tests_v2/test_v9_rules.py::test_verdict_oracle[changes22-typed22-0-1-None-None-allow-reasons22-faults22]
+PASSED tests_v2/test_v9_rules.py::test_verdict_oracle[changes23-typed23-0-5-None-None-block-reasons23-faults23]
+PASSED tests_v2/test_v9_rules.py::test_verdict_oracle[changes24-typed24-0-None-None-None-None-reasons24-faults24]
+PASSED tests_v2/test_v9_rules.py::test_verdict_oracle[changes25-typed25-0-1-None-reverted-warn-reasons25-faults25]
+PASSED tests_v2/test_v9_rules.py::test_verdict_oracle[changes26-typed26-0-1-None-false-warn-reasons26-faults26]
+PASSED tests_v2/test_v9_rules.py::test_verdict_oracle[changes27-typed27-0-1-None-unavailable-warn-reasons27-faults27]
+PASSED tests_v2/test_v9_rules.py::test_verdict_oracle[changes28-typed28-0-1-None-unavailable-None-reasons28-faults28]
+PASSED tests_v2/test_v9_rules.py::test_verdict_oracle[changes29-typed29-0-1-None-success-allow-reasons29-faults29]
+PASSED tests_v2/test_v9_rules.py::test_verdict_oracle[changes30-None-0-1-None-None-block-reasons30-faults30]
+PASSED tests_v2/test_v9_rules.py::test_fw03_allowlisted_spender_preserves_independent_conditions[approve-0]
+PASSED tests_v2/test_v9_rules.py::test_fw03_allowlisted_spender_preserves_independent_conditions[approve-1]
+PASSED tests_v2/test_v9_rules.py::test_fw03_allowlisted_spender_preserves_independent_conditions[approve-100]
+PASSED tests_v2/test_v9_rules.py::test_fw03_allowlisted_spender_preserves_independent_conditions[approve-101]
+PASSED tests_v2/test_v9_rules.py::test_fw03_allowlisted_spender_preserves_independent_conditions[approve-115792089237316195423570985008687907853269984665640564039457584007913129639934]
+PASSED tests_v2/test_v9_rules.py::test_fw03_allowlisted_spender_preserves_independent_conditions[approve-115792089237316195423570985008687907853269984665640564039457584007913129639935]
+PASSED tests_v2/test_v9_rules.py::test_fw03_allowlisted_spender_preserves_independent_conditions[increaseAllowance-0]
+PASSED tests_v2/test_v9_rules.py::test_fw03_allowlisted_spender_preserves_independent_conditions[increaseAllowance-1]
+PASSED tests_v2/test_v9_rules.py::test_fw03_allowlisted_spender_preserves_independent_conditions[increaseAllowance-100]
+PASSED tests_v2/test_v9_rules.py::test_fw03_allowlisted_spender_preserves_independent_conditions[increaseAllowance-101]
+PASSED tests_v2/test_v9_rules.py::test_fw03_allowlisted_spender_preserves_independent_conditions[increaseAllowance-115792089237316195423570985008687907853269984665640564039457584007913129639934]
+PASSED tests_v2/test_v9_rules.py::test_fw03_allowlisted_spender_preserves_independent_conditions[increaseAllowance-115792089237316195423570985008687907853269984665640564039457584007913129639935]
+PASSED tests_v2/test_v9_rules.py::test_fw03_allowlisted_spender_preserves_independent_conditions[setApprovalForAll-0]
+PASSED tests_v2/test_v9_rules.py::test_fw03_allowlisted_spender_preserves_independent_conditions[setApprovalForAll-1]
+PASSED tests_v2/test_v9_rules.py::test_fw03_allowlisted_spender_preserves_independent_conditions[setApprovalForAll-100]
+PASSED tests_v2/test_v9_rules.py::test_fw03_allowlisted_spender_preserves_independent_conditions[setApprovalForAll-101]
+PASSED tests_v2/test_v9_rules.py::test_fw03_allowlisted_spender_preserves_independent_conditions[setApprovalForAll-115792089237316195423570985008687907853269984665640564039457584007913129639934]
+PASSED tests_v2/test_v9_rules.py::test_fw03_allowlisted_spender_preserves_independent_conditions[setApprovalForAll-115792089237316195423570985008687907853269984665640564039457584007913129639935]
+PASSED tests_v2/test_v9_rules.py::test_conflicting_rules_have_stable_order_and_primary_reason
+PASSED tests_v2/test_v9_rules.py::test_concurrent_journal_and_rate_restart
+PASSED tests_v2/test_v9_rules.py::test_forward_wall_clock_jump_does_not_clear_rate_window
+PASSED tests_v2/test_v9_rules.py::test_atomic_rollback_local_verification_and_schema
+PASSED tests_v2/test_v9_rules.py::test_pinned_simulation_results[reply0-false]
+PASSED tests_v2/test_v9_rules.py::test_pinned_simulation_results[reply1-success]
+PASSED tests_v2/test_v9_rules.py::test_pinned_simulation_results[reply2-unavailable]
+PASSED tests_v2/test_v9_rules.py::test_pinned_simulation_results[reply3-unavailable]
+PASSED tests_v2/test_v9_rules.py::test_pinned_simulation_results[reply4-reverted]
+PASSED tests_v2/test_v9_rules.py::test_pinned_simulation_results[reply5-reverted]
+PASSED tests_v2/test_v9_rules.py::test_pinned_simulation_results[reply6-unavailable]
+PASSED tests_v2/test_v9_rules.py::test_simulation_bound_and_post_increase
+PASSED tests_v2/test_v9_rules.py::test_monitor_independent_of_simulation_and_journal[False]
+PASSED tests_v2/test_v9_rules.py::test_monitor_independent_of_simulation_and_journal[True]
+PASSED tests_v2/test_v9_rules.py::test_real_loopback_simulation_and_state_recheck
+PASSED tests_v2/test_v9_rules.py::test_default_off_remains_inert_and_enforce_unavailable
+PASSED tests_v2/test_v9_rules.py::test_reorganized_sample_discards_simulation_and_preserves_independent_match
+PASSED tests_v2/test_v9_policy.py::test_incident_policy_matrix[alert-drain_pattern-Medium-0.70-False-AUTO-recommended]
+PASSED tests_v2/test_v9_policy.py::test_incident_policy_matrix[alert-drain_pattern-High-0.6999-False-AUTO-abstain]
+PASSED tests_v2/test_v9_policy.py::test_incident_policy_matrix[alert-port_scan-Low-0.99-False-AUTO-abstain]
+PASSED tests_v2/test_v9_policy.py::test_incident_policy_matrix[alert-unknown-High-0.99-False-AUTO-abstain]
+PASSED tests_v2/test_v9_policy.py::test_incident_policy_matrix[guardian_pause-drain_pattern-Critical-0.95-True-AUTO-recommended]
+PASSED tests_v2/test_v9_policy.py::test_incident_policy_matrix[guardian_pause-key_compromise_indicator-Critical-0.95-False-AUTO-abstain]
+PASSED tests_v2/test_v9_policy.py::test_incident_policy_matrix[guardian_pause-key_compromise_indicator-High-0.99-True-AUTO-abstain]
+PASSED tests_v2/test_v9_policy.py::test_incident_policy_matrix[guardian_pause-key_compromise_indicator-Critical-0.9499-True-AUTO-abstain]
+PASSED tests_v2/test_v9_policy.py::test_incident_policy_matrix[guardian_pause-unlimited_approval-Critical-0.99-True-AUTO-abstain]
+PASSED tests_v2/test_v9_policy.py::test_incident_policy_matrix[revoke_approval-unlimited_approval-High-0.90-False-APPROVAL-recommended]
+PASSED tests_v2/test_v9_policy.py::test_incident_policy_matrix[revoke_approval-drain_pattern-Critical-0.90-False-APPROVAL-recommended]
+PASSED tests_v2/test_v9_policy.py::test_incident_policy_matrix[revoke_approval-drain_pattern-Medium-1-False-APPROVAL-abstain]
+PASSED tests_v2/test_v9_policy.py::test_incident_policy_matrix[revoke_approval-drain_pattern-Critical-0.8999-False-APPROVAL-abstain]
+PASSED tests_v2/test_v9_policy.py::test_incident_policy_matrix[revoke_approval-key_compromise_indicator-Critical-1-False-APPROVAL-abstain]
+PASSED tests_v2/test_v9_policy.py::test_incident_policy_matrix[broader_block-drain_pattern-High-0.90-False-APPROVAL-recommended]
+PASSED tests_v2/test_v9_policy.py::test_incident_policy_matrix[broader_block-unlimited_approval-Critical-0.90-False-APPROVAL-recommended]
+PASSED tests_v2/test_v9_policy.py::test_incident_policy_matrix[key_rotation-key_compromise_indicator-High-0.90-False-HUMAN-ONLY-advisory]
+PASSED tests_v2/test_v9_policy.py::test_incident_policy_matrix[move_funds-drain_pattern-Critical-0.90-False-HUMAN-ONLY-advisory]
+PASSED tests_v2/test_v9_policy.py::test_incident_policy_matrix[move_funds-drain_pattern-High-0.8999-False-HUMAN-ONLY-abstain]
+PASSED tests_v2/test_v9_policy.py::test_incident_policy_matrix[key_rotation-unlimited_approval-Critical-1-False-HUMAN-ONLY-abstain]
+PASSED tests_v2/test_v9_policy.py::test_incident_policy_matrix[rate_limit-drain_pattern-Critical-1-False-AUTO-abstain]
+PASSED tests_v2/test_v9_policy.py::test_incident_policy_matrix[block_transaction-drain_pattern-Critical-1-False-AUTO-abstain]
+PASSED tests_v2/test_v9_policy.py::test_explicit_evidence_abstention[changes0-EVIDENCE_MISSING]
+PASSED tests_v2/test_v9_policy.py::test_explicit_evidence_abstention[changes1-EVIDENCE_STALE]
+PASSED tests_v2/test_v9_policy.py::test_explicit_evidence_abstention[changes2-EVIDENCE_UNVERIFIED]
+PASSED tests_v2/test_v9_policy.py::test_explicit_evidence_abstention[changes3-EVIDENCE_UNVERIFIED]
+PASSED tests_v2/test_v9_policy.py::test_explicit_evidence_abstention[changes4-EVIDENCE_UNVERIFIED]
+PASSED tests_v2/test_v9_policy.py::test_explicit_evidence_abstention[changes5-EVIDENCE_UNVERIFIED]
+PASSED tests_v2/test_v9_policy.py::test_explicit_evidence_abstention[changes6-EVIDENCE_UNVERIFIED]
+PASSED tests_v2/test_v9_policy.py::test_explicit_evidence_abstention[changes7-EVIDENCE_UNVERIFIED]
+PASSED tests_v2/test_v9_policy.py::test_explicit_evidence_abstention[changes8-EVIDENCE_UNVERIFIED]
+PASSED tests_v2/test_v9_policy.py::test_explicit_evidence_abstention[changes9-EVIDENCE_UNVERIFIED]
+PASSED tests_v2/test_v9_policy.py::test_firewall_auto_is_scoped[block_transaction-block-DENYLIST_MATCH-True-True-MAPPING_MATCH]
+PASSED tests_v2/test_v9_policy.py::test_firewall_auto_is_scoped[block_transaction-warn-SIMULATION_REVERT-True-True-POLICY_CONDITIONS_UNMET]
+PASSED tests_v2/test_v9_policy.py::test_firewall_auto_is_scoped[block_transaction-block-DENYLIST_MATCH-False-True-ACTION_SCOPE_UNAUTHORIZED]
+PASSED tests_v2/test_v9_policy.py::test_firewall_auto_is_scoped[block_transaction-block-DENYLIST_MATCH-True-False-ACTION_SCOPE_UNAUTHORIZED]
+PASSED tests_v2/test_v9_policy.py::test_firewall_auto_is_scoped[rate_limit-block-SOURCE_RATE_LIMIT-True-True-MAPPING_MATCH]
+PASSED tests_v2/test_v9_policy.py::test_firewall_auto_is_scoped[rate_limit-block-DENYLIST_MATCH-True-True-POLICY_CONDITIONS_UNMET]
+PASSED tests_v2/test_v9_policy.py::test_firewall_auto_is_scoped[rate_limit-None-None-True-True-EVIDENCE_MISSING]
+PASSED tests_v2/test_v9_policy.py::test_original_scoring_and_time_boundaries
+PASSED tests_v2/test_v9_policy.py::test_action_validation[broader_block-changes0]
+PASSED tests_v2/test_v9_policy.py::test_action_validation[broader_block-changes1]
+PASSED tests_v2/test_v9_policy.py::test_action_validation[alert-changes2]
+PASSED tests_v2/test_v9_policy.py::test_action_validation[move_funds-changes3]
+PASSED tests_v2/test_v9_policy.py::test_action_validation[key_rotation-changes4]
+PASSED tests_v2/test_v9_policy.py::test_action_validation[revoke_approval-changes5]
+PASSED tests_v2/test_v9_policy.py::test_action_validation[revoke_approval-changes6]
+PASSED tests_v2/test_v9_policy.py::test_action_validation[revoke_approval-changes7]
+PASSED tests_v2/test_v9_policy.py::test_typed_revocation_variants
+PASSED tests_v2/test_v9_approval.py::test_signed_workflow_explicit_binding_and_audit
+PASSED tests_v2/test_v9_approval.py::test_exact_claim_mismatches_are_rejected_even_if_signed[claim_path0]
+PASSED tests_v2/test_v9_approval.py::test_exact_claim_mismatches_are_rejected_even_if_signed[claim_path1]
+PASSED tests_v2/test_v9_approval.py::test_exact_claim_mismatches_are_rejected_even_if_signed[claim_path2]
+PASSED tests_v2/test_v9_approval.py::test_exact_claim_mismatches_are_rejected_even_if_signed[claim_path3]
+PASSED tests_v2/test_v9_approval.py::test_exact_claim_mismatches_are_rejected_even_if_signed[claim_path4]
+PASSED tests_v2/test_v9_approval.py::test_exact_claim_mismatches_are_rejected_even_if_signed[claim_path5]
+PASSED tests_v2/test_v9_approval.py::test_exact_claim_mismatches_are_rejected_even_if_signed[claim_path6]
+PASSED tests_v2/test_v9_approval.py::test_exact_claim_mismatches_are_rejected_even_if_signed[claim_path7]
+PASSED tests_v2/test_v9_approval.py::test_exact_claim_mismatches_are_rejected_even_if_signed[claim_path8]
+PASSED tests_v2/test_v9_approval.py::test_exact_claim_mismatches_are_rejected_even_if_signed[claim_path9]
+PASSED tests_v2/test_v9_approval.py::test_exact_claim_mismatches_are_rejected_even_if_signed[claim_path10]
+PASSED tests_v2/test_v9_approval.py::test_exact_claim_mismatches_are_rejected_even_if_signed[claim_path11]
+PASSED tests_v2/test_v9_approval.py::test_wrong_token_proposal_invalid_signature_and_unissued_id
+PASSED tests_v2/test_v9_approval.py::test_expiry_and_evidence_revision_changes
+PASSED tests_v2/test_v9_approval.py::test_version_change_fences_previous_process_and_cannot_resurrect_token
+PASSED tests_v2/test_v9_approval.py::test_sixteen_parallel_redemptions_and_restart
+PASSED tests_v2/test_v9_approval.py::test_firewall_evidence_and_advisory_action_stays_local
+PASSED tests_v2/test_v9_approval.py::test_dashboard_and_telegram_require_independent_gateway_approval
+PASSED tests_v2/test_v9_approval.py::test_launcher_explicit_enrollment_and_default_off
+PASSED tests_v2/test_v9_approval.py::test_projection_uses_exact_confidence
+PASSED tests_v2/test_v9_approval.py::test_external_writer_contention_exposes_gap_without_consuming_approval
+PASSED tests_v2/test_v9_approval.py::test_revision_change_during_admission_prevents_consumption
+PASSED tests_v2/test_v9_approval.py::test_projection_reservation_spans_commit_and_valid_approval_is_single_use
+PASSED tests_v2/test_v9_approval.py::test_busy_projection_leaves_no_approval_state_change
+PASSED tests_v2/test_v9_journal.py::test_v3_due_boundary[1-0-False-pending]
+PASSED tests_v2/test_v9_journal.py::test_v3_due_boundary[1-999999999-False-pending]
+PASSED tests_v2/test_v9_journal.py::test_v3_due_boundary[1-1000000000-False-prepared]
+PASSED tests_v2/test_v9_journal.py::test_v3_due_boundary[31-0-False-pending]
+PASSED tests_v2/test_v9_journal.py::test_v3_due_boundary[32-0-False-prepared]
+PASSED tests_v2/test_v9_journal.py::test_v3_due_boundary[1-0-True-prepared]
+PASSED tests_v2/test_v9_journal.py::test_v3_due_boundary[2-0-True-prepared]
+PASSED tests_v2/test_v9_journal.py::test_v3_due_boundary[31-0-True-prepared]
+PASSED tests_v2/test_v9_journal.py::test_durable_send_and_restart[False]
+PASSED tests_v2/test_v9_journal.py::test_durable_send_and_restart[True]
+PASSED tests_v2/test_v9_journal.py::test_fork_corrects_provisional_or_holds_finalized[False]
+PASSED tests_v2/test_v9_journal.py::test_fork_corrects_provisional_or_holds_finalized[True]
+PASSED tests_v2/test_v9_journal.py::test_failure_gates_no_additional_send[nonce]
+PASSED tests_v2/test_v9_journal.py::test_failure_gates_no_additional_send[conflict]
+PASSED tests_v2/test_v9_journal.py::test_failure_gates_no_additional_send[receipt]
+PASSED tests_v2/test_v9_journal.py::test_failure_gates_no_additional_send[rpc]
+PASSED tests_v2/test_v9_journal.py::test_failure_gates_no_additional_send[lease]
+PASSED tests_v2/test_v9_journal.py::test_append_only_guards[v9_decisions-UPDATE]
+PASSED tests_v2/test_v9_journal.py::test_append_only_guards[v9_decisions-DELETE]
+PASSED tests_v2/test_v9_journal.py::test_append_only_guards[v9_anchor_audit-UPDATE]
+PASSED tests_v2/test_v9_journal.py::test_append_only_guards[v9_anchor_audit-DELETE]
+PASSED tests_v2/test_v9_journal.py::test_migration_backfill_scope_and_restore
+PASSED tests_v2/test_v9_journal.py::test_atomic_anchor_staging_rolls_back_on_failed_admission
+PASSED tests_v2/test_v9_journal.py::test_anchor_health_age_with_pending_record
+PASSED tests_v2/test_v9_journal.py::test_worker_provider_is_local_only[http://localhost:8545]
+PASSED tests_v2/test_v9_journal.py::test_worker_provider_is_local_only[http://192.0.2.1:8545]
+PASSED tests_v2/test_v9_journal.py::test_worker_provider_is_local_only[http://127.0.0.1:8545/?x=1]
+PASSED tests_v2/test_v9_journal.py::test_worker_provider_is_local_only[https://127.0.0.1:8545]
+PASSED tests_v2/test_v9_journal.py::test_worker_provider_is_local_only[http://127.0.0.1:8545/path]
+PASSED tests_v2/test_v9_journal.py::test_policy_read_batch_requires_unique_correlated_results[[{"jsonrpc":"2.0","id":1,"result":"second"},{"jsonrpc":"2.0","id":0,"result":"first"}]-expected0]
+PASSED tests_v2/test_v9_journal.py::test_policy_read_batch_requires_unique_correlated_results[[{"jsonrpc":"2.0","id":0,"result":"first"}]-None]
+PASSED tests_v2/test_v9_journal.py::test_policy_read_batch_requires_unique_correlated_results[[{"jsonrpc":"2.0","id":0,"result":"first"},{"jsonrpc":"2.0","id":0,"result":"second"}]-None]
+PASSED tests_v2/test_v9_journal.py::test_policy_read_batch_requires_unique_correlated_results[[{"jsonrpc":"2.0","id":0,"result":"first"},{"jsonrpc":"2.0","id":1,"error":{}}]-None]
+PASSED tests_v2/test_v9_journal.py::test_policy_read_batch_requires_unique_correlated_results[[{"jsonrpc":"2.0","id":0,"result":"first"},{"jsonrpc":"2.0","id":true,"result":"second"}]-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value0-rate1-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value0-rate1-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value0-rate1-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value0-rate1-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value0-rate1-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value0-rate4-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value0-rate4-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value0-rate4-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value0-rate4-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value0-rate4-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value0-rate5-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value0-rate5-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value0-rate5-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value0-rate5-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value0-rate5-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value10-rate1-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value10-rate1-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value10-rate1-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value10-rate1-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value10-rate1-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value10-rate4-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value10-rate4-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value10-rate4-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value10-rate4-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value10-rate4-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value10-rate5-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value10-rate5-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value10-rate5-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value10-rate5-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value10-rate5-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value11-rate1-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value11-rate1-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value11-rate1-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value11-rate1-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value11-rate1-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value11-rate4-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value11-rate4-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value11-rate4-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value11-rate4-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value11-rate4-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value11-rate5-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value11-rate5-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value11-rate5-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value11-rate5-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[unrestricted-value11-rate5-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value0-rate1-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value0-rate1-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value0-rate1-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value0-rate1-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value0-rate1-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value0-rate4-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value0-rate4-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value0-rate4-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value0-rate4-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value0-rate4-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value0-rate5-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value0-rate5-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value0-rate5-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value0-rate5-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value0-rate5-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value10-rate1-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value10-rate1-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value10-rate1-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value10-rate1-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value10-rate1-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value10-rate4-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value10-rate4-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value10-rate4-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value10-rate4-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value10-rate4-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value10-rate5-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value10-rate5-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value10-rate5-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value10-rate5-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value10-rate5-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value11-rate1-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value11-rate1-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value11-rate1-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value11-rate1-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value11-rate1-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value11-rate4-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value11-rate4-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value11-rate4-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value11-rate4-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value11-rate4-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value11-rate5-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value11-rate5-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value11-rate5-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value11-rate5-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[excluded-value11-rate5-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value0-rate1-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value0-rate1-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value0-rate1-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value0-rate1-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value0-rate1-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value0-rate4-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value0-rate4-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value0-rate4-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value0-rate4-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value0-rate4-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value0-rate5-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value0-rate5-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value0-rate5-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value0-rate5-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value0-rate5-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value10-rate1-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value10-rate1-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value10-rate1-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value10-rate1-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value10-rate1-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value10-rate4-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value10-rate4-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value10-rate4-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value10-rate4-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value10-rate4-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value10-rate5-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value10-rate5-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value10-rate5-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value10-rate5-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value10-rate5-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value11-rate1-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value11-rate1-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value11-rate1-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value11-rate1-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value11-rate1-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value11-rate4-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value11-rate4-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value11-rate4-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value11-rate4-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value11-rate4-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value11-rate5-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value11-rate5-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value11-rate5-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value11-rate5-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[allowed-value11-rate5-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value0-rate1-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value0-rate1-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value0-rate1-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value0-rate1-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value0-rate1-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value0-rate4-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value0-rate4-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value0-rate4-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value0-rate4-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value0-rate4-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value0-rate5-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value0-rate5-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value0-rate5-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value0-rate5-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value0-rate5-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value10-rate1-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value10-rate1-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value10-rate1-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value10-rate1-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value10-rate1-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value10-rate4-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value10-rate4-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value10-rate4-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value10-rate4-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value10-rate4-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value10-rate5-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value10-rate5-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value10-rate5-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value10-rate5-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value10-rate5-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value11-rate1-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value11-rate1-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value11-rate1-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value11-rate1-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value11-rate1-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value11-rate4-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value11-rate4-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value11-rate4-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value11-rate4-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value11-rate4-required-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value11-rate5-off-None]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value11-rate5-optional-reverted]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value11-rate5-optional-false]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value11-rate5-optional-unavailable]
+PASSED tests_v2/test_v9_experimental_oracle.py::test_independent_native_verdict[denied-value11-rate5-required-unavailable]
+PASSED integration_v2/test_v9_local.py::test_actual_chain_anchor_recovery_and_canonical_fork
+PASSED integration_v2/test_v9_local.py::test_prepared_bytes_are_reused_only_for_exact_inputs
+PASSED integration_v2/test_v9_local.py::test_actual_chain_anchor_tick_budget
+PASSED integration_v2/test_v9_local.py::test_guardian_fixture_pause_is_scope_and_evidence_bound
+PASSED integration_v2/test_v9_local.py::test_wallet_authority_is_rechecked_without_dispatch
+433 passed, 1 deselected, 1 warning in 43.53s
+2026-12-31T05:29:48,962259845+00:00
+some avg10=8.74 avg60=5.36 avg300=2.00 total=90138912
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.12 avg60=0.50 avg300=0.21 total=10547655
+full avg10=0.11 avg60=0.48 avg300=0.20 total=10347381
+usage_usec 43889809
+user_usec 36435133
+system_usec 7454675
+nice_usec 0
+nr_periods 492
+nr_throttled 2
+throttled_usec 3689
+nr_bursts 0
+burst_usec 0
+420085760
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+inner_exit=0
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 49.182s
+             CPU time consumed: 43.893s
+                   Memory peak: 400.6M (swap: 0B)
+finished=2026-12-31T05:29:49,013792682+00:00
+exit=0

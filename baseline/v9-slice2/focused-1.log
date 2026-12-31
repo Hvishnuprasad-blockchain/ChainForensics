@@ -1,0 +1,111 @@
+....................................................F................... [ 66%]
+....................................                                     [100%]
+=================================== FAILURES ===================================
+___________ test_monitor_never_waits_for_observation_and_reports_gap ___________
+
+    def test_monitor_never_waits_for_observation_and_reports_gap():
+        async def run():
+            captured = []
+            release = asyncio.Event()
+    
+            async def upstream(request):
+                captured.append(request)
+                if request['method'] == 'eth_getCode':
+                    await release.wait()
+                    return answer(request, '0x')
+                if request['method'] == 'eth_getBlockByNumber':
+                    return answer(request, {'hash': GENESIS, 'number': '0x0'})
+                return answer(request, 'tx')
+    
+            async with fixture(upstream, queue_size=1) as (app, client):
+                managed = rpc('eth_sendTransaction', [{'from': SENDER, 'to': TARGET}])
+                assert (await asyncio.wait_for(client.post('/', json=managed), 0.5)).json()['result'] == 'tx'
+                assert captured[0] == managed
+                raw = rpc('eth_sendRawTransaction', ['0x03CcAABB'])
+                for _ in range(3):
+                    assert (await asyncio.wait_for(client.post('/', json=raw), 0.5)).json()['result'] == 'tx'
+                assert [request for request in captured if request['method'] == raw['method']] == [raw] * 3
+                health = (await client.get('/health')).json()
+                assert health['counts']['gaps'] and health['evidence'] == 'provisional_only'
+                assert health['recent'][-1]['reason'] == 'MONITOR_EVIDENCE_GAP'
+                assert '03CcAABB' not in json.dumps(health)
+                release.set()
+                await asyncio.wait_for(app.queue.join(), 1)
+                assert {'decoded', 'unsupported'} <= {record['status'] for record in app.recent}
+>       asyncio.run(run())
+
+tests_v2/test_v9_proxy.py:198: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.14/asyncio/runners.py:204: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/runners.py:127: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/base_events.py:719: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def run():
+        captured = []
+        release = asyncio.Event()
+    
+        async def upstream(request):
+            captured.append(request)
+            if request['method'] == 'eth_getCode':
+                await release.wait()
+                return answer(request, '0x')
+            if request['method'] == 'eth_getBlockByNumber':
+                return answer(request, {'hash': GENESIS, 'number': '0x0'})
+            return answer(request, 'tx')
+    
+        async with fixture(upstream, queue_size=1) as (app, client):
+            managed = rpc('eth_sendTransaction', [{'from': SENDER, 'to': TARGET}])
+            assert (await asyncio.wait_for(client.post('/', json=managed), 0.5)).json()['result'] == 'tx'
+            assert captured[0] == managed
+            raw = rpc('eth_sendRawTransaction', ['0x03CcAABB'])
+            for _ in range(3):
+                assert (await asyncio.wait_for(client.post('/', json=raw), 0.5)).json()['result'] == 'tx'
+            assert [request for request in captured if request['method'] == raw['method']] == [raw] * 3
+            health = (await client.get('/health')).json()
+            assert health['counts']['gaps'] and health['evidence'] == 'provisional_only'
+            assert health['recent'][-1]['reason'] == 'MONITOR_EVIDENCE_GAP'
+            assert '03CcAABB' not in json.dumps(health)
+            release.set()
+            await asyncio.wait_for(app.queue.join(), 1)
+>           assert {'decoded', 'unsupported'} <= {record['status'] for record in app.recent}
+E           AssertionError: assert {'decoded', 'unsupported'} <= {'decoded', 'missing'}
+E             
+E             Extra items in the left set:
+E             'unsupported'
+
+tests_v2/test_v9_proxy.py:197: AssertionError
+=============================== warnings summary ===============================
+../../../../home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.4-final-0 ________________
+
+Name                                Stmts   Miss  Cover   Missing
+-----------------------------------------------------------------
+cf_v2/tx_firewall/__init__.py           0      0   100%
+cf_v2/tx_firewall/abi_registry.py      53      3    94%   70, 76, 93
+cf_v2/tx_firewall/decoder.py          113      7    94%   62, 65, 73, 120, 131, 144, 150
+cf_v2/tx_firewall/launch.py            63     18    71%   24, 29, 31, 37, 39, 44, 48, 66-80, 84
+cf_v2/tx_firewall/proxy.py            294     33    89%   46, 70, 97, 121, 131, 139, 184, 186, 208-215, 223, 234-235, 289, 302-303, 321-322, 335, 342-343, 357-360, 372-373
+-----------------------------------------------------------------
+TOTAL                                 523     61    88%
+============================= slowest 5 durations ==============================
+3.31s setup    tests_v2/test_v9_proxy.py::test_web3_client_against_disposable_hardhat
+0.72s call     tests_v2/test_v9_proxy.py::test_web3_client_against_disposable_hardhat
+0.48s call     tests_v2/test_hashing_rule.py::test_v2_hashing_rule
+0.06s teardown tests_v2/test_v9_proxy.py::test_web3_client_against_disposable_hardhat
+0.04s call     tests_v2/test_v9_proxy.py::test_transport_batch_and_notifications
+=========================== short test summary info ============================
+FAILED tests_v2/test_v9_proxy.py::test_monitor_never_waits_for_observation_and_reports_gap
+1 failed, 107 passed, 1 warning in 11.26s
+Exit code 1

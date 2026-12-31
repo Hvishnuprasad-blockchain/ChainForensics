@@ -1,0 +1,70 @@
+started=2026-12-31T05:43:22,267885809+00:00
+Running as unit: run-p12837-i13126.service; invocation ID: 86a5d72a743b41b9a5f0923dd69ad40b
+candidate=397ea93df5615821d166f1a3427d9141e1d82a9c tree=943f27908a78b92be0c2d74a301efa4c3ab5b68a runtime=2ef9f947523fc5fd1511132c669599d8c089f296 lane=security
+200000 100000
+4294967296
+0
+Cpus_allowed_list:	0-1
+2026-12-31T05:43:25,857590919+00:00
+some avg10=6.34 avg60=4.22 avg300=3.84 total=134233773
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=11558795
+full avg10=0.00 avg60=0.00 avg300=0.00 total=11352919
+usage_usec 783307
+user_usec 48956
+system_usec 734350
+nice_usec 0
+nr_periods 36
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+3047424
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+scratch=/dev/shm/cf-v9-final.Be2loP
+Gitleaks git: raw exit 23, reviewed 9, unresolved 0
+Gitleaks dir: raw exit 23, reviewed 9, unresolved 0
+v1-python=0
+v2-runtime=0
+v2-test=0
+npm=0
+Prior local audit source 3b7ba29b11b36b470c022b7a517571f88ac927c1 bound to identical inputs. Hosted checks must re-audit.
+No broken requirements found.
+2026-12-31T05:44:36,444300003+00:00
+some avg10=5.19 avg60=5.95 avg300=4.35 total=138801890
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=11967141
+full avg10=0.00 avg60=0.00 avg300=0.00 total=11757600
+usage_usec 47966490
+user_usec 38055544
+system_usec 9910945
+nice_usec 0
+nr_periods 741
+nr_throttled 9
+throttled_usec 12131
+nr_bursts 0
+burst_usec 0
+499470336
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+inner_exit=0
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 1min 14.173s
+             CPU time consumed: 47.969s
+                   Memory peak: 476.3M (swap: 0B)
+finished=2026-12-31T05:44:36,497354974+00:00
+exit=0

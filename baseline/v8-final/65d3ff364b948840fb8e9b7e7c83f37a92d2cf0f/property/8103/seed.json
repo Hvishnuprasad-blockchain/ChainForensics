@@ -1,0 +1,235 @@
+{
+  "binary": {
+    "FFF": 28,
+    "FFP": 12,
+    "FPF": 17,
+    "FPP": 13,
+    "PFF": 30,
+    "PFP": 20,
+    "PPF": 19,
+    "PPP": 21
+  },
+  "completed_operations": 6240,
+  "counts": {
+    "completed_executions": 160,
+    "completed_sequences": 160,
+    "eligible": 128,
+    "finalized": 108,
+    "ineligible": 192
+  },
+  "elapsed_seconds": 156.02290679900034,
+  "eligible_not_finalized": {
+    "chain_conflict": 5,
+    "deep_reorganization": 5,
+    "nonce_conflict": 5,
+    "transaction_reverted": 5
+  },
+  "fault_stratum_order": [
+    "expired",
+    "reorganization",
+    "crash_prepared",
+    "missing",
+    "canonical_revert",
+    "ack_unaccepted",
+    "recurrence_before",
+    "recurrence_after",
+    "lease_expiry",
+    "duplicate_delivery",
+    "known_replacement",
+    "crash_after_send",
+    "rollback_verification",
+    "receipt_mismatch",
+    "out_of_order",
+    "duplicate_observation",
+    "unknown_replacement",
+    "unauthorized_evidence",
+    "unauthorized_admission",
+    "rollback_outbox",
+    "inconclusive",
+    "unauthorized_writer",
+    "stale_fence",
+    "concurrent_claim",
+    "concurrent_finalization",
+    "restart_before_preparation",
+    "rpc_outage",
+    "deep_reorganization",
+    "ack_accepted",
+    "crash_after_inclusion",
+    "crash_intent",
+    "security_hold",
+    "invalid_witness"
+  ],
+  "faults": {
+    "ack_accepted": 4,
+    "ack_unaccepted": 5,
+    "canonical_revert": 5,
+    "concurrent_claim": 5,
+    "concurrent_finalization": 5,
+    "crash_after_inclusion": 4,
+    "crash_after_send": 5,
+    "crash_intent": 4,
+    "crash_prepared": 5,
+    "deep_reorganization": 5,
+    "duplicate_delivery": 5,
+    "duplicate_observation": 5,
+    "expired": 5,
+    "inconclusive": 5,
+    "invalid_witness": 4,
+    "known_replacement": 5,
+    "lease_expiry": 5,
+    "missing": 5,
+    "out_of_order": 5,
+    "receipt_mismatch": 5,
+    "recurrence_after": 5,
+    "recurrence_before": 5,
+    "reorganization": 5,
+    "restart_before_preparation": 5,
+    "rollback_outbox": 5,
+    "rollback_verification": 5,
+    "rpc_outage": 5,
+    "security_hold": 4,
+    "stale_fence": 5,
+    "unauthorized_admission": 5,
+    "unauthorized_evidence": 5,
+    "unauthorized_writer": 5,
+    "unknown_replacement": 5
+  },
+  "generated_rules_per_complete_sequence": 39,
+  "hypothesis": "6.154.0",
+  "incomplete_attempts": [
+    {
+      "attempt": "sha512:989fb5de837a57e7db016ac463fa63231445d9998d8fa242f4359f90ba3d5da87981f37a967f48496ff1e394b02bc5c426cd2ec05dff96c3772f749ef55ffac5",
+      "fault": "canonical_revert",
+      "reason": "transaction_reverted",
+      "sequence": 5
+    },
+    {
+      "attempt": "sha512:7ae2f4c1fb6c0d0abf4799e6d54ec86264d6aefc023fb50a8c9b569e24758291d9d602e6637ed656de97d05672ce621c8c6fd721178175b03353130e4c592e4e",
+      "fault": "receipt_mismatch",
+      "reason": "chain_conflict",
+      "sequence": 14
+    },
+    {
+      "attempt": "sha512:5eba2e208f56f185964c2dac77cb1069050b423e71a9dd72aea1ae61a292ef6d6ed4936ec55a7301e978bede82bb879a72aa081531314c0f5b51c83106f8d031",
+      "fault": "unknown_replacement",
+      "reason": "nonce_conflict",
+      "sequence": 17
+    },
+    {
+      "attempt": "sha512:d32c96f522a3f1b003f7e9850c92ca4382d39bb72c91ae785cf14fad527fefb02170fb587900c0fa6d91cd3c6b11871694fe7eac52dd63996bcec2db1f7bb8e3",
+      "fault": "deep_reorganization",
+      "reason": "deep_reorganization",
+      "sequence": 28
+    },
+    {
+      "attempt": "sha512:d457c8f90bcfb7a6d86b7d13448b6a637b5559f5207f0d9cb302384d7c38905487281bdddd017acf394b1e211184a7bc03ebb8db94b6b774a8c1f40f7b9dd71f",
+      "fault": "canonical_revert",
+      "reason": "transaction_reverted",
+      "sequence": 38
+    },
+    {
+      "attempt": "sha512:e9753e2c4f458e89ab9f7e8f2f44525be2dfa76fa6065cb0ec6f40dd30e539c95d4645992f33f68de53a7f8281594d162f6d9e5f50f49ea4204b6433227c01c6",
+      "fault": "receipt_mismatch",
+      "reason": "chain_conflict",
+      "sequence": 47
+    },
+    {
+      "attempt": "sha512:227ad818ca83690586afa6809b1eada9c6d317faa39043c7548ea1405de760e782537b768a298a78e1853e72fd3cb1e0f8be044ad183db67169c1fb3e9c4ac02",
+      "fault": "unknown_replacement",
+      "reason": "nonce_conflict",
+      "sequence": 50
+    },
+    {
+      "attempt": "sha512:c8d5cd460d77d23c7b6337009140310bdbfbd829b081118936ab90d5cb59a02fafcbb6e5e9a661c44e4d1e76fed8f6c3ebbeecd690d079688a050219a559b9c7",
+      "fault": "deep_reorganization",
+      "reason": "deep_reorganization",
+      "sequence": 61
+    },
+    {
+      "attempt": "sha512:52eb073abdca2309b8c9e1e1bc96a6a2f54d0ee13409a36a15ac721af2af67de44569277cf9af9422f2fec19f8f77683805fdae76dc52e9fb1c13996bd843864",
+      "fault": "canonical_revert",
+      "reason": "transaction_reverted",
+      "sequence": 71
+    },
+    {
+      "attempt": "sha512:a55467a96ef669852d2a2816522b5a82f23c12ce5a203f17f2ff250b0378f5fd5b0a3cd7a869d137b8742e1c114b8c2f8cc7845e6456cdec937fb8b9096e1fa6",
+      "fault": "receipt_mismatch",
+      "reason": "chain_conflict",
+      "sequence": 80
+    },
+    {
+      "attempt": "sha512:b901648c6fa527a644e11666152399054f643b3f98df9d84b68fb72d25475048859818f1314012763b9831d73aa724b173ad6d481a14b51e3b82b6a008cb8a3d",
+      "fault": "unknown_replacement",
+      "reason": "nonce_conflict",
+      "sequence": 83
+    },
+    {
+      "attempt": "sha512:cbea767ce5bf6e81ab64947f112ffff90623bbf95d38dab63d9b4f55244aafe3813d49a12e88c9d01d714b77a7d2a35ac46068761261659cb5b680b6e05ad767",
+      "fault": "deep_reorganization",
+      "reason": "deep_reorganization",
+      "sequence": 94
+    },
+    {
+      "attempt": "sha512:55f69c2856e7202beaa23f06d4df2a71d5285ba34d48f44aa499838879b68af44317010dead3103fe36a0dc262879afbbe623b12438de100ce5e6ea1a64cd956",
+      "fault": "canonical_revert",
+      "reason": "transaction_reverted",
+      "sequence": 104
+    },
+    {
+      "attempt": "sha512:c13d8b81faa147f79ee5b69e17f68137788164d04f6585a143777386f17a07ba0b5c92b661b5252d8f98a6d331c7237da3b913e3d6000acc9d79311e35b41c81",
+      "fault": "receipt_mismatch",
+      "reason": "chain_conflict",
+      "sequence": 113
+    },
+    {
+      "attempt": "sha512:8b39c83a7fa9cb4221562143a120fac0a1a9a547dd8a5218e6e20df78b905fe21bab580eda3ceedeb1440108c3476cbf56ef97acb769b5371723936344fd6955",
+      "fault": "unknown_replacement",
+      "reason": "nonce_conflict",
+      "sequence": 116
+    },
+    {
+      "attempt": "sha512:1c769392195175df316459e8abb004a4d0e3fc35644d543de31e9ba342f081bc0a2e29230686887bf157a640db6a7fbc6fc215892d69341598bddfc5113abefa",
+      "fault": "deep_reorganization",
+      "reason": "deep_reorganization",
+      "sequence": 127
+    },
+    {
+      "attempt": "sha512:67041d99428ccb7abe83f6bc16d016694fe193ff9c84255161a11c5b18fc1e5ce94d1a0bf71c5d796c2b8b3f8dc7626423a279176d94b0a3f9548fa4eb0afe9a",
+      "fault": "canonical_revert",
+      "reason": "transaction_reverted",
+      "sequence": 137
+    },
+    {
+      "attempt": "sha512:5c3644932e61a02e8c4ef75274963ac4d35ae445f54998343a13b21a18ee38723e5c890942221fbc1ea6d82fec274eb6e7580503ed948054cd7b31d506234af4",
+      "fault": "receipt_mismatch",
+      "reason": "chain_conflict",
+      "sequence": 146
+    },
+    {
+      "attempt": "sha512:dcd1bd2e24086cc1dc64881de51899c6c8f4ce142e000c59ff377f3c776523234c934f1126cdd4df11b6e88daa1ba453dace9281985c8a5939a822941c5abdfd",
+      "fault": "unknown_replacement",
+      "reason": "nonce_conflict",
+      "sequence": 149
+    },
+    {
+      "attempt": "sha512:121c17aa2c06922ee4efd032c97e408be36062d191b899bf376e04602ba719372e478515f917cf80c1159b9af235589454b5aed65f3545c2907a41e7b035c1a7",
+      "fault": "deep_reorganization",
+      "reason": "deep_reorganization",
+      "sequence": 160
+    }
+  ],
+  "max_examples": 160,
+  "operation_counts": {
+    "admission": 320,
+    "claim": 890,
+    "expiry_sweep": 34,
+    "observation": 890,
+    "outbox": 3372,
+    "poll": 222,
+    "read": 317,
+    "reopen": 195
+  },
+  "qualified": true,
+  "seed": 8103,
+  "steps_per_sequence": 40
+}

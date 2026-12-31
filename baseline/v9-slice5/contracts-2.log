@@ -1,0 +1,15 @@
+﻿v22.22.1
+
+Compiled 4 Solidity files with solc 0.8.19 (evm target: paris)
+wsl.exe : Error HHE504: Invalid option "--no-compile
+At line:18 char:31
++ ... source -replace [char]13) | wsl.exe -d Ubuntu -- bash -s 2>&1 | Out-F ...
++                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Error HHE504: I...n "--no-compile:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+". It is neither a valid global option nor associated with any task. Did you forget to add the task first, or did you 
+misspell it?
+
+For more info go to https://hardhat.org/HHE504 or run Hardhat with --show-stack-traces
+Exit code 1

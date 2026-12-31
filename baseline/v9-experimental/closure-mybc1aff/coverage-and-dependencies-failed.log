@@ -1,0 +1,135 @@
+﻿coverage-and-dependencies	Audit locked npm dependencies	﻿2026-12-31T09:00:56.2207333Z ##[group]Run npm --prefix dependencies_v2/npm audit --package-lock-only --audit-level=high
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:56.2207900Z [36;1mnpm --prefix dependencies_v2/npm audit --package-lock-only --audit-level=high[0m
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:56.2247333Z shell: /usr/bin/bash -e {0}
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:56.2247538Z env:
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:56.2247750Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.4/x64
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:56.2248091Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.4/x64/lib/pkgconfig
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:56.2248412Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.4/x64
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:56.2248843Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.4/x64
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:56.2249135Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.4/x64
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:56.2249421Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.4/x64/lib
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:56.2249680Z ##[endgroup]
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9265674Z # npm audit report
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9265938Z 
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9266044Z elliptic  *
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9266935Z Elliptic Uses a Cryptographic Primitive with a Risky Implementation - https://github.com/advisories/GHSA-848j-6mx2-7j84
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9267685Z fix available via `npm audit fix`
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9267992Z node_modules/elliptic
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9268307Z   @ethersproject/signing-key  <=5.8.0
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9268854Z   Depends on vulnerable versions of elliptic
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9269268Z   node_modules/@ethersproject/signing-key
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9269657Z     @ethersproject/transactions  <=5.8.0
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9270131Z     Depends on vulnerable versions of @ethersproject/signing-key
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9270610Z     node_modules/@ethersproject/transactions
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9271016Z       @ethersproject/abstract-provider  *
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9271491Z       Depends on vulnerable versions of @ethersproject/transactions
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9271924Z       node_modules/@ethersproject/abstract-provider
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9272219Z         @ethersproject/abstract-signer  *
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9272574Z         Depends on vulnerable versions of @ethersproject/abstract-provider
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9273216Z         node_modules/@ethersproject/abstract-signer
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9273501Z           @ethersproject/hash  5.0.6 - 5.8.0
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9273842Z           Depends on vulnerable versions of @ethersproject/abstract-signer
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9274174Z           node_modules/@ethersproject/hash
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9274436Z             @ethersproject/abi  5.0.10 - 5.8.0
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9274742Z             Depends on vulnerable versions of @ethersproject/hash
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9275035Z             node_modules/@ethersproject/abi
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9275313Z               @nomicfoundation/hardhat-verify  <=3.1.1
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9275633Z               Depends on vulnerable versions of @ethersproject/abi
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9275953Z               node_modules/@nomicfoundation/hardhat-verify
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9276132Z 
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9276229Z glob  9.0.0 - 15.0.13
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9276425Z Severity: moderate
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9276961Z Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal - https://github.com/advisories/GHSA-3g3m-2fjr-6pw4
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9277773Z Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern` - https://github.com/advisories/GHSA-qxr8-q827-836c
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9278951Z Glob: includeChildMatches:false ignore pattern built from unescaped directory name leaks children and suppresses siblings - https://github.com/advisories/GHSA-ph72-6qx5-m2gq
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9280011Z Glob: Bypass of childrenIgnored() in GlobWalker.#step() and Processor.processPatterns() for Literal Path Prefixes - https://github.com/advisories/GHSA-w4g8-mp59-hhc3
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9280596Z Depends on vulnerable versions of minimatch
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9280884Z fix available via `npm audit fix --force`
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9281326Z Will install @nomicfoundation/hardhat-toolbox-mocha-ethers@3.0.7, which is a breaking change
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9281945Z node_modules/glob
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9282145Z   mocha  11.0.0-beta || >=11.0.1
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9282385Z   Depends on vulnerable versions of glob
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9282642Z   Depends on vulnerable versions of minimatch
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9282871Z   node_modules/mocha
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9283100Z     @nomicfoundation/hardhat-mocha  >=4.0.0
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9283356Z     Depends on vulnerable versions of mocha
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9283616Z     node_modules/@nomicfoundation/hardhat-mocha
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9283912Z     @nomicfoundation/hardhat-toolbox-mocha-ethers  *
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9284257Z     Depends on vulnerable versions of @nomicfoundation/hardhat-ethers
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9284681Z     Depends on vulnerable versions of @nomicfoundation/hardhat-ethers-chai-matchers
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9285099Z     Depends on vulnerable versions of @nomicfoundation/hardhat-ignition
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9285506Z     Depends on vulnerable versions of @nomicfoundation/hardhat-ignition-ethers
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9285906Z     Depends on vulnerable versions of @nomicfoundation/hardhat-mocha
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9286294Z     Depends on vulnerable versions of @nomicfoundation/hardhat-typechain
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9286681Z     Depends on vulnerable versions of @nomicfoundation/ignition-core
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9286995Z     Depends on vulnerable versions of ethers
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9287253Z     Depends on vulnerable versions of mocha
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9287556Z     node_modules/@nomicfoundation/hardhat-toolbox-mocha-ethers
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9287757Z 
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9287852Z minimatch  7.0.0 - 11.0.7
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9288082Z Severity: moderate
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9288701Z minimatch has potential denial of service via globparts amplification - https://github.com/advisories/GHSA-g3hv-75wg-m249
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9289500Z minimatch: minimatch.escape() output matches more or less than the literal input - https://github.com/advisories/GHSA-c859-jr93-m5j4
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9289992Z fix available via `npm audit fix --force`
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9290433Z Will install @nomicfoundation/hardhat-toolbox-mocha-ethers@3.0.7, which is a breaking change
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9290922Z node_modules/minimatch
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9291032Z 
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9291119Z semver  7.0.0 - 7.8.5
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9291303Z Severity: moderate
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9291801Z node-semver has Regular Expression Denial of Service (ReDoS) in range parsing - https://github.com/advisories/GHSA-rfgr-cjwv-66j6
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9292269Z fix available via `npm audit fix`
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9292506Z node_modules/semver
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9292724Z 
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9292826Z serialize-javascript  <7.1.3
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9293489Z Serialize JavaScript: Cross-site scripting (XSS) via unescaped </script at the end of a serialized function body - https://github.com/advisories/GHSA-m5mm-p8h7-m29v
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9294048Z fix available via `npm audit fix`
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9294304Z node_modules/serialize-javascript
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9294441Z 
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9294525Z ws  8.0.0 - 8.23.3
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9294703Z Severity: high
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9295122Z ws: Memory exhaustion DoS via retained backing buffers - https://github.com/advisories/GHSA-rx28-c24h-x234
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9295769Z ws: DoS via uncaught TypeError when parsing WebSocket frames - https://github.com/advisories/GHSA-w7p6-25gg-jppr
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9296438Z ws: DoS via unaborted decompression after payload limit exceeded - https://github.com/advisories/GHSA-8862-65x6-997w
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9297083Z ws: DoS via event loop blocking when parsing WebSocket frames - https://github.com/advisories/GHSA-25qv-j4h4-x525
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9297510Z fix available via `npm audit fix --force`
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9297812Z Will install ethers@5.8.0, which is a breaking change
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9298060Z node_modules/ws
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9298242Z   ethers  >=6.0.0-beta.1
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9298762Z   Depends on vulnerable versions of ws
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9299149Z   node_modules/ethers
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9299361Z     @nomicfoundation/hardhat-ethers  *
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9299625Z     Depends on vulnerable versions of ethers
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9299901Z     node_modules/@nomicfoundation/hardhat-ethers
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9300201Z     @nomicfoundation/hardhat-ethers-chai-matchers  *
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9300554Z     Depends on vulnerable versions of @nomicfoundation/hardhat-ethers
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9300872Z     Depends on vulnerable versions of ethers
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9301174Z     node_modules/@nomicfoundation/hardhat-ethers-chai-matchers
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9301483Z     @nomicfoundation/hardhat-ignition-ethers  *
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9301804Z     Depends on vulnerable versions of @nomicfoundation/hardhat-ethers
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9302188Z     Depends on vulnerable versions of @nomicfoundation/hardhat-ignition
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9302556Z     Depends on vulnerable versions of @nomicfoundation/ignition-core
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9302860Z     Depends on vulnerable versions of ethers
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9303152Z     node_modules/@nomicfoundation/hardhat-ignition-ethers
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9303438Z     @nomicfoundation/hardhat-typechain  *
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9303754Z     Depends on vulnerable versions of @nomicfoundation/hardhat-ethers
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9304086Z     Depends on vulnerable versions of @typechain/ethers-v6
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9304366Z     Depends on vulnerable versions of ethers
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9304632Z     node_modules/@nomicfoundation/hardhat-typechain
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9304898Z     @nomicfoundation/ignition-core  *
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9305144Z     Depends on vulnerable versions of ethers
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9305397Z     node_modules/@nomicfoundation/ignition-core
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9305658Z       @nomicfoundation/hardhat-ignition  *
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9305967Z       Depends on vulnerable versions of @nomicfoundation/ignition-core
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9306294Z       node_modules/@nomicfoundation/hardhat-ignition
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9306582Z     @typechain/ethers-v6  *
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9306819Z     Depends on vulnerable versions of ethers
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9307172Z     node_modules/@typechain/ethers-v6
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9307315Z 
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9307467Z 24 vulnerabilities (9 low, 5 moderate, 10 high)
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9307635Z 
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9307786Z To address issues that do not require attention, run:
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9308040Z   npm audit fix
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9308133Z 
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9308301Z To address all issues (including breaking changes), run:
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9308558Z   npm audit fix --force
+coverage-and-dependencies	Audit locked npm dependencies	2026-12-31T09:00:57.9639908Z ##[error]Process completed with exit code 1.

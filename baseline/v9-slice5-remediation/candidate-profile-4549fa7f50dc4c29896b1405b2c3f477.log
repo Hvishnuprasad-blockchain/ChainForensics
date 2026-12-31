@@ -1,0 +1,28 @@
+﻿.                                                                        [100%]
+=============================== warnings summary ===============================
+../../../../home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+_____________________ test_anchor_background_read_overhead _____________________
+----------------------------- Captured stdout call -----------------------------
+anchor-overhead loopback read-only n=40 per arm median=0.531ms p95=12.879ms p99=14.068ms max=14.068ms errors=0
+--------------------------- Captured stdout teardown ---------------------------
+PROFILE diagnostic_idle_control=False worker_rpc_methods={'eth_call': 9, 'eth_chainId': 3, 'eth_gasPrice': 1, 'eth_getBlockByNumber': 12, 'eth_getCode': 3, 'eth_getTransactionByHash': 1, 'eth_getTransactionCount': 6, 'eth_getTransactionReceipt': 1, 'eth_sendRawTransaction': 1}
+PROFILE prepare: n=2 wall_total_ms=39.103 wall_max_ms=19.605 cpu_total_ms=21.883
+PROFILE publish: n=1 wall_total_ms=45.397 wall_max_ms=45.397 cpu_total_ms=15.747
+PROFILE receipt: n=1 wall_total_ms=17.163 wall_max_ms=17.163 cpu_total_ms=11.975
+PROFILE sample: n=3 wall_total_ms=47.645 wall_max_ms=19.376 cpu_total_ms=19.333
+PROFILE sqlite_admission: n=4 wall_total_ms=6.535 wall_max_ms=2.366 cpu_total_ms=3.462
+PROFILE sqlite_body_and_commit: n=4 wall_total_ms=1.031 wall_max_ms=0.367 cpu_total_ms=1.034
+PROFILE step: n=3 wall_total_ms=154.732 wall_max_ms=71.471 cpu_total_ms=75.593
+PROFILE worker_rpc: n=19 wall_total_ms=78.670 wall_max_ms=18.546 cpu_total_ms=20.626
+PROFILE control: median_rpc_ms=10.947
+PROFILE anchoring: median_rpc_ms=11.398
+PROFILE tail: idle_total_ms=13.336 busy_total_ms=27.404 idle_rpc_ms=11.071 busy_rpc_ms=23.508 overlaps=prepare,sample,sqlite_admission,step,worker_rpc
+PROFILE tail: idle_total_ms=12.521 busy_total_ms=25.609 idle_rpc_ms=9.991 busy_rpc_ms=22.148 overlaps=receipt,sample,sqlite_admission,sqlite_body_and_commit,step,worker_rpc
+PROFILE tail: idle_total_ms=13.336 busy_total_ms=26.209 idle_rpc_ms=11.198 busy_rpc_ms=18.211 overlaps=prepare,publish,step,worker_rpc
+1 passed, 1 warning in 4.95s
+Exit code 0

@@ -1,0 +1,8 @@
+{
+  "provenance": "owner-operated measurement",
+  "mode": "owner_telegram_api",
+  "sample_count": 1,
+  "success": 1,
+  "api_ack_ms": 799.667,
+  "python": "3.14.4"
+}

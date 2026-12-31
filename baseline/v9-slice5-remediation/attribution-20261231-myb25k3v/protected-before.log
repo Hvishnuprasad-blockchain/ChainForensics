@@ -1,0 +1,67 @@
+Running as unit: cf-attribution-20261231-myb25k3v-protected-before.service; invocation ID: 23b1d21489fa4a5eaf8fc7cba8db98ec
+lane=protected-before mode=protected date=2026-12-31T04:22:55,937183743+00:00 cgroup=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/cf-attribution-20261231-myb25k3v-protected-before.service
+cpu.max=200000 100000
+memory.max=4294967296
+memory.swap.max=0
+Cpus_allowed_list:	0-1
+RuntimeMaxUSec=30min
+2026-12-31T04:22:56,056510178+00:00
+0.00 0.08 0.17 1/213 2355
+some avg10=0.00 avg60=0.00 avg300=0.25 total=16124663
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=2373088
+full avg10=0.00 avg60=0.00 avg300=0.00 total=2285949
+usage_usec 136723
+user_usec 25866
+system_usec 110856
+nice_usec 0
+nr_periods 3
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+7499776
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+7161e50972baba8782f5753d200cbecba07d4cdd
+Prepared 107 checksum-verified protected files for the original baseline
+original independent read-back: 107/107
+Prepared 107 checksum-verified protected files for the corrected baseline
+corrected independent read-back: 107/107
+Protected diff against V8 approval is empty.
+lane=protected-before elapsed_s=67 exit=0
+2026-12-31T04:24:03,532246866+00:00
+0.80 0.29 0.24 2/213 2620
+some avg10=1.96 avg60=1.35 avg300=0.63 total=17834256
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.02 avg300=0.00 total=2561341
+full avg10=0.00 avg60=0.02 avg300=0.00 total=2472637
+usage_usec 12588742
+user_usec 3913710
+system_usec 8675031
+nice_usec 0
+nr_periods 677
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+205832192
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 1min 7.693s
+             CPU time consumed: 12.591s
+                   Memory peak: 196.2M (swap: 0B)

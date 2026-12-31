@@ -1,0 +1,45 @@
+﻿........................................................................ [ 22%]
+........................................................................ [ 45%]
+........................................................................ [ 67%]
+........................................................................ [ 90%]
+..............................                                           [100%]
+=============================== warnings summary ===============================
+../../../../home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+_____________________ test_actual_chain_anchor_tick_budget _____________________
+----------------------------- Captured stdout call -----------------------------
+anchor finality n=5 at 1 decision/s and 1 s blocks, median=3.055s p95=3.081s p99=3.081s max=3.081s max_worker_step=0.056s errors=0
+_____________________ test_anchor_background_read_overhead _____________________
+----------------------------- Captured stdout call -----------------------------
+anchor-overhead loopback read-only n=40 per arm median=-1.115ms p95=11.949ms p99=16.726ms max=16.726ms errors=0
+________________ test_sixteen_parallel_redemptions_and_restart _________________
+----------------------------- Captured stdout call -----------------------------
+16-way approval fixture: 1 consumed, 14 replay rejections, 1 admission gaps
+______________ test_launcher_explicit_enrollment_and_default_off _______________
+----------------------------- Captured stderr call -----------------------------
+Enforce unavailable: V9 authorization, policy execution and anchoring are incomplete.
+____________ test_default_off_remains_inert_and_enforce_unavailable ____________
+----------------------------- Captured stderr call -----------------------------
+Enforce unavailable: V9 authorization, policy execution and anchoring are incomplete.
+_________________________ test_rate_budget_and_failure _________________________
+------------------------------ Captured log call -------------------------------
+ERROR    cf_v2.gateway.evidence:evidence.py:45 gw_evidence_unavailable
+_________________________ test_heuristic_benign_corpus _________________________
+----------------------------- Captured stdout call -----------------------------
+Benign heuristic matches: 0/16
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.4-final-0 ________________
+
+Name                             Stmts   Miss  Cover   Missing
+--------------------------------------------------------------
+cf_v2/tx_firewall/anchor.py        330     37    89%   76, 98, 102, 105, 130, 136, 139-140, 151-152, 154, 163, 171-172, 198, 209-210, 212, 215, 217, 222-223, 226, 231, 236, 246, 248, 265, 317, 325, 347, 393, 395, 411, 424-426
+cf_v2/tx_firewall/guardian.py      101     12    88%   45, 52, 57, 62, 68-75, 124
+cf_v2/tx_firewall/migration.py      42      0   100%
+--------------------------------------------------------------
+TOTAL                              473     49    90%
+318 passed, 1 warning in 50.11s
+Exit code 0

@@ -1,0 +1,74 @@
+Running as unit: cf-controlled-20261231-myb1ir17-b-repeat-5.service; invocation ID: af45c70014064e9db5cc78327fc545ab
+lane=repeat-5 date=2026-12-31T04:11:27,053863929+00:00 cgroup=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/cf-controlled-20261231-myb1ir17-b-repeat-5.service
+cpu.max=200000 100000
+memory.max=4294967296
+memory.swap.max=0
+Cpus_allowed_list:	0-1
+RuntimeMaxUSec=30min
+2026-12-31T04:11:27,176527822+00:00
+1.33 0.66 0.32 2/218 1832
+some avg10=4.77 avg60=4.20 avg300=2.26 total=12607318
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.14 avg300=0.22 total=2196981
+full avg10=0.00 avg60=0.13 avg300=0.20 total=2119309
+usage_usec 139259
+user_usec 17407
+system_usec 121852
+nice_usec 0
+nr_periods 2
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+2899968
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+7161e50972baba8782f5753d200cbecba07d4cdd
+.                                                                        [100%]
+=============================== warnings summary ===============================
+../../../../home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+_____________________ test_anchor_background_read_overhead _____________________
+----------------------------- Captured stdout call -----------------------------
+anchor-overhead loopback read-only n=40 per arm median=-0.876ms p95=12.959ms p99=21.986ms max=21.986ms errors=0
+1 passed, 1 warning in 7.62s
+lane=repeat-5 elapsed_s=9 exit=0
+2026-12-31T04:11:36,271227050+00:00
+1.28 0.67 0.33 2/218 1865
+some avg10=7.02 avg60=4.61 avg300=2.40 total=13269883
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.12 avg300=0.21 total=2197219
+full avg10=0.00 avg60=0.12 avg300=0.19 total=2119547
+usage_usec 8653321
+user_usec 7247208
+system_usec 1406113
+nice_usec 0
+nr_periods 93
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+249843712
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 9.302s
+             CPU time consumed: 8.655s
+                   Memory peak: 238.2M (swap: 0B)

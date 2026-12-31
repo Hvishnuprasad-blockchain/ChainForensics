@@ -1,0 +1,10 @@
+﻿v22.22.1
+wsl.exe : cp: error writing '/tmp/cf-v9-s5.1ZcTbf/hardhat.v2.config.js': No space left on device
+At line:17 char:31
++ ... source -replace [char]13) | wsl.exe -d Ubuntu -- bash -s 2>&1 | Out-F ...
++                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (cp: error writi... left on device:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+cp: error writing '/tmp/cf-v9-s5.1ZcTbf/package.json': No space left on device
+Exit code 1

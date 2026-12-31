@@ -1,0 +1,67 @@
+Running as unit: cf-controlled-20261231-myb1ir17-b-protected-before.service; invocation ID: e79b5fded4f14c3288baf37d78743185
+lane=protected-before date=2026-12-31T04:08:02,503460985+00:00 cgroup=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/cf-controlled-20261231-myb1ir17-b-protected-before.service
+cpu.max=200000 100000
+memory.max=4294967296
+memory.swap.max=0
+Cpus_allowed_list:	0-1
+RuntimeMaxUSec=30min
+2026-12-31T04:08:02,594913754+00:00
+0.67 0.23 0.14 1/217 1008
+some avg10=6.05 avg60=2.01 avg300=0.51 total=4039096
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=2.56 avg60=0.87 avg300=0.20 total=1367337
+full avg10=2.15 avg60=0.78 avg300=0.18 total=1306080
+usage_usec 127942
+user_usec 31985
+system_usec 95956
+nice_usec 0
+nr_periods 2
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+3112960
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+7161e50972baba8782f5753d200cbecba07d4cdd
+Prepared 107 checksum-verified protected files for the original baseline
+original independent read-back: 107/107
+Prepared 107 checksum-verified protected files for the corrected baseline
+corrected independent read-back: 107/107
+Protected diff against V8 approval is empty.
+lane=protected-before elapsed_s=36 exit=0
+2026-12-31T04:08:38,934417862+00:00
+0.83 0.33 0.18 2/211 1274
+some avg10=2.10 avg60=2.00 avg300=0.69 total=4907120
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.06 avg60=0.47 avg300=0.17 total=1425416
+full avg10=0.05 avg60=0.42 avg300=0.15 total=1364150
+usage_usec 6931801
+user_usec 1564357
+system_usec 5367444
+nice_usec 0
+nr_periods 365
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+88018944
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 36.527s
+             CPU time consumed: 6.935s
+                   Memory peak: 83.9M (swap: 0B)

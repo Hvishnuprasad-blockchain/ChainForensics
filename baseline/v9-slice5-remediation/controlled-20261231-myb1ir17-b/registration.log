@@ -1,0 +1,10 @@
+Registered: 2026-12-31T09:38:59.5942250+05:30
+Runtime: 7161e50972baba8782f5753d200cbecba07d4cdd
+Head: b81e40abcc2686d03f15e85c1dc76d942c823007
+AC: Online; Battery: 0.91; AC automatic sleep: Never
+One official campaign in fixed order: full, repeat-1, repeat-2, repeat-3, repeat-4, repeat-5, contracts.
+One transient user cgroup per serial lane for all descendants. Inherited affinity CPUs 0-1, CPUQuota=200%, MemoryMax=4294967296, no swap, RuntimeMaxSec=1800.
+Original 40 sequential eth_blockNumber reads per arm, excluded warmup, critical anchor worker, paired nearest-rank p95<=15ms and p99<=40ms.
+Focused suite minimum 32 cases, coverage>=85%; five-record finality p95<=10s and maximum<=20s; 21 contracts with TypeChain disabled.
+Unique lane receipts: full.log, repeat-1.log through repeat-5.log, contracts.log. No replacement runs.
+Setup and readiness verified offline native Node, local-only chain, Merkle vectors, cgroup-accounted tmpfs and SQLite WAL/FULL. Both manifests verified before execution.

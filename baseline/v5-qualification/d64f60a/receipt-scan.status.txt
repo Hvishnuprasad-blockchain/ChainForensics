@@ -1,0 +1,1 @@
+Gitleaks dir: raw exit 0, reviewed 0, unresolved 0

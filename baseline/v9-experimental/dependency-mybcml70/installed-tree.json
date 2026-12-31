@@ -1,0 +1,1440 @@
+{
+  "version": "1.0.0",
+  "name": "chainforensics-v2-toolchain",
+  "dependencies": {
+    "@nomicfoundation/hardhat-toolbox-mocha-ethers": {
+      "version": "4.0.0",
+      "resolved": "https://registry.npmjs.org/@nomicfoundation/hardhat-toolbox-mocha-ethers/-/hardhat-toolbox-mocha-ethers-4.0.0.tgz",
+      "overridden": false,
+      "dependencies": {
+        "@nomicfoundation/hardhat-ethers-chai-matchers": {
+          "version": "3.0.11",
+          "resolved": "https://registry.npmjs.org/@nomicfoundation/hardhat-ethers-chai-matchers/-/hardhat-ethers-chai-matchers-3.0.11.tgz",
+          "overridden": false,
+          "dependencies": {
+            "@nomicfoundation/hardhat-ethers": {
+              "version": "4.2.0"
+            },
+            "@nomicfoundation/hardhat-utils": {
+              "version": "4.4.0"
+            },
+            "@types/chai-as-promised": {
+              "version": "8.0.2",
+              "resolved": "https://registry.npmjs.org/@types/chai-as-promised/-/chai-as-promised-8.0.2.tgz",
+              "overridden": false,
+              "dependencies": {
+                "@types/chai": {
+                  "version": "5.2.3",
+                  "resolved": "https://registry.npmjs.org/@types/chai/-/chai-5.2.3.tgz",
+                  "overridden": false,
+                  "dependencies": {
+                    "@types/deep-eql": {
+                      "version": "4.0.2",
+                      "resolved": "https://registry.npmjs.org/@types/deep-eql/-/deep-eql-4.0.2.tgz",
+                      "overridden": false
+                    },
+                    "assertion-error": {
+                      "version": "2.0.1",
+                      "resolved": "https://registry.npmjs.org/assertion-error/-/assertion-error-2.0.1.tgz",
+                      "overridden": false
+                    }
+                  }
+                }
+              }
+            },
+            "chai-as-promised": {
+              "version": "8.0.2",
+              "resolved": "https://registry.npmjs.org/chai-as-promised/-/chai-as-promised-8.0.2.tgz",
+              "overridden": false,
+              "dependencies": {
+                "chai": {
+                  "version": "6.2.2"
+                },
+                "check-error": {
+                  "version": "2.1.3",
+                  "resolved": "https://registry.npmjs.org/check-error/-/check-error-2.1.3.tgz",
+                  "overridden": false
+                }
+              }
+            },
+            "chai": {
+              "version": "6.2.2"
+            },
+            "deep-eql": {
+              "version": "5.0.2",
+              "resolved": "https://registry.npmjs.org/deep-eql/-/deep-eql-5.0.2.tgz",
+              "overridden": false
+            },
+            "ethers": {
+              "version": "6.18.0"
+            },
+            "hardhat": {
+              "version": "3.18.0"
+            }
+          }
+        },
+        "@nomicfoundation/hardhat-ethers": {
+          "version": "4.2.0",
+          "resolved": "https://registry.npmjs.org/@nomicfoundation/hardhat-ethers/-/hardhat-ethers-4.2.0.tgz",
+          "overridden": false,
+          "dependencies": {
+            "@nomicfoundation/hardhat-errors": {
+              "version": "3.1.0"
+            },
+            "@nomicfoundation/hardhat-utils": {
+              "version": "4.4.0"
+            },
+            "@nomicfoundation/hardhat-zod-utils": {
+              "version": "3.0.6"
+            },
+            "ethereum-cryptography": {
+              "version": "3.2.0"
+            },
+            "ethers": {
+              "version": "6.18.0"
+            },
+            "hardhat": {
+              "version": "3.18.0"
+            },
+            "zod": {
+              "version": "4.6.6"
+            }
+          }
+        },
+        "@nomicfoundation/hardhat-ignition-ethers": {
+          "version": "3.1.6",
+          "resolved": "https://registry.npmjs.org/@nomicfoundation/hardhat-ignition-ethers/-/hardhat-ignition-ethers-3.1.6.tgz",
+          "overridden": false,
+          "dependencies": {
+            "@nomicfoundation/hardhat-errors": {
+              "version": "3.1.0"
+            },
+            "@nomicfoundation/hardhat-ethers": {
+              "version": "4.2.0"
+            },
+            "@nomicfoundation/hardhat-ignition": {
+              "version": "3.1.8"
+            },
+            "@nomicfoundation/hardhat-verify": {
+              "version": "3.1.2"
+            },
+            "@nomicfoundation/ignition-core": {
+              "version": "3.1.9"
+            },
+            "ethers": {
+              "version": "6.18.0"
+            },
+            "hardhat": {
+              "version": "3.18.0"
+            }
+          }
+        },
+        "@nomicfoundation/hardhat-ignition": {
+          "version": "3.1.8",
+          "resolved": "https://registry.npmjs.org/@nomicfoundation/hardhat-ignition/-/hardhat-ignition-3.1.8.tgz",
+          "overridden": false,
+          "dependencies": {
+            "@nomicfoundation/hardhat-errors": {
+              "version": "3.1.0"
+            },
+            "@nomicfoundation/hardhat-utils": {
+              "version": "4.4.0"
+            },
+            "@nomicfoundation/hardhat-verify": {
+              "version": "3.1.2"
+            },
+            "@nomicfoundation/ignition-core": {
+              "version": "3.1.9"
+            },
+            "@nomicfoundation/ignition-ui": {
+              "version": "3.2.0",
+              "resolved": "https://registry.npmjs.org/@nomicfoundation/ignition-ui/-/ignition-ui-3.2.0.tgz",
+              "overridden": false
+            },
+            "hardhat": {
+              "version": "3.18.0"
+            },
+            "json5": {
+              "version": "2.2.3",
+              "resolved": "https://registry.npmjs.org/json5/-/json5-2.2.3.tgz",
+              "overridden": false
+            },
+            "prompts": {
+              "version": "2.4.2",
+              "resolved": "https://registry.npmjs.org/prompts/-/prompts-2.4.2.tgz",
+              "overridden": false,
+              "dependencies": {
+                "kleur": {
+                  "version": "3.0.3",
+                  "resolved": "https://registry.npmjs.org/kleur/-/kleur-3.0.3.tgz",
+                  "overridden": false
+                },
+                "sisteransi": {
+                  "version": "1.0.5",
+                  "resolved": "https://registry.npmjs.org/sisteransi/-/sisteransi-1.0.5.tgz",
+                  "overridden": false
+                }
+              }
+            }
+          }
+        },
+        "@nomicfoundation/hardhat-keystore": {
+          "version": "3.1.0",
+          "resolved": "https://registry.npmjs.org/@nomicfoundation/hardhat-keystore/-/hardhat-keystore-3.1.0.tgz",
+          "overridden": false,
+          "dependencies": {
+            "@noble/ciphers": {
+              "version": "2.2.0",
+              "resolved": "https://registry.npmjs.org/@noble/ciphers/-/ciphers-2.2.0.tgz",
+              "overridden": false
+            },
+            "@noble/hashes": {
+              "version": "2.3.0",
+              "resolved": "https://registry.npmjs.org/@noble/hashes/-/hashes-2.3.0.tgz",
+              "overridden": false
+            },
+            "@nomicfoundation/hardhat-errors": {
+              "version": "3.1.0"
+            },
+            "@nomicfoundation/hardhat-utils": {
+              "version": "4.4.0"
+            },
+            "@nomicfoundation/hardhat-zod-utils": {
+              "version": "3.0.6"
+            },
+            "hardhat": {
+              "version": "3.18.0"
+            },
+            "zod": {
+              "version": "4.6.6"
+            }
+          }
+        },
+        "@nomicfoundation/hardhat-mocha": {
+          "version": "4.0.0",
+          "resolved": "https://registry.npmjs.org/@nomicfoundation/hardhat-mocha/-/hardhat-mocha-4.0.0.tgz",
+          "overridden": false,
+          "dependencies": {
+            "@nomicfoundation/hardhat-errors": {
+              "version": "3.1.0"
+            },
+            "@nomicfoundation/hardhat-utils": {
+              "version": "4.4.0"
+            },
+            "@nomicfoundation/hardhat-zod-utils": {
+              "version": "3.0.6"
+            },
+            "hardhat": {
+              "version": "3.18.0"
+            },
+            "mocha": {
+              "version": "12.0.2"
+            },
+            "tsx": {
+              "version": "4.23.15"
+            },
+            "zod": {
+              "version": "4.6.6"
+            }
+          }
+        },
+        "@nomicfoundation/hardhat-network-helpers": {
+          "version": "3.0.11",
+          "resolved": "https://registry.npmjs.org/@nomicfoundation/hardhat-network-helpers/-/hardhat-network-helpers-3.0.11.tgz",
+          "overridden": false,
+          "dependencies": {
+            "@nomicfoundation/hardhat-errors": {
+              "version": "3.1.0"
+            },
+            "@nomicfoundation/hardhat-utils": {
+              "version": "4.4.0"
+            },
+            "hardhat": {
+              "version": "3.18.0"
+            }
+          }
+        },
+        "@nomicfoundation/hardhat-typechain": {
+          "version": "3.1.1",
+          "resolved": "https://registry.npmjs.org/@nomicfoundation/hardhat-typechain/-/hardhat-typechain-3.1.1.tgz",
+          "overridden": false,
+          "dependencies": {
+            "@nomicfoundation/hardhat-errors": {
+              "version": "3.1.0"
+            },
+            "@nomicfoundation/hardhat-ethers": {
+              "version": "4.2.0"
+            },
+            "@nomicfoundation/hardhat-utils": {
+              "version": "4.4.0"
+            },
+            "@nomicfoundation/hardhat-zod-utils": {
+              "version": "3.0.6"
+            },
+            "@typechain/ethers-v6": {
+              "version": "0.5.1",
+              "resolved": "https://registry.npmjs.org/@typechain/ethers-v6/-/ethers-v6-0.5.1.tgz",
+              "overridden": false,
+              "dependencies": {
+                "ethers": {
+                  "version": "6.18.0"
+                },
+                "lodash": {
+                  "version": "4.18.1",
+                  "resolved": "https://registry.npmjs.org/lodash/-/lodash-4.18.1.tgz",
+                  "overridden": false
+                },
+                "ts-essentials": {
+                  "version": "7.0.3",
+                  "resolved": "https://registry.npmjs.org/ts-essentials/-/ts-essentials-7.0.3.tgz",
+                  "overridden": false,
+                  "dependencies": {
+                    "typescript": {
+                      "version": "7.0.2"
+                    }
+                  }
+                },
+                "typechain": {
+                  "version": "8.3.2"
+                },
+                "typescript": {
+                  "version": "7.0.2",
+                  "resolved": "https://registry.npmjs.org/typescript/-/typescript-7.0.2.tgz",
+                  "overridden": false,
+                  "dependencies": {
+                    "@typescript/typescript-aix-ppc64": {},
+                    "@typescript/typescript-darwin-arm64": {},
+                    "@typescript/typescript-darwin-x64": {},
+                    "@typescript/typescript-freebsd-arm64": {},
+                    "@typescript/typescript-freebsd-x64": {},
+                    "@typescript/typescript-linux-arm": {},
+                    "@typescript/typescript-linux-arm64": {},
+                    "@typescript/typescript-linux-loong64": {},
+                    "@typescript/typescript-linux-mips64el": {},
+                    "@typescript/typescript-linux-ppc64": {},
+                    "@typescript/typescript-linux-riscv64": {},
+                    "@typescript/typescript-linux-s390x": {},
+                    "@typescript/typescript-linux-x64": {
+                      "version": "7.0.2",
+                      "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-x64/-/typescript-linux-x64-7.0.2.tgz",
+                      "overridden": false
+                    },
+                    "@typescript/typescript-netbsd-arm64": {},
+                    "@typescript/typescript-netbsd-x64": {},
+                    "@typescript/typescript-openbsd-arm64": {},
+                    "@typescript/typescript-openbsd-x64": {},
+                    "@typescript/typescript-sunos-x64": {},
+                    "@typescript/typescript-win32-arm64": {},
+                    "@typescript/typescript-win32-x64": {}
+                  }
+                }
+              }
+            },
+            "ethers": {
+              "version": "6.18.0"
+            },
+            "hardhat": {
+              "version": "3.18.0"
+            },
+            "typechain": {
+              "version": "8.3.2",
+              "resolved": "https://registry.npmjs.org/typechain/-/typechain-8.3.2.tgz",
+              "overridden": false,
+              "dependencies": {
+                "@types/prettier": {
+                  "version": "2.7.3",
+                  "resolved": "https://registry.npmjs.org/@types/prettier/-/prettier-2.7.3.tgz",
+                  "overridden": false
+                },
+                "debug": {
+                  "version": "4.4.3"
+                },
+                "fs-extra": {
+                  "version": "7.0.1",
+                  "resolved": "https://registry.npmjs.org/fs-extra/-/fs-extra-7.0.1.tgz",
+                  "overridden": false,
+                  "dependencies": {
+                    "graceful-fs": {
+                      "version": "4.2.11",
+                      "resolved": "https://registry.npmjs.org/graceful-fs/-/graceful-fs-4.2.11.tgz",
+                      "overridden": false
+                    },
+                    "jsonfile": {
+                      "version": "4.0.0",
+                      "resolved": "https://registry.npmjs.org/jsonfile/-/jsonfile-4.0.0.tgz",
+                      "overridden": false,
+                      "dependencies": {
+                        "graceful-fs": {
+                          "version": "4.2.11"
+                        }
+                      }
+                    },
+                    "universalify": {
+                      "version": "0.1.2",
+                      "resolved": "https://registry.npmjs.org/universalify/-/universalify-0.1.2.tgz",
+                      "overridden": false
+                    }
+                  }
+                },
+                "glob": {
+                  "version": "7.1.7",
+                  "resolved": "https://registry.npmjs.org/glob/-/glob-7.1.7.tgz",
+                  "overridden": false,
+                  "dependencies": {
+                    "fs.realpath": {
+                      "version": "1.0.0",
+                      "resolved": "https://registry.npmjs.org/fs.realpath/-/fs.realpath-1.0.0.tgz",
+                      "overridden": false
+                    },
+                    "inflight": {
+                      "version": "1.0.6",
+                      "resolved": "https://registry.npmjs.org/inflight/-/inflight-1.0.6.tgz",
+                      "overridden": false,
+                      "dependencies": {
+                        "once": {
+                          "version": "1.4.0"
+                        },
+                        "wrappy": {
+                          "version": "1.0.2",
+                          "resolved": "https://registry.npmjs.org/wrappy/-/wrappy-1.0.2.tgz",
+                          "overridden": false
+                        }
+                      }
+                    },
+                    "inherits": {
+                      "version": "2.0.4",
+                      "resolved": "https://registry.npmjs.org/inherits/-/inherits-2.0.4.tgz",
+                      "overridden": false
+                    },
+                    "minimatch": {
+                      "version": "3.1.5",
+                      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-3.1.5.tgz",
+                      "overridden": false,
+                      "dependencies": {
+                        "brace-expansion": {
+                          "version": "1.1.21",
+                          "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.21.tgz",
+                          "overridden": false,
+                          "dependencies": {
+                            "balanced-match": {
+                              "version": "1.0.2",
+                              "resolved": "https://registry.npmjs.org/balanced-match/-/balanced-match-1.0.2.tgz",
+                              "overridden": false
+                            },
+                            "concat-map": {
+                              "version": "0.0.1",
+                              "resolved": "https://registry.npmjs.org/concat-map/-/concat-map-0.0.1.tgz",
+                              "overridden": false
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "once": {
+                      "version": "1.4.0",
+                      "resolved": "https://registry.npmjs.org/once/-/once-1.4.0.tgz",
+                      "overridden": false,
+                      "dependencies": {
+                        "wrappy": {
+                          "version": "1.0.2"
+                        }
+                      }
+                    },
+                    "path-is-absolute": {
+                      "version": "1.0.1",
+                      "resolved": "https://registry.npmjs.org/path-is-absolute/-/path-is-absolute-1.0.1.tgz",
+                      "overridden": false
+                    }
+                  }
+                },
+                "js-sha3": {
+                  "version": "0.8.0",
+                  "resolved": "https://registry.npmjs.org/js-sha3/-/js-sha3-0.8.0.tgz",
+                  "overridden": false
+                },
+                "lodash": {
+                  "version": "4.18.1"
+                },
+                "mkdirp": {
+                  "version": "1.0.4",
+                  "resolved": "https://registry.npmjs.org/mkdirp/-/mkdirp-1.0.4.tgz",
+                  "overridden": false
+                },
+                "prettier": {
+                  "version": "2.8.8",
+                  "resolved": "https://registry.npmjs.org/prettier/-/prettier-2.8.8.tgz",
+                  "overridden": false
+                },
+                "ts-command-line-args": {
+                  "version": "2.5.1",
+                  "resolved": "https://registry.npmjs.org/ts-command-line-args/-/ts-command-line-args-2.5.1.tgz",
+                  "overridden": false,
+                  "dependencies": {
+                    "chalk": {
+                      "version": "4.1.2",
+                      "resolved": "https://registry.npmjs.org/chalk/-/chalk-4.1.2.tgz",
+                      "overridden": false,
+                      "dependencies": {
+                        "ansi-styles": {
+                          "version": "4.3.0",
+                          "resolved": "https://registry.npmjs.org/ansi-styles/-/ansi-styles-4.3.0.tgz",
+                          "overridden": false,
+                          "dependencies": {
+                            "color-convert": {
+                              "version": "2.0.1",
+                              "resolved": "https://registry.npmjs.org/color-convert/-/color-convert-2.0.1.tgz",
+                              "overridden": false,
+                              "dependencies": {
+                                "color-name": {
+                                  "version": "1.1.4",
+                                  "resolved": "https://registry.npmjs.org/color-name/-/color-name-1.1.4.tgz",
+                                  "overridden": false
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "supports-color": {
+                          "version": "7.2.0",
+                          "resolved": "https://registry.npmjs.org/supports-color/-/supports-color-7.2.0.tgz",
+                          "overridden": false,
+                          "dependencies": {
+                            "has-flag": {
+                              "version": "4.0.0"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "command-line-args": {
+                      "version": "5.2.1",
+                      "resolved": "https://registry.npmjs.org/command-line-args/-/command-line-args-5.2.1.tgz",
+                      "overridden": false,
+                      "dependencies": {
+                        "array-back": {
+                          "version": "3.1.0",
+                          "resolved": "https://registry.npmjs.org/array-back/-/array-back-3.1.0.tgz",
+                          "overridden": false
+                        },
+                        "find-replace": {
+                          "version": "3.0.0",
+                          "resolved": "https://registry.npmjs.org/find-replace/-/find-replace-3.0.0.tgz",
+                          "overridden": false,
+                          "dependencies": {
+                            "array-back": {
+                              "version": "3.1.0"
+                            }
+                          }
+                        },
+                        "lodash.camelcase": {
+                          "version": "4.3.0",
+                          "resolved": "https://registry.npmjs.org/lodash.camelcase/-/lodash.camelcase-4.3.0.tgz",
+                          "overridden": false
+                        },
+                        "typical": {
+                          "version": "4.0.0",
+                          "resolved": "https://registry.npmjs.org/typical/-/typical-4.0.0.tgz",
+                          "overridden": false
+                        }
+                      }
+                    },
+                    "command-line-usage": {
+                      "version": "6.1.3",
+                      "resolved": "https://registry.npmjs.org/command-line-usage/-/command-line-usage-6.1.3.tgz",
+                      "overridden": false,
+                      "dependencies": {
+                        "array-back": {
+                          "version": "4.0.2",
+                          "resolved": "https://registry.npmjs.org/array-back/-/array-back-4.0.2.tgz",
+                          "overridden": false
+                        },
+                        "chalk": {
+                          "version": "2.4.2",
+                          "resolved": "https://registry.npmjs.org/chalk/-/chalk-2.4.2.tgz",
+                          "overridden": false,
+                          "dependencies": {
+                            "ansi-styles": {
+                              "version": "3.2.1",
+                              "resolved": "https://registry.npmjs.org/ansi-styles/-/ansi-styles-3.2.1.tgz",
+                              "overridden": false,
+                              "dependencies": {
+                                "color-convert": {
+                                  "version": "1.9.3",
+                                  "resolved": "https://registry.npmjs.org/color-convert/-/color-convert-1.9.3.tgz",
+                                  "overridden": false,
+                                  "dependencies": {
+                                    "color-name": {
+                                      "version": "1.1.3",
+                                      "resolved": "https://registry.npmjs.org/color-name/-/color-name-1.1.3.tgz",
+                                      "overridden": false
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "escape-string-regexp": {
+                              "version": "1.0.5",
+                              "resolved": "https://registry.npmjs.org/escape-string-regexp/-/escape-string-regexp-1.0.5.tgz",
+                              "overridden": false
+                            },
+                            "supports-color": {
+                              "version": "5.5.0",
+                              "resolved": "https://registry.npmjs.org/supports-color/-/supports-color-5.5.0.tgz",
+                              "overridden": false,
+                              "dependencies": {
+                                "has-flag": {
+                                  "version": "3.0.0",
+                                  "resolved": "https://registry.npmjs.org/has-flag/-/has-flag-3.0.0.tgz",
+                                  "overridden": false
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "table-layout": {
+                          "version": "1.0.2",
+                          "resolved": "https://registry.npmjs.org/table-layout/-/table-layout-1.0.2.tgz",
+                          "overridden": false,
+                          "dependencies": {
+                            "array-back": {
+                              "version": "4.0.2",
+                              "resolved": "https://registry.npmjs.org/array-back/-/array-back-4.0.2.tgz",
+                              "overridden": false
+                            },
+                            "deep-extend": {
+                              "version": "0.6.0",
+                              "resolved": "https://registry.npmjs.org/deep-extend/-/deep-extend-0.6.0.tgz",
+                              "overridden": false
+                            },
+                            "typical": {
+                              "version": "5.2.0",
+                              "resolved": "https://registry.npmjs.org/typical/-/typical-5.2.0.tgz",
+                              "overridden": false
+                            },
+                            "wordwrapjs": {
+                              "version": "4.0.1",
+                              "resolved": "https://registry.npmjs.org/wordwrapjs/-/wordwrapjs-4.0.1.tgz",
+                              "overridden": false,
+                              "dependencies": {
+                                "reduce-flatten": {
+                                  "version": "2.0.0",
+                                  "resolved": "https://registry.npmjs.org/reduce-flatten/-/reduce-flatten-2.0.0.tgz",
+                                  "overridden": false
+                                },
+                                "typical": {
+                                  "version": "5.2.0",
+                                  "resolved": "https://registry.npmjs.org/typical/-/typical-5.2.0.tgz",
+                                  "overridden": false
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "typical": {
+                          "version": "5.2.0",
+                          "resolved": "https://registry.npmjs.org/typical/-/typical-5.2.0.tgz",
+                          "overridden": false
+                        }
+                      }
+                    },
+                    "string-format": {
+                      "version": "2.0.0",
+                      "resolved": "https://registry.npmjs.org/string-format/-/string-format-2.0.0.tgz",
+                      "overridden": false
+                    }
+                  }
+                },
+                "ts-essentials": {
+                  "version": "7.0.3"
+                },
+                "typescript": {
+                  "version": "7.0.2"
+                }
+              }
+            },
+            "zod": {
+              "version": "4.6.6"
+            }
+          }
+        },
+        "@nomicfoundation/hardhat-verify": {
+          "version": "3.1.2",
+          "resolved": "https://registry.npmjs.org/@nomicfoundation/hardhat-verify/-/hardhat-verify-3.1.2.tgz",
+          "overridden": true,
+          "dependencies": {
+            "@nomicfoundation/hardhat-errors": {
+              "version": "3.1.0"
+            },
+            "@nomicfoundation/hardhat-utils": {
+              "version": "4.4.0"
+            },
+            "@nomicfoundation/hardhat-zod-utils": {
+              "version": "3.0.6"
+            },
+            "cbor2": {
+              "version": "2.3.0",
+              "resolved": "https://registry.npmjs.org/cbor2/-/cbor2-2.3.0.tgz",
+              "overridden": false,
+              "dependencies": {
+                "@cto.af/wtf8": {
+                  "version": "0.0.5",
+                  "resolved": "https://registry.npmjs.org/@cto.af/wtf8/-/wtf8-0.0.5.tgz",
+                  "overridden": false
+                }
+              }
+            },
+            "hardhat": {
+              "version": "3.18.0"
+            },
+            "zod": {
+              "version": "4.6.6"
+            }
+          }
+        },
+        "@nomicfoundation/ignition-core": {
+          "version": "3.1.9",
+          "resolved": "https://registry.npmjs.org/@nomicfoundation/ignition-core/-/ignition-core-3.1.9.tgz",
+          "overridden": false,
+          "dependencies": {
+            "@ethersproject/address": {
+              "version": "5.8.0",
+              "resolved": "https://registry.npmjs.org/@ethersproject/address/-/address-5.8.0.tgz",
+              "overridden": false,
+              "dependencies": {
+                "@ethersproject/bignumber": {
+                  "version": "5.8.0",
+                  "resolved": "https://registry.npmjs.org/@ethersproject/bignumber/-/bignumber-5.8.0.tgz",
+                  "overridden": false,
+                  "dependencies": {
+                    "@ethersproject/bytes": {
+                      "version": "5.8.0"
+                    },
+                    "@ethersproject/logger": {
+                      "version": "5.8.0"
+                    },
+                    "bn.js": {
+                      "version": "5.2.5",
+                      "resolved": "https://registry.npmjs.org/bn.js/-/bn.js-5.2.5.tgz",
+                      "overridden": false
+                    }
+                  }
+                },
+                "@ethersproject/bytes": {
+                  "version": "5.8.0",
+                  "resolved": "https://registry.npmjs.org/@ethersproject/bytes/-/bytes-5.8.0.tgz",
+                  "overridden": false,
+                  "dependencies": {
+                    "@ethersproject/logger": {
+                      "version": "5.8.0"
+                    }
+                  }
+                },
+                "@ethersproject/keccak256": {
+                  "version": "5.8.0",
+                  "resolved": "https://registry.npmjs.org/@ethersproject/keccak256/-/keccak256-5.8.0.tgz",
+                  "overridden": false,
+                  "dependencies": {
+                    "@ethersproject/bytes": {
+                      "version": "5.8.0"
+                    },
+                    "js-sha3": {
+                      "version": "0.8.0"
+                    }
+                  }
+                },
+                "@ethersproject/logger": {
+                  "version": "5.8.0",
+                  "resolved": "https://registry.npmjs.org/@ethersproject/logger/-/logger-5.8.0.tgz",
+                  "overridden": false
+                },
+                "@ethersproject/rlp": {
+                  "version": "5.8.0",
+                  "resolved": "https://registry.npmjs.org/@ethersproject/rlp/-/rlp-5.8.0.tgz",
+                  "overridden": false,
+                  "dependencies": {
+                    "@ethersproject/bytes": {
+                      "version": "5.8.0"
+                    },
+                    "@ethersproject/logger": {
+                      "version": "5.8.0"
+                    }
+                  }
+                }
+              }
+            },
+            "@nomicfoundation/hardhat-errors": {
+              "version": "3.1.0"
+            },
+            "@nomicfoundation/hardhat-utils": {
+              "version": "4.4.0"
+            },
+            "@nomicfoundation/solidity-analyzer": {
+              "version": "0.1.2"
+            },
+            "cbor2": {
+              "version": "2.3.0"
+            },
+            "ethers": {
+              "version": "6.18.0"
+            },
+            "immer": {
+              "version": "11.1.15",
+              "resolved": "https://registry.npmjs.org/immer/-/immer-11.1.15.tgz",
+              "overridden": false
+            },
+            "lodash-es": {
+              "version": "4.18.1",
+              "resolved": "https://registry.npmjs.org/lodash-es/-/lodash-es-4.18.1.tgz",
+              "overridden": false
+            },
+            "ndjson": {
+              "version": "2.0.0",
+              "resolved": "https://registry.npmjs.org/ndjson/-/ndjson-2.0.0.tgz",
+              "overridden": false,
+              "dependencies": {
+                "json-stringify-safe": {
+                  "version": "5.0.1",
+                  "resolved": "https://registry.npmjs.org/json-stringify-safe/-/json-stringify-safe-5.0.1.tgz",
+                  "overridden": false
+                },
+                "minimist": {
+                  "version": "1.2.8",
+                  "resolved": "https://registry.npmjs.org/minimist/-/minimist-1.2.8.tgz",
+                  "overridden": false
+                },
+                "readable-stream": {
+                  "version": "3.6.2",
+                  "resolved": "https://registry.npmjs.org/readable-stream/-/readable-stream-3.6.2.tgz",
+                  "overridden": false,
+                  "dependencies": {
+                    "inherits": {
+                      "version": "2.0.4"
+                    },
+                    "string_decoder": {
+                      "version": "1.3.0",
+                      "resolved": "https://registry.npmjs.org/string_decoder/-/string_decoder-1.3.0.tgz",
+                      "overridden": false,
+                      "dependencies": {
+                        "safe-buffer": {
+                          "version": "5.2.1",
+                          "resolved": "https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.2.1.tgz",
+                          "overridden": false
+                        }
+                      }
+                    },
+                    "util-deprecate": {
+                      "version": "1.0.2",
+                      "resolved": "https://registry.npmjs.org/util-deprecate/-/util-deprecate-1.0.2.tgz",
+                      "overridden": false
+                    }
+                  }
+                },
+                "split2": {
+                  "version": "3.2.2",
+                  "resolved": "https://registry.npmjs.org/split2/-/split2-3.2.2.tgz",
+                  "overridden": false,
+                  "dependencies": {
+                    "readable-stream": {
+                      "version": "3.6.2"
+                    }
+                  }
+                },
+                "through2": {
+                  "version": "4.0.2",
+                  "resolved": "https://registry.npmjs.org/through2/-/through2-4.0.2.tgz",
+                  "overridden": false,
+                  "dependencies": {
+                    "readable-stream": {
+                      "version": "3.6.2"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "chai": {
+          "version": "6.2.2",
+          "resolved": "https://registry.npmjs.org/chai/-/chai-6.2.2.tgz",
+          "overridden": false
+        },
+        "ethers": {
+          "version": "6.18.0"
+        },
+        "hardhat": {
+          "version": "3.18.0"
+        },
+        "mocha": {
+          "version": "12.0.2",
+          "resolved": "https://registry.npmjs.org/mocha/-/mocha-12.0.2.tgz",
+          "overridden": true,
+          "dependencies": {
+            "browser-stdout": {
+              "version": "1.3.1",
+              "resolved": "https://registry.npmjs.org/browser-stdout/-/browser-stdout-1.3.1.tgz",
+              "overridden": false
+            },
+            "chokidar": {
+              "version": "5.0.0"
+            },
+            "debug": {
+              "version": "4.4.3",
+              "resolved": "https://registry.npmjs.org/debug/-/debug-4.4.3.tgz",
+              "overridden": false,
+              "dependencies": {
+                "ms": {
+                  "version": "2.1.3"
+                }
+              }
+            },
+            "diff": {
+              "version": "9.0.0",
+              "resolved": "https://registry.npmjs.org/diff/-/diff-9.0.0.tgz",
+              "overridden": false
+            },
+            "find-up-simple": {
+              "version": "1.0.1",
+              "resolved": "https://registry.npmjs.org/find-up-simple/-/find-up-simple-1.0.1.tgz",
+              "overridden": false
+            },
+            "glob": {
+              "version": "15.0.20",
+              "resolved": "https://registry.npmjs.org/glob/-/glob-15.0.20.tgz",
+              "overridden": true,
+              "dependencies": {
+                "minimatch": {
+                  "version": "11.0.31"
+                },
+                "path-scurry": {
+                  "version": "4.1.8",
+                  "resolved": "https://registry.npmjs.org/path-scurry/-/path-scurry-4.1.8.tgz",
+                  "overridden": false
+                }
+              }
+            },
+            "is-path-inside": {
+              "version": "4.0.0",
+              "resolved": "https://registry.npmjs.org/is-path-inside/-/is-path-inside-4.0.0.tgz",
+              "overridden": false
+            },
+            "is-unicode-supported": {
+              "version": "0.1.0",
+              "resolved": "https://registry.npmjs.org/is-unicode-supported/-/is-unicode-supported-0.1.0.tgz",
+              "overridden": false
+            },
+            "js-yaml": {
+              "version": "5.4.2",
+              "resolved": "https://registry.npmjs.org/js-yaml/-/js-yaml-5.4.2.tgz",
+              "overridden": false,
+              "dependencies": {
+                "argparse": {
+                  "version": "2.0.1",
+                  "resolved": "https://registry.npmjs.org/argparse/-/argparse-2.0.1.tgz",
+                  "overridden": false
+                }
+              }
+            },
+            "minimatch": {
+              "version": "11.0.31",
+              "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.31.tgz",
+              "overridden": true,
+              "dependencies": {
+                "@isaacs/nonrecursive-glob-match": {
+                  "version": "1.1.14",
+                  "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.14.tgz",
+                  "overridden": false
+                },
+                "brace-expansion": {
+                  "version": "5.1.6",
+                  "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.6.tgz",
+                  "overridden": false,
+                  "dependencies": {
+                    "balanced-match": {
+                      "version": "4.0.4",
+                      "resolved": "https://registry.npmjs.org/balanced-match/-/balanced-match-4.0.4.tgz",
+                      "overridden": false
+                    }
+                  }
+                }
+              }
+            },
+            "ms": {
+              "version": "2.1.3",
+              "resolved": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz",
+              "overridden": false
+            },
+            "picocolors": {
+              "version": "1.1.1",
+              "resolved": "https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz",
+              "overridden": false
+            },
+            "serialize-javascript": {
+              "version": "7.1.3",
+              "resolved": "https://registry.npmjs.org/serialize-javascript/-/serialize-javascript-7.1.3.tgz",
+              "overridden": true
+            },
+            "strip-json-comments": {
+              "version": "5.0.3",
+              "resolved": "https://registry.npmjs.org/strip-json-comments/-/strip-json-comments-5.0.3.tgz",
+              "overridden": false
+            },
+            "supports-color": {
+              "version": "8.1.1",
+              "resolved": "https://registry.npmjs.org/supports-color/-/supports-color-8.1.1.tgz",
+              "overridden": false,
+              "dependencies": {
+                "has-flag": {
+                  "version": "4.0.0",
+                  "resolved": "https://registry.npmjs.org/has-flag/-/has-flag-4.0.0.tgz",
+                  "overridden": false
+                }
+              }
+            },
+            "workerpool": {
+              "version": "10.0.3",
+              "resolved": "https://registry.npmjs.org/workerpool/-/workerpool-10.0.3.tgz",
+              "overridden": false
+            }
+          }
+        }
+      }
+    },
+    "dotenv": {
+      "version": "18.0.4",
+      "resolved": "https://registry.npmjs.org/dotenv/-/dotenv-18.0.4.tgz",
+      "overridden": false
+    },
+    "ethers": {
+      "version": "6.18.0",
+      "resolved": "https://registry.npmjs.org/ethers/-/ethers-6.18.0.tgz",
+      "overridden": false,
+      "dependencies": {
+        "@adraffy/ens-normalize": {
+          "version": "1.11.1",
+          "resolved": "https://registry.npmjs.org/@adraffy/ens-normalize/-/ens-normalize-1.11.1.tgz",
+          "overridden": false
+        },
+        "@noble/curves": {
+          "version": "1.2.0",
+          "resolved": "https://registry.npmjs.org/@noble/curves/-/curves-1.2.0.tgz",
+          "overridden": false,
+          "dependencies": {
+            "@noble/hashes": {
+              "version": "1.3.2"
+            }
+          }
+        },
+        "@noble/hashes": {
+          "version": "1.3.2",
+          "resolved": "https://registry.npmjs.org/@noble/hashes/-/hashes-1.3.2.tgz",
+          "overridden": false
+        },
+        "@types/node": {
+          "version": "22.7.5",
+          "resolved": "https://registry.npmjs.org/@types/node/-/node-22.7.5.tgz",
+          "overridden": false,
+          "dependencies": {
+            "undici-types": {
+              "version": "6.19.8",
+              "resolved": "https://registry.npmjs.org/undici-types/-/undici-types-6.19.8.tgz",
+              "overridden": false
+            }
+          }
+        },
+        "aes-js": {
+          "version": "4.0.0-beta.5",
+          "resolved": "https://registry.npmjs.org/aes-js/-/aes-js-4.0.0-beta.5.tgz",
+          "overridden": false
+        },
+        "tslib": {
+          "version": "2.7.0",
+          "resolved": "https://registry.npmjs.org/tslib/-/tslib-2.7.0.tgz",
+          "overridden": false
+        },
+        "ws": {
+          "version": "8.23.4",
+          "resolved": "https://registry.npmjs.org/ws/-/ws-8.23.4.tgz",
+          "overridden": true,
+          "dependencies": {
+            "bufferutil": {},
+            "utf-8-validate": {}
+          }
+        }
+      }
+    },
+    "hardhat": {
+      "version": "3.18.0",
+      "resolved": "https://registry.npmjs.org/hardhat/-/hardhat-3.18.0.tgz",
+      "overridden": false,
+      "dependencies": {
+        "@nomicfoundation/edr": {
+          "version": "0.22.0",
+          "resolved": "https://registry.npmjs.org/@nomicfoundation/edr/-/edr-0.22.0.tgz",
+          "overridden": false,
+          "dependencies": {
+            "@nomicfoundation/edr-darwin-arm64": {},
+            "@nomicfoundation/edr-darwin-x64": {},
+            "@nomicfoundation/edr-linux-arm64-gnu": {},
+            "@nomicfoundation/edr-linux-arm64-musl": {},
+            "@nomicfoundation/edr-linux-x64-gnu": {
+              "version": "0.22.0",
+              "resolved": "https://registry.npmjs.org/@nomicfoundation/edr-linux-x64-gnu/-/edr-linux-x64-gnu-0.22.0.tgz",
+              "overridden": false
+            },
+            "@nomicfoundation/edr-linux-x64-musl": {
+              "version": "0.22.0",
+              "resolved": "https://registry.npmjs.org/@nomicfoundation/edr-linux-x64-musl/-/edr-linux-x64-musl-0.22.0.tgz",
+              "overridden": false
+            },
+            "@nomicfoundation/edr-win32-x64-msvc": {}
+          }
+        },
+        "@nomicfoundation/hardhat-errors": {
+          "version": "3.1.0",
+          "resolved": "https://registry.npmjs.org/@nomicfoundation/hardhat-errors/-/hardhat-errors-3.1.0.tgz",
+          "overridden": false,
+          "dependencies": {
+            "@nomicfoundation/hardhat-utils": {
+              "version": "4.4.0"
+            }
+          }
+        },
+        "@nomicfoundation/hardhat-utils": {
+          "version": "4.4.0",
+          "resolved": "https://registry.npmjs.org/@nomicfoundation/hardhat-utils/-/hardhat-utils-4.4.0.tgz",
+          "overridden": false,
+          "dependencies": {
+            "@streamparser/json-node": {
+              "version": "0.0.26",
+              "resolved": "https://registry.npmjs.org/@streamparser/json-node/-/json-node-0.0.26.tgz",
+              "overridden": false,
+              "dependencies": {
+                "@streamparser/json": {
+                  "version": "0.0.26",
+                  "resolved": "https://registry.npmjs.org/@streamparser/json/-/json-0.0.26.tgz",
+                  "overridden": false
+                }
+              }
+            },
+            "env-paths": {
+              "version": "4.0.0",
+              "resolved": "https://registry.npmjs.org/env-paths/-/env-paths-4.0.0.tgz",
+              "overridden": false,
+              "dependencies": {
+                "is-safe-filename": {
+                  "version": "0.1.1",
+                  "resolved": "https://registry.npmjs.org/is-safe-filename/-/is-safe-filename-0.1.1.tgz",
+                  "overridden": false
+                }
+              }
+            },
+            "ethereum-cryptography": {
+              "version": "3.2.0"
+            },
+            "fast-equals": {
+              "version": "6.0.4",
+              "resolved": "https://registry.npmjs.org/fast-equals/-/fast-equals-6.0.4.tgz",
+              "overridden": false
+            },
+            "json-stream-stringify": {
+              "version": "3.1.7",
+              "resolved": "https://registry.npmjs.org/json-stream-stringify/-/json-stream-stringify-3.1.7.tgz",
+              "overridden": false
+            },
+            "micro-eth-signer": {
+              "version": "0.19.0"
+            },
+            "rfdc": {
+              "version": "1.4.1",
+              "resolved": "https://registry.npmjs.org/rfdc/-/rfdc-1.4.1.tgz",
+              "overridden": false
+            },
+            "undici": {
+              "version": "7.30.5",
+              "resolved": "https://registry.npmjs.org/undici/-/undici-7.30.5.tgz",
+              "overridden": false
+            }
+          }
+        },
+        "@nomicfoundation/hardhat-vendored": {
+          "version": "3.0.4",
+          "resolved": "https://registry.npmjs.org/@nomicfoundation/hardhat-vendored/-/hardhat-vendored-3.0.4.tgz",
+          "overridden": false
+        },
+        "@nomicfoundation/hardhat-zod-utils": {
+          "version": "3.0.6",
+          "resolved": "https://registry.npmjs.org/@nomicfoundation/hardhat-zod-utils/-/hardhat-zod-utils-3.0.6.tgz",
+          "overridden": false,
+          "dependencies": {
+            "@nomicfoundation/hardhat-errors": {
+              "version": "3.1.0"
+            },
+            "@nomicfoundation/hardhat-utils": {
+              "version": "4.4.0"
+            },
+            "zod": {
+              "version": "4.6.6"
+            }
+          }
+        },
+        "@nomicfoundation/solidity-analyzer": {
+          "version": "0.1.2",
+          "resolved": "https://registry.npmjs.org/@nomicfoundation/solidity-analyzer/-/solidity-analyzer-0.1.2.tgz",
+          "overridden": false,
+          "dependencies": {
+            "@nomicfoundation/solidity-analyzer-darwin-arm64": {
+              "version": "0.1.2",
+              "resolved": "https://registry.npmjs.org/@nomicfoundation/solidity-analyzer-darwin-arm64/-/solidity-analyzer-darwin-arm64-0.1.2.tgz",
+              "overridden": false
+            },
+            "@nomicfoundation/solidity-analyzer-darwin-x64": {
+              "version": "0.1.2",
+              "resolved": "https://registry.npmjs.org/@nomicfoundation/solidity-analyzer-darwin-x64/-/solidity-analyzer-darwin-x64-0.1.2.tgz",
+              "overridden": false
+            },
+            "@nomicfoundation/solidity-analyzer-linux-arm64-gnu": {
+              "version": "0.1.2",
+              "resolved": "https://registry.npmjs.org/@nomicfoundation/solidity-analyzer-linux-arm64-gnu/-/solidity-analyzer-linux-arm64-gnu-0.1.2.tgz",
+              "overridden": false
+            },
+            "@nomicfoundation/solidity-analyzer-linux-arm64-musl": {
+              "version": "0.1.2",
+              "resolved": "https://registry.npmjs.org/@nomicfoundation/solidity-analyzer-linux-arm64-musl/-/solidity-analyzer-linux-arm64-musl-0.1.2.tgz",
+              "overridden": false
+            },
+            "@nomicfoundation/solidity-analyzer-linux-x64-gnu": {
+              "version": "0.1.2",
+              "resolved": "https://registry.npmjs.org/@nomicfoundation/solidity-analyzer-linux-x64-gnu/-/solidity-analyzer-linux-x64-gnu-0.1.2.tgz",
+              "overridden": false
+            },
+            "@nomicfoundation/solidity-analyzer-linux-x64-musl": {
+              "version": "0.1.2",
+              "resolved": "https://registry.npmjs.org/@nomicfoundation/solidity-analyzer-linux-x64-musl/-/solidity-analyzer-linux-x64-musl-0.1.2.tgz",
+              "overridden": false
+            },
+            "@nomicfoundation/solidity-analyzer-win32-x64-msvc": {
+              "version": "0.1.2",
+              "resolved": "https://registry.npmjs.org/@nomicfoundation/solidity-analyzer-win32-x64-msvc/-/solidity-analyzer-win32-x64-msvc-0.1.2.tgz",
+              "overridden": false
+            }
+          }
+        },
+        "@sentry/core": {
+          "version": "9.47.1",
+          "resolved": "https://registry.npmjs.org/@sentry/core/-/core-9.47.1.tgz",
+          "overridden": false
+        },
+        "adm-zip": {
+          "version": "0.6.1",
+          "resolved": "https://registry.npmjs.org/adm-zip/-/adm-zip-0.6.1.tgz",
+          "overridden": false
+        },
+        "chokidar": {
+          "version": "5.0.0",
+          "resolved": "https://registry.npmjs.org/chokidar/-/chokidar-5.0.0.tgz",
+          "overridden": false,
+          "dependencies": {
+            "readdirp": {
+              "version": "5.1.1",
+              "resolved": "https://registry.npmjs.org/readdirp/-/readdirp-5.1.1.tgz",
+              "overridden": false
+            }
+          }
+        },
+        "enquirer": {
+          "version": "2.4.1",
+          "resolved": "https://registry.npmjs.org/enquirer/-/enquirer-2.4.1.tgz",
+          "overridden": false,
+          "dependencies": {
+            "ansi-colors": {
+              "version": "4.1.3",
+              "resolved": "https://registry.npmjs.org/ansi-colors/-/ansi-colors-4.1.3.tgz",
+              "overridden": false
+            },
+            "strip-ansi": {
+              "version": "6.0.1",
+              "resolved": "https://registry.npmjs.org/strip-ansi/-/strip-ansi-6.0.1.tgz",
+              "overridden": false,
+              "dependencies": {
+                "ansi-regex": {
+                  "version": "5.0.1",
+                  "resolved": "https://registry.npmjs.org/ansi-regex/-/ansi-regex-5.0.1.tgz",
+                  "overridden": false
+                }
+              }
+            }
+          }
+        },
+        "ethereum-cryptography": {
+          "version": "3.2.0",
+          "resolved": "https://registry.npmjs.org/ethereum-cryptography/-/ethereum-cryptography-3.2.0.tgz",
+          "overridden": false,
+          "dependencies": {
+            "@noble/ciphers": {
+              "version": "1.3.0",
+              "resolved": "https://registry.npmjs.org/@noble/ciphers/-/ciphers-1.3.0.tgz",
+              "overridden": false
+            },
+            "@noble/curves": {
+              "version": "1.9.0",
+              "resolved": "https://registry.npmjs.org/@noble/curves/-/curves-1.9.0.tgz",
+              "overridden": false,
+              "dependencies": {
+                "@noble/hashes": {
+                  "version": "1.8.0",
+                  "resolved": "https://registry.npmjs.org/@noble/hashes/-/hashes-1.8.0.tgz",
+                  "overridden": false
+                }
+              }
+            },
+            "@noble/hashes": {
+              "version": "1.8.0",
+              "resolved": "https://registry.npmjs.org/@noble/hashes/-/hashes-1.8.0.tgz",
+              "overridden": false
+            },
+            "@scure/bip32": {
+              "version": "1.7.0",
+              "resolved": "https://registry.npmjs.org/@scure/bip32/-/bip32-1.7.0.tgz",
+              "overridden": false,
+              "dependencies": {
+                "@noble/curves": {
+                  "version": "1.9.0"
+                },
+                "@noble/hashes": {
+                  "version": "1.8.0",
+                  "resolved": "https://registry.npmjs.org/@noble/hashes/-/hashes-1.8.0.tgz",
+                  "overridden": false
+                },
+                "@scure/base": {
+                  "version": "1.2.6",
+                  "resolved": "https://registry.npmjs.org/@scure/base/-/base-1.2.6.tgz",
+                  "overridden": false
+                }
+              }
+            },
+            "@scure/bip39": {
+              "version": "1.6.0",
+              "resolved": "https://registry.npmjs.org/@scure/bip39/-/bip39-1.6.0.tgz",
+              "overridden": false,
+              "dependencies": {
+                "@noble/hashes": {
+                  "version": "1.8.0",
+                  "resolved": "https://registry.npmjs.org/@noble/hashes/-/hashes-1.8.0.tgz",
+                  "overridden": false
+                },
+                "@scure/base": {
+                  "version": "1.2.6"
+                }
+              }
+            }
+          }
+        },
+        "micro-eth-signer": {
+          "version": "0.19.0",
+          "resolved": "https://registry.npmjs.org/micro-eth-signer/-/micro-eth-signer-0.19.0.tgz",
+          "overridden": false,
+          "dependencies": {
+            "@noble/ciphers": {
+              "version": "2.2.0"
+            },
+            "@noble/curves": {
+              "version": "2.2.0",
+              "resolved": "https://registry.npmjs.org/@noble/curves/-/curves-2.2.0.tgz",
+              "overridden": false,
+              "dependencies": {
+                "@noble/hashes": {
+                  "version": "2.2.0"
+                }
+              }
+            },
+            "@noble/hashes": {
+              "version": "2.2.0",
+              "resolved": "https://registry.npmjs.org/@noble/hashes/-/hashes-2.2.0.tgz",
+              "overridden": false
+            },
+            "micro-packed": {
+              "version": "0.9.0",
+              "resolved": "https://registry.npmjs.org/micro-packed/-/micro-packed-0.9.0.tgz",
+              "overridden": false,
+              "dependencies": {
+                "@scure/base": {
+                  "version": "2.2.0",
+                  "resolved": "https://registry.npmjs.org/@scure/base/-/base-2.2.0.tgz",
+                  "overridden": false
+                }
+              }
+            }
+          }
+        },
+        "p-map": {
+          "version": "7.0.8",
+          "resolved": "https://registry.npmjs.org/p-map/-/p-map-7.0.8.tgz",
+          "overridden": false
+        },
+        "resolve.exports": {
+          "version": "2.0.3",
+          "resolved": "https://registry.npmjs.org/resolve.exports/-/resolve.exports-2.0.3.tgz",
+          "overridden": false
+        },
+        "semver": {
+          "version": "7.8.6",
+          "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+          "overridden": true
+        },
+        "tsx": {
+          "version": "4.23.15",
+          "resolved": "https://registry.npmjs.org/tsx/-/tsx-4.23.15.tgz",
+          "overridden": false,
+          "dependencies": {
+            "esbuild": {
+              "version": "0.28.2",
+              "resolved": "https://registry.npmjs.org/esbuild/-/esbuild-0.28.2.tgz",
+              "overridden": false,
+              "dependencies": {
+                "@esbuild/aix-ppc64": {},
+                "@esbuild/android-arm": {},
+                "@esbuild/android-arm64": {},
+                "@esbuild/android-x64": {},
+                "@esbuild/darwin-arm64": {},
+                "@esbuild/darwin-x64": {},
+                "@esbuild/freebsd-arm64": {},
+                "@esbuild/freebsd-x64": {},
+                "@esbuild/linux-arm": {},
+                "@esbuild/linux-arm64": {},
+                "@esbuild/linux-ia32": {},
+                "@esbuild/linux-loong64": {},
+                "@esbuild/linux-mips64el": {},
+                "@esbuild/linux-ppc64": {},
+                "@esbuild/linux-riscv64": {},
+                "@esbuild/linux-s390x": {},
+                "@esbuild/linux-x64": {
+                  "version": "0.28.2",
+                  "resolved": "https://registry.npmjs.org/@esbuild/linux-x64/-/linux-x64-0.28.2.tgz",
+                  "overridden": false
+                },
+                "@esbuild/netbsd-arm64": {},
+                "@esbuild/netbsd-x64": {},
+                "@esbuild/openbsd-arm64": {},
+                "@esbuild/openbsd-x64": {},
+                "@esbuild/openharmony-arm64": {},
+                "@esbuild/sunos-x64": {},
+                "@esbuild/win32-arm64": {},
+                "@esbuild/win32-ia32": {},
+                "@esbuild/win32-x64": {}
+              }
+            },
+            "fsevents": {}
+          }
+        },
+        "ws": {
+          "version": "8.23.4"
+        },
+        "zod": {
+          "version": "4.6.6",
+          "resolved": "https://registry.npmjs.org/zod/-/zod-4.6.6.tgz",
+          "overridden": true
+        }
+      }
+    }
+  }
+}

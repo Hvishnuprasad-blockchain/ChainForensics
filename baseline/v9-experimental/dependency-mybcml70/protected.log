@@ -1,0 +1,7 @@
+2026-12-31T14:50:42.7143074+05:30 candidate=71b8e773850bf46aed05ee7a949400e0dd1a217f runtime=2ef9f94
+Candidate protected diff against V8 is empty. Runtime, tests, workflows and Python locks match the prior candidate.
+Prepared 107 checksum-verified protected files for the original baseline
+original independent read-back 107/107
+Prepared 107 checksum-verified protected files for the corrected baseline
+corrected independent read-back 107/107
+2026-12-31T14:51:05.0754163+05:30 exit=0

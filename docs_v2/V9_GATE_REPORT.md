@@ -1,5 +1,40 @@
 # V9 controlled experimental qualification gate
 
+## Final one-shot dependency successor
+
+Runtime `2ef9f947523fc5fd1511132c669599d8c089f296`. Exact candidate `71b8e773850bf46aed05ee7a949400e0dd1a217f`, tree `cb174173e8ebb76c8b14616ffd3c1480fa84c9e8`. Local qualification receipts `5b9c8d1` and previous hosted closure receipts `4b9b391` are retained. The PR merge tree matches the successor. [Draft PR #9](https://github.com/Hvishnuprasad-blockchain/ChainForensics/pull/9) · [Tree binding](../baseline/v9-experimental/dependency-mybcml70/successor-merge.json)
+
+**V9 FINAL CLOSURE BLOCKED — SPECIFIC OWNER DECISION REQUIRED**
+
+Six of seven unchanged hosted checks **PASSED**: coverage-and-dependencies, regression, security, Lint, Full Test Suite + Coverage and Smart Contract Tests. The original npm high-severity gate reported zero findings on the exact successor. **FAILED**: V2 integrity. Two existing V7 local integration cases failed with `sqlite3.OperationalError: database is locked` at `HeartbeatStore.latest()`: the capture ingestion and correlation cohort, and the upstream process-loss case. The hosted phase reported 109 passes, two failures and three skips. V8 receipts also record startup lock errors in this Python path. The observed evidence does not establish that the npm changes caused the failures. Owner authorization is required to address the V7 gate outside the dependency-only scope. [Final hosted checks](../baseline/v9-experimental/dependency-mybcml70/hosted-20261231-150020-243.json) · [Passing audit](../baseline/v9-experimental/dependency-mybcml70/successor-hosted-audit.log) · [Failed integrity log](../baseline/v9-experimental/dependency-mybcml70/successor-integrity-failed.log)
+
+### Dependency remediation and retained evidence
+
+The previous original-policy audit reported 24 findings, including 10 high. Hardhat remained at 3.18.0, ethers at 6.18.0, and the toolbox at 4.0.0. The locked ws dependency shared by ethers and Hardhat went from 8.23.1 to 8.23.4. Hardhat Verify 3.1.2 removed its obsolete ethers v5 and elliptic dependency branch. The Mocha-specific pins select glob 15.0.20, minimatch 11.0.31 and serialize-javascript 7.1.3. Semver moved to 7.8.6. The newer glob and minimatch majors are scoped to Mocha, whose affected test discovery ran successfully. The existing Zod helper package, integrity and before/after byte pins were verified. Its provenance records the new lock digest. Root protected manifests, toolchain compatibility checks, audit scope and thresholds were preserved. [Baseline audit](../baseline/v9-experimental/dependency-mybcml70/audit-before.json) · [Complete dependency delta](../baseline/v9-experimental/dependency-mybcml70/lock-delta.log)
+
+**PASSED** clean npm installation with strict peer validation, seven local compatibility and loopback transport tests, 21 contract tests, and the unchanged npm audit with **zero findings**. Both protected manifests independently verified **107/107**, with an empty protected diff against V8. The setup receipts preserve the initial lock fingerprint and missing scratch-fixture config failures. [Local verification](../baseline/v9-experimental/dependency-mybcml70/affected-gates.log) · [Audit JSON](../baseline/v9-experimental/dependency-mybcml70/audit-targeted.json) · [Protected verification](../baseline/v9-experimental/dependency-mybcml70/protected.log)
+
+The predecessor's 20,000 decoder inputs and 19,200 generated operations use the unchanged Python dependencies and fixture inputs, without running the Node toolchain. Its 433 focused passes, 90.06% V9 coverage, two 87.30% cumulative lanes and 56 local-chain and redemption cases remain preserved under the predecessor. The successor's hosted checks exercise the dependency-affected regression paths. Historical timing remains bound to the measured predecessors, including the 3.113-second focused finality result, and cannot establish successor matched-load performance. No new local latency qualification was run. [Prior exact local evidence](../baseline/v9-experimental/successor-20261231-myb4fxhv/registration.log)
+
+### Owner performance exceptions and deferred requirements
+
+Each listed result is **FAILED — OWNER EXCEPTION ACCEPTED FOR CONTROLLED EXPERIMENTAL MILESTONE ONLY**. Thresholds retain their original values.
+
+| Measurement | Actual / limit (ms) |
+| --- | ---: |
+| Historical focused additional anchoring p95 | 21.369 / 15 |
+| Matched monitor median | 53.991 / 10 |
+| Matched monitor p95 | 83.259 / 25 |
+| Matched monitor p99 | 173.012 / 50 |
+| Matched monitor maximum | 662.811 / 150 |
+| Matched anchoring p95 | 39.871 / 15 |
+| Matched anchoring p99 | 82.226 / 40 |
+
+The historical focused independent-repeat p95 failures of 21.491 ms and 19.569 ms retain the same focused evidence disposition and original 15 ms gate. Earlier failed receipts and matched simulation results remain available below. [Historical focused evidence](V9_SLICE_5_REPORT.md) · [Matched evidence](../baseline/v9-experimental/successor-20261231-myb4fxhv/matched-1/matched-c1-summary.json)
+
+**DEFERRED — NOT EXECUTED** for this milestone: concurrency-8 matched qualification, further latency remediation, original enforce implementation and qualification, operational execution qualification, V8 genuine operational validation and production readiness qualification. Original V9 completion requires the deferred implementation and applicable qualification, including meeting the original performance limits on both matched lanes. Operational use additionally requires authorized enrollment, explicit role and wallet authority, independent trusted checkpoints, durable storage and validated recovery. Operational enforcement, guardian execution and wallet transaction execution are disabled. The scope remains controlled experimental monitoring and evidence validation on disposable, enrolled loopback fixtures.
+
+
 ## January 10 experimental release closure decision
 
 **V9 EXPERIMENTAL MILESTONE CLOSURE BLOCKED — OWNER DECISION REQUIRED**

@@ -482,3 +482,7 @@ Candidate `397ea93` passed both cumulative baselines and completed the registere
 ## V9 experimental closure owner decision
 
 The owner accepted the listed historical focused and matched performance exceptions for the January 10 experimental milestone. Concurrency 8 and original operational qualification remain deferred. Candidate `397ea93` had six of seven exact-candidate hosted checks pass. The hosted npm audit failed with 10 high-severity findings, so closure remains blocked. Monitor median and maximum remain outside the listed exceptions. Both protected manifests verified 107/107. [Gate report](V9_GATE_REPORT.md)
+
+## V9 one-shot dependency successor
+
+Candidate `71b8e77` resolved the hosted npm audit with zero findings under the original gate and verified both protected manifests 107/107. Six hosted checks passed. V2 integrity failed two V7 SQLite lock cases and remains mandatory. All seven measured performance exceptions and the deferred scope are recorded. [Gate report](V9_GATE_REPORT.md)

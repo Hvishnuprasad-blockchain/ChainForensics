@@ -1,0 +1,78 @@
+2026-12-31T09:19:10,899705542+00:00
+Existing helper byte pin verified. Successor lock SHA-256 539d6d60409c14dc4279299af4ab516d777816148362095d1ed655e325855a3d
+Applied verified validation compatibility changes.
+TAP version 13
+# Subtest: Hardhat accepts string HTTP headers and rejects a non-string value at its field
+ok 1 - Hardhat accepts string HTTP headers and rejects a non-string value at its field
+  ---
+  duration_ms: 19.34308
+  type: 'test'
+  ...
+# Subtest: Mocha function hooks and Hardhat configuration-variable methods retain type checks
+ok 2 - Mocha function hooks and Hardhat configuration-variable methods retain type checks
+  ---
+  duration_ms: 84.646637
+  type: 'test'
+  ...
+# Subtest: Hardhat forbidden-field validation retains its custom error
+ok 3 - Hardhat forbidden-field validation retains its custom error
+  ---
+  duration_ms: 2.003003
+  type: 'test'
+  ...
+# node_modules/@nomicfoundation/hardhat-ethers resolves Zod 4.6.6
+# node_modules/@nomicfoundation/hardhat-keystore resolves Zod 4.6.6
+# node_modules/@nomicfoundation/hardhat-mocha resolves Zod 4.6.6
+# node_modules/@nomicfoundation/hardhat-typechain resolves Zod 4.6.6
+# node_modules/@nomicfoundation/hardhat-verify resolves Zod 4.6.6
+# node_modules/@nomicfoundation/hardhat-zod-utils resolves Zod 4.6.6
+# node_modules/hardhat resolves Zod 4.6.6
+# Subtest: the lock and Hardhat Zod consumers resolve the experimental versions
+ok 4 - the lock and Hardhat Zod consumers resolve the experimental versions
+  ---
+  duration_ms: 26.796436
+  type: 'test'
+  ...
+# Subtest: Hardhat validates the unchanged localhost network configuration
+not ok 5 - Hardhat validates the unchanged localhost network configuration
+  ---
+  duration_ms: 3.531343
+  type: 'test'
+  location: '/tmp/cf-v9-npm.IuGx6O/check-zod-runtime.mjs:34:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot find module '/tmp/cf-v9-npm.IuGx6O/hardhat.config.js' imported from /tmp/cf-v9-npm.IuGx6O/check-zod-runtime.mjs"
+  code: 'ERR_MODULE_NOT_FOUND'
+  stack: |-
+    finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    moduleResolve (node:internal/modules/esm/resolve:861:10)
+    defaultResolve (node:internal/modules/esm/resolve:985:11)
+    #cachedDefaultResolve (node:internal/modules/esm/loader:731:20)
+    ModuleLoader.resolve (node:internal/modules/esm/loader:708:38)
+    ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:310:38)
+    onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:664:36)
+    TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    ModuleLoader.import (node:internal/modules/esm/loader:663:21)
+    defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31)
+  ...
+# Subtest: Hardhat reports a field-level error for invalid input
+ok 6 - Hardhat reports a field-level error for invalid input
+  ---
+  duration_ms: 233.845533
+  type: 'test'
+  ...
+# Subtest: locked Undici, ws, and ethers communicate over loopback
+ok 7 - locked Undici, ws, and ethers communicate over loopback
+  ---
+  duration_ms: 116.556415
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 6
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 908.498808
+finished=2026-12-31T09:19:12,711557417+00:00 exit=1

@@ -1,0 +1,5 @@
+[run]
+# V9 has its own measured lane. Keep all earlier modules, including shared code.
+omit =
+    */cf_v2/tx_firewall/*
+    cf_v2/tx_firewall/*

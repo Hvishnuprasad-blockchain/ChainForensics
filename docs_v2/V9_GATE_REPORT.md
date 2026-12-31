@@ -1,5 +1,13 @@
 # V9 controlled experimental qualification gate
 
+## Authorized SQL and coverage-scope successor
+
+The owner authorized three SQL-only runtime files and correction of the declared V1–V8 cumulative coverage scope. Runtime refrozen at `2ef9f947523fc5fd1511132c669599d8c089f296`. Journal write admission keeps the original 100 ms bound with an integer-indexed set of bounded SQLite PRAGMA statements. Migration, rollback and worker selections use fixed SQL. The existing guard and journal readiness run passed 36 tests. [Readiness receipt](../baseline/v9-experimental/sql-scope-myb4dq3t/targeted-readiness.log)
+
+The cumulative configuration omits only the separately qualified V9 namespace. Shared modules remain in cumulative measurement, and both the cumulative and independent V9 floors remain 85%. The previous 64.94% measurements and SQL failures remain failed.
+
+Reuse the predecessor’s 20,000-case decoder receipt and 21-case contract receipt. The frozen SQL edits do not affect the decoder driver’s proxy fixture, which has no journal and launches no observation worker. Decoder, ABI, proxy, driver and imported fixture inputs are identical. Contract sources, contract tests, Hardhat configuration, Merkle-vector inputs and locks are identical. Rerun focused, stateful, local-chain and redemption, both cumulative baselines and the outstanding retained gates. Preserve the original focused p95 exception only.
+
 ## Registered experimental campaign result
 
 **V9 CONTROLLED EXPERIMENTAL QUALIFICATION BLOCKED — OWNER DECISION REQUIRED**

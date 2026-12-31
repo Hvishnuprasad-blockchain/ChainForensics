@@ -6,7 +6,7 @@ test "$#" -ge 2
 out="$(cd "$1" && pwd)"
 lane="$2"
 root="$(cd "$(dirname "$0")/.." && pwd)"
-frozen=7161e50972baba8782f5753d200cbecba07d4cdd
+frozen=2ef9f947523fc5fd1511132c669599d8c089f296
 python="${CF_V9_PYTHON:-$HOME/chainforensics-v1-baseline/.venv/bin/python}"
 workspace="${CF_V2_CONTRACT_WORKSPACE:-/dev/shm/cf-controlled-20261231-myb1ir17-b}"
 scanner="${CF_V3_GITLEAKS:-$HOME/chainforensics-v0-gate.9ShnPn/tools/gitleaks}"
@@ -139,8 +139,31 @@ PY
     cumulative)
         # The cumulative lanes qualify V1–V8. V9 has dedicated focused, generated and chain lanes.
         export TMPDIR=/tmp
-        export PYTEST_ADDOPTS='--ignore-glob=tests_v2/test_v9_*.py --ignore-glob=integration_v2/test_v9_*.py'
+        export COVERAGE_RCFILE="$root/scripts_v2/v9_cumulative.coveragerc"
+        export PYTEST_ADDOPTS="--ignore-glob=tests_v2/test_v9_*.py --ignore-glob=integration_v2/test_v9_*.py --cov-config='$COVERAGE_RCFILE'"
+        if [[ -f "$out/cumulative-pythonpath.txt" ]]; then
+            overlay="$(realpath "$(cat "$out/cumulative-pythonpath.txt")")"
+            [[ "$overlay" == /dev/shm/cf-v9-pinned-test.*/overlay ]]
+            export PYTHONPATH="$overlay"
+            "$python" -c 'from importlib.metadata import version; import hypothesis, sortedcontainers; assert version("hypothesis") == "6.154.0"; assert version("sortedcontainers") == "2.4.0"; print("Pinned cumulative test overlay verified")'
+        fi
+        echo "V1–V8 coverage configuration: $COVERAGE_RCFILE"
+        cat "$COVERAGE_RCFILE"
         bash scripts_v2/qualify_v2_gate.sh "$receipt/lanes"
+        "$python" - "$receipt/lanes" <<'PY'
+import json
+from pathlib import Path
+import sys
+
+root = Path(sys.argv[1])
+for baseline in ('original', 'corrected'):
+    report = json.loads((root / baseline / 'python-v2-coverage.json').read_text())
+    assert 'cf_v2/gateway/app.py' in report['files']
+    assert not any('cf_v2/tx_firewall/' in name for name in report['files'])
+    percent = report['totals']['percent_covered']
+    print(f'{baseline} V1–V8 cumulative coverage: {percent:.2f}%')
+    assert percent >= 85
+PY
         ;;
     security)
         export TMPDIR=/tmp

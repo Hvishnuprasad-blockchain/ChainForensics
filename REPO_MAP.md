@@ -376,6 +376,8 @@ V8's controlled experimental milestone approval is recorded at `v2-V8-approved`.
 | `tests_v2/test_v9_journal.py` | Deterministic staging, worker failure and migration fixtures |
 | `test_v2/PolicyLedger.test.js` | Ledger and guardian role tests |
 | `integration_v2/test_v9_local.py` | Actual local-chain reconciliation, authority and timing checks |
+| `scripts_v2/v9_cumulative.coveragerc` | V1–V8 scope for the V9 cumulative gates |
+| `baseline/v9-experimental/sql-scope-myb4dq3t/` | SQL and cumulative-scope successor preflight receipts |
 | `scripts_v2/qualify_v9.sh` | V9 controlled experimental qualification tooling |
 | `scripts_v2/v9_decoder_fuzz.py` | V9 controlled experimental qualification tooling |
 | `scripts_v2/v9_experimental_stateful.py` | V9 controlled experimental qualification tooling |

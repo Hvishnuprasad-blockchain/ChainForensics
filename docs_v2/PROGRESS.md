@@ -470,3 +470,7 @@
 
 - The registered campaign at `afaf633` used frozen runtime `7161e50`. Focused, decoder, generated stateful, local-chain, race and contract lanes passed. Both cumulative V2 suites failed the SQL-safety guard and the 85% coverage floor, reporting 64.94%. The campaign stopped before final security, matched-load and hosted checks.
 - Both protected manifests independently verified 107/107 before and after, with an empty protected diff against V8 approval. The accepted historical focused p95 exception remains a failed measurement with owner disposition. [Gate report](V9_GATE_REPORT.md)
+
+## V9 targeted SQL and cumulative scope remediation
+
+- Runtime refrozen at 2ef9f94 after the unchanged SQL guard and journal readiness passed. Cumulative and V9 coverage retain separate 85% gates. The failed predecessor campaign remains documented. [Gate report](V9_GATE_REPORT.md)

@@ -273,11 +273,14 @@ class AnchorWorker:
             hold = db.execute('SELECT hold FROM v9_anchor_config').fetchone()[0]
             final = db.execute("SELECT o.*, d.digest FROM v9_anchor_outbox o JOIN v9_decisions d USING(position) "
                                "WHERE state='finalized' ORDER BY position DESC LIMIT 1").fetchone()
-            candidates = "SELECT o.*, d.decision_id,d.digest,d.payload,p.digest AS prior_digest " \
-                         "FROM v9_anchor_outbox o JOIN v9_decisions d USING(position) " \
-                         "LEFT JOIN v9_decisions p ON p.position=o.position-1 "
-            included = db.execute(candidates + "WHERE o.state='included' ORDER BY o.position").fetchall()
-            pending = db.execute(candidates + "WHERE o.state NOT IN ('finalized','included') "
+            included = db.execute("SELECT o.*, d.decision_id,d.digest,d.payload,p.digest AS prior_digest "
+                                  "FROM v9_anchor_outbox o JOIN v9_decisions d USING(position) "
+                                  "LEFT JOIN v9_decisions p ON p.position=o.position-1 "
+                                  "WHERE o.state='included' ORDER BY o.position").fetchall()
+            pending = db.execute("SELECT o.*, d.decision_id,d.digest,d.payload,p.digest AS prior_digest "
+                                 "FROM v9_anchor_outbox o JOIN v9_decisions d USING(position) "
+                                 "LEFT JOIN v9_decisions p ON p.position=o.position-1 "
+                                 "WHERE o.state NOT IN ('finalized','included') "
                                  "ORDER BY o.position LIMIT 32").fetchall()
         return hold, final, included, pending
 

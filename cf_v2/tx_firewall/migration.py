@@ -5,12 +5,6 @@ from contextlib import closing
 from cf_v2.canonical import canonical_bytes
 from cf_v2.tx_firewall.journal import JournalUnavailable
 
-CRITICAL = """(
-    json_extract(CAST({payload} AS TEXT), '$.recommendation') = 'block'
-    OR json_extract(CAST({payload} AS TEXT), '$.enforcement_outcome') IN ('blocked', 'held')
-    OR json_extract(CAST({payload} AS TEXT), '$.action') IN ('approval_confirmed', 'approval_consumed')
-) IS TRUE"""
-
 _SCHEMA = (
     "CREATE TABLE IF NOT EXISTS v9_anchor_config (singleton INTEGER PRIMARY KEY CHECK(singleton=1), "
     "binding BLOB NOT NULL, hold TEXT)",
@@ -21,8 +15,11 @@ _SCHEMA = (
     "CREATE TABLE IF NOT EXISTS v9_anchor_audit (sequence INTEGER PRIMARY KEY, "
     "position INTEGER, state TEXT NOT NULL, reason TEXT, stamp INTEGER NOT NULL)",
     "CREATE TRIGGER IF NOT EXISTS v9_anchor_stage AFTER INSERT ON v9_decisions BEGIN "
-    "INSERT INTO v9_anchor_outbox(position,critical) VALUES (NEW.position,"
-    + CRITICAL.format(payload="NEW.payload") + "); END",
+    "INSERT INTO v9_anchor_outbox(position,critical) VALUES (NEW.position, ("
+    "json_extract(CAST(NEW.payload AS TEXT), '$.recommendation') = 'block' "
+    "OR json_extract(CAST(NEW.payload AS TEXT), '$.enforcement_outcome') IN ('blocked', 'held') "
+    "OR json_extract(CAST(NEW.payload AS TEXT), '$.action') IN ('approval_confirmed', 'approval_consumed')"
+    ") IS TRUE); END",
     "CREATE TRIGGER IF NOT EXISTS v9_decision_immutable_update BEFORE UPDATE ON v9_decisions BEGIN "
     "SELECT RAISE(ABORT,'Policy decisions are append-only'); END",
     "CREATE TRIGGER IF NOT EXISTS v9_decision_immutable_delete BEFORE DELETE ON v9_decisions BEGIN "
@@ -52,8 +49,11 @@ def migrate(journal, binding, *, restored=False):
         if current is None:
             db.execute("INSERT INTO v9_anchor_config VALUES(1,?,?)",
                        (expected, 'RESTORED_HOLD' if restored else None))
-            db.execute("INSERT INTO v9_anchor_outbox(position,critical) SELECT position,"
-                       + CRITICAL.format(payload="payload") + " FROM v9_decisions ORDER BY position")
+            db.execute("INSERT INTO v9_anchor_outbox(position,critical) SELECT position, ("
+                       "json_extract(CAST(payload AS TEXT), '$.recommendation') = 'block' "
+                       "OR json_extract(CAST(payload AS TEXT), '$.enforcement_outcome') IN ('blocked', 'held') "
+                       "OR json_extract(CAST(payload AS TEXT), '$.action') IN ('approval_confirmed', 'approval_consumed')"
+                       ") IS TRUE FROM v9_decisions ORDER BY position")
         elif current[0] != expected:
             raise JournalUnavailable('PolicyLedger enrollment mismatch')
         if restored:
@@ -64,14 +64,17 @@ def migrate(journal, binding, *, restored=False):
 def rollback_empty(journal):
     """Remove only unused Slice 5 state. Keep the earlier journal and policy tables."""
     with journal._write() as db:
-        if any(db.execute(f"SELECT 1 FROM {table} LIMIT 1").fetchone()
-               for table in ('v9_anchor_outbox', 'v9_anchor_audit')):
+        if (db.execute("SELECT 1 FROM v9_anchor_outbox LIMIT 1").fetchone()
+                or db.execute("SELECT 1 FROM v9_anchor_audit LIMIT 1").fetchone()):
             raise JournalUnavailable('Preserve PolicyLedger recovery history')
-        for trigger in ('v9_anchor_stage', 'v9_decision_immutable_update', 'v9_decision_immutable_delete',
-                        'v9_anchor_audit_no_update', 'v9_anchor_audit_no_delete'):
-            db.execute(f"DROP TRIGGER {trigger}")
-        for table in ('v9_anchor_outbox', 'v9_anchor_audit', 'v9_anchor_config'):
-            db.execute(f"DROP TABLE {table}")
+        db.execute('DROP TRIGGER v9_anchor_stage')
+        db.execute('DROP TRIGGER v9_decision_immutable_update')
+        db.execute('DROP TRIGGER v9_decision_immutable_delete')
+        db.execute('DROP TRIGGER v9_anchor_audit_no_update')
+        db.execute('DROP TRIGGER v9_anchor_audit_no_delete')
+        db.execute('DROP TABLE v9_anchor_outbox')
+        db.execute('DROP TABLE v9_anchor_audit')
+        db.execute('DROP TABLE v9_anchor_config')
 
 
 def status(journal):

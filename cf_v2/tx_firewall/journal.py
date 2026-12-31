@@ -15,6 +15,9 @@ from cf_v2.tx_firewall.rules import evaluate
 JOURNAL_BUDGET = 1024**3
 CLOCK_TOLERANCE_NS = 1_000_000_000
 WRITE_ADMISSION_SECONDS = 0.1
+# SQLite PRAGMA assignments do not accept bound parameters. Select a statement
+# from the finite, integer-only admission range rather than interpolate at execution.
+_BUSY_TIMEOUT_SQL = tuple(f'PRAGMA busy_timeout={ms}' for ms in range(int(WRITE_ADMISSION_SECONDS * 1000) + 1))
 
 
 class JournalUnavailable(RuntimeError):
@@ -59,9 +62,9 @@ class DecisionJournal:
         try:
             with closing(self._connect(max(0, deadline - monotonic()))) as db, db:
                 remaining = int((deadline - monotonic()) * 1000)
-                if remaining < 0:
+                if not 0 <= remaining < len(_BUSY_TIMEOUT_SQL):
                     raise JournalUnavailable('Journal write admission timed out')
-                db.execute(f'PRAGMA busy_timeout={remaining}')
+                db.execute(_BUSY_TIMEOUT_SQL[remaining])
                 db.execute('BEGIN IMMEDIATE')
                 yield db
         finally:
@@ -155,5 +158,7 @@ class DecisionJournal:
             self._check_scope(db)
             if db.execute('SELECT 1 FROM v9_decisions LIMIT 1').fetchone():
                 raise JournalUnavailable('Preserve nonempty decision history')
-            for table in ('v9_decisions', 'v9_journal_config', 'v9_rate_attempts', 'v9_rate_clock'):
-                db.execute(f'DROP TABLE {table}')
+            db.execute('DROP TABLE v9_decisions')
+            db.execute('DROP TABLE v9_journal_config')
+            db.execute('DROP TABLE v9_rate_attempts')
+            db.execute('DROP TABLE v9_rate_clock')

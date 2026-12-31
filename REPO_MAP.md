@@ -389,6 +389,7 @@ V8's controlled experimental milestone approval is recorded at `v2-V8-approved`.
 | `baseline/v9-experimental/successor-20261231-myb4fxhv/` | Successor qualification receipts and failed concurrency-1 matched gate |
 | `baseline/v9-experimental/closure-mybc1aff/` | Experimental closure integrity and exact-candidate hosted receipts |
 | `baseline/v9-experimental/dependency-mybcml70/` | Dependency audit, compatibility checks, protected verification and successor hosted receipts |
+| `baseline/v9-experimental/sqlite-contention-mybdbd8z/` | Bounded V7 heartbeat contention probe and evidence |
 | `docs_v2/V9_GATE_REPORT.md` | Owner milestone amendment, evidence map and final experimental gate |
 | `docs_v2/V9_SLICE_5_REPORT.md` | Implementation and focused qualification disposition |
 | `baseline/v9-slice5/workspace.txt` | Isolated Hardhat workspace identity |

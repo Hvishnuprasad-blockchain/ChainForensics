@@ -1,5 +1,14 @@
 # V9 controlled experimental qualification gate
 
+## V7 SQLite contention authorization boundary
+
+Hosted V2 integrity on `71b8e77` failed during two reads at `cf_v2/health/components.py:136`. Both tests intentionally use a fresh heartbeat database per case, shared with the worker processes under test. Each store operation opens and closes its own connection. The reader has no open write transaction, and the writer commits or rolls back before closing. The failure is in the approved runtime read path. Review found no cross-test path reuse or leaked connection that would support a fixture-only correction. V8 history records the same failure mode before the npm changes. [Hosted failure](../baseline/v9-experimental/dependency-mybcml70/successor-integrity-failed.log) · [V8 history](V8_GATE_REPORT.md)
+
+A bounded WSL probe on SQLite 3.46.1 confirmed that an ordinary WAL write reservation permits the heartbeat snapshot. It observed zero busy errors across 640 snapshot reads and 640 write attempts on a fresh database. The precise exclusive-lock event in CI remains unconfirmed. SQLite documents that WAL cleanup and recovery can return SQLITE_BUSY to readers. [Probe receipt](../baseline/v9-experimental/sqlite-contention-mybdbd8z/repro.log) · [SQLite WAL documentation](https://sqlite.org/wal.html#sometimes_queries_return_sqlite_busy_in_wal_mode)
+
+The minimum proposed runtime change is to handle transient SQLITE_BUSY in `HeartbeatStore.latest()` with a fresh-connection retry bounded by the existing 200 ms total read budget. Other errors and persistent contention still propagate. Preserve the query, write transactions and checkpoint policy. This requires separate authorization for the approved V7 implementation and a targeted regression for transient and persistent locks before hosted verification. No runtime or test behavior changed. The candidate remains blocked at the prior hosted result.
+
+
 ## Final one-shot dependency successor
 
 Runtime `2ef9f947523fc5fd1511132c669599d8c089f296`. Exact candidate `71b8e773850bf46aed05ee7a949400e0dd1a217f`, tree `cb174173e8ebb76c8b14616ffd3c1480fa84c9e8`. Local qualification receipts `5b9c8d1` and previous hosted closure receipts `4b9b391` are retained. The PR merge tree matches the successor. [Draft PR #9](https://github.com/Hvishnuprasad-blockchain/ChainForensics/pull/9) · [Tree binding](../baseline/v9-experimental/dependency-mybcml70/successor-merge.json)

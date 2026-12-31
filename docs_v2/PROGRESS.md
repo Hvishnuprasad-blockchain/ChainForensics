@@ -486,3 +486,7 @@ The owner accepted the listed historical focused and matched performance excepti
 ## V9 one-shot dependency successor
 
 Candidate `71b8e77` resolved the hosted npm audit with zero findings under the original gate and verified both protected manifests 107/107. Six hosted checks passed. V2 integrity failed two V7 SQLite lock cases and remains mandatory. All seven measured performance exceptions and the deferred scope are recorded. [Gate report](V9_GATE_REPORT.md)
+
+## V7 contention remediation boundary
+
+- Hosted lock failure is in the approved heartbeat read path. Bounded reproduction did not trigger the CI failure. A runtime read-path change requires separate owner authorization. [Gate report](V9_GATE_REPORT.md)

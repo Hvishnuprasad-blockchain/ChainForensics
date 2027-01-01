@@ -21,7 +21,7 @@ from cf_v2.ledger_client import _digest, digest_ref
 from cf_v2.tx_firewall.abi_registry import runtime_digest
 from cf_v2.tx_firewall.decoder import binary, fixed_hex, quantity
 from cf_v2.tx_firewall.journal import JournalUnavailable
-from cf_v2.tx_firewall.migration import audit, migrate, status
+from cf_v2.tx_firewall.migration import audit, migrate, status, submission_held
 
 RPC_FAILURE = (RequestException, Web3Exception, OSError)
 CONFIRMATIONS = 3
@@ -405,6 +405,37 @@ class AnchorWorker:
 
     def health(self):
         return status(self.journal)
+
+    def submission_held(self):
+        """Latch the backlog hold while the anchor worker continues to reconcile it."""
+        health = self.health()
+        if health['hold']:
+            return True
+        with closing(self.journal._connect()) as db:
+            if submission_held(db):
+                return True
+        if health['enforce_backlog_hold']:
+            with self.journal._write() as db:
+                if not submission_held(db):
+                    audit(db, self.journal, None, 'enforce_hold', 'ENFORCE_BACKLOG_HOLD')
+            return True
+        return False
+
+    def release_backlog(self, expected_position, expected_digest):
+        """Release a drained enforce backlog against an explicit canonical checkpoint."""
+        with self._lease():
+            hold, final, included, pending = self._rows()
+            if hold or pending or included:
+                raise JournalUnavailable('Anchor journal still needs reconciliation')
+            head, position, digest = self.transport.sample()
+            self._check_final(head, final)
+            local = (final['position'], tagged(final['digest'])) if final else (0, None)
+            if (position, digest) != local or local != (expected_position, expected_digest):
+                raise JournalUnavailable('Backlog checkpoint does not match canonical ledger')
+            with self.journal._write() as db:
+                if not submission_held(db):
+                    raise JournalUnavailable('There is no enforce backlog hold')
+                audit(db, self.journal, position, 'enforce_release', 'CHECKPOINT_RECONCILED')
 
     def release_restored(self, expected_position, expected_digest):
         """Release a restored journal only after the operator's checkpoint is confirmed."""

@@ -180,7 +180,7 @@ class ApprovalWorkflow:
         record = {
             'correlation': identity, 'domain': 'v9.policy.decision', 'schema': 1, 'position': position + 1,
             'previous': previous, 'scope': self.journal.scope, 'timestamp_ns': self.journal.clock(),
-            'mode': 'monitor', 'policy_version': self.policy_version, 'action': event, 'actor': actor,
+            'mode': self.journal.scope['mode'], 'policy_version': self.policy_version, 'action': event, 'actor': actor,
             'anchor_status': 'unanchored', 'durability': 'durable_local', 'enforcement_outcome': 'observed_only',
             **details,
         }

@@ -3,6 +3,7 @@
 from contextlib import closing
 from dataclasses import dataclass
 
+from eth_abi import encode
 from web3 import Web3
 
 from cf_v2.tx_firewall.abi_registry import runtime_digest
@@ -29,6 +30,14 @@ class PauseCapability:
     sender: str
     data: str = '0x8456cb59'  # pause()
     value: int = 0
+
+
+@dataclass(frozen=True, slots=True)
+class WalletCapability:
+    target: str
+    block_hash: str
+    sender: str
+    data: str
 
 
 class AuthorityReview:
@@ -78,6 +87,10 @@ class AuthorityReview:
 
     def revocation(self, proposal_id, intended_account):
         """Review an already consumed approval without signing or dispatching a wallet action."""
+        capability = self.wallet_capability(proposal_id, intended_account)
+        return {'status': 'revalidated', 'execution': 'disabled', 'block_hash': capability.block_hash}
+
+    def wallet_capability(self, proposal_id, intended_account):
         workflow = self.workflow
         account = Web3.to_checksum_address(intended_account)
         with closing(workflow.journal._connect()) as db:
@@ -110,7 +123,15 @@ class AuthorityReview:
                                     (use[0], proposal_id)).fetchone()
                 if issued is None or workflow._decision(db, issued[0])['expires'] <= now:
                     raise ApprovalError('TOKEN_EXPIRED')
-        return {'status': 'revalidated', 'execution': 'disabled', 'block_hash': block_hash(head)}
+        variant = action['revocation']
+        if variant == 'erc20_zero_allowance':
+            selector, types, args = '095ea7b3', ('address', 'uint256'), (action['spender'], 0)
+        elif variant == 'erc721_clear_token':
+            selector, types, args = '095ea7b3', ('address', 'uint256'), ('0x' + '00' * 20, int(action['token_id']))
+        else:
+            selector, types, args = 'a22cb465', ('address', 'bool'), (action['spender'], False)
+        return WalletCapability(action['targets'][0], block_hash(head), account.lower(),
+                                '0x' + selector + encode(types, args).hex())
 
     def pause_fixture(self, key, *, guardian, admin, abi, flags, disposable):
         """Return the exact fixture pause call. The reviewer has no signing or send method."""

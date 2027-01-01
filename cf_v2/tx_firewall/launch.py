@@ -1,4 +1,4 @@
-"""Explicit launcher for the isolated V9 monitor. Ordinary launch paths are unchanged."""
+"""Explicit launcher for the isolated V9 transaction firewall."""
 
 import argparse
 import os
@@ -13,7 +13,7 @@ def selected_mode(environment, enabled):
     return MonitorMode.MONITOR if enabled and 'V2_TX_FIREWALL' not in environment else flags.tx_firewall
 
 
-def monitor_app(path, environment):
+def monitor_app(path, environment, *, mode=MonitorMode.MONITOR):
     from cf_v2.tx_firewall.abi_registry import AbiRegistry
     from cf_v2.tx_firewall.decoder import fixed_hex
     from cf_v2.hash_provider import HashProvider
@@ -28,7 +28,10 @@ def monitor_app(path, environment):
     data = read_json(raw)
     expected = {'deployment', 'chain_id', 'genesis', 'senders', 'managed', 'listen_port', 'upstream',
                 'registry_version', 'registrations'}
-    if type(data) is not dict or not expected <= data.keys() or data.keys() - expected - {'rules', 'journal', 'principal'}:
+    optional = {'rules', 'journal', 'principal'}
+    if mode == MonitorMode.ENFORCE:
+        optional.add('policy_ledger')
+    if type(data) is not dict or not expected <= data.keys() or data.keys() - expected - optional:
         raise ValueError('Invalid enrollment fields')
     if not re.fullmatch(r'[a-zA-Z0-9_-]{1,64}', data['deployment']):
         raise ValueError('Invalid deployment identifier')
@@ -63,9 +66,43 @@ def monitor_app(path, environment):
     journal = None
     if type(journal_path) is str and journal_path and '\x00' not in journal_path:
         journal = DecisionJournal(journal_path, enrollment, principal,
-                                  HashProvider.from_flags(load_flags(environment)))
-    return MonitorProxy(LocalUpstream(endpoint), enrollment, registry, f'127.0.0.1:{port}'.encode(),
-                        policy=policy, journal=journal), port
+                                  HashProvider.from_flags(load_flags(environment)), mode=mode.value)
+    args = (LocalUpstream(endpoint), enrollment, registry, f'127.0.0.1:{port}'.encode())
+    if mode == MonitorMode.ENFORCE:
+        return _enforce_app(args, data, environment, policy, journal), port
+    return MonitorProxy(*args, policy=policy, journal=journal), port
+
+
+def _enforce_app(args, data, environment, policy, journal):
+    from cf_v2.tx_firewall.anchor import AnchorWorker, PolicyTransport
+    from cf_v2.tx_firewall.decoder import fixed_hex
+    from cf_v2.tx_firewall.enforce import JOURNAL_ERRORS, EnforceProxy, OwnerGrant, enrollment_digest
+
+    if environment.get('CF_V9_DISPOSABLE_ENFORCE') != '1':
+        raise ValueError('Disposable enforce enrollment required')
+    grant = anchor = None
+    grant_path = environment.get('CF_V9_OWNER_GRANT')
+    public_key = environment.get('CF_V9_OWNER_PUBLIC_KEY')
+    if grant_path and public_key:
+        try:
+            grant = OwnerGrant(grant_path, public_key, enrollment_digest(data))
+        except ValueError:
+            pass
+    ledger = data.get('policy_ledger')
+    writer_key = environment.get('CF_V9_POLICY_LEDGER_WRITER_KEY')
+    if grant and grant.current() is not None and ledger and journal and writer_key:
+        fields = {'address', 'abi', 'admin', 'writer', 'runtime_sha512'}
+        if type(ledger) is not dict or ledger.keys() != fields:
+            raise ValueError('Invalid enforce PolicyLedger enrollment')
+        if fixed_hex(ledger['writer'], 20) in args[1].senders:
+            raise ValueError('PolicyLedger writer must be separate from screened senders')
+        try:
+            transport = PolicyTransport(data['upstream'], writer_key, scope=journal.scope,
+                                        algorithm=journal.provider.algorithm, **ledger)
+            anchor = AnchorWorker(journal, transport)
+        except JOURNAL_ERRORS:
+            pass  # Preserve pass-through read RPC while screened dispatch is held.
+    return EnforceProxy(*args, policy=policy, journal=journal, grant=grant, anchor=anchor)
 
 
 def main(argv=None, environment=None):
@@ -80,12 +117,12 @@ def main(argv=None, environment=None):
         parser.exit(2, 'Invalid V2 feature flag configuration.\n')
     if mode == MonitorMode.OFF:
         return 0
-    if mode == MonitorMode.ENFORCE:
+    if mode == MonitorMode.ENFORCE and env.get('CF_V9_DISPOSABLE_ENFORCE') != '1':
         parser.exit(2, 'Enforce unavailable: V9 authorization, policy execution and anchoring are incomplete.\n')
     if not args.enrollment:
-        parser.error('Monitor requires a local deployment enrollment')
+        parser.error('The transaction firewall requires a local deployment enrollment')
     try:
-        app, port = monitor_app(args.enrollment, env)
+        app, port = monitor_app(args.enrollment, env, mode=mode)
     except (OSError, TypeError, ValueError, AttributeError, RecursionError, ArithmeticError):
         parser.exit(2, 'Invalid or unavailable V9 local deployment enrollment.\n')
 

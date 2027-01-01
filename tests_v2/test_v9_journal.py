@@ -215,6 +215,24 @@ def test_anchor_health_age_with_pending_record(worker):
     assert worker.worker.health()['oldest_pending_ns'] == 60_000_000_000
 
 
+def test_enforce_backlog_hold_drains_and_requires_canonical_release(worker):
+    record(worker)
+    worker.now[0] += 60_000_000_000
+    assert worker.worker.submission_held()
+    with pytest.raises(JournalUnavailable, match='needs reconciliation'):
+        worker.worker.release_backlog(0, None)
+    assert worker.worker.step() == 'prepared'
+    assert worker.worker.step() == 'submitted'
+    assert worker.worker.step() == 'included'
+    worker.chain.height += 2
+    assert worker.worker.step() == 'finalized'
+    assert worker.worker.submission_held()
+    with pytest.raises(JournalUnavailable, match='does not match'):
+        worker.worker.release_backlog(0, None)
+    worker.worker.release_backlog(1, worker.chain.remote.evidence)
+    assert not worker.worker.submission_held()
+
+
 @pytest.mark.parametrize('endpoint', [
     'http://localhost:8545', 'http://192.0.2.1:8545', 'http://127.0.0.1:8545/?x=1',
     'https://127.0.0.1:8545', 'http://127.0.0.1:8545/path',

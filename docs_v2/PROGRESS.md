@@ -498,3 +498,7 @@ The authorized V7 heartbeat snapshot amendment passed the deterministic and affe
 ## V9 controlled experimental milestone owner approval
 
 The owner approved candidate 1ab472 and qualification evidence 3fb2045. All seven exact-candidate hosted checks passed. Seven performance exceptions and deferred requirements remain recorded. [V9 gate report](V9_GATE_REPORT.md)
+
+## V2 original completion branch
+
+The separate completion branch implements local enforce screening and the scoped guardian pause and wallet revocation entry points. Focused disposable-chain evidence covers authorized writes, policy denials, unavailable journals, authorization changes, replay rejection and eight overlapping clients. The original latency, complete successor recovery and qualification gates remain open. [Completion checkpoint](V2_ORIGINAL_COMPLETION.md)

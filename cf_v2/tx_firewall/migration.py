@@ -36,6 +36,12 @@ def audit(db, journal, position, state, reason=None):
                (position, state, reason, journal.clock()))
 
 
+def submission_held(db):
+    row = db.execute("SELECT state FROM v9_anchor_audit WHERE state IN ('enforce_hold','enforce_release') "
+                     'ORDER BY sequence DESC LIMIT 1').fetchone()
+    return row == ('enforce_hold',)
+
+
 def migrate(journal, binding, *, restored=False):
     """Keep the existing journal and stage historical records without changing their bytes."""
     journal.initialize()

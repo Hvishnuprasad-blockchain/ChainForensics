@@ -287,6 +287,8 @@ class MonitorProxy:
             self.metrics['upstream_errors'] += 1
             reply = _error(request_id, -32092, 'Upstream transport unavailable',
                            reason='UPSTREAM_UNAVAILABLE', correlation=correlation)
+        elif method in SEND_METHODS and self.enforce_available:
+            reply = await self._enforce(request, correlation, deadline, response_limit)
         else:
             try:
                 # Observation starts after dispatch and cannot gate it.
@@ -313,6 +315,14 @@ class MonitorProxy:
                     self.recent.append({'correlation': correlation, 'method': method, 'status': 'missing',
                                         'reason': 'MONITOR_EVIDENCE_GAP', 'durability': 'none'})
         return None if notification else reply
+
+    enforce_available = False
+
+    def _health(self):
+        return {'mode': 'monitor', 'enforce_available': False,
+                'evidence': 'local_unanchored' if self.journal_ready else 'provisional_only',
+                'policy_ready': self.policy is not None, 'prior_process_gaps': 'unknown',
+                'pending': self.queue.qsize(), 'counts': dict(self.metrics), 'recent': list(self.recent)}
 
     async def _dispatch(self, raw, deadline):
         try:
@@ -362,11 +372,7 @@ class MonitorProxy:
             return
         method, path = scope['method'], scope['path']
         if method == 'GET' and path == '/health':
-            await self._send(send, 200, {'mode': 'monitor', 'enforce_available': False,
-                                         'evidence': 'local_unanchored' if self.journal_ready else 'provisional_only',
-                                         'policy_ready': self.policy is not None, 'prior_process_gaps': 'unknown',
-                                         'pending': self.queue.qsize(), 'counts': dict(self.metrics),
-                                         'recent': list(self.recent)})
+            await self._send(send, 200, self._health())
             return
         if method != 'POST' or path != '/' or scope.get('query_string'):
             await self._send(send, 405 if path == '/' else 404)
@@ -414,14 +420,17 @@ class MonitorProxy:
                         return
                     await send({'type': 'lifespan.startup.complete'})
                 elif message['type'] == 'lifespan.shutdown':
-                    if self.worker is not None:
-                        self.worker.cancel()
-                        await asyncio.gather(self.worker, return_exceptions=True)
-                    self.metrics['gaps'] += self.queue.qsize()
-                    await self.upstream.session.aclose()
+                    await self.close()
                     await send({'type': 'lifespan.shutdown.complete'})
                     return
         elif scope['type'] == 'http':
             await self._http(scope, receive, send)
         elif scope['type'] == 'websocket':
             await send({'type': 'websocket.close', 'code': 1008})
+
+    async def close(self):
+        if self.worker is not None:
+            self.worker.cancel()
+            await asyncio.gather(self.worker, return_exceptions=True)
+        self.metrics['gaps'] += self.queue.qsize()
+        await self.upstream.session.aclose()

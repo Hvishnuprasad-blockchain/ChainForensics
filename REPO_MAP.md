@@ -490,3 +490,14 @@ V8's controlled experimental milestone approval is recorded at `v2-V8-approved`.
 | `baseline/v9-slice5-remediation/third-repeat-3-4ca469f6ae5245e4bd1b24e742d80bb0.log` | Independent uninstrumented timing repeat |
 | `baseline/v9-slice5-remediation/third-repeat-4-c816ba5b7aab4879a5101040b4d783fe.log` | Independent uninstrumented timing repeat |
 | `baseline/v9-slice5-remediation/third-repeat-5-527397ddf2cd4f2c9e0b0546baf6a3ee.log` | Independent uninstrumented timing repeat |
+
+## V2 original completion branch
+
+| Path | Purpose |
+| --- | --- |
+| `cf_v2/tx_firewall/enforce.py` | Signed deployment authorization and fail-closed disposable transaction screening |
+| `cf_v2/tx_firewall/operations.py` | Local guardian pause and wallet revocation with durable action reservation |
+| `integration_v2/test_v9_enforce.py` | Controlled Hardhat enforcement, actions, journal failure and concurrent submission evidence |
+| `integration_v2/test_v9_original_diagnostic.py` | Bounded matched-latency diagnostic using the approved workloads |
+| `docs_v2/V2_ORIGINAL_COMPLETION.md` | Working requirement inventory, local operating scope and resumable checkpoint |
+| `baseline/v2-original-completion/` | Preflight, local gate and diagnostic receipts |

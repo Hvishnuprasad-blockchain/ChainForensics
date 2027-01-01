@@ -13,6 +13,7 @@ from cf_v2.tx_firewall.rate_limit import SCHEMA, reserve
 from cf_v2.tx_firewall.rules import evaluate
 
 JOURNAL_BUDGET = 1024**3
+ENFORCE_FAULT_RESERVE = 8 * 1024**2
 CLOCK_TOLERANCE_NS = 1_000_000_000
 WRITE_ADMISSION_SECONDS = 0.1
 # SQLite PRAGMA assignments do not accept bound parameters. Select a statement
@@ -25,11 +26,14 @@ class JournalUnavailable(RuntimeError):
 
 
 class DecisionJournal:
-    def __init__(self, path, enrollment, principal, provider=None, *, clock=time_ns, elapsed_clock=monotonic_ns):
+    def __init__(self, path, enrollment, principal, provider=None, *, clock=time_ns, elapsed_clock=monotonic_ns,
+                 mode='monitor'):
+        if mode not in ('monitor', 'enforce'):
+            raise ValueError('Invalid journal mode')
         self.path = Path(path).resolve()
         self.scope = {
             'deployment': enrollment.deployment, 'chain_id': enrollment.chain_id,
-            'genesis': enrollment.genesis, 'principal': principal, 'mode': 'monitor',
+            'genesis': enrollment.genesis, 'principal': principal, 'mode': mode,
         }
         self.provider = HashProvider() if provider is None else provider
         self.clock = clock
@@ -88,7 +92,7 @@ class DecisionJournal:
         digest = self.provider.digest(payload, PayloadType.CHAIN_EVENT)
         return f'{digest.algorithm.value}:{digest.hex}'
 
-    def _capacity(self):
+    def _capacity(self, reserve=0):
         paths = [self.path, self.path.with_name(self.path.name + '-wal')]
         total = 0
         for path in paths:
@@ -96,8 +100,22 @@ class DecisionJournal:
                 total += path.stat().st_size
             except FileNotFoundError:
                 continue
-        if total >= JOURNAL_BUDGET:
+        if total >= JOURNAL_BUDGET - reserve:
             raise JournalUnavailable('Journal capacity exhausted')
+
+    def _head(self, db):
+        position, previous, payload = db.execute('SELECT position, digest, payload FROM v9_decisions '
+                                                 'ORDER BY position DESC LIMIT 1').fetchone() or (0, None, None)
+        if payload is not None and self._digest(payload) != previous:
+            raise JournalUnavailable('Journal head verification failed')
+        return position, previous
+
+    def _insert(self, db, record):
+        payload = canonical_bytes(record)
+        digest = self._digest(payload)
+        db.execute('INSERT INTO v9_decisions VALUES (?, ?, ?, ?)',
+                   (record['position'], record['correlation'], digest, payload))
+        return record | {'digest': digest}
 
     def append(self, observation, policy, tx=None, call=None, *, source=None, allowance=None, simulation=None,
                faults=()):
@@ -105,10 +123,7 @@ class DecisionJournal:
         with self._write() as db:
             self._check_scope(db)
             self._capacity()
-            position, previous, last_payload = db.execute('SELECT position, digest, payload FROM v9_decisions '
-                                                          'ORDER BY position DESC LIMIT 1').fetchone() or (0, None, None)
-            if last_payload is not None and self._digest(last_payload) != previous:
-                raise JournalUnavailable('Journal head verification failed')
+            position, previous = self._head(db)
             stamp = self.clock()
             stable = abs(stamp - self.elapsed_clock() - self._offset) <= CLOCK_TOLERANCE_NS
             count = reserve(db, source, stamp) if source is not None and stable else None
@@ -116,11 +131,12 @@ class DecisionJournal:
                 faults = (*faults, 'RATE_CLOCK_UNSAFE')
             assessment = evaluate(policy, tx, call, rate_count=count, allowance=allowance,
                                   simulation=simulation, faults=faults)
+            mode = self.scope['mode']
             record = {
                 **observation, 'schema': 1, 'domain': 'v9.firewall.decision',
                 'position': position + 1, 'previous': previous,
                 'scope': self.scope, 'timestamp_ns': stamp,
-                'mode': 'monitor', 'policy_version': policy.version if policy else None,
+                'mode': mode, 'policy_version': policy.version if policy else None,
                 'action': 'observe_submission', 'actor': tx.sender if tx else None, 'target': tx.target if tx else None,
                 'enforcement_outcome': 'observed_only', 'rate_count': count, 'post_increase_base_units': allowance,
                 'simulation': asdict(simulation) if simulation else None, 'durability': 'durable_local',
@@ -128,11 +144,59 @@ class DecisionJournal:
                 'primary_reason': assessment.primary_reason, 'matches': [asdict(match) for match in assessment.matches],
                 'faults': list(assessment.faults),
             }
-            payload = canonical_bytes(record)
-            digest = self._digest(payload)
-            db.execute('INSERT INTO v9_decisions VALUES (?, ?, ?, ?)', (position + 1, observation['correlation'],
-                                                                      digest, payload))
-        return record | {'digest': digest}
+            if mode == 'enforce':
+                outcome = ('blocked' if assessment.recommendation == 'block' else
+                           'held' if assessment.faults else 'eligible')
+                if outcome == 'eligible':
+                    try:
+                        self._capacity(ENFORCE_FAULT_RESERVE)
+                    except JournalUnavailable:
+                        outcome = 'held'
+                        record['faults'].append('JOURNAL_RESERVED')
+                record.update(action='screen_submission', enforcement_outcome=outcome)
+            return self._insert(db, record)
+
+    def activate_enforce(self, generation, enrollment_digest):
+        """Fence rollback and record the transition before enabling screened dispatch."""
+        if self.scope['mode'] != 'enforce':
+            raise ValueError('Enforce activation requires an enforce journal')
+        with self._write() as db:
+            self._check_scope(db)
+            db.execute('CREATE TABLE IF NOT EXISTS v9_enforce_generation ('
+                       'singleton INTEGER PRIMARY KEY CHECK(singleton=1), generation INTEGER NOT NULL, '
+                       'enrollment_digest TEXT NOT NULL)')
+            active = db.execute('SELECT generation, enrollment_digest FROM v9_enforce_generation').fetchone()
+            if active == (generation, enrollment_digest):
+                return
+            if active is not None and generation <= active[0]:
+                raise JournalUnavailable('Stale enforce generation')
+            self._capacity(ENFORCE_FAULT_RESERVE)
+            position, previous = self._head(db)
+            db.execute('INSERT OR REPLACE INTO v9_enforce_generation VALUES(1,?,?)', (generation, enrollment_digest))
+            self._insert(db, {'schema': 1, 'scope': self.scope, 'mode': 'enforce', 'position': position + 1,
+                              'previous': previous, 'correlation': f'enforce-generation-{generation}',
+                              'domain': 'v9.firewall.authorization', 'timestamp_ns': self.clock(),
+                              'action': 'activate_enforce', 'authorization_generation': generation,
+                              'enrollment_digest': enrollment_digest, 'durability': 'durable_local',
+                              'anchor_status': 'unanchored'})
+
+    def dispatch_event(self, decision, action, outcome, *, reason=None):
+        """Append a redacted dispatch intent or disposition to the same durable history."""
+        if self.scope['mode'] != 'enforce' or action not in ('dispatch_intent', 'dispatch_result'):
+            raise ValueError('Invalid enforce dispatch event')
+        with self._write() as db:
+            self._check_scope(db)
+            self._capacity(ENFORCE_FAULT_RESERVE if action == 'dispatch_intent' else 0)
+            position, previous = self._head(db)
+            record = {key: decision[key] for key in ('schema', 'scope', 'mode', 'policy_version', 'actor',
+                                                       'target', 'method', 'authorization_generation')}
+            return self._insert(db, record | {
+                'domain': 'v9.firewall.dispatch', 'position': position + 1, 'previous': previous,
+                'correlation': f"{decision['correlation']}.{action}", 'decision': decision['correlation'],
+                'timestamp_ns': self.clock(), 'action': action, 'enforcement_outcome': outcome,
+                'reason': reason,
+                'durability': 'durable_local', 'anchor_status': 'unanchored',
+            })
 
     def verify(self):
         """Read a consistent local history. An independent head is needed to detect truncation."""

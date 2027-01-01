@@ -504,3 +504,7 @@ The owner approved candidate 1ab472 and qualification evidence 3fb2045. All sev
 The separate completion branch implements local enforce screening and the scoped guardian pause and wallet revocation entry points. Focused disposable-chain evidence covers authorized writes, policy denials, unavailable journals, authorization changes, replay rejection and eight overlapping clients. The original latency, complete successor recovery and qualification gates remain open. [Completion checkpoint](V2_ORIGINAL_COMPLETION.md)
 
 Implementation `fd38624` passed 442 focused checks at 88.53% V9 coverage. The explicit recovery scheduler and 12-attempt chain run passed. The focused anchoring probe met its p95 limit. The matched diagnostic exceeded six original latency limits, so the final concurrency-8, cumulative and hosted lanes remain pending. [Successor gate](V2_ORIGINAL_COMPLETION.md#successor-gate)
+
+- Done. NFT actions, scoped timed blocking and ambiguous dispatch reconciliation passed the affected run of 126 tests. The recovered enforce journal finalized on PolicyLedger.
+- Next. Revisit the six unmatched limits when an attributable correction is available, then run the original qualification gates.
+- Blockers. Existing timing evidence supports no runtime correction. Genuine V8 validation remains deferred pending the incident cohort and independent ground truth. [Functional checkpoint](V2_ORIGINAL_COMPLETION.md#successor-gate)

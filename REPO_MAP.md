@@ -496,7 +496,9 @@ V8's controlled experimental milestone approval is recorded at `v2-V8-approved`.
 | Path | Purpose |
 | --- | --- |
 | `cf_v2/tx_firewall/enforce.py` | Signed deployment authorization and fail-closed disposable transaction screening |
+| `cf_v2/tx_firewall/dispatch.py` | Redacted Ethereum transaction witnesses and canonical dispatch recovery |
 | `cf_v2/tx_firewall/operations.py` | Local guardian pause and wallet revocation with durable action reservation |
+| `contracts_v2/fixtures/V9NFTFixture.sol` | Disposable ERC-721 token and NFT operator authorization fixtures |
 | `integration_v2/test_v9_enforce.py` | Controlled Hardhat enforcement, actions, journal failure and concurrent submission evidence |
 | `integration_v2/test_v9_original_diagnostic.py` | Bounded matched-latency diagnostic using the approved workloads |
 | `docs_v2/V2_ORIGINAL_COMPLETION.md` | Working requirement inventory, local operating scope and resumable checkpoint |

@@ -85,6 +85,34 @@ def audit(fixture):
         return db.execute('SELECT state,reason FROM v9_anchor_audit ORDER BY sequence').fetchall()
 
 
+def test_dispatch_upgrade_holds_legacy_unknown_and_preserves_terminal_result(tmp_path):
+    journal = DecisionJournal(tmp_path / 'legacy.sqlite', ENROLL, ENROLL.principal, mode='enforce')
+    journal.initialize()
+    decision = {'schema': 1, 'scope': journal.scope, 'mode': 'enforce', 'policy_version': 'old',
+                'actor': TX.sender, 'target': TX.target, 'method': 'eth_sendTransaction', 'authorization_generation': 1}
+    with journal._write() as db:
+        db.execute('DROP TABLE v9_pending_dispatch')
+        journal._dispatch_record(db, decision, 'unknown', 'dispatch_intent', 'eligible', None, None)
+        journal._dispatch_record(db, decision, 'unknown', 'dispatch_result', 'submission_unknown', None, None)
+        journal._dispatch_record(db, decision, 'finished', 'dispatch_intent', 'eligible', None, None)
+        journal._dispatch_record(db, decision, 'finished', 'dispatch_result', 'forwarded', None, None)
+    journal.initialize()
+    assert journal.pending_dispatch('unknown')['witness'] is None
+    assert journal.pending_dispatch('finished') is None
+    assert journal.verify()[0] == 4
+
+
+def test_empty_enforce_journal_can_roll_back_and_reopen(tmp_path):
+    journal = DecisionJournal(tmp_path / 'empty.sqlite', ENROLL, ENROLL.principal, mode='enforce')
+    journal.initialize()
+    journal.rollback_empty()
+    with closing(journal._connect()) as db:
+        assert db.execute("SELECT name FROM sqlite_master WHERE name IN ('v9_timed_blocks',"
+                          "'v9_pending_dispatch')").fetchall() == []
+    journal.initialize()
+    assert journal.verify() == (0, None)
+
+
 @pytest.mark.parametrize(('count','delta','urgent','expected'), [
     (1, 0, False, 'pending'), (1, 999_999_999, False, 'pending'), (1, 1_000_000_000, False, 'prepared'),
     (31, 0, False, 'pending'), (32, 0, False, 'prepared'), (1, 0, True, 'prepared'),

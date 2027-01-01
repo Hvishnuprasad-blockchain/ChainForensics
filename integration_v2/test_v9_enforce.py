@@ -4,7 +4,7 @@ import asyncio
 import json
 import sqlite3
 from contextlib import closing
-from time import time
+from time import time, time_ns
 
 import httpx
 import pytest
@@ -12,15 +12,19 @@ from eth_account import Account
 
 from cf_v2.canonical import parse_json
 from cf_v2.flags import MonitorMode, load_flags
+from cf_v2.tx_firewall.anchor import tagged
 from cf_v2.tx_firewall.abi_registry import runtime_digest
 from cf_v2.tx_firewall.approval import ApprovalError, ApprovalSigner, ApprovalWorkflow
 from cf_v2.tx_firewall.approval import Enrollment as ApprovalEnrollment
 from cf_v2.tx_firewall.enforce import OwnerGrant, enrollment_digest
 from cf_v2.tx_firewall.guardian import AuthorityReview
+from cf_v2.tx_firewall.journal import JournalUnavailable
 from cf_v2.tx_firewall.launch import monitor_app
 from cf_v2.tx_firewall.operations import ControlledActions, operations_digest
+from cf_v2.tx_firewall.proxy import UpstreamError
 from integration_v2.test_local_ledger import local_node  # noqa: F401
 from integration_v2.test_v9_local import deploy
+from integration_v2.test_v9_local import rpc as node_rpc
 from tests_v2.test_v9_approval import APPROVER, OPERATOR, Projection
 from tests_v2.test_v9_policy import REVISION, action, evidence
 from tests_v2.test_v9_proxy import HEADERS, PROXY, TOKEN, rpc
@@ -74,12 +78,43 @@ def build_firewall(node, tmp_path, registrations=None, *, additional_senders=(),
     grant_path = tmp_path / 'owner-grant'
     claims = grant_claims(enrollment_digest(data))
     grant_path.write_text(owner.sign(claims))
+    app = open_firewall(config, owner, grant_path, writer.key.to_0x_hex())
+    return app, owner, grant_path, claims
+
+
+def open_firewall(config, owner, grant_path, writer_key):
     app, _ = monitor_app(config, {
         'V2_TX_FIREWALL': 'enforce', 'CF_V9_DISPOSABLE_ENFORCE': '1', 'CF_V9_CLIENT_TOKEN': TOKEN,
         'CF_V9_OWNER_GRANT': str(grant_path), 'CF_V9_OWNER_PUBLIC_KEY': owner.public.export_key(format='raw').hex(),
-        'CF_V9_POLICY_LEDGER_WRITER_KEY': writer.key.to_0x_hex(),
+        'CF_V9_POLICY_LEDGER_WRITER_KEY': writer_key,
     }, mode=MonitorMode.ENFORCE)
-    return app, owner, grant_path, claims
+    return app
+
+
+def reopen_firewall(app, owner, path):
+    return open_firewall(path / 'enrollment.json', owner, path / 'owner-grant', app.anchor.transport.signer.key.to_0x_hex())
+
+
+def operations_fixture(app, node, owner, path, actions, contracts, *, clock=time):
+    projection = Projection()
+    projection.record = evidence('drain_pattern', 'Critical', '0.95')
+    entries = {name: ApprovalEnrollment('incident-1', REVISION, int(clock()) + 60, 'drain_pattern', item, APPROVER)
+               for name, item in actions.items()}
+    workflow = ApprovalWorkflow(app.journal, projection, owner, policy_version='ops-completion', generation=1,
+                                enrollments=entries, operators=[OPERATOR], clock=clock)
+    workflow.initialize()
+    review = AuthorityReview(node.provider.endpoint_uri, workflow, contracts=contracts, wallet_accounts=node.eth.accounts[:2])
+    digest = operations_digest(review, None, None, None)
+    grant_file = path / 'operations-grant'
+    grant_file.write_text(owner.sign(grant_claims(digest) | {'scope': 'controlled_operations'}))
+    grant = OwnerGrant(grant_file, owner.public.export_key(format='raw').hex(), digest, scope='controlled_operations')
+    return ControlledActions(app, review, grant, flags=load_flags({})), workflow
+
+
+def consume(workflow, proposal):
+    display = workflow.view(proposal, APPROVER)['display_digest']
+    token = workflow.issue(proposal, APPROVER, display)['token']
+    workflow.confirm(proposal, APPROVER, display, token)
 
 
 async def wait_for_anchor(app):
@@ -253,3 +288,199 @@ def test_enforce_admission_and_eight_overlapping_clients(local_node, tmp_path): 
     asyncio.run(run())
     assert node.eth.get_balance(allowed) == balances[0] + 4
     assert node.eth.get_balance(denied) == balances[1]
+
+
+@pytest.mark.parametrize(('standard', 'variant'), [('erc721', 'erc721_clear_token'),
+                                                    ('erc721', 'nft_disable_operator'),
+                                                    ('erc1155', 'nft_disable_operator')])
+def test_authorized_nft_revocation(local_node, tmp_path, standard, variant):  # noqa: F811
+    node, _ = local_node
+    account, operator, unrelated = node.eth.accounts[:3]
+    name = 'V9NFTFixture' if standard == 'erc721' else 'V9NFTOperatorFixture'
+    token = deploy(node, name, (), account, source='fixtures/V9NFTFixture.sol')
+    if variant == 'erc721_clear_token':
+        token.functions.approve(operator, 7).transact({'from': account})
+        token.functions.approve(unrelated, 8).transact({'from': account})
+        details = {'token_id': '7'}
+        before = lambda: token.functions.getApproved(7).call() == operator
+        after = lambda: (int(token.functions.getApproved(7).call(), 16) == 0
+                         and token.functions.getApproved(8).call() == unrelated
+                         and token.functions.ownerOf(7).call() == account)
+    else:
+        token.functions.setApprovalForAll(operator, True).transact({'from': account})
+        token.functions.setApprovalForAll(unrelated, True).transact({'from': account})
+        details = {}
+        before = lambda: token.functions.isApprovedForAll(account, operator).call()
+        after = lambda: (not token.functions.isApprovedForAll(account, operator).call()
+                         and token.functions.isApprovedForAll(account, unrelated).call())
+    code = runtime_digest(node.eth.get_code(token.address).to_0x_hex())
+    app, owner, _, _ = build_firewall(node, tmp_path, {
+        token.address.lower(): {'standard': standard, 'runtime_sha512': code},
+    })
+    item = action('revoke_approval', targets=[token.address], revocation=variant,
+                  account=account.lower(), spender=operator.lower(), **details)
+    ops, workflow = operations_fixture(app, node, owner, tmp_path, {'nft': item}, {token.address: code})
+    proposal = workflow.assess('nft', OPERATOR)['proposal_id']
+
+    async def run():
+        await app.start()
+        try:
+            await wait_for_anchor(app)
+            with pytest.raises(ApprovalError, match='APPROVAL_NOT_CONSUMED'):
+                await ops.revoke(proposal, account, OPERATOR)
+            consume(workflow, proposal)
+            with pytest.raises(ApprovalError, match='WALLET_ACTION_MISMATCH'):
+                await ops.revoke(proposal, operator, OPERATOR)
+            assert before()
+            result = await ops.revoke(proposal, account, OPERATOR)
+            assert result['status'] == 'submitted', result
+            assert node.eth.get_transaction_receipt(result['transaction'])['status'] == 1
+            assert after()
+            with pytest.raises(ApprovalError, match='WALLET_AUTHORITY_UNAVAILABLE'):
+                await ops.revoke(proposal, account, OPERATOR)
+        finally:
+            await app.close()
+
+    asyncio.run(run())
+
+
+def test_approved_timed_block_survives_restart_and_expires(local_node, tmp_path):  # noqa: F811
+    node, _ = local_node
+    sender, target, _, other = node.eth.accounts[:4]
+    app, owner, _, _ = build_firewall(node, tmp_path, rate_limit=20)
+    stop = int(time()) + 40
+    item = action('broader_block', targets=[target], duration_seconds=60, stop_at=stop)
+    ops, workflow = operations_fixture(app, node, owner, tmp_path, {'block': item}, {})
+    proposal = workflow.assess('block', OPERATOR)['proposal_id']
+    baseline = node.eth.get_balance(target)
+
+    async def submit(proxy, to):
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(proxy), base_url=PROXY, headers=HEADERS) as client:
+            return (await client.post('/', json=rpc('eth_sendTransaction', [{'from': sender, 'to': to, 'value': '0x1'}]))).json()
+
+    async def run():
+        await app.start()
+        try:
+            await wait_for_anchor(app)
+            with pytest.raises(ApprovalError, match='APPROVAL_NOT_CONSUMED'):
+                await ops.block(proposal, OPERATOR)
+            consume(workflow, proposal)
+            with pytest.raises(ApprovalError, match='OPERATOR_UNAUTHORIZED'):
+                await ops.block(proposal, APPROVER)
+            assert (await ops.block(proposal, OPERATOR))['stop_at'] == stop
+            with pytest.raises(ApprovalError, match='OPERATION_ALREADY_RESERVED'):
+                await ops.block(proposal, OPERATOR)
+            blocked = await submit(app, target)
+            assert blocked['error']['data']['reason'] == 'APPROVED_TIMED_BLOCK'
+            assert 'result' in await submit(app, other)
+        finally:
+            await app.close()
+        restarted = reopen_firewall(app, owner, tmp_path)
+        await restarted.start()
+        try:
+            await wait_for_anchor(restarted)
+            blocked = await submit(restarted, target)
+            assert blocked['error']['data']['reason'] == 'APPROVED_TIMED_BLOCK'
+            assert node.eth.get_balance(target) == baseline
+            journal = restarted.journal
+            elapsed = journal.elapsed_clock
+            shift = stop * 1_000_000_000 - time_ns() + 1_000_000
+            journal.clock = lambda: time_ns() + shift
+            journal.elapsed_clock = lambda: elapsed() + shift
+            assert 'result' in await submit(restarted, target)
+            assert node.eth.get_balance(target) == baseline + 1
+        finally:
+            await restarted.close()
+
+    asyncio.run(run())
+
+
+@pytest.mark.parametrize('method', ['eth_sendTransaction', 'eth_sendRawTransaction'])
+def test_ambiguous_dispatch_reconciles_without_replaying(local_node, tmp_path, monkeypatch, method):  # noqa: F811
+    node, _ = local_node
+    sender, target = node.eth.accounts[:2]
+    is_raw = method == 'eth_sendRawTransaction'
+    signed_by = Account.create()
+    if is_raw:
+        node.eth.send_transaction({'from': sender, 'to': signed_by.address, 'value': 10**17})
+        signed = signed_by.sign_transaction({'to': target, 'value': 2, 'gas': 21_000, 'gasPrice': 10**10,
+                                             'nonce': 0, 'chainId': 31337})
+        params = [signed.raw_transaction.to_0x_hex()]
+    else:
+        params = [{'from': sender, 'to': target, 'value': '0x2'}]
+    extras = (signed_by.address.lower(),) if is_raw else ()
+    app, owner, _, _ = build_firewall(node, tmp_path, rate_limit=20, additional_senders=extras)
+    balance = node.eth.get_balance(target)
+    sent = []
+    exchange = app.upstream.exchange
+    record = app.journal.dispatch_event
+
+    async def drop_response(request, *args):
+        reply = await exchange(request, *args)
+        if request['method'] == method:
+            sent.append(reply['result'])
+            if not is_raw:
+                raise UpstreamError()
+        return reply
+
+    def drop_result(decision, action, outcome, **kwargs):
+        if is_raw and action == 'dispatch_result':
+            raise JournalUnavailable('fixture interrupted before durable result')
+        return record(decision, action, outcome, **kwargs)
+
+    monkeypatch.setattr(app.upstream, 'exchange', drop_response)
+    monkeypatch.setattr(app.journal, 'dispatch_event', drop_result)
+
+    async def submit(proxy):
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(proxy), base_url=PROXY, headers=HEADERS) as client:
+            return (await client.post('/', json=rpc(method, params))).json()
+
+    async def run():
+        await app.start()
+        try:
+            await wait_for_anchor(app)
+            reply = await submit(app)
+            if is_raw:
+                assert reply['result'] == signed.hash.to_0x_hex()
+                with closing(app.journal._connect()) as db:
+                    correlation = db.execute('SELECT decision FROM v9_pending_dispatch').fetchone()[0]
+            else:
+                assert reply['error']['data']['reason'] == 'SUBMISSION_UNKNOWN'
+                correlation = reply['error']['data']['correlation']
+            assert (await submit(app))['error']['data']['reason'] == 'UNRESOLVED_DISPATCH'
+        finally:
+            await app.close()
+        restarted = reopen_firewall(app, owner, tmp_path)
+        await restarted.start()
+        try:
+            await wait_for_anchor(restarted)
+            assert (await submit(restarted))['error']['data']['reason'] == 'UNRESOLVED_DISPATCH'
+            with pytest.raises(ApprovalError, match='DISPATCH_(TRANSACTION_MISMATCH|NOT_FINAL)'):
+                await restarted.reconcile_dispatch(correlation, '0x' + '11' * 32)
+            if not is_raw:
+                unrelated = node.eth.send_transaction({'from': node.eth.accounts[2], 'to': sender, 'value': 0}).to_0x_hex()
+                with pytest.raises(ApprovalError, match='DISPATCH_TRANSACTION_MISMATCH'):
+                    await restarted.reconcile_dispatch(correlation, unrelated)
+            node_rpc(node, 'evm_mine')
+            node_rpc(node, 'evm_mine')
+            receipt = await restarted.reconcile_dispatch(correlation, None if is_raw else sent[0])
+            assert receipt['status'] == 'confirmed'
+            assert receipt['transaction'] == sent[0]
+            assert await restarted.reconcile_dispatch(correlation, sent[0]) == receipt
+            assert restarted.journal.pending_dispatch(correlation) is None
+            if is_raw:
+                expected_position, digest = restarted.journal.verify()
+                async with asyncio.timeout(16):
+                    while restarted.anchor.health()['pending']:
+                        assert not restarted.anchor.health()['hold']
+                        await asyncio.to_thread(node_rpc, node, 'evm_mine')
+                        await asyncio.sleep(0.12)
+                _, position, canonical_digest = await asyncio.to_thread(restarted.anchor.transport.sample)
+                assert position == expected_position
+                assert canonical_digest == tagged(digest)
+        finally:
+            await restarted.close()
+
+    asyncio.run(run())
+    assert len(sent) == 1
+    assert node.eth.get_balance(target) == balance + 2

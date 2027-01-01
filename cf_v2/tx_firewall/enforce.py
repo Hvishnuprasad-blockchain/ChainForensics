@@ -12,7 +12,8 @@ from cf_v2.canonical import canonical_bytes
 from cf_v2.hash_provider import HashProvider, PayloadType
 from cf_v2.tx_firewall.anchor import RPC_FAILURE, ChainConflict
 from cf_v2.tx_firewall.approval import ApprovalError, ApprovalSigner
-from cf_v2.tx_firewall.decoder import DecodeError, fixed_hex
+from cf_v2.tx_firewall.decoder import DecodeError, fixed_hex, quantity
+from cf_v2.tx_firewall.dispatch import canonical_receipt, prepare_managed, raw_witness
 from cf_v2.tx_firewall.journal import JournalUnavailable
 from cf_v2.tx_firewall.proxy import REQUEST_TIMEOUT, MonitorProxy, UpstreamError, _error
 from cf_v2.tx_firewall.rate_limit import Source
@@ -139,6 +140,42 @@ class EnforceProxy(MonitorProxy):
                 raise ApprovalError('OPERATION_AUTHORIZATION_UNAVAILABLE', 403)
             await asyncio.to_thread(self.anchor.release_backlog, expected_position, expected_digest)
 
+    async def reconcile_dispatch(self, correlation, transaction=None):
+        """Resolve a pending intent from finalized local chain evidence without resubmitting."""
+        deadline = monotonic() + REQUEST_TIMEOUT
+        async with self.screening(deadline):
+            if not self.journal_ready or not await asyncio.to_thread(self._authorized):
+                raise ApprovalError('OPERATION_AUTHORIZATION_UNAVAILABLE', 403)
+            intent = await asyncio.to_thread(self.journal.pending_dispatch, correlation)
+            if intent is None:
+                recorded = await asyncio.to_thread(self.journal.reconciled_dispatch, correlation)
+                if recorded is None:
+                    raise ApprovalError('DISPATCH_NOT_PENDING', 404)
+                proof = recorded['witness']
+                if transaction is not None and fixed_hex(transaction, 32) != proof['hash']:
+                    raise ApprovalError('DISPATCH_TRANSACTION_MISMATCH')
+                return self._reconciliation_result(correlation, recorded['enforcement_outcome'], proof)
+            witness = intent.get('witness')
+            if not witness:
+                raise ApprovalError('DISPATCH_WITNESS_UNAVAILABLE')
+            transaction = transaction if transaction is not None else witness.get('hash')
+            try:
+                proof = await canonical_receipt(self.upstream, self.enrollment, witness, fixed_hex(transaction, 32),
+                                                deadline, enrollment_digest)
+            except STATE_ERRORS as fault:
+                if isinstance(fault, ApprovalError):
+                    raise
+                raise ApprovalError('DISPATCH_EVIDENCE_UNAVAILABLE') from None
+            if not await asyncio.to_thread(self._authorized):
+                raise ApprovalError('OPERATION_AUTHORIZATION_UNAVAILABLE', 403)
+            status = await asyncio.to_thread(self.journal.resolve_dispatch, correlation, intent, proof)
+            return self._reconciliation_result(correlation, status, proof)
+
+    @staticmethod
+    def _reconciliation_result(correlation, status, proof):
+        return {'correlation': correlation, 'status': status, 'transaction': proof['hash'],
+                'block': proof['block'], 'block_hash': proof['block_hash']}
+
     @staticmethod
     def _refusal(request, correlation, reason, *, blocked=False, evidence_gap=False):
         details = {'reason': reason, 'correlation': correlation}
@@ -208,10 +245,12 @@ class EnforceProxy(MonitorProxy):
 
     async def _dispatch_eligible(self, request, correlation, decision, deadline, response_limit, authorize_action):
         try:
-            await asyncio.to_thread(self.journal.dispatch_event, decision, 'dispatch_intent', 'eligible')
-            if authorize_action is not None:
-                await asyncio.to_thread(authorize_action)
+            if request['method'] == 'eth_sendTransaction':
+                request, witness = await prepare_managed(self.upstream, request, deadline, enrollment_digest)
+            else:
+                witness = raw_witness(request['params'])
             head = await self.upstream.read('eth_getBlockByNumber', ['latest', False], deadline)
+            witness['after_block'] = hex(quantity(head['number']))
             if fixed_hex(head['hash'], 32) != decision['block_hash']:
                 reason = 'STALE_STATE'
             elif await asyncio.to_thread(self._anchor_held):
@@ -233,19 +272,63 @@ class EnforceProxy(MonitorProxy):
             reason = 'STATE_UNAVAILABLE'
 
         if reason is not None:
+            try:
+                await asyncio.to_thread(self.journal.dispatch_event, decision, 'dispatch_result', 'held', reason=reason)
+            except JOURNAL_ERRORS:
+                self.metrics['gaps'] += 1
+            return self._refusal(request, correlation, reason)
+        return await self._forward(request, decision, witness, deadline, response_limit, authorize_action)
+
+    async def _forward(self, request, decision, witness, deadline, response_limit, authorize_action=None):
+        correlation = decision['correlation']
+        try:
+            await asyncio.to_thread(self.journal.dispatch_event, decision, 'dispatch_intent', 'eligible', witness=witness)
+        except JOURNAL_ERRORS:
+            self.metrics['gaps'] += 1
+            return self._refusal(request, correlation, 'JOURNAL_UNAVAILABLE', evidence_gap=True)
+        try:
+            if authorize_action is not None:
+                await asyncio.to_thread(authorize_action)
+            head = await self.upstream.read('eth_getBlockByNumber', ['latest', False], deadline)
+            if fixed_hex(head['hash'], 32) != decision['block_hash']:
+                reason = 'STALE_STATE'
+            elif not await asyncio.to_thread(self._authorized):
+                reason = 'POLICY_UNAVAILABLE'
+            else:
+                reason = 'REQUEST_DEADLINE' if monotonic() >= deadline else None
+        except ApprovalError as fault:
+            reason = fault.reason
+        except ChainConflict:
+            reason = 'STALE_STATE'
+        except (STATE_ERRORS + RPC_FAILURE + JOURNAL_ERRORS):
+            reason = 'STATE_UNAVAILABLE'
+        result = None
+        if reason is not None:
             reply = self._refusal(request, correlation, reason)
             outcome = 'held'
         else:
             try:
-                reply = await self.upstream.exchange(request, deadline, response_limit)
-                outcome = 'upstream_rejected' if reply is not None and 'error' in reply else 'forwarded'
-            except UpstreamError:
+                upstream_request = request if 'id' in request else request | {'id': correlation}
+                reply = await self.upstream.exchange(upstream_request, deadline, response_limit)
+                if 'error' in reply:
+                    outcome = 'upstream_rejected'
+                    error_data = reply['error'].get('data')
+                    if isinstance(error_data, dict) and ('txHash' in error_data or 'transactionHash' in error_data):
+                        raise UpstreamError()
+                else:
+                    result = fixed_hex(reply['result'], 32)
+                    if witness.get('hash', result) != result:
+                        raise DecodeError()
+                    outcome = 'forwarded'
+            except (UpstreamError, DecodeError):
                 self.metrics['upstream_errors'] += 1
+                reason = 'SUBMISSION_UNKNOWN'
                 reply = _error(request.get('id'), -32092, 'Upstream transport unavailable',
-                               reason='SUBMISSION_UNKNOWN', correlation=correlation)
+                               reason=reason, correlation=correlation)
                 outcome = 'submission_unknown'
         try:
-            await asyncio.to_thread(self.journal.dispatch_event, decision, 'dispatch_result', outcome, reason=reason)
+            await asyncio.to_thread(self.journal.dispatch_event, decision, 'dispatch_result', outcome, reason=reason,
+                                    witness={'hash': result} if outcome == 'forwarded' else None)
         except JOURNAL_ERRORS:
             self.metrics['gaps'] += 1
         return reply

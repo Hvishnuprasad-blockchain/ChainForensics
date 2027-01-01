@@ -95,34 +95,16 @@ class AuthorityReview:
         account = Web3.to_checksum_address(intended_account)
         with closing(workflow.journal._connect()) as db:
             db.execute('BEGIN')
-            workflow._active(db)
-            proposal = workflow._proposal(db, proposal_id)
-            use = db.execute('SELECT token,intent FROM v9_policy_consumed WHERE proposal=?',
-                             (proposal_id,)).fetchone()
-            if use is None:
-                raise ApprovalError('APPROVAL_NOT_CONSUMED', 403)
-            intent = workflow._decision(db, use[1])
-            action = proposal['action']
-            if (intent.get('token_id') != use[0] or intent.get('proposal') != proposal_id
-                    or intent.get('actor') != proposal['approver'] or intent.get('action') != 'approval_consumed'
-                    or intent.get('action_details') != action or action['name'] != 'revoke_approval'
-                    or account.lower() != action['account']):
+            entry, token = workflow._consumed(db, proposal_id, 'revoke_approval', 'WALLET_ACTION_MISMATCH')
+            action = entry.action.payload()
+            if account.lower() != action['account']:
                 raise ApprovalError('WALLET_ACTION_MISMATCH', 403)
-            entry = workflow.enrollments[proposal['enrollment']]
         head = self._head()
         self._wallet(action, account, head)
         self._canonical(head)
         with workflow.projection.fenced(entry.incident) as evidence:
             with closing(workflow.journal._connect()) as db:
-                workflow._active(db)
-                now = int(workflow.clock())
-                result = workflow._evaluate(entry, evidence, now)
-                if result.status != 'recommended':
-                    raise ApprovalError(result.reason)
-                issued = db.execute('SELECT issued_event FROM v9_policy_tokens WHERE id=? AND proposal=?',
-                                    (use[0], proposal_id)).fetchone()
-                if issued is None or workflow._decision(db, issued[0])['expires'] <= now:
-                    raise ApprovalError('TOKEN_EXPIRED')
+                workflow._revalidate_consumed(db, proposal_id, entry, token, evidence)
         variant = action['revocation']
         if variant == 'erc20_zero_allowance':
             selector, types, args = '095ea7b3', ('address', 'uint256'), (action['spender'], 0)

@@ -3,12 +3,12 @@
 import asyncio
 from contextlib import closing
 from time import monotonic
-from uuid import uuid4
 
 from eth_account import Account
 
 from cf_v2.tx_firewall.anchor import RPC_FAILURE, ChainConflict
 from cf_v2.tx_firewall.approval import ApprovalError
+from cf_v2.tx_firewall.decoder import fixed_hex, quantity
 from cf_v2.tx_firewall.enforce import EnforceProxy, enrollment_digest
 from cf_v2.tx_firewall.proxy import MAX_RESPONSE, REQUEST_TIMEOUT, UpstreamError
 
@@ -54,21 +54,54 @@ class ControlledActions:
             raise ApprovalError('ANCHOR_HOLD')
 
     def _reserve(self, entry, action, operator, *, proposal=None, transaction=None):
+        with self.workflow.journal._write() as db:
+            return self._reserve_in(db, entry, action, operator, proposal=proposal, transaction=transaction)
+
+    def _reserve_in(self, db, entry, action, operator, *, proposal=None, transaction=None):
         identity = enrollment_digest({'scope': self.workflow.scope, 'incident': entry.incident,
                                       'revision': entry.revision, 'action': entry.action.payload()})
-        journal = self.workflow.journal
-        with journal._write() as db:
-            self.workflow._active(db)
-            db.execute('CREATE TABLE IF NOT EXISTS v9_controlled_intents (id TEXT PRIMARY KEY, '
-                       'intent TEXT NOT NULL UNIQUE)')
-            if db.execute('SELECT 1 FROM v9_controlled_intents WHERE id=?', (identity,)).fetchone() is not None:
-                raise ApprovalError('OPERATION_ALREADY_RESERVED')
-            intent = self.workflow._audit(db, 'operational_dispatch_intent', operator,
-                                          operation=action, operation_id=identity, proposal=proposal,
-                                          transaction=transaction, action_details=entry.action.payload(),
-                                          enforcement_outcome='eligible')
-            db.execute('INSERT INTO v9_controlled_intents VALUES (?,?)', (identity, intent))
+        self.workflow._active(db)
+        db.execute('CREATE TABLE IF NOT EXISTS v9_controlled_intents (id TEXT PRIMARY KEY, '
+                   'intent TEXT NOT NULL UNIQUE)')
+        if db.execute('SELECT 1 FROM v9_controlled_intents WHERE id=?', (identity,)).fetchone() is not None:
+            raise ApprovalError('OPERATION_ALREADY_RESERVED')
+        intent = self.workflow._audit(db, 'operational_dispatch_intent', operator,
+                                      operation=action, operation_id=identity, proposal=proposal,
+                                      transaction=transaction, action_details=entry.action.payload(),
+                                      enforcement_outcome='eligible')
+        db.execute('INSERT INTO v9_controlled_intents VALUES (?,?)', (identity, intent))
         return identity
+
+    async def block(self, proposal, operator):
+        """Activate the exact signed target set until its approved stop time."""
+        deadline = monotonic() + REQUEST_TIMEOUT
+        async with self.app.screening(deadline):
+            return await asyncio.to_thread(self._block, proposal, operator, deadline)
+
+    def _block(self, proposal, operator, deadline):
+        self._check(operator)
+        workflow = self.workflow
+        journal = workflow.journal
+        with closing(journal._connect()) as db:
+            entry, token = workflow._consumed(db, proposal, 'broader_block', 'BLOCK_ACTION_MISMATCH')
+        with workflow.projection.fenced(entry.incident) as evidence, journal._write() as db:
+            now = workflow._revalidate_consumed(db, proposal, entry, token, evidence)
+            if not self.app._authorized() or self.grant.current() != workflow.generation:
+                raise ApprovalError('OPERATION_AUTHORIZATION_UNAVAILABLE', 403)
+            stop_at = min(entry.action.stop_at, entry.expires)
+            stamp = journal.clock()
+            if (abs(stamp // 1_000_000_000 - now) > 1 or stop_at * 1_000_000_000 <= stamp
+                    or monotonic() >= deadline):
+                raise ApprovalError('ACTION_WINDOW_INVALID')
+            identity = self._reserve_in(db, entry, 'broader_block', operator, proposal=proposal)
+            event = workflow._audit(db, 'timed_block_activated', operator, operation_id=identity,
+                                    targets=list(entry.action.targets), stop_ns=stop_at * 1_000_000_000,
+                                    authorization_generation=self.app.generation, policy_generation=workflow.generation,
+                                    policy_fingerprint=workflow.fingerprint, enforcement_outcome='blocked')
+            db.executemany('INSERT INTO v9_timed_blocks VALUES (?,?,?,?)', (
+                (target, event, stop_at * 1_000_000_000, self.app.generation) for target in entry.action.targets
+            ))
+        return {'operation_id': identity, 'status': 'active', 'stop_at': stop_at}
 
     def _finish(self, identity, operator, outcome, transaction=None, *, reason=None):
         with self.workflow.journal._write() as db:
@@ -111,7 +144,7 @@ class ControlledActions:
             if (capability.sender, capability.target, capability.data) != (current.sender, current.target, current.data):
                 raise ApprovalError('WALLET_ACTION_MISMATCH', 403)
 
-        reply = await self.app._screen(request, uuid4().hex, deadline, MAX_RESPONSE, recheck)
+        reply = await self.app._screen(request, identity, deadline, MAX_RESPONSE, recheck)
         if 'result' in reply:
             return await asyncio.to_thread(self._finish, identity, operator, 'submitted', reply['result'])
         error = reply['error']
@@ -153,15 +186,27 @@ class ControlledActions:
         try:
             if await asyncio.to_thread(authorize) != capability or monotonic() >= deadline:
                 return await asyncio.to_thread(self._finish, identity, operator, 'held')
-        except (ApprovalError, ChainConflict, *RPC_FAILURE):
+            head = await self.app.upstream.read('eth_getBlockByNumber', ['latest', False], deadline)
+            if fixed_hex(head['hash'], 32) != capability.block_hash:
+                return await asyncio.to_thread(self._finish, identity, operator, 'held', reason='STALE_STATE')
+            witness = {'hash': tx_hash, 'after_block': hex(quantity(head['number']))}
+        except (ApprovalError, ChainConflict, UpstreamError, ValueError, KeyError, *RPC_FAILURE):
             return await asyncio.to_thread(self._finish, identity, operator, 'held')
         request = {'jsonrpc': '2.0', 'id': identity, 'method': 'eth_sendRawTransaction',
                    'params': [signed.raw_transaction.to_0x_hex()]}
-        try:
-            reply = await self.app.upstream.exchange(request, deadline, MAX_RESPONSE)
-        except UpstreamError:
+        decision = {'schema': 1, 'scope': self.workflow.journal.scope, 'mode': 'enforce',
+                    'policy_version': self.workflow.policy_version, 'actor': capability.sender.lower(),
+                    'target': capability.target.lower(), 'method': request['method'], 'correlation': identity,
+                    'authorization_generation': self.app.generation, 'block_hash': capability.block_hash}
+
+        def recheck():
+            if authorize() != capability:
+                raise ChainConflict('ACTION_CHAIN_STATE_STALE')
+
+        reply = await self.app._forward(request, decision, witness, deadline, MAX_RESPONSE, recheck)
+        if 'result' in reply:
+            return await asyncio.to_thread(self._finish, identity, operator, 'submitted', tx_hash)
+        code = reply['error']['code']
+        if code == -32092:
             return await asyncio.to_thread(self._finish, identity, operator, 'submission_unknown', tx_hash)
-        if 'error' in reply:
-            return await asyncio.to_thread(self._finish, identity, operator, 'rejected')
-        outcome = 'submitted' if reply['result'] == tx_hash else 'submission_unknown'
-        return await asyncio.to_thread(self._finish, identity, operator, outcome, tx_hash)
+        return await asyncio.to_thread(self._finish, identity, operator, 'held' if code == -32091 else 'rejected')

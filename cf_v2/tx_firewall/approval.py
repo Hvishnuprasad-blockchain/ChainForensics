@@ -237,6 +237,31 @@ class ApprovalWorkflow:
     def _status(self, db, identity):
         return db.execute('SELECT 1 FROM v9_policy_consumed WHERE proposal=?', (identity,)).fetchone() is not None
 
+    def _consumed(self, db, identity, name, mismatch):
+        self._active(db)
+        proposal = self._proposal(db, identity)
+        use = db.execute('SELECT token,intent FROM v9_policy_consumed WHERE proposal=?', (identity,)).fetchone()
+        if use is None:
+            raise ApprovalError('APPROVAL_NOT_CONSUMED', 403)
+        intent = self._decision(db, use[1])
+        if (intent.get('token_id') != use[0] or intent.get('proposal') != identity
+                or intent.get('actor') != proposal['approver'] or intent.get('action') != 'approval_consumed'
+                or intent.get('action_details') != proposal['action'] or proposal['action']['name'] != name):
+            raise ApprovalError(mismatch, 403)
+        return self.enrollments[proposal['enrollment']], use[0]
+
+    def _revalidate_consumed(self, db, identity, entry, token, evidence):
+        self._active(db)
+        now = int(self.clock())
+        result = self._evaluate(entry, evidence, now)
+        if result.status != 'recommended':
+            raise ApprovalError(result.reason)
+        issued = db.execute('SELECT issued_event FROM v9_policy_tokens WHERE id=? AND proposal=?',
+                            (token, identity)).fetchone()
+        if issued is None or self._decision(db, issued[0])['expires'] <= now:
+            raise ApprovalError('TOKEN_EXPIRED')
+        return now
+
     def view(self, identity, actor, *, operator=False):
         with closing(self.journal._connect()) as db:
             db.execute('BEGIN')

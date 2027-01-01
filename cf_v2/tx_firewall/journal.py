@@ -85,6 +85,11 @@ class DecisionJournal:
                        'decision_id TEXT NOT NULL UNIQUE, digest TEXT NOT NULL, payload BLOB NOT NULL)')
             for statement in SCHEMA:
                 db.execute(statement)
+            if self.scope['mode'] == 'enforce':
+                db.execute('CREATE TABLE IF NOT EXISTS v9_timed_blocks (target TEXT NOT NULL, '
+                           'event TEXT NOT NULL, stop_ns INTEGER NOT NULL, generation INTEGER NOT NULL, '
+                           'PRIMARY KEY(target,event))')
+                self._initialize_dispatch(db)
             db.execute('INSERT OR IGNORE INTO v9_journal_config VALUES (1, ?)', (self._scope_bytes,))
             self._check_scope(db)
 
@@ -147,7 +152,15 @@ class DecisionJournal:
             if mode == 'enforce':
                 outcome = ('blocked' if assessment.recommendation == 'block' else
                            'held' if assessment.faults else 'eligible')
+                if policy is not None and tx is not None and stable and count is not None:
+                    block = self._timed_block(db, tx.target, observation['authorization_generation'], stamp)
+                    if block is not None:
+                        outcome = 'blocked'
+                        record.update(recommendation='block', primary_reason='APPROVED_TIMED_BLOCK', timed_block=block)
                 if outcome == 'eligible':
+                    if self._sender_pending(db, tx.sender):
+                        outcome = 'held'
+                        record['faults'].append('UNRESOLVED_DISPATCH')
                     try:
                         self._capacity(ENFORCE_FAULT_RESERVE)
                     except JournalUnavailable:
@@ -155,6 +168,71 @@ class DecisionJournal:
                         record['faults'].append('JOURNAL_RESERVED')
                 record.update(action='screen_submission', enforcement_outcome=outcome)
             return self._insert(db, record)
+
+    def _timed_block(self, db, target, generation, stamp):
+        rows = db.execute('SELECT event,stop_ns FROM v9_timed_blocks WHERE target=? AND generation=? AND stop_ns>? '
+                          'ORDER BY stop_ns DESC,event', (target, generation, stamp))
+        active = None
+        for event, stop in rows:
+            if active is None:
+                active = db.execute('SELECT generation,fingerprint FROM v9_policy_active').fetchone()
+            block = self._record(db, event)
+            if (block is None or block['action'] != 'timed_block_activated'
+                    or target not in block['targets'] or stop != block['stop_ns']
+                    or generation != block['authorization_generation']):
+                raise JournalUnavailable('Timed block evidence mismatch')
+            if active == (block['policy_generation'], block['policy_fingerprint']):
+                return event
+        return None
+
+    @staticmethod
+    def _initialize_dispatch(db):
+        if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='v9_pending_dispatch'").fetchone():
+            return
+        db.execute('CREATE TABLE v9_pending_dispatch (decision TEXT PRIMARY KEY, sender TEXT NOT NULL)')
+        db.execute('CREATE INDEX v9_pending_dispatch_sender ON v9_pending_dispatch(sender)')
+        # Older journals can contain an intent without a conclusive result but lack a chain witness.
+        db.execute("INSERT INTO v9_pending_dispatch SELECT substr(intent.decision_id,1,length(intent.decision_id)-16), "
+                   "json_extract(CAST(intent.payload AS TEXT),'$.actor') FROM v9_decisions intent "
+                   "LEFT JOIN v9_decisions result ON result.decision_id=substr(intent.decision_id,1,"
+                   "length(intent.decision_id)-16)||'.dispatch_result' "
+                   "WHERE substr(intent.decision_id,-16)='.dispatch_intent' AND (result.decision_id IS NULL OR "
+                   "json_extract(CAST(result.payload AS TEXT),'$.enforcement_outcome')='submission_unknown')")
+
+    @staticmethod
+    def _sender_pending(db, sender):
+        return db.execute('SELECT 1 FROM v9_pending_dispatch WHERE sender=? LIMIT 1', (sender,)).fetchone() is not None
+
+    def pending_dispatch(self, decision):
+        with closing(self._connect()) as db:
+            db.execute('BEGIN')
+            self._check_scope(db)
+            return self._pending_dispatch(db, decision)
+
+    def reconciled_dispatch(self, decision):
+        with closing(self._connect()) as db:
+            self._check_scope(db)
+            return self._record(db, f'{decision}.dispatch_reconciled')
+
+    def _pending_dispatch(self, db, decision):
+        if db.execute('SELECT 1 FROM v9_pending_dispatch WHERE decision=?', (decision,)).fetchone() is None:
+            return None
+        intent = self._record(db, f'{decision}.dispatch_intent')
+        if intent is None or intent.get('decision') != decision:
+            raise JournalUnavailable('Pending dispatch intent mismatch')
+        return intent
+
+    def _record(self, db, identity):
+        row = db.execute('SELECT payload,digest FROM v9_decisions WHERE decision_id=?', (identity,)).fetchone()
+        if row is None:
+            return None
+        payload, digest = row
+        if self._digest(payload) != digest:
+            raise JournalUnavailable('Decision verification failed')
+        record = parse_json(payload)
+        if record.get('scope') != self.scope or record.get('correlation') != identity:
+            raise JournalUnavailable('Decision scope mismatch')
+        return record
 
     def activate_enforce(self, generation, enrollment_digest):
         """Fence rollback and record the transition before enabling screened dispatch."""
@@ -180,23 +258,44 @@ class DecisionJournal:
                               'enrollment_digest': enrollment_digest, 'durability': 'durable_local',
                               'anchor_status': 'unanchored'})
 
-    def dispatch_event(self, decision, action, outcome, *, reason=None):
+    def dispatch_event(self, decision, action, outcome, *, reason=None, witness=None):
         """Append a redacted dispatch intent or disposition to the same durable history."""
         if self.scope['mode'] != 'enforce' or action not in ('dispatch_intent', 'dispatch_result'):
             raise ValueError('Invalid enforce dispatch event')
         with self._write() as db:
             self._check_scope(db)
             self._capacity(ENFORCE_FAULT_RESERVE if action == 'dispatch_intent' else 0)
-            position, previous = self._head(db)
-            record = {key: decision[key] for key in ('schema', 'scope', 'mode', 'policy_version', 'actor',
-                                                       'target', 'method', 'authorization_generation')}
-            return self._insert(db, record | {
+            correlation = decision['correlation']
+            if action == 'dispatch_intent':
+                if self._sender_pending(db, decision['actor']):
+                    raise JournalUnavailable('Sender has an unresolved dispatch')
+                db.execute('INSERT INTO v9_pending_dispatch VALUES (?,?)', (correlation, decision['actor']))
+            elif outcome != 'submission_unknown':
+                db.execute('DELETE FROM v9_pending_dispatch WHERE decision=?', (correlation,))
+            return self._dispatch_record(db, decision, correlation, action, outcome, reason, witness)
+
+    def _dispatch_record(self, db, decision, correlation, action, outcome, reason, witness):
+        position, previous = self._head(db)
+        record = {key: decision[key] for key in ('schema', 'scope', 'mode', 'policy_version', 'actor',
+                                                'target', 'method', 'authorization_generation')}
+        return self._insert(db, record | {
                 'domain': 'v9.firewall.dispatch', 'position': position + 1, 'previous': previous,
-                'correlation': f"{decision['correlation']}.{action}", 'decision': decision['correlation'],
+                'correlation': f'{correlation}.{action}', 'decision': correlation,
                 'timestamp_ns': self.clock(), 'action': action, 'enforcement_outcome': outcome,
-                'reason': reason,
+                'reason': reason, 'witness': witness,
                 'durability': 'durable_local', 'anchor_status': 'unanchored',
-            })
+        })
+
+    def resolve_dispatch(self, decision, intent, receipt):
+        with self._write() as db:
+            self._check_scope(db)
+            self._capacity()
+            if self._pending_dispatch(db, decision) != intent:
+                raise JournalUnavailable('Dispatch changed during reconciliation')
+            outcome = 'confirmed' if receipt['status'] == 1 else 'reverted'
+            self._dispatch_record(db, intent, decision, 'dispatch_reconciled', outcome, None, receipt)
+            db.execute('DELETE FROM v9_pending_dispatch WHERE decision=?', (decision,))
+        return outcome
 
     def verify(self):
         """Read a consistent local history. An independent head is needed to detect truncation."""
@@ -226,3 +325,6 @@ class DecisionJournal:
             db.execute('DROP TABLE v9_journal_config')
             db.execute('DROP TABLE v9_rate_attempts')
             db.execute('DROP TABLE v9_rate_clock')
+            if self.scope['mode'] == 'enforce':
+                db.execute('DROP TABLE v9_timed_blocks')
+                db.execute('DROP TABLE v9_pending_dispatch')

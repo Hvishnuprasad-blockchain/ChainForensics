@@ -496,6 +496,7 @@ V8's controlled experimental milestone approval is recorded at `v2-V8-approved`.
 | Path | Purpose |
 | --- | --- |
 | `cf_v2/tx_firewall/enforce.py` | Signed deployment authorization and fail-closed disposable transaction screening |
+| `cf_v2/tx_firewall/loopback_http.py` | Loopback HTTP protocol with immediate writes for small JSON responses |
 | `cf_v2/tx_firewall/dispatch.py` | Redacted Ethereum transaction witnesses and canonical dispatch recovery |
 | `cf_v2/tx_firewall/operations.py` | Local guardian pause and wallet revocation with durable action reservation |
 | `contracts_v2/fixtures/V9NFTFixture.sol` | Disposable ERC-721 token and NFT operator authorization fixtures |
@@ -505,3 +506,7 @@ V8's controlled experimental milestone approval is recorded at `v2-V8-approved`.
 | `baseline/v2-original-completion/` | Preflight, local gate and diagnostic receipts |
 | `baseline/v2-original-completion/verify-checkpoint.sh` | Reconstruct both protected baselines and run the redacted security scans on a frozen commit |
 | `baseline/v2-original-completion/verify-node-install.sh` | Verify a clean locked npm installation in an isolated Ubuntu directory |
+| `baseline/v2-original-completion/qualify-successor.sh` | Exact-candidate local lane runner under the original cgroup limits |
+| `baseline/v2-original-completion/verify-cumulative-receipt.cjs` | Independent reusable validation of both completed cumulative lane receipts |
+| `baseline/v2-original-completion/trace_matched_boundaries.py` | One instrumented matched workload for client, proxy and node latency attribution |
+| `baseline/v2-original-completion/inspect-response-socket.py` | Untimed inspection of effective loopback TCP options |

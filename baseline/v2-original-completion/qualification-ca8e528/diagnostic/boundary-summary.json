@@ -1,0 +1,164 @@
+{
+  "direct": {
+    "client_begin -> client_end": {
+      "median": 11.112329,
+      "p95": 14.01884,
+      "p99": 35.350508,
+      "maximum": 52.457215
+    },
+    "front_http11.send_request_body.complete -> front_http11.receive_response_headers.complete": {
+      "median": 3.7924075000000004,
+      "p95": 5.108226,
+      "p99": 10.038853,
+      "maximum": 30.084864
+    },
+    "node_handler_ms": {
+      "median": 2.046856499873684,
+      "p95": 3.1669789968873374,
+      "p99": 4.446255999937421,
+      "maximum": 12.168016000941861
+    },
+    "node_runqueue_ms": {
+      "median": 0.0,
+      "p95": 0.007725,
+      "p99": 0.063621,
+      "maximum": 3.865194
+    }
+  },
+  "monitor": {
+    "client_begin -> client_end": {
+      "median": 59.570460499999996,
+      "p95": 66.545335,
+      "p99": 88.442563,
+      "maximum": 111.299511
+    },
+    "front_http11.send_request_body.complete -> front_http11.receive_response_headers.complete": {
+      "median": 10.942874,
+      "p95": 14.673121,
+      "p99": 24.198935,
+      "maximum": 30.464318
+    },
+    "client_begin -> proxy_begin": {
+      "median": 3.3383130000000003,
+      "p95": 5.079381,
+      "p99": 8.15401,
+      "maximum": 12.247178
+    },
+    "proxy_begin -> proxy_body": {
+      "median": 0.054829,
+      "p95": 0.082237,
+      "p99": 0.153442,
+      "maximum": 0.409249
+    },
+    "proxy_body -> upstream_begin": {
+      "median": 0.23012349999999998,
+      "p95": 0.371568,
+      "p99": 0.859838,
+      "maximum": 1.749802
+    },
+    "upstream_begin -> back_http11.send_request_body.complete": {
+      "median": 2.7905105,
+      "p95": 4.404911,
+      "p99": 12.718069,
+      "maximum": 19.600098
+    },
+    "back_http11.send_request_body.complete -> back_http11.receive_response_headers.complete": {
+      "median": 3.6935700000000002,
+      "p95": 5.626431,
+      "p99": 10.233263,
+      "maximum": 15.309222
+    },
+    "back_http11.receive_response_headers.complete -> proxy_response": {
+      "median": 3.2293125,
+      "p95": 4.614249,
+      "p99": 5.593449,
+      "maximum": 6.542426
+    },
+    "proxy_response -> client_end": {
+      "median": 45.616709,
+      "p95": 49.229613,
+      "p99": 62.053688,
+      "maximum": 100.272403
+    },
+    "node_handler_ms": {
+      "median": 2.0503039995674044,
+      "p95": 3.6385970015544444,
+      "p99": 5.9712649999710266,
+      "maximum": 16.556008002226008
+    },
+    "node_runqueue_ms": {
+      "median": 0.0,
+      "p95": 0.047721,
+      "p99": 0.692868,
+      "maximum": 4.091681
+    }
+  },
+  "anchoring": {
+    "client_begin -> client_end": {
+      "median": 66.98899449999999,
+      "p95": 87.874761,
+      "p99": 105.193165,
+      "maximum": 190.369028
+    },
+    "front_http11.send_request_body.complete -> front_http11.receive_response_headers.complete": {
+      "median": 13.705360500000001,
+      "p95": 27.71035,
+      "p99": 35.187251,
+      "maximum": 85.57934
+    },
+    "client_begin -> proxy_begin": {
+      "median": 4.384021000000001,
+      "p95": 14.032043,
+      "p99": 23.338924,
+      "maximum": 33.33012
+    },
+    "proxy_begin -> proxy_body": {
+      "median": 0.059662999999999994,
+      "p95": 0.093809,
+      "p99": 0.169483,
+      "maximum": 0.232713
+    },
+    "proxy_body -> upstream_begin": {
+      "median": 0.274899,
+      "p95": 0.495974,
+      "p99": 0.867903,
+      "maximum": 2.536459
+    },
+    "upstream_begin -> back_http11.send_request_body.complete": {
+      "median": 3.718577,
+      "p95": 12.60156,
+      "p99": 20.820308,
+      "maximum": 63.867714
+    },
+    "back_http11.send_request_body.complete -> back_http11.receive_response_headers.complete": {
+      "median": 3.928853,
+      "p95": 8.158658,
+      "p99": 12.527665,
+      "maximum": 18.257248
+    },
+    "back_http11.receive_response_headers.complete -> proxy_response": {
+      "median": 3.901926,
+      "p95": 10.430744,
+      "p99": 15.064021,
+      "maximum": 17.899153
+    },
+    "proxy_response -> client_end": {
+      "median": 47.200502,
+      "p95": 57.776006,
+      "p99": 66.110313,
+      "maximum": 155.049628
+    },
+    "node_handler_ms": {
+      "median": 2.154376501493971,
+      "p95": 4.974740997568006,
+      "p99": 7.199716998002259,
+      "maximum": 14.588168000045698
+    },
+    "node_runqueue_ms": {
+      "median": 0.0,
+      "p95": 1.509575,
+      "p99": 3.069648,
+      "maximum": 4.439233
+    }
+  }
+}

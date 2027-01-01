@@ -1,0 +1,67 @@
+Running as unit: run-p27378-i28219.service; invocation ID: 412cbbe56d5241348d8266ffa7bd4e58
+candidate=ca8e52862c284b73913314c7dfb3e9f9c2b37390 tree=de0c6f7aacef9355c8d312c045660f441b39e0d6 lane=focused
+PolicyLedger ABI and bytecode match the focused timing workspace
+Monitor journal methods match fd38624 after removing enforce-only branches
+........................................................................ [ 16%]
+........................................................................ [ 32%]
+........................................................................ [ 48%]
+........................................................................ [ 64%]
+........................................................................ [ 80%]
+........................................................................ [ 96%]
+..................                                                       [100%]
+=============================== warnings summary ===============================
+../../../../home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.4-final-0 ________________
+
+Name                                Stmts   Miss  Cover
+-------------------------------------------------------
+cf_v2/tx_firewall/__init__.py           0      0   100%
+cf_v2/tx_firewall/abi_registry.py      53      3    94%
+cf_v2/tx_firewall/anchor.py           356     38    89%
+cf_v2/tx_firewall/api.py              181     27    85%
+cf_v2/tx_firewall/approval.py         310     24    92%
+cf_v2/tx_firewall/decoder.py          115      8    93%
+cf_v2/tx_firewall/dispatch.py          48      3    94%
+cf_v2/tx_firewall/enforce.py          277     67    76%
+cf_v2/tx_firewall/guardian.py         100      5    95%
+cf_v2/tx_firewall/journal.py          243     24    90%
+cf_v2/tx_firewall/launch.py           114     28    75%
+cf_v2/tx_firewall/migration.py         48      0   100%
+cf_v2/tx_firewall/operations.py       147     22    85%
+cf_v2/tx_firewall/policy.py            92      4    96%
+cf_v2/tx_firewall/proxy.py            346     36    90%
+cf_v2/tx_firewall/rate_limit.py        18      0   100%
+cf_v2/tx_firewall/rules.py            134      8    94%
+cf_v2/tx_firewall/simulation.py        55      2    96%
+-------------------------------------------------------
+TOTAL                                2637    299    89%
+Coverage JSON written to file /mnt/d/project copy/ChainForensics/baseline/v2-original-completion/qualification-ca8e528/focused/coverage.json
+Required test coverage of 85% reached. Total coverage: 88.66%
+450 passed, 1 deselected, 1 warning in 84.45s (0:01:24)
+usage_usec 88452999
+user_usec 76281091
+system_usec 12171908
+nice_usec 0
+nr_periods 901
+nr_throttled 2
+throttled_usec 9113
+nr_bursts 0
+burst_usec 0
+343490560
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+inner_exit=0
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 1min 30.130s
+             CPU time consumed: 1min 28.456s
+                   Memory peak: 327.5M (swap: 0B)

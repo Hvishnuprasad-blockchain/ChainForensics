@@ -1,0 +1,45 @@
+Running as unit: run-p24518-i25342.service; invocation ID: c9ee4b6e617d46d68fe85eaebd0c44a5
+candidate=ca8e52862c284b73913314c7dfb3e9f9c2b37390 tree=de0c6f7aacef9355c8d312c045660f441b39e0d6 lane=cumulative
+| Suite | Result | Exit code |
+| --- | --- | ---: |
+| Frozen manifest (before) | PASS | 0 |
+| Hardhat v1 | PASS | 0 |
+| Loopback ledger setup | PASS | 0 |
+| Pytest v1 | PASS | 0 |
+| Golden API | PASS | 0 |
+| All v2 suites | PASS | 0 |
+| Frozen manifest (after) | PASS | 0 |
+| Suite | Result | Exit code |
+| --- | --- | ---: |
+| Frozen manifest (before) | PASS | 0 |
+| Hardhat v1 | PASS | 0 |
+| Loopback ledger setup | PASS | 0 |
+| Pytest v1 | PASS | 0 |
+| Golden API | PASS | 0 |
+| All v2 suites | PASS | 0 |
+| Frozen manifest (after) | PASS | 0 |
+original V1–V8 coverage: 87.34%
+corrected V1–V8 coverage: 87.32%
+baseline/v2-original-completion/qualify-successor.sh: line 74: edger}.py: command not found
+usage_usec 399133344
+user_usec 323360335
+system_usec 75773009
+nice_usec 0
+nr_periods 6848
+nr_throttled 17
+throttled_usec 18482
+nr_bursts 0
+burst_usec 0
+1296781312
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+inner_exit=127
+          Finished with result: exit-code
+Main processes terminated with: code=exited, status=127/n/a
+               Service runtime: 11min 38.722s
+             CPU time consumed: 6min 39.136s
+                   Memory peak: 1.2G (swap: 0B)

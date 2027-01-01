@@ -128,7 +128,9 @@ def main(argv=None, environment=None):
 
     import uvicorn
 
-    server = uvicorn.Server(uvicorn.Config(app, host='127.0.0.1', port=port, ws='none',
+    from cf_v2.tx_firewall.loopback_http import LoopbackHTTPProtocol
+
+    server = uvicorn.Server(uvicorn.Config(app, host='127.0.0.1', port=port, ws='none', http=LoopbackHTTPProtocol,
                                            lifespan='on', proxy_headers=False, access_log=False,
                                            limit_concurrency=256, backlog=64, timeout_keep_alive=5,
                                            timeout_graceful_shutdown=5, log_level='warning'))

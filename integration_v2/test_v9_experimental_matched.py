@@ -62,12 +62,15 @@ def workload(managed, signing, count):
 
 @asynccontextmanager
 async def listener(proxy):
+    from cf_v2.tx_firewall.loopback_http import LoopbackHTTPProtocol
+
     with socket.socket() as bound:
         bound.bind(('127.0.0.1', 0))
         port = bound.getsockname()[1]
         bound.listen()
         proxy.authority = f'127.0.0.1:{port}'.encode()
-        server = uvicorn.Server(uvicorn.Config(proxy, lifespan='off', log_level='warning', access_log=False))
+        server = uvicorn.Server(uvicorn.Config(proxy, lifespan='off', log_level='warning', access_log=False,
+                                               http=LoopbackHTTPProtocol))
         task = asyncio.create_task(server.serve(sockets=[bound]))
         try:
             async with asyncio.timeout(3):

@@ -34,6 +34,20 @@ The local `EnforceProxy.reconcile_dispatch(correlation, transaction=None)` opera
 
 ## Successor gate
 
+### Targeted enforce admission correction
+
+The component trace on `78f324d` measured each enforce anchor admission check at 16.086 ms median and 27.175 ms p95, with two calls per eligible submission. The three latest-head reads each took roughly 15 ms median. Anchor worker steps measured 60.741 ms median across ledger sampling, submission and receipt verification. The trace did not establish that changing those checks would preserve their guarantees. Runtime commit `0e4769c` replaces the full-health query and second connection in enforce anchor admission with one SQLite read snapshot. It retains the existing age and count thresholds, durable hold latch, authorization, and dispatch evidence. All 52 affected checks passed. [Component timings](../baseline/v2-original-completion/final-components-78f324d/component-summary.json) · [Regression](../baseline/v2-original-completion/final-components-78f324d/affected-regression.log)
+
+The single corrected readiness repetition used 50 warmups and 400 timed requests per arm. The enforce arm recorded 224 durable decisions with matching dispatch evidence and 224 canonical submissions. The independent denial left chain state unchanged. The anchoring arm finalized all 224 decisions. No arm reported an RPC error or decision gap. [Corrected readiness](../baseline/v2-original-completion/final-components-78f324d/corrected-readiness/summary.json)
+
+| Added latency in ms | Median / limit | p95 / limit | p99 / limit | Maximum / limit |
+| --- | ---: | ---: | ---: | ---: |
+| Monitor | **10.707 / 10** | 24.676 / 25 | 44.976 / 50 | 86.446 / 150 |
+| Enforce | 14.846 / 15 | **148.526 / 50** | **181.820 / 100** | 214.560 / 300 |
+| Anchoring | — | **49.852 / 15** | **111.990 / 40** | — |
+
+Readiness failed, so the original concurrency-1 and concurrency-8 campaigns and final successor hosted qualification remain gated. Twelve of 17 working requirement groups remain closed. Historical exact-candidate results stay attached to `ab55ea3`. The protected paths, contracts and dependency inputs matched `ab55ea3` byte-for-byte.
+
 ### Enforce matched readiness
 
 The matched runner now includes enforce using the real authorized screening and dispatch paths, the same request mix and arrival schedule, and the original added-latency limits of 15/50/100/300 ms. The fixture verifies the ledger and retains its backlog hold while pausing anchor publication. It uses simulation off and checks a separate known denial after timing. Eight targeted readiness and guard tests passed. In the one instrumented repetition, the enforce arm durably recorded all 224 eligible submissions and their dispatch intents and results, confirmed 224 canonical receipts and verified one denial with unchanged nonce and recipient balance. There were zero gaps, zero RPC errors and zero unresolved dispatches. The corresponding anchoring arm finalized all 224 decisions. [Preflight](../baseline/v2-original-completion/enforce-matched-readiness/preflight-1.log) · [Enforce audit](../baseline/v2-original-completion/enforce-matched-readiness/diagnostic-absolute/enforce.audit.json)

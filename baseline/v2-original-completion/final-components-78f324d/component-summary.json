@@ -1,0 +1,127 @@
+{
+  "enforce": {
+    "_authorized": {
+      "count": 600,
+      "median_ms": 3.667357,
+      "p95_ms": 5.223646
+    },
+    "eth_getBlockByNumber:latest": {
+      "count": 600,
+      "median_ms": 15.096338,
+      "p95_ms": 18.065459
+    },
+    "eth_getCode:pinned": {
+      "count": 200,
+      "median_ms": 14.4309735,
+      "p95_ms": 17.516792
+    },
+    "eth_getBlockByNumber:pinned": {
+      "count": 200,
+      "median_ms": 14.6441755,
+      "p95_ms": 17.983241
+    },
+    "_anchor_held": {
+      "count": 400,
+      "median_ms": 16.086424,
+      "p95_ms": 27.174817
+    },
+    "append": {
+      "count": 200,
+      "median_ms": 9.8602195,
+      "p95_ms": 15.666222
+    },
+    "dispatch_intent": {
+      "count": 200,
+      "median_ms": 9.4385295,
+      "p95_ms": 15.578335
+    },
+    "dispatch_result": {
+      "count": 200,
+      "median_ms": 9.3681345,
+      "p95_ms": 15.121994
+    },
+    "eth_sendTransaction": {
+      "count": 100,
+      "median_ms": 169.7539955,
+      "p95_ms": 216.15834
+    },
+    "eth_sendRawTransaction": {
+      "count": 100,
+      "median_ms": 185.43415900000002,
+      "p95_ms": 226.157618
+    }
+  },
+  "enforce_latest_by_call": [
+    {
+      "count": 200,
+      "median_ms": 15.006215000000001,
+      "p95_ms": 17.781398
+    },
+    {
+      "count": 200,
+      "median_ms": 15.126144499999999,
+      "p95_ms": 17.913735
+    },
+    {
+      "count": 200,
+      "median_ms": 15.21772,
+      "p95_ms": 18.237852
+    }
+  ],
+  "anchor_step_results": {
+    "idle": 3,
+    "pending": 7,
+    "prepared": 224,
+    "submitted": 224,
+    "finalized": 224,
+    "included": 179,
+    "degraded": 18
+  },
+  "anchoring": {
+    "step": {
+      "count": 879,
+      "median_ms": 60.740733,
+      "p95_ms": 81.300619
+    },
+    "sample": {
+      "count": 876,
+      "median_ms": 12.705513,
+      "p95_ms": 20.08373
+    },
+    "_check_final": {
+      "count": 876,
+      "median_ms": 3.153625,
+      "p95_ms": 5.503699
+    },
+    "_included": {
+      "count": 632,
+      "median_ms": 5.961069,
+      "p95_ms": 32.052042
+    },
+    "_advance": {
+      "count": 697,
+      "median_ms": 31.77445,
+      "p95_ms": 47.168566
+    },
+    "_send": {
+      "count": 466,
+      "median_ms": 34.9836345,
+      "p95_ms": 47.518379
+    },
+    "publish": {
+      "count": 242,
+      "median_ms": 10.4563305,
+      "p95_ms": 17.001464
+    },
+    "receipt": {
+      "count": 403,
+      "median_ms": 11.376026,
+      "p95_ms": 18.268293
+    },
+    "append": {
+      "count": 224,
+      "median_ms": 8.240393000000001,
+      "p95_ms": 16.881631
+    }
+  }
+}

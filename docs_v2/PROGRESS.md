@@ -524,3 +524,7 @@ Implementation `fd38624` passed 442 focused checks at 88.53% V9 coverage. The ex
 - Done. Added the enforce matched arm and verified its managed and raw submissions, independent denial, durable decisions and dispatch evidence.
 - Next. Isolate a specific enforce screening or anchoring delay before attempting a runtime correction.
 - Blockers. Three enforce and two anchoring limits missed in the diagnostic. Final qualification stays at 12 of 17 groups closed. [Enforce readiness](V2_ORIGINAL_COMPLETION.md#enforce-matched-readiness)
+
+- Done. `0e4769c` reads enforce anchor admission predicates in one SQLite snapshot. All 52 affected checks passed.
+- Next. Resume only when evidence supports a further correction to the residual tails.
+- Blockers. One corrected readiness repetition still missed enforce p95 and p99, anchoring p95 and p99, and monitor median. [Corrected readiness](V2_ORIGINAL_COMPLETION.md#targeted-enforce-admission-correction)

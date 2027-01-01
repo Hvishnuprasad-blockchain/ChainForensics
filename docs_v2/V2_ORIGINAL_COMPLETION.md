@@ -19,8 +19,8 @@ The owner designated the session brief, approved V8 and V9 architecture, ADRs, g
 | Recovery verification, durable multi-check, confirmation, freshness, escalation and synthetic host/wallet incidents | Implemented with controlled evidence | V8 gate and the successor recovery lane checked synthetic host evidence, verifier and outbox behavior, restart, outage and deep reorganization. A separate wall-clock run passed the 75-second scheduler fixture and 12 measured recovery attempts |
 | Genuine V8 incident distributions and operational validation | Deferred | V8 genuine operational gate requires a provenance-qualified documented incident cohort and independent labels |
 | Focused anchor p95, monitor median/p95/p99/max and matched anchor p95/p99 | Original matched performance open | Historical focused p95 passed at 13.107 ms against 15 ms. The exact-candidate hosted integrity job passed its focused probe. The complete local registered attempt missed three monitor and two anchoring limits |
-| Matched simulation and concurrency-1 workload | Simulation and durable completeness passed. Overall lane failed | The registered attempt completed all five repetitions with zero errors and zero gaps. Five matched latency limits failed. The enforce-specific arm remains open |
-| Matched concurrency 8 and original enforce-specific workload | Readiness blocked | The focused successor exercised eight overlapping clients with four canonical writes and zero denied writes. Registered concurrency 8 requires a passing concurrency-1 result |
+| Matched simulation and concurrency-1 workload | Simulation and durable completeness passed. Overall lane failed | The registered attempt completed all five repetitions with zero errors and zero gaps. Five matched latency limits failed. The enforce-specific arm is implemented and missed three limits in a non-qualifying readiness repetition |
+| Matched concurrency 8 and original enforce-specific workload | Readiness blocked | The enforce arm passed the short correctness preflight at concurrency 1 and 8. Registered concurrency 8 requires a passing concurrency-1 result |
 | Historical cumulative lanes, coverage, protected manifests, SQL safety, dependency audits and seven hosted checks | Implemented and qualified for the approved experimental candidate | V9 gate records 87.32% original, 87.34% corrected and 107/107 for each manifest. The authorized V7 heartbeat delta is separately pinned |
 | Exact successor security, cumulative regression, coverage and hosted qualification | Passed for `ab55ea3` | All seven exact-tree hosted checks passed. Local cumulative and dependency input equivalence was verified, and the corrected focused lane passed 450 cases at 88.39% coverage |
 
@@ -33,6 +33,18 @@ The internal `ControlledActions` entry points take the active enforce proxy, the
 The local `EnforceProxy.reconcile_dispatch(correlation, transaction=None)` operation requires the current owner grant. For managed dispatch, supply the candidate canonical transaction hash. Enforce binds the selected nonce and approved fields to the durable intent before sending. For raw dispatch and guardian pause, the journal carries the expected protocol transaction hash. Missing, conflicting or insufficiently confirmed evidence keeps the sender held. Earlier intents without a witness require independent operator handling and cannot be cleared by this routine.
 
 ## Successor gate
+
+### Enforce matched readiness
+
+The matched runner now includes enforce using the real authorized screening and dispatch paths, the same request mix and arrival schedule, and the original added-latency limits of 15/50/100/300 ms. The fixture verifies the ledger and retains its backlog hold while pausing anchor publication. It uses simulation off and checks a separate known denial after timing. Eight targeted readiness and guard tests passed. In the one instrumented repetition, the enforce arm durably recorded all 224 eligible submissions and their dispatch intents and results, confirmed 224 canonical receipts and verified one denial with unchanged nonce and recipient balance. There were zero gaps, zero RPC errors and zero unresolved dispatches. The corresponding anchoring arm finalized all 224 decisions. [Preflight](../baseline/v2-original-completion/enforce-matched-readiness/preflight-1.log) · [Enforce audit](../baseline/v2-original-completion/enforce-matched-readiness/diagnostic-absolute/enforce.audit.json)
+
+| Diagnostic added latency in ms | Median / limit | p95 / limit | p99 / limit | Maximum / limit |
+| --- | ---: | ---: | ---: | ---: |
+| Monitor | 8.591 / 10 | 21.790 / 25 | 30.025 / 50 | 73.263 / 150 |
+| Enforce | **55.570 / 15** | **164.150 / 50** | **182.858 / 100** | 229.363 / 300 |
+| Anchoring | — | **27.581 / 15** | **46.255 / 40** | — |
+
+The single instrumented repetition receives no final qualification credit. Monitor response-body delivery measured 0.051 ms median. Anchoring added delays across client ingress, upstream send and response processing. Enforce p95 reached 142.654 ms between receipt of the proxy request body and start of upstream dispatch. That interval includes state and authorization checks and durable journal admission. The measurement does not isolate a change to those operations that preserves their guarantees. No final concurrency-1 or concurrency-8 campaign started. The prior five-repetition result remains controlling for the old arms. [Boundary summary](../baseline/v2-original-completion/enforce-matched-readiness/diagnostic-absolute/boundary-summary.json) · [Timing results](../baseline/v2-original-completion/enforce-matched-readiness/diagnostic-absolute/summary.json)
 
 ### Registered concurrency-1 attempt on `6215550`
 

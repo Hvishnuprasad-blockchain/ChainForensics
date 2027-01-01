@@ -10,6 +10,7 @@ import httpx
 
 from cf_v2.tx_firewall.proxy import MonitorProxy
 from integration_v2 import test_v9_original_diagnostic as pilot
+from integration_v2 import test_v9_experimental_matched as matched
 from integration_v2.test_v9_experimental_matched import distribution
 from integration_v2.test_v9_local import live, local_node  # noqa: F401
 
@@ -22,11 +23,13 @@ def test_matched_boundaries(live, tmp_path, monkeypatch):  # noqa: F811
     samples = {}
     active = None
     current = None
+    measuring = ContextVar('measuring', default=False)
     in_proxy = ContextVar('in_proxy', default=None)
     original_arm = pilot.arm
     original_post = httpx.AsyncClient.post
     original_send = httpx.AsyncClient.send
     original_call = MonitorProxy.__call__
+    original_replay = matched.replay
 
     async def arm(chain, mode, *args, **kwargs):
         nonlocal active, current
@@ -40,9 +43,20 @@ def test_matched_boundaries(live, tmp_path, monkeypatch):  # noqa: F811
                 row[f'{prefix}_{event}'] = monotonic_ns()
         return mark
 
+    async def replay(*args, **kwargs):
+        token = measuring.set(True)
+        try:
+            return await original_replay(*args, **kwargs)
+        finally:
+            measuring.reset(token)
+
     async def post(client, url, *, json=None, **kwargs):
+        if not measuring.get():
+            return await original_post(client, url, json=json, **kwargs)
         identity = json['id']
-        tag = f'w{identity}' if current == 'monitor' else f'p{identity + (450 if current == "anchoring" else 0)}'
+        prefix, offset = {'direct': ('p', 0), 'monitor': ('w', 0), 'anchoring': ('p', 450),
+                          'enforce': ('w', 450)}[current]
+        tag = f'{prefix}{identity + offset}'
         row = active[identity] = {'client_begin': monotonic_ns(), 'node_tag': tag}
         headers = {HEADER.decode(): str(identity)}
         if current == 'direct':
@@ -55,7 +69,7 @@ def test_matched_boundaries(live, tmp_path, monkeypatch):  # noqa: F811
 
     async def send(client, request, *args, **kwargs):
         row = in_proxy.get()
-        if row is not None:
+        if row is not None and (current != 'enforce' or json.loads(request.content)['id'] == row['request_id']):
             row['upstream_begin'] = monotonic_ns()
             request.extensions['trace'] = trace(row, 'back')
             request.headers[NODE_HEADER] = row['node_tag']
@@ -66,6 +80,7 @@ def test_matched_boundaries(live, tmp_path, monkeypatch):  # noqa: F811
         if label is None:
             return await original_call(proxy, scope, receive, respond)
         row = active[int(label)]
+        row['request_id'] = int(label)
         row['proxy_begin'] = monotonic_ns()
         context = in_proxy.set(row)
 
@@ -86,6 +101,7 @@ def test_matched_boundaries(live, tmp_path, monkeypatch):  # noqa: F811
             in_proxy.reset(context)
 
     monkeypatch.setattr(pilot, 'arm', arm)
+    monkeypatch.setattr(matched, 'replay', replay)
     monkeypatch.setattr(httpx.AsyncClient, 'post', post)
     monkeypatch.setattr(httpx.AsyncClient, 'send', send)
     monkeypatch.setattr(MonitorProxy, '__call__', call)
@@ -98,11 +114,12 @@ def test_matched_boundaries(live, tmp_path, monkeypatch):  # noqa: F811
     with Path(os.environ['CF_V9_NODE_TRACE']).open() as stream:
         node_rows = [json.loads(line) for line in stream]
     by_tag = {row['tag']: row for row in node_rows}
-    assert len(by_tag) == len(node_rows) == 1350
+    assert len(by_tag) == len(node_rows) == len(samples) * 450
     summary = {}
     for arm_name, rows in samples.items():
         edges = [('client_begin', 'client_end'), ('front_http11.send_request_body.complete',
-                                                  'front_http11.receive_response_headers.complete')]
+                                                  'front_http11.receive_response_headers.complete'),
+                 ('front_http11.receive_response_body.started', 'front_http11.receive_response_body.complete')]
         if arm_name != 'direct':
             edges += [('client_begin', 'proxy_begin'), ('proxy_begin', 'proxy_body'),
                       ('proxy_body', 'upstream_begin'), ('upstream_begin', 'back_http11.send_request_body.complete'),

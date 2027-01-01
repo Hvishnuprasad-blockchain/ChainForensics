@@ -30,7 +30,10 @@ def test_retained_performance_readiness(live, tmp_path):  # noqa: F811
     inputs = tuple(workload(managed, signers, warmups + timed))
     samples = {}
     report = {'concurrency': 1, 'warmups': warmups, 'timed_per_arm': timed, 'runs': 1, 'qualification': False}
-    for mode in ('direct', 'monitor', 'anchoring'):
+    comparisons = [('monitor', 'direct'), ('anchoring', 'monitor')]
+    if os.environ.get('CF_V9_DIAGNOSTIC_ENFORCE') == '1':
+        comparisons.append(('enforce', 'direct'))
+    for mode in ('direct', *(measured for measured, _ in comparisons)):
         snapshot = rpc(node, 'evm_snapshot')
         try:
             rows, audit = asyncio.run(arm(live, mode, 1, warmups, inputs, enrolled,
@@ -41,7 +44,7 @@ def test_retained_performance_readiness(live, tmp_path):  # noqa: F811
         finally:
             assert rpc(node, 'evm_revert', (snapshot,)) is True
 
-    for mode, reference in (('monitor', 'direct'), ('anchoring', 'monitor')):
+    for mode, reference in comparisons:
         pairs = tuple(zip(samples[mode], samples[reference], strict=True))
         assert all(current['id'] == base['id'] for current, base in pairs)
         report[mode] = {'added_ms': distribution([current['elapsed_ms'] - base['elapsed_ms']

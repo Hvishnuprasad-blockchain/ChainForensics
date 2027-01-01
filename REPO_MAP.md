@@ -515,4 +515,6 @@ V8's controlled experimental milestone approval is recorded at `v2-V8-approved`.
 | `baseline/v2-original-completion/decision-reproduction-ab55ea3/` | Durable receipts for the missing-decision investigation and accounting regression |
 | `baseline/v2-original-completion/summarize-matched-attempt.py` | Read-only evaluation of recorded matched latency, decision counts and finality receipts |
 | `baseline/v2-original-completion/registered-6215550/` | Registration and raw receipts for the one matched concurrency-1 attempt |
+| `baseline/v2-original-completion/run-enforce-readiness.sh` | Runs one instrumented enforce and matched readiness repetition under the approved resource envelope |
+| `baseline/v2-original-completion/enforce-matched-readiness/` | Enforce workload preflight and matched boundary measurements |
 | `baseline/v2-original-completion/qualification-ab55ea3/` | Exact-candidate cumulative equivalence, focused, hosted and matched receipts |

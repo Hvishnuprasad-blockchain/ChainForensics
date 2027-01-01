@@ -4,12 +4,12 @@ import asyncio
 import json
 import os
 import socket
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, closing
 from dataclasses import replace
 from math import ceil
 from pathlib import Path
 from statistics import median
-from time import monotonic
+from time import monotonic, time
 from types import SimpleNamespace
 
 import httpx
@@ -17,8 +17,11 @@ import pytest
 import uvicorn
 from eth_account import Account
 
+from cf_v2.canonical import parse_json
 from cf_v2.tx_firewall.abi_registry import AbiRegistry, runtime_digest
 from cf_v2.tx_firewall.anchor import AnchorWorker, PolicyTransport
+from cf_v2.tx_firewall.approval import ApprovalSigner
+from cf_v2.tx_firewall.enforce import EnforceProxy, OwnerGrant, enrollment_digest
 from cf_v2.tx_firewall.journal import DecisionJournal
 from cf_v2.tx_firewall.proxy import LocalUpstream, MonitorProxy
 from cf_v2.tx_firewall.rules import RulePolicy
@@ -27,7 +30,7 @@ from integration_v2.test_v9_local import live, rpc  # noqa: F401
 from tests_v2.test_v9_proxy import HEADERS, rpc as request
 from tests_v2.test_v9_rules import ENROLL, policy_config
 
-ARMS = ('direct', 'monitor', 'simulation', 'anchoring')
+ARMS = ('direct', 'monitor', 'enforce', 'simulation', 'anchoring')
 INTERVAL = 0.05
 DESTINATION = '0x' + '77' * 20
 
@@ -139,6 +142,86 @@ def test_verify_drained_decisions(tmp_path, durable):
     assert json.loads(receipt.read_text())['journal_decisions'] == durable
 
 
+class EnforceWithoutPublishing(EnforceProxy):
+    """Fixture that verifies the real ledger and keeps anchor publication off."""
+
+    async def _worker(self):
+        return
+
+    async def start(self):
+        await super().start()
+        _, position, digest = await asyncio.to_thread(self.anchor.transport.sample)
+        assert (position, digest) == (0, None)
+        self.anchor_state = 'verified'
+
+
+async def enforce_evidence(proxy, journal, node, destination, timings, expected, sender, denied):
+    submitted = [row['result'] for row in timings if row['ok'] and row['method'] != 'eth_blockNumber']
+    canonical = sum(node.eth.get_transaction_receipt(identity)['status'] == 1 for identity in submitted)
+    nonce = node.eth.get_transaction_count(sender)
+    balance = node.eth.get_balance(denied)
+    async with httpx.AsyncClient(trust_env=False, headers=HEADERS, timeout=5) as client:
+        result = await client.post(destination, json=request('eth_sendTransaction',
+                                    ({'from': sender, 'to': denied, 'value': '0x1'},)))
+    error = result.json().get('error', {})
+    assert error.get('data', {}).get('reason') == 'DENYLIST_MATCH', error
+    assert node.eth.get_transaction_count(sender) == nonce and node.eth.get_balance(denied) == balance
+
+    count, _ = journal.verify()
+    with closing(journal._connect()) as db:
+        rows = [parse_json(payload) for payload, in db.execute('SELECT payload FROM v9_decisions')]
+        pending, = db.execute('SELECT COUNT(*) FROM v9_pending_dispatch').fetchone()
+    screens = {row['correlation']: row for row in rows if row['action'] == 'screen_submission'}
+    eligible = {key for key, row in screens.items() if row['enforcement_outcome'] == 'eligible'}
+    blocked = [row for row in screens.values() if row['enforcement_outcome'] == 'blocked']
+    intents = {row['decision'] for row in rows if row['action'] == 'dispatch_intent'}
+    results = {row['decision']: row['witness']['hash'] for row in rows if row['action'] == 'dispatch_result'
+               and row['enforcement_outcome'] == 'forwarded'}
+    assert len(blocked) == 1 and blocked[0]['target'] == denied.lower()
+    assert len(eligible) == expected and eligible == intents == results.keys()
+    assert set(results.values()) == set(submitted) and len(set(submitted)) == expected
+    assert count == 3 * expected + 2 and pending == 0 and proxy.metrics['durable'] == expected + 1
+    return {'decisions': len(eligible), 'expected_decisions': expected, 'gaps': proxy.metrics['gaps'],
+            'canonical_submissions': canonical, 'expected_submissions': expected, 'blocked_oracle': len(blocked),
+            'journal_records': count, 'pending_dispatch': pending, 'finalized': None}
+
+
+async def enforce_arm(live, inputs, enrolled, journal_path, keep, concurrency, warmups):
+    node = live.node
+    endpoint = node.provider.endpoint_uri
+    sender, denied = node.eth.accounts[:2]
+    settings = policy_config(rate_limit=10000, native_limit=10, deny={'target': [denied.lower()]},
+                             v6={'prefix': 4, 'suffix': 4, 'references': {
+                                 address: {'address_book': [], 'recent': []} for address in sorted(enrolled.senders)}})
+    journal = DecisionJournal(journal_path, enrolled, enrolled.principal, mode='enforce')
+    writer = live.transport.signer
+    transport = PolicyTransport(endpoint, writer.key, scope=journal.scope,
+                                address=live.ledger.address, abi=live.ledger.abi,
+                                admin=live.transport.binding['admin'], writer=writer.address,
+                                runtime_sha512=runtime_digest(node.eth.get_code(live.ledger.address).to_0x_hex()),
+                                algorithm=journal.provider.algorithm)
+    anchor = AnchorWorker(journal, transport)
+    owner = ApprovalSigner.from_seed('matched-owner', b'\x99' * 32)
+    grant_path = journal_path.with_suffix('.grant')
+    digest = enrollment_digest({'scope': journal.scope, 'rules': settings, 'ledger': anchor.transport.binding})
+    grant_path.write_text(owner.sign({'aud': 'chainforensics-v9-disposable-enforce', 'enrollment': digest,
+                                      'scope': 'screen_submission', 'generation': 1, 'expires': int(time()) + 600}))
+    grant = OwnerGrant(grant_path, owner.public.export_key(format='raw').hex(), digest)
+    proxy = EnforceWithoutPublishing(LocalUpstream(endpoint), enrolled, AbiRegistry('experimental-matched', {}), b'',
+                                     policy=RulePolicy.load(settings), journal=journal, grant=grant, anchor=anchor)
+    try:
+        await proxy.start()
+        async with listener(proxy) as destination:
+            timings = await replay(destination, HEADERS, inputs, concurrency, warmups)
+            keep(timings)
+            expected = sum(item['method'] != 'eth_blockNumber' for item in inputs)
+            audit = await enforce_evidence(proxy, journal, node, destination, timings, expected, sender, denied)
+        assert live.ledger.functions.position().call() == 0
+        return timings, audit
+    finally:
+        await proxy.close()
+
+
 async def arm(live, mode, concurrency, warmups, inputs, enrolled, journal_path, receipt, preflight):
     node = live.node
     endpoint = node.provider.endpoint_uri
@@ -155,6 +238,9 @@ async def arm(live, mode, concurrency, warmups, inputs, enrolled, journal_path, 
         assert all(item['ok'] and node.eth.get_transaction_receipt(item['result'])['status'] == 1
                    for item in submitted)
         return rows, None
+
+    if mode == 'enforce':
+        return await enforce_arm(live, inputs, enrolled, journal_path, keep, concurrency, warmups)
 
     upstream = LocalUpstream(endpoint)
     journal = DecisionJournal(journal_path, enrolled, enrolled.principal)
@@ -267,7 +353,8 @@ def test_matched_experimental(live, tmp_path, concurrency):  # noqa: F811
             'errors': sum(not row['ok'] for row in rows),
             'timed': len(rows),
         }
-    for measured, baseline in (('monitor', 'direct'), ('simulation', 'monitor'), ('anchoring', 'monitor')):
+    for measured, baseline in (('monitor', 'direct'), ('enforce', 'direct'),
+                               ('simulation', 'monitor'), ('anchoring', 'monitor')):
         pairs = zip(series[measured], series[baseline], strict=True)
         report[measured]['additional_ms'] = distribution([a['elapsed_ms']-b['elapsed_ms'] for a, b in pairs])
     with (out / f'matched-c{concurrency}-summary.json').open('x', encoding='utf-8') as stream:
@@ -277,6 +364,7 @@ def test_matched_experimental(live, tmp_path, concurrency):  # noqa: F811
         assert result['errors'] / result['timed'] <= .001
     if not preflight:
         limits = {'monitor': dict(median=10, p95=25, p99=50, maximum=150),
+                  'enforce': dict(median=15, p95=50, p99=100, maximum=300),
                   'simulation': dict(median=15, p95=50, p99=125, maximum=300),
                   'anchoring': dict(p95=15, p99=40)}
         for mode, gates in limits.items():

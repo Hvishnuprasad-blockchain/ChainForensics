@@ -1,0 +1,256 @@
+{
+  "direct": {
+    "client_begin -> client_end": {
+      "median": 12.0885205,
+      "p95": 24.67611,
+      "p99": 55.621827,
+      "maximum": 89.585559
+    },
+    "front_http11.send_request_body.complete -> front_http11.receive_response_headers.complete": {
+      "median": 4.1179225,
+      "p95": 7.182125,
+      "p99": 14.589627,
+      "maximum": 16.698602
+    },
+    "front_http11.receive_response_body.started -> front_http11.receive_response_body.complete": {
+      "median": 0.06451299999999999,
+      "p95": 0.130118,
+      "p99": 0.254043,
+      "maximum": 0.863314
+    },
+    "node_handler_ms": {
+      "median": 2.0439089985302417,
+      "p95": 3.6770359984075185,
+      "p99": 4.329257000790676,
+      "maximum": 13.057268002739875
+    },
+    "node_runqueue_ms": {
+      "median": 0.0,
+      "p95": 0.020399,
+      "p99": 0.069072,
+      "maximum": 3.596834
+    }
+  },
+  "monitor": {
+    "client_begin -> client_end": {
+      "median": 20.719535,
+      "p95": 34.484528,
+      "p99": 42.665679,
+      "maximum": 88.953811
+    },
+    "front_http11.send_request_body.complete -> front_http11.receive_response_headers.complete": {
+      "median": 12.2115845,
+      "p95": 19.69155,
+      "p99": 23.255862,
+      "maximum": 32.894847
+    },
+    "front_http11.receive_response_body.started -> front_http11.receive_response_body.complete": {
+      "median": 0.0513375,
+      "p95": 0.087366,
+      "p99": 0.144645,
+      "maximum": 0.298388
+    },
+    "client_begin -> proxy_begin": {
+      "median": 4.1045845,
+      "p95": 8.879575,
+      "p99": 11.464953,
+      "maximum": 71.364067
+    },
+    "proxy_begin -> proxy_body": {
+      "median": 0.052044,
+      "p95": 0.082247,
+      "p99": 0.143333,
+      "maximum": 0.525831
+    },
+    "proxy_body -> upstream_begin": {
+      "median": 0.2375425,
+      "p95": 0.370025,
+      "p99": 0.510472,
+      "maximum": 19.345782
+    },
+    "upstream_begin -> back_http11.send_request_body.complete": {
+      "median": 2.9515395,
+      "p95": 8.244086,
+      "p99": 10.908389,
+      "maximum": 21.118722
+    },
+    "back_http11.send_request_body.complete -> back_http11.receive_response_headers.complete": {
+      "median": 4.4259815,
+      "p95": 6.082015,
+      "p99": 7.95226,
+      "maximum": 11.496207
+    },
+    "back_http11.receive_response_headers.complete -> proxy_response": {
+      "median": 3.5059044999999998,
+      "p95": 5.052444,
+      "p99": 9.29139,
+      "maximum": 9.710948
+    },
+    "proxy_response -> client_end": {
+      "median": 3.9260045,
+      "p95": 14.320665,
+      "p99": 15.630338,
+      "maximum": 18.904602
+    },
+    "node_handler_ms": {
+      "median": 2.4057374976109713,
+      "p95": 3.7809419991390314,
+      "p99": 5.2437880003708415,
+      "maximum": 9.662872002081713
+    },
+    "node_runqueue_ms": {
+      "median": 0.0,
+      "p95": 0.070369,
+      "p99": 0.768553,
+      "maximum": 4.478837
+    }
+  },
+  "anchoring": {
+    "client_begin -> client_end": {
+      "median": 31.560281,
+      "p95": 51.953261,
+      "p99": 69.681022,
+      "maximum": 162.927179
+    },
+    "front_http11.send_request_body.complete -> front_http11.receive_response_headers.complete": {
+      "median": 17.552100000000003,
+      "p95": 31.767832,
+      "p99": 47.385719,
+      "maximum": 56.484344
+    },
+    "front_http11.receive_response_body.started -> front_http11.receive_response_body.complete": {
+      "median": 0.054193500000000006,
+      "p95": 0.104649,
+      "p99": 0.170084,
+      "maximum": 0.68289
+    },
+    "client_begin -> proxy_begin": {
+      "median": 6.978339,
+      "p95": 16.733572,
+      "p99": 23.211188,
+      "maximum": 53.861209
+    },
+    "proxy_begin -> proxy_body": {
+      "median": 0.056312,
+      "p95": 0.090883,
+      "p99": 0.114478,
+      "maximum": 0.185824
+    },
+    "proxy_body -> upstream_begin": {
+      "median": 0.27625599999999995,
+      "p95": 0.51473,
+      "p99": 0.832355,
+      "maximum": 1.000264
+    },
+    "upstream_begin -> back_http11.send_request_body.complete": {
+      "median": 5.925738,
+      "p95": 15.429036,
+      "p99": 21.445652,
+      "maximum": 31.079566
+    },
+    "back_http11.send_request_body.complete -> back_http11.receive_response_headers.complete": {
+      "median": 4.2005655,
+      "p95": 9.4307,
+      "p99": 15.060064,
+      "maximum": 32.834891
+    },
+    "back_http11.receive_response_headers.complete -> proxy_response": {
+      "median": 4.0010200000000005,
+      "p95": 10.508137,
+      "p99": 13.295824,
+      "maximum": 15.26287
+    },
+    "proxy_response -> client_end": {
+      "median": 6.0134620000000005,
+      "p95": 15.741631,
+      "p99": 21.774804,
+      "maximum": 105.848314
+    },
+    "node_handler_ms": {
+      "median": 2.4285814997710986,
+      "p95": 7.338802002777811,
+      "p99": 10.941682001430308,
+      "maximum": 23.506079000071622
+    },
+    "node_runqueue_ms": {
+      "median": 0.07137199999999999,
+      "p95": 2.347992,
+      "p99": 4.618731,
+      "maximum": 16.137896
+    }
+  },
+  "enforce": {
+    "client_begin -> client_end": {
+      "median": 82.95716949999999,
+      "p95": 178.010999,
+      "p99": 195.042135,
+      "maximum": 240.928574
+    },
+    "front_http11.send_request_body.complete -> front_http11.receive_response_headers.complete": {
+      "median": 48.797999,
+      "p95": 171.202843,
+      "p99": 185.99751,
+      "maximum": 234.100996
+    },
+    "front_http11.receive_response_body.started -> front_http11.receive_response_body.complete": {
+      "median": 0.0523295,
+      "p95": 0.100923,
+      "p99": 0.172107,
+      "maximum": 0.674364
+    },
+    "client_begin -> proxy_begin": {
+      "median": 3.4062975,
+      "p95": 4.885777,
+      "p99": 5.41014,
+      "maximum": 8.415702
+    },
+    "proxy_begin -> proxy_body": {
+      "median": 0.0523395,
+      "p95": 0.082116,
+      "p99": 0.171496,
+      "maximum": 0.449015
+    },
+    "proxy_body -> upstream_begin": {
+      "median": 35.3275415,
+      "p95": 142.653958,
+      "p99": 157.744851,
+      "maximum": 208.079099
+    },
+    "upstream_begin -> back_http11.send_request_body.complete": {
+      "median": 3.1430785,
+      "p95": 4.329393,
+      "p99": 5.117102,
+      "maximum": 6.037826
+    },
+    "back_http11.send_request_body.complete -> back_http11.receive_response_headers.complete": {
+      "median": 3.3185625,
+      "p95": 5.03941,
+      "p99": 6.298035,
+      "maximum": 7.836991
+    },
+    "back_http11.receive_response_headers.complete -> proxy_response": {
+      "median": 5.6861555,
+      "p95": 18.568462,
+      "p99": 20.454683,
+      "maximum": 102.527276
+    },
+    "proxy_response -> client_end": {
+      "median": 3.4158755000000003,
+      "p95": 4.736768,
+      "p99": 5.43401,
+      "maximum": 63.398833
+    },
+    "node_handler_ms": {
+      "median": 1.8026345005637268,
+      "p95": 3.0794689992035273,
+      "p99": 3.8902859996596817,
+      "maximum": 6.044493002264062
+    },
+    "node_runqueue_ms": {
+      "median": 0.0,
+      "p95": 0.009979,
+      "p99": 0.060796,
+      "maximum": 0.33557
+    }
+  }
+}

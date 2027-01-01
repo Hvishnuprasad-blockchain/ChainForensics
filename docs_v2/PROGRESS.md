@@ -512,3 +512,7 @@ Implementation `fd38624` passed 442 focused checks at 88.53% V9 coverage. The ex
 - Done. `ab55ea3` passed all seven exact-candidate hosted checks and 450 local focused tests at 88.39% coverage. Both cumulative lanes and protected inputs were verified for reuse.
 - Next. Attribute the missing durable journal decision and remaining latency shortfall before another matched campaign.
 - Blockers. Concurrency-1 stopped in repetition two with 223 of 224 decisions. Concurrency-8 remains gated. Twelve of 17 working groups are closed. [Final gate report](V2_ORIGINAL_COMPLETION.md#final-gate-report-for-ab55ea3)
+
+- Done. Correlated the missing observation with raw submission 91. The single instrumented arm durably finalized all 224 decisions. Added and tested an explicit decision check at queue drain.
+- Next. Use the new accounting receipt to distinguish observation and journal failure if the gap recurs.
+- Blockers. The original loss remains unattributed. Final matched qualification stays open at 12 of 17 working groups closed. [Gate report](V2_ORIGINAL_COMPLETION.md#final-gate-report-for-ab55ea3)

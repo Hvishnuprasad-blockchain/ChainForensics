@@ -10,6 +10,7 @@ from math import ceil
 from pathlib import Path
 from statistics import median
 from time import monotonic
+from types import SimpleNamespace
 
 import httpx
 import pytest
@@ -112,6 +113,32 @@ async def replay(endpoint, headers, inputs, concurrency, warmups):
     return results
 
 
+def verify_drained_decisions(proxy, journal, expected, receipt):
+    count, _ = journal.verify()
+    accounting = {'expected': expected, 'queued': proxy.metrics['queued'],
+                  'completed': proxy.metrics['completed'], 'durable': proxy.metrics['durable'],
+                  'journal_decisions': count, 'gaps': proxy.metrics['gaps']}
+    with receipt.open('x', encoding='utf-8') as stream:
+        json.dump(accounting, stream)
+    assert (
+        count == accounting['queued'] == accounting['completed'] == accounting['durable'] == expected
+        and accounting['gaps'] == 0
+    ), f'Durable decision accounting mismatch: {accounting}'
+
+
+@pytest.mark.parametrize('durable', [223, 224])
+def test_verify_drained_decisions(tmp_path, durable):
+    proxy = SimpleNamespace(metrics={'queued': 224, 'completed': 224, 'durable': durable, 'gaps': 224 - durable})
+    journal = SimpleNamespace(verify=lambda: (durable, None))
+    receipt = tmp_path / 'decisions.json'
+    if durable == 224:
+        verify_drained_decisions(proxy, journal, 224, receipt)
+    else:
+        with pytest.raises(AssertionError, match='Durable decision accounting mismatch'):
+            verify_drained_decisions(proxy, journal, 224, receipt)
+    assert json.loads(receipt.read_text())['journal_decisions'] == durable
+
+
 async def arm(live, mode, concurrency, warmups, inputs, enrolled, journal_path, receipt, preflight):
     node = live.node
     endpoint = node.provider.endpoint_uri
@@ -160,6 +187,7 @@ async def arm(live, mode, concurrency, warmups, inputs, enrolled, journal_path, 
                 assert any(states.get(state, 0) for state in ('submitted', 'included', 'finalized')), states
             await asyncio.wait_for(proxy.queue.join(), 12)
         expected = sum(item['method'] != 'eth_blockNumber' for item in inputs)
+        verify_drained_decisions(proxy, journal, expected, receipt.with_suffix('.decisions.json'))
         expected_submissions = [row['result'] for row in timings if row['ok'] and row['method'] != 'eth_blockNumber']
         receipt_ok = sum(node.eth.get_transaction_receipt(identity)['status'] == 1 for identity in expected_submissions)
         final = None

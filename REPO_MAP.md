@@ -510,3 +510,5 @@ V8's controlled experimental milestone approval is recorded at `v2-V8-approved`.
 | `baseline/v2-original-completion/verify-cumulative-receipt.cjs` | Independent reusable validation of both completed cumulative lane receipts |
 | `baseline/v2-original-completion/trace_matched_boundaries.py` | One instrumented matched workload for client, proxy and node latency attribution |
 | `baseline/v2-original-completion/inspect-response-socket.py` | Untimed inspection of effective loopback TCP options |
+| `baseline/v2-original-completion/inspect-matched-drain.py` | Read-only summary of the retained matched-run anchor journal and outbox |
+| `baseline/v2-original-completion/qualification-ab55ea3/` | Exact-candidate cumulative equivalence, focused, hosted and matched receipts |

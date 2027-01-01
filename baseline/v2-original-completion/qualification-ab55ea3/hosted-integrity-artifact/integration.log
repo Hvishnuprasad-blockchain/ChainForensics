@@ -1,0 +1,36 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/runner/work/ChainForensics/ChainForensics
+configfile: pytest.ini
+plugins: anyio-4.16.0, cov-7.1.0, hypothesis-6.154.0
+collected 125 items
+
+tests_v2/test_v2_integration.py ........................                 [ 19%]
+tests_v2/test_logging_strategy.py .........                              [ 26%]
+integration_v2/test_local_ledger.py ....                                 [ 29%]
+integration_v2/test_v7_local.py ........                                 [ 36%]
+integration_v2/test_v8_final_faults.py .                                 [ 36%]
+integration_v2/test_v8_recovery_local.py .s                              [ 38%]
+integration_v2/test_v9_enforce.py ..........                             [ 46%]
+integration_v2/test_v9_experimental_chain.py ........................... [ 68%]
+.............................                                            [ 91%]
+integration_v2/test_v9_experimental_matched.py ss                        [ 92%]
+integration_v2/test_v9_local.py ......                                   [ 97%]
+integration_v2/test_v9_original_diagnostic.py s                          [ 98%]
+integration_v2/test_wallet_local.py ..                                   [100%]
+
+=============================== warnings summary ===============================
+../../../../../opt/hostedtoolcache/Python/3.14.4/x64/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /opt/hostedtoolcache/Python/3.14.4/x64/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+integration_v2/test_v7_local.py: 64 warnings
+  /opt/hostedtoolcache/Python/3.14.4/x64/lib/python3.14/multiprocessing/popen_fork.py:70: DeprecationWarning: This process (pid=2590) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] integration_v2/test_v8_recovery_local.py:129: explicit twelve-attempt wall-clock qualification
+SKIPPED [2] integration_v2/test_v9_experimental_matched.py:202: Use the registered experimental qualification entry point
+SKIPPED [1] integration_v2/test_v9_original_diagnostic.py:17: Explicit bounded latency diagnostic
+=========== 121 passed, 4 skipped, 65 warnings in 196.13s (0:03:16) ============

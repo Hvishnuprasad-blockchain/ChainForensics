@@ -1,0 +1,35 @@
+[
+  {
+    "journal": "anchoring-0.sqlite",
+    "decisions": 224,
+    "hold": null,
+    "outbox": {
+      "finalized": 224
+    },
+    "audit": {
+      "finalized": 224,
+      "included": 198,
+      "prepared": 224,
+      "submission_unknown": 250,
+      "submitted": 224
+    },
+    "audit_span_seconds": 95.527909235
+  },
+  {
+    "journal": "anchoring-1.sqlite",
+    "decisions": 223,
+    "hold": null,
+    "outbox": {
+      "finalized": 221,
+      "included": 2
+    },
+    "audit": {
+      "finalized": 221,
+      "included": 185,
+      "prepared": 223,
+      "submission_unknown": 251,
+      "submitted": 223
+    },
+    "audit_span_seconds": 90.693742166
+  }
+]

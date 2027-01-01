@@ -508,3 +508,7 @@ Implementation `fd38624` passed 442 focused checks at 88.53% V9 coverage. The ex
 - Done. NFT actions, scoped timed blocking and ambiguous dispatch reconciliation passed the affected run of 126 tests. The recovered enforce journal finalized on PolicyLedger.
 - Next. Revisit the six unmatched limits when an attributable correction is available, then run the original qualification gates.
 - Blockers. Existing timing evidence supports no runtime correction. Genuine V8 validation remains deferred pending the incident cohort and independent ground truth. [Functional checkpoint](V2_ORIGINAL_COMPLETION.md#successor-gate)
+
+- Done. `ab55ea3` passed all seven exact-candidate hosted checks and 450 local focused tests at 88.39% coverage. Both cumulative lanes and protected inputs were verified for reuse.
+- Next. Attribute the missing durable journal decision and remaining latency shortfall before another matched campaign.
+- Blockers. Concurrency-1 stopped in repetition two with 223 of 224 decisions. Concurrency-8 remains gated. Twelve of 17 working groups are closed. [Final gate report](V2_ORIGINAL_COMPLETION.md#final-gate-report-for-ab55ea3)

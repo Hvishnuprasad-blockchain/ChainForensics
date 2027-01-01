@@ -1,0 +1,4 @@
+Reference ca8e52862c284b73913314c7dfb3e9f9c2b37390
+Successor ab55ea366aa6ec9864626e6ba63b9369646da3ed
+Cumulative V1-V8 runtime, tests, runner, protected files and dependency input diff is empty
+V9 integration is excluded by the original cumulative selection. SQL and hashing guards reran after the socket correction.

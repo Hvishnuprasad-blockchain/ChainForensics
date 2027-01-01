@@ -1,0 +1,209 @@
+Running as unit: run-p28343-i29192.service; invocation ID: 17b030713e7040e380be6a48471637c5
+candidate=ab55ea366aa6ec9864626e6ba63b9369646da3ed tree=ada255934968e1b68ae325416e2c8def444ab378 lane=matched-1
+F
+=================================== FAILURES ===================================
+_________________________ test_matched_experimental[1] _________________________
+
+live = namespace(node=<web3.main.Web3 object at 0x75734cc1a120>, ledger=<web3._utils.datatypes.Contract object at 0x75734cc6a....AnchorWorker object at 0x75734ccad400>, transport=<cf_v2.tx_firewall.anchor.PolicyTransport object at 0x75734cc6b8c0>)
+mode = 'anchoring', concurrency = 1, warmups = 50
+inputs = ({'jsonrpc': '2.0', 'id': 0, 'method': 'eth_blockNumber', 'params': []}, {'jsonrpc': '2.0', 'id': 1, 'method': 'eth_bl...method': 'eth_blockNumber', 'params': []}, {'jsonrpc': '2.0', 'id': 5, 'method': 'eth_blockNumber', 'params': []}, ...)
+enrolled = Enrollment(deployment='disposable', chain_id=31337, genesis='0x9c183ccd4c150993aad9ad8b28aed61482f3f394f2f5578ed372639...55bcc2695c58ba16fb37d819b0a4dc'}), credential=b'ttttttttttttttttttttttttttttttttttttttttttt', principal='local-client')
+journal_path = PosixPath('/tmp/pytest-of-vishnu_prasad/pytest-40/test_matched_experimental_1_0/anchoring-1.sqlite')
+receipt = PosixPath('/mnt/d/project copy/ChainForensics/baseline/v2-original-completion/qualification-ab55ea3/matched-1/matched-c1-r2-anchoring.json')
+preflight = False
+
+    async def arm(live, mode, concurrency, warmups, inputs, enrolled, journal_path, receipt, preflight):
+        node = live.node
+        endpoint = node.provider.endpoint_uri
+    
+        def keep(rows):
+            with receipt.open('x', encoding='utf-8') as stream:
+                json.dump({'preflight': preflight, 'concurrency': concurrency, 'warmups': warmups,
+                           'timed_count': len(inputs)-warmups, 'rows': rows}, stream)
+    
+        if mode == 'direct':
+            rows = await replay(endpoint, {}, inputs, concurrency, warmups)
+            keep(rows)
+            submitted = [item for item in rows if item['method'] != 'eth_blockNumber']
+            assert all(item['ok'] and node.eth.get_transaction_receipt(item['result'])['status'] == 1
+                       for item in submitted)
+            return rows, None
+    
+        upstream = LocalUpstream(endpoint)
+        journal = DecisionJournal(journal_path, enrolled, enrolled.principal)
+        rules = RulePolicy.load(policy_config(rate_limit=10000, native_limit=10, simulation=(
+            'optional' if mode == 'simulation' else 'off'
+        ), v6={'prefix': 4, 'suffix': 4, 'references': {
+            sender: {'address_book': [], 'recent': []} for sender in enrolled.senders
+        }}))
+        proxy = MonitorProxy(upstream, enrolled, AbiRegistry('experimental-matched', {}), b'',
+                             policy=rules, journal=journal)
+        anchor = None
+        worker = None
+        try:
+            await proxy.start()
+            if mode == 'anchoring':
+                original = live.transport
+                transport = PolicyTransport(endpoint, original.signer.key, scope=journal.scope,
+                                            address=live.ledger.address, abi=live.ledger.abi,
+                                            admin=original.binding['admin'], writer=original.signer.address,
+                                            runtime_sha512=runtime_digest(node.eth.get_code(live.ledger.address).to_0x_hex()),
+                                            algorithm=journal.provider.algorithm)
+                worker = AnchorWorker(journal, transport)
+                anchor = asyncio.create_task(worker.run())
+            async with listener(proxy) as destination:
+                timings = await replay(destination, {'Authorization': HEADERS['Authorization']},
+                                       inputs, concurrency, warmups)
+                keep(timings)
+                if worker and not preflight:
+                    states = worker.health()['states']
+                    assert any(states.get(state, 0) for state in ('submitted', 'included', 'finalized')), states
+                await asyncio.wait_for(proxy.queue.join(), 12)
+            expected = sum(item['method'] != 'eth_blockNumber' for item in inputs)
+            expected_submissions = [row['result'] for row in timings if row['ok'] and row['method'] != 'eth_blockNumber']
+            receipt_ok = sum(node.eth.get_transaction_receipt(identity)['status'] == 1 for identity in expected_submissions)
+            final = None
+            if worker:
+                async with asyncio.timeout(90):
+                    while True:
+                        health = worker.health()
+                        if health['hold']:
+                            raise AssertionError(f'Worker hold: {health["hold"]}')
+                        states = health['states']
+                        if states.get('included', 0) + states.get('finalized', 0) == expected:
+                            break
+>                       await asyncio.sleep(.05)
+
+integration_v2/test_v9_experimental_matched.py:175: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+delay = 0.05, result = None
+
+    async def sleep(delay, result=None):
+        """Coroutine that completes after a given time (in seconds)."""
+        if delay <= 0:
+            await __sleep0()
+            return result
+    
+        if math.isnan(delay):
+            raise ValueError("Invalid delay: NaN (not a number)")
+    
+        loop = events.get_running_loop()
+        future = loop.create_future()
+        h = loop.call_later(delay,
+                            futures._set_result_unless_cancelled,
+                            future, result)
+        try:
+>           return await future
+                   ^^^^^^^^^^^^
+E           asyncio.exceptions.CancelledError
+
+/usr/lib/python3.14/asyncio/tasks.py:702: CancelledError
+
+The above exception was the direct cause of the following exception:
+
+live = namespace(node=<web3.main.Web3 object at 0x75734cc1a120>, ledger=<web3._utils.datatypes.Contract object at 0x75734cc6a....AnchorWorker object at 0x75734ccad400>, transport=<cf_v2.tx_firewall.anchor.PolicyTransport object at 0x75734cc6b8c0>)
+tmp_path = PosixPath('/tmp/pytest-of-vishnu_prasad/pytest-40/test_matched_experimental_1_0')
+concurrency = 1
+
+    @pytest.mark.parametrize('concurrency', [1, 8])
+    def test_matched_experimental(live, tmp_path, concurrency):  # noqa: F811
+        preflight = os.environ.get('CF_V9_MATCHED_PREFLIGHT') == '1'
+        if not preflight and not os.environ.get('CF_V9_MATCHED_RECEIPTS'):
+            pytest.skip('Use the registered experimental qualification entry point')
+        out = tmp_path if preflight else Path(os.environ['CF_V9_MATCHED_RECEIPTS'])
+        node = live.node
+        managed = tuple(node.eth.accounts[1:9])
+        signing = tuple(Account.from_key((1001 + index).to_bytes(32, 'big')) for index in range(8))
+        for account in signing:
+            rpc(node, 'hardhat_setBalance', (account.address, hex(10**20)))
+        enrolled = replace(ENROLL, genesis=live.journal.scope['genesis'],
+                           managed=frozenset(account.lower() for account in node.eth.accounts),
+                           senders=frozenset(account.address.lower() for account in signing)
+                           | frozenset(account.lower() for account in node.eth.accounts))
+        warmups, timed, repetitions = (4, 8, 1) if preflight else (50, 400, 5)
+        inputs = tuple(workload(managed, signing, warmups + timed))
+        series = {mode: [] for mode in ARMS}
+        for repeat in range(repetitions):
+            order = ARMS if repeat % 2 == 0 else tuple(reversed(ARMS))
+            for mode in order:
+                state = rpc(node, 'evm_snapshot')
+                try:
+                    receipt = out / f'matched-c{concurrency}-r{repeat + 1}-{mode}.json'
+>                   rows, audit = asyncio.run(arm(live, mode, concurrency, warmups, inputs, enrolled,
+                                                  tmp_path / f'{mode}-{repeat}.sqlite', receipt, preflight))
+
+integration_v2/test_v9_experimental_matched.py:222: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.14/asyncio/runners.py:204: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/runners.py:127: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/base_events.py:719: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+integration_v2/test_v9_experimental_matched.py:167: in arm
+    async with asyncio.timeout(90):
+               ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Timeout [expired]>
+exc_type = <class 'asyncio.exceptions.CancelledError'>
+exc_val = CancelledError(), exc_tb = <traceback object at 0x757349183900>
+
+    async def __aexit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_val: BaseException | None,
+        exc_tb: TracebackType | None,
+    ) -> bool | None:
+        assert self._state in (_State.ENTERED, _State.EXPIRING)
+    
+        if self._timeout_handler is not None:
+            self._timeout_handler.cancel()
+            self._timeout_handler = None
+    
+        if self._state is _State.EXPIRING:
+            self._state = _State.EXPIRED
+    
+            if self._task.uncancel() <= self._cancelling and exc_type is not None:
+                # Since there are no new cancel requests, we're
+                # handling this.
+                if issubclass(exc_type, exceptions.CancelledError):
+>                   raise TimeoutError from exc_val
+E                   TimeoutError
+
+/usr/lib/python3.14/asyncio/timeouts.py:114: TimeoutError
+=============================== warnings summary ===============================
+../../../../home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED integration_v2/test_v9_experimental_matched.py::test_matched_experimental[1]
+1 failed, 1 warning in 294.11s (0:04:54)
+usage_usec 194163182
+user_usec 132574449
+system_usec 61588732
+nice_usec 0
+nr_periods 3900
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+325246976
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+inner_exit=1
+          Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+               Service runtime: 6min 30.102s
+             CPU time consumed: 3min 14.166s
+                   Memory peak: 310.1M (swap: 0B)

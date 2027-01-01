@@ -1,0 +1,34 @@
+﻿{
+    "repetition":  1,
+    "required_repetitions":  5,
+    "qualification_complete":  false,
+    "additional_ms":  [
+                          {
+                              "arm":  "monitor",
+                              "baseline":  "direct",
+                              "sample_count":  400,
+                              "median":  23.416721502144356,
+                              "p95":  40.261076999740906,
+                              "p99":  58.03365000247140,
+                              "maximum":  143.99186900118366
+                          },
+                          {
+                              "arm":  "simulation",
+                              "baseline":  "monitor",
+                              "sample_count":  400,
+                              "median":  4.838608501813724,
+                              "p95":  30.52678599851788,
+                              "p99":  55.479230999480935,
+                              "maximum":  85.50015999935568
+                          },
+                          {
+                              "arm":  "anchoring",
+                              "baseline":  "monitor",
+                              "sample_count":  400,
+                              "median":  9.604447002857342,
+                              "p95":  46.524892997695137,
+                              "p99":  62.63530000069295,
+                              "maximum":  81.37782999983756
+                          }
+                      ]
+}

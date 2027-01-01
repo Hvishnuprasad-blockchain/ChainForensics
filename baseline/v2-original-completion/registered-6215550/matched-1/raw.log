@@ -1,0 +1,105 @@
+Running as unit: run-p30044-i30975.service; invocation ID: 4968e5c4b70c4c1997c9c011e6960c54
+candidate=62155508ea54a046737361e8e2c2fb211b305fd3 tree=dca0dc071a3252e76ede61b0b00186e21d6d431b lane=matched-1
+{"preflight": false, "results": {"anchoring": {"additional_ms": {"maximum": 372.5141220020305, "median": 13.268168000649894, "p95": 58.4015719978197, "p99": 79.56678700065822}, "errors": 0, "raw_ms": {"maximum": 420.9904870003811, "median": 51.39769600100408, "p95": 89.5759730010468, "p99": 112.7595170000859}, "timed": 2000}, "direct": {"errors": 0, "raw_ms": {"maximum": 144.70568999968236, "median": 13.106213000355638, "p95": 16.59458499852917, "p99": 26.975116998073645}, "timed": 2000}, "monitor": {"additional_ms": {"maximum": 129.27031200160854, "median": 22.716127497915295, "p95": 40.53288399882149, "p99": 57.05835100161494}, "errors": 0, "raw_ms": {"maximum": 143.48696600063704, "median": 36.10279900021851, "p95": 53.69375299778767, "p99": 68.93338000008953}, "timed": 2000}, "simulation": {"additional_ms": {"maximum": 121.61847499737632, "median": 5.979942501653568, "p95": 26.702963001298485, "p99": 38.20874899975024}, "errors": 0, "raw_ms": {"maximum": 171.31670099843177, "median": 42.9191745006392, "p95": 56.343509000726044, "p99": 71.66752400007681}, "timed": 2000}}}
+F
+=================================== FAILURES ===================================
+_________________________ test_matched_experimental[1] _________________________
+
+live = namespace(node=<web3.main.Web3 object at 0x77a64d5f2120>, ledger=<web3._utils.datatypes.Contract object at 0x77a64d44a....AnchorWorker object at 0x77a64d481400>, transport=<cf_v2.tx_firewall.anchor.PolicyTransport object at 0x77a64d44b8c0>)
+tmp_path = PosixPath('/tmp/pytest-of-vishnu_prasad/pytest-45/test_matched_experimental_1_0')
+concurrency = 1
+
+    @pytest.mark.parametrize('concurrency', [1, 8])
+    def test_matched_experimental(live, tmp_path, concurrency):  # noqa: F811
+        preflight = os.environ.get('CF_V9_MATCHED_PREFLIGHT') == '1'
+        if not preflight and not os.environ.get('CF_V9_MATCHED_RECEIPTS'):
+            pytest.skip('Use the registered experimental qualification entry point')
+        out = tmp_path if preflight else Path(os.environ['CF_V9_MATCHED_RECEIPTS'])
+        node = live.node
+        managed = tuple(node.eth.accounts[1:9])
+        signing = tuple(Account.from_key((1001 + index).to_bytes(32, 'big')) for index in range(8))
+        for account in signing:
+            rpc(node, 'hardhat_setBalance', (account.address, hex(10**20)))
+        enrolled = replace(ENROLL, genesis=live.journal.scope['genesis'],
+                           managed=frozenset(account.lower() for account in node.eth.accounts),
+                           senders=frozenset(account.address.lower() for account in signing)
+                           | frozenset(account.lower() for account in node.eth.accounts))
+        warmups, timed, repetitions = (4, 8, 1) if preflight else (50, 400, 5)
+        inputs = tuple(workload(managed, signing, warmups + timed))
+        series = {mode: [] for mode in ARMS}
+        for repeat in range(repetitions):
+            order = ARMS if repeat % 2 == 0 else tuple(reversed(ARMS))
+            for mode in order:
+                state = rpc(node, 'evm_snapshot')
+                try:
+                    receipt = out / f'matched-c{concurrency}-r{repeat + 1}-{mode}.json'
+                    rows, audit = asyncio.run(arm(live, mode, concurrency, warmups, inputs, enrolled,
+                                                  tmp_path / f'{mode}-{repeat}.sqlite', receipt, preflight))
+                    if audit:
+                        with receipt.with_suffix('.audit.json').open('x', encoding='utf-8') as stream:
+                            json.dump(audit, stream)
+                        assert audit['decisions'] == audit['expected_decisions'] and audit['gaps'] == 0, audit
+                        assert audit['canonical_submissions'] == audit['expected_submissions'], audit
+                        if mode == 'anchoring':
+                            assert audit['finalized'] == audit['expected_decisions'], audit
+                    series[mode].extend(rows[warmups:])
+                finally:
+                    assert rpc(node, 'evm_revert', (state,)) is True
+        report = {}
+        for mode, rows in series.items():
+            assert len(rows) == timed * repetitions
+            report[mode] = {
+                'raw_ms': distribution([row['elapsed_ms'] for row in rows]),
+                'errors': sum(not row['ok'] for row in rows),
+                'timed': len(rows),
+            }
+        for measured, baseline in (('monitor', 'direct'), ('simulation', 'monitor'), ('anchoring', 'monitor')):
+            pairs = zip(series[measured], series[baseline], strict=True)
+            report[measured]['additional_ms'] = distribution([a['elapsed_ms']-b['elapsed_ms'] for a, b in pairs])
+        with (out / f'matched-c{concurrency}-summary.json').open('x', encoding='utf-8') as stream:
+            json.dump({'preflight': preflight, 'results': report}, stream, sort_keys=True)
+        print(json.dumps({'preflight': preflight, 'results': report}, sort_keys=True))
+        for result in report.values():
+            assert result['errors'] / result['timed'] <= .001
+        if not preflight:
+            limits = {'monitor': dict(median=10, p95=25, p99=50, maximum=150),
+                      'simulation': dict(median=15, p95=50, p99=125, maximum=300),
+                      'anchoring': dict(p95=15, p99=40)}
+            for mode, gates in limits.items():
+                for metric, limit in gates.items():
+>                   assert report[mode]['additional_ms'][metric] <= limit, (mode, metric, report)
+E                   AssertionError: ('monitor', 'median', {'direct': {'raw_ms': {'median': 13.106213000355638, 'p95': 16.59458499852917, 'p99': 26.9751169...ms': {'median': 13.268168000649894, 'p95': 58.4015719978197, 'p99': 79.56678700065822, 'maximum': 372.5141220020305}}})
+E                   assert 22.716127497915295 <= 10
+
+integration_v2/test_v9_experimental_matched.py:284: AssertionError
+=============================== warnings summary ===============================
+../../../../home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED integration_v2/test_v9_experimental_matched.py::test_matched_experimental[1]
+1 failed, 1 warning in 843.89s (0:14:03)
+usage_usec 512219885
+user_usec 362177455
+system_usec 150042429
+nice_usec 0
+nr_periods 9429
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+466915328
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+inner_exit=1
+          Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+               Service runtime: 15min 42.857s
+             CPU time consumed: 8min 32.222s
+                   Memory peak: 445.2M (swap: 0B)

@@ -18,8 +18,8 @@ The owner designated the session brief, approved V8 and V9 architecture, ADRs, g
 | PolicyLedger, local evidence, anchor outbox, canonical reconciliation, forks and critical/ordinary finality | Implemented with controlled evidence | The enforce reconciliation journal finalized to its exact PolicyLedger position and digest. The affected run also passed the canonical fork and recovery case. Experimental finality timing remains historical |
 | Recovery verification, durable multi-check, confirmation, freshness, escalation and synthetic host/wallet incidents | Implemented with controlled evidence | V8 gate and the successor recovery lane checked synthetic host evidence, verifier and outbox behavior, restart, outage and deep reorganization. A separate wall-clock run passed the 75-second scheduler fixture and 12 measured recovery attempts |
 | Genuine V8 incident distributions and operational validation | Deferred | V8 genuine operational gate requires a provenance-qualified documented incident cohort and independent labels |
-| Focused anchor p95, monitor median/p95/p99/max and matched anchor p95/p99 | Original matched performance open | Historical focused p95 passed at 13.107 ms against 15 ms. The corrected exact-candidate hosted integrity job also passed its focused probe. The local registered matched lane stopped during repetition two |
-| Matched simulation and concurrency-1 workload | Qualification failed | Repetition two lost one durable decision. The single instrumented anchoring arm recorded and finalized all 224 decisions. The original loss remains unattributed |
+| Focused anchor p95, monitor median/p95/p99/max and matched anchor p95/p99 | Original matched performance open | Historical focused p95 passed at 13.107 ms against 15 ms. The exact-candidate hosted integrity job passed its focused probe. The complete local registered attempt missed three monitor and two anchoring limits |
+| Matched simulation and concurrency-1 workload | Simulation and durable completeness passed. Overall lane failed | The registered attempt completed all five repetitions with zero errors and zero gaps. Five matched latency limits failed. The enforce-specific arm remains open |
 | Matched concurrency 8 and original enforce-specific workload | Readiness blocked | The focused successor exercised eight overlapping clients with four canonical writes and zero denied writes. Registered concurrency 8 requires a passing concurrency-1 result |
 | Historical cumulative lanes, coverage, protected manifests, SQL safety, dependency audits and seven hosted checks | Implemented and qualified for the approved experimental candidate | V9 gate records 87.32% original, 87.34% corrected and 107/107 for each manifest. The authorized V7 heartbeat delta is separately pinned |
 | Exact successor security, cumulative regression, coverage and hosted qualification | Passed for `ab55ea3` | All seven exact-tree hosted checks passed. Local cumulative and dependency input equivalence was verified, and the corrected focused lane passed 450 cases at 88.39% coverage |
@@ -33,6 +33,19 @@ The internal `ControlledActions` entry points take the active enforce proxy, the
 The local `EnforceProxy.reconcile_dispatch(correlation, transaction=None)` operation requires the current owner grant. For managed dispatch, supply the candidate canonical transaction hash. Enforce binds the selected nonce and approved fields to the durable intent before sending. For raw dispatch and guardian pause, the journal carries the expected protocol transaction hash. Missing, conflicting or insufficiently confirmed evidence keeps the sender held. Earlier intents without a witness require independent operator handling and cannot be cleared by this routine.
 
 ## Successor gate
+
+### Registered concurrency-1 attempt on `6215550`
+
+Runtime `ab55ea366aa6ec9864626e6ba63b9369646da3ed` ran with the decision-accounting harness at `62155508ea54a046737361e8e2c2fb211b305fd3`. The harness recorded decision counts after measured replay and queue drain, before waiting for finality. It preserved the original workload and budgets. All five repetitions completed with 2,000 timed requests per arm and zero RPC errors. The 15 accounting receipts independently verified all 3,360 expected durable decisions, including warmups, with zero gaps. All 1,120 decisions in the anchoring arms finalized. The earlier 223-of-224 loss did not recur. [Registration](../baseline/v2-original-completion/registered-6215550/registration.md) · [Evaluation](../baseline/v2-original-completion/registered-6215550/matched-1/evaluated-results.json)
+
+| Added latency in ms | Median / limit | p95 / limit | p99 / limit | Maximum / limit |
+| --- | ---: | ---: | ---: | ---: |
+| Monitor | **22.716 / 10** | **40.533 / 25** | **57.058 / 50** | 129.270 / 150 |
+| Simulation | 5.980 / 15 | 26.703 / 50 | 38.209 / 125 | 121.618 / 300 |
+| Anchoring | — | **58.402 / 15** | **79.567 / 40** | — |
+| Enforce | Pending / 15 | Pending / 50 | Pending / 100 | Pending / 300 |
+
+The concurrency-1 gate failed on three monitor and two anchoring limits. This attempt supplies no new causal attribution for the timing shortfall. The retained runner does not exercise the enforce-specific workload. Concurrency-8 remains gated. The earlier failed campaign and the separate 13.107 ms focused p95 receipt are preserved. The runtime, contract, workflow and dependency comparisons support reuse of the passing `ab55ea3` functional, cumulative, security and exact-candidate hosted evidence. Twelve of 17 working groups remain closed. [Registered raw log](../baseline/v2-original-completion/registered-6215550/matched-1/raw.log)
 
 ### Final gate report for `ab55ea3`
 
@@ -80,4 +93,4 @@ The final matched concurrency-8 run remains gated by readiness. Genuine V8 opera
 
 Preflight and targeted receipts are under `baseline/v2-original-completion/`. The unchanged SQL guard passed, Hardhat 3.18.0 and Python 3.14.4 loaded under Ubuntu WSL2, `pip check` passed and the four dependency audits exited zero. Both manifests independently verified 107/107. The approved heartbeat blobs remain `cb6fc611262dabfcd2787784e64f27172b7671bf` before amendment and `7609fa8518c4caa3ad89724e3e5a2557b84cacb7` at approval. The first registered protected preflight failed candidate binding due to a CRLF receipt. Its successor verified both manifests before the experimental-only frozen runtime comparison noticed the new journal edits. Both receipts are retained. AC was verified online and the active AC standby timer is disabled.
 
-The failed matched concurrency-1 lane at `ab55ea3` remains the controlling result. The bounded correctness reproduction and regression have terminal receipts. The historical focused p95 remains 13.107 ms against 15 ms. A recurrence with the new decision receipt is needed to identify the missing observation path. Performance readiness and concurrency-8 remain pending that correctness gate.
+The registered `6215550` attempt is complete. It establishes durable completeness across its four measured arms. Five failed latency limits and the separate enforce-specific gate keep concurrency-1 open, so concurrency-8 remains pending. The original missing observation remains unattributed.

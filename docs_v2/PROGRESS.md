@@ -516,3 +516,7 @@ Implementation `fd38624` passed 442 focused checks at 88.53% V9 coverage. The ex
 - Done. Correlated the missing observation with raw submission 91. The single instrumented arm durably finalized all 224 decisions. Added and tested an explicit decision check at queue drain.
 - Next. Use the new accounting receipt to distinguish observation and journal failure if the gap recurs.
 - Blockers. The original loss remains unattributed. Final matched qualification stays open at 12 of 17 working groups closed. [Gate report](V2_ORIGINAL_COMPLETION.md#final-gate-report-for-ab55ea3)
+
+- Done. The registered `6215550` attempt completed all five repetitions with 3,360 of 3,360 durable decisions, zero gaps and 1,120 finalized anchoring decisions.
+- Next. Resume matched qualification only when measured attribution supports a correction to the remaining latency failures.
+- Blockers. Three monitor and two anchoring limits failed. The original enforce-specific and concurrency-8 gates remain open. [Registered attempt](V2_ORIGINAL_COMPLETION.md#registered-concurrency-1-attempt-on-6215550)

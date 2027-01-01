@@ -1,0 +1,8 @@
+Registered 2026-12-31T10:56:42.6773721+05:30 candidate=397ea93df5615821d166f1a3427d9141e1d82a9c runtime=2ef9f947523fc5fd1511132c669599d8c089f296
+AC=Online battery=0.91 AC standby=Never
+Single successor; predecessor 7043578 remains failed and preserved.
+Order: protected-before, focused, stateful, chains, cumulative, security, matched-1, matched-8, hosted. Run protected-after at termination. Stop at mandatory gate failure; no measured retries.
+Reused from predecessor on identical inputs: decoder 20,000 cases; 21 contracts. Journal-free decoder mock fixture does not execute changed SQL.
+Previously measured focused p95 remains historical failed with existing exception only. No operational execution or final approval.
+Shared 2 vCPU, 4 GiB, no swap, 30-minute lane limits. Retain seeds, races, workload, arrivals, methodology, and all floors and budgets.
+Both cumulative baselines retain 85% across all V1?V8 shared modules, with V9 namespace independently covered at 85%. Pinned test overlay carried from predecessor.

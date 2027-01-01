@@ -1,0 +1,4 @@
+source_commit=3b7ba29b11b36b470c022b7a517571f88ac927c1
+candidate_commit=14af7bcd0a32f330424f17b16c66b7df2fc5c73d
+input_diff_exit=0
+inputs=baseline/linux-pip-freeze.txt dependencies_v2 scripts_v2/qualify_v5_local.sh

@@ -16,9 +16,8 @@ from chainforensics.database.repository import (
     update_recovery_result,
 )
 from chainforensics.event_builder import build_forensic_event, hash_forensic_event
-from chainforensics.recovery.enhanced_verifier import EnhancedRecoveryVerifier, WindowCheck
+from chainforensics.recovery.enhanced_verifier import EnhancedRecoveryVerifier
 from chainforensics.recovery.provider import get_recovery_provider
-from chainforensics.recovery.simulator import simulate_recovery
 from chainforensics.simulator.cicids_scenarios import get_scenario_by_id
 from chainforensics.threat_scoring import assess_event_threat
 
@@ -71,7 +70,7 @@ def get_sepolia_network_status() -> dict[str, Any]:
                 break
         except Exception as exc:
             logger.debug("RPC %s connection error: %s", rpc_url, exc)
-        logger.warning("Error probing blockchain status: %s", exc)
+            logger.warning("Error probing blockchain status: %s", exc)
 
     return {
         "connected": connected,

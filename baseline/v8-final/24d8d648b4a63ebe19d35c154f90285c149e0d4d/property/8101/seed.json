@@ -1,0 +1,64 @@
+{
+  "binary": {
+    "FFF": 32,
+    "FFP": 16,
+    "FPF": 13,
+    "FPP": 29,
+    "PFF": 21,
+    "PFP": 9,
+    "PPF": 7,
+    "PPP": 36
+  },
+  "completed_operations": 6357,
+  "counts": {
+    "completed_sequences": 163,
+    "eligible": 129,
+    "finalized": 104,
+    "ineligible": 197
+  },
+  "elapsed_seconds": 72.89509177600121,
+  "eligible_not_finalized": {
+    "chain_conflict": 1,
+    "deep_reorganization": 17,
+    "transaction_reverted": 7
+  },
+  "faults": {
+    "ack_accepted": 8,
+    "ack_unaccepted": 6,
+    "canonical_revert": 7,
+    "concurrent_claim": 15,
+    "concurrent_finalization": 7,
+    "crash_after_inclusion": 7,
+    "crash_after_send": 7,
+    "deep_reorganization": 17,
+    "duplicate_observation": 5,
+    "inconclusive": 7,
+    "invalid_witness": 13,
+    "missing": 5,
+    "out_of_order": 7,
+    "receipt_mismatch": 1,
+    "recurrence_before": 7,
+    "rollback_outbox": 9,
+    "rpc_outage": 2,
+    "security_hold": 1,
+    "unauthorized_admission": 14,
+    "unauthorized_evidence": 11,
+    "unauthorized_writer": 7
+  },
+  "generated_rules_per_complete_sequence": 39,
+  "hypothesis": "6.154.0",
+  "max_examples": 160,
+  "operation_counts": {
+    "admission": 326,
+    "claim": 885,
+    "expiry_sweep": 41,
+    "observation": 885,
+    "outbox": 3252,
+    "poll": 293,
+    "read": 418,
+    "reopen": 257
+  },
+  "qualified": true,
+  "seed": 8101,
+  "steps_per_sequence": 40
+}

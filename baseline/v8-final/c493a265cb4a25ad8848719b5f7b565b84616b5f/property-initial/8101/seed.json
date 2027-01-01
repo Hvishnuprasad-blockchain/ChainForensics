@@ -1,0 +1,14 @@
+{
+  "binary": {},
+  "completed_operations": 0,
+  "counts": {},
+  "elapsed_seconds": 72.69978871200146,
+  "eligible_not_finalized": {},
+  "faults": {},
+  "hypothesis": "6.154.0",
+  "max_examples": 160,
+  "operation_counts": {},
+  "qualified": false,
+  "seed": 8101,
+  "steps_per_sequence": 40
+}

@@ -1,0 +1,4 @@
+Selected at 2026-12-31T09:57:30.9245219+05:30
+One intervention for both measured slots: thread_affinity. Pin the proxy event-loop thread to CPU 0 and the anchoring worker step thread to CPU 1. Keep Hardhat on both CPUs under the same cgroup. No RPC, worker-state or benchmark changes.
+Five of the six largest paired excesses across the two baselines had only 0.141-2.926 ms of added tagged-node service despite 12.248-21.121 ms total at ranks 39 and 40 and 14.461 ms at rank 38 in the first baseline. The second baseline p95 had 6.894 ms of node service. Timer lag increased 4.909-11.353 ms across the six samples, with Python runnable delay up to 6.174 ms.
+Use this placement as a discriminator for shared scheduling. It cannot isolate the Python interpreter lock or guarantee architecture headroom.

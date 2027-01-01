@@ -1,0 +1,21 @@
+..........................                                               [100%]
+=============================== warnings summary ===============================
+tests_v2/test_v7_coverage.py:6
+  /home/runner/work/ChainForensics/ChainForensics/tests_v2/test_v7_coverage.py:6: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.4-final-0 ________________
+
+Name                         Stmts   Miss  Cover
+------------------------------------------------
+cf_v2/correlation.py           380     43    89%
+cf_v2/health/__init__.py         0      0   100%
+cf_v2/health/components.py     161      7    96%
+cf_v2/health/coverage.py        68      7    90%
+cf_v2/health/sentinel.py       239     29    88%
+------------------------------------------------
+TOTAL                          848     86    90%
+Coverage JSON written to file /home/runner/work/_temp/v2-results/v7-coverage.json
+26 passed, 1 warning in 1.50s

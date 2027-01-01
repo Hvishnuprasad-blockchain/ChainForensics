@@ -1,0 +1,445 @@
+{
+  "elapsed_seconds": 79.83532569999807,
+  "attempts": [
+    {
+      "case": "timing-positive-0",
+      "attempt": "sha512:fca6ff37aa1b9d7f3554eee193d9d2a654478d90798b0de43493464563ebb11736fcf148b9c27680b3b2ee267ec03ee73b7656f35644c637dd9681ed5fc5216d",
+      "oracle": "fully_recovered",
+      "outcome": "fully_recovered",
+      "t0_ms": 1798568980129,
+      "admitted_ms": 1798568980178,
+      "checks": [
+        {
+          "slot": 0,
+          "coverage_start_ms": 1798568981648,
+          "observed_ms": 1798568986648,
+          "check_durable_ms": 1798568986659
+        },
+        {
+          "slot": 1,
+          "coverage_start_ms": 1798569012544,
+          "observed_ms": 1798569017544,
+          "check_durable_ms": 1798569017554
+        },
+        {
+          "slot": 2,
+          "coverage_start_ms": 1798569041329,
+          "observed_ms": 1798569046329,
+          "check_durable_ms": 1798569046339
+        }
+      ],
+      "terminal_ms": 1798569046339,
+      "witness_ms": 1798569046351,
+      "submissions": 1,
+      "first_submission_intent_ms": 1798569057353,
+      "canonical_writes": 1,
+      "finalized_confirmation_ms": 1798569059913,
+      "receipt": {
+        "block": 306,
+        "block_hash": "0x9ae1bc27a262aec43b97cfa92aa9f50d1568ea5ef42c4883d4c6e722892fce8e",
+        "log_index": 0,
+        "tx": "0xb9d093a4f88e679f0e88b09d7cb2998488cfbdbcddeaf502fd4712e8717532b1"
+      }
+    },
+    {
+      "case": "timing-positive-1",
+      "attempt": "sha512:24a08fe45293b308f8c81f0391b26dcd16eec1a9cd8abaf21fc6f55c01fafe7232110be2bce0c6b5315813d07541f756abc38aee146ad998cd1fb710b669497f",
+      "oracle": "fully_recovered",
+      "outcome": "fully_recovered",
+      "t0_ms": 1798568980129,
+      "admitted_ms": 1798568980188,
+      "checks": [
+        {
+          "slot": 0,
+          "coverage_start_ms": 1798568981390,
+          "observed_ms": 1798568986390,
+          "check_durable_ms": 1798568986402
+        },
+        {
+          "slot": 1,
+          "coverage_start_ms": 1798569012281,
+          "observed_ms": 1798569017281,
+          "check_durable_ms": 1798569017292
+        },
+        {
+          "slot": 2,
+          "coverage_start_ms": 1798569041056,
+          "observed_ms": 1798569046056,
+          "check_durable_ms": 1798569046067
+        }
+      ],
+      "terminal_ms": 1798569046067,
+      "witness_ms": 1798569046081,
+      "submissions": 1,
+      "first_submission_intent_ms": 1798569054697,
+      "canonical_writes": 1,
+      "finalized_confirmation_ms": 1798569057245,
+      "receipt": {
+        "block": 295,
+        "block_hash": "0xbf3df848fa041734ce3695180b0f505a2dc205b5dec20b39c7b2ecc8b2c7a269",
+        "log_index": 0,
+        "tx": "0x79dc51490d2334fd99825d4032ce5ca8275b86012125e2a22e82806a821547da"
+      }
+    },
+    {
+      "case": "timing-positive-2",
+      "attempt": "sha512:04dcb1b6c2229caf49755970f67c832d8d4ece4615f9b9445ff98a9c94802e89d1ab2a8d1c316bc9f3216ea63f9571eb7f13ae949b5bcff586a97d838a8fb035",
+      "oracle": "fully_recovered",
+      "outcome": "fully_recovered",
+      "t0_ms": 1798568980129,
+      "admitted_ms": 1798568980199,
+      "checks": [
+        {
+          "slot": 0,
+          "coverage_start_ms": 1798568981233,
+          "observed_ms": 1798568986233,
+          "check_durable_ms": 1798568986251
+        },
+        {
+          "slot": 1,
+          "coverage_start_ms": 1798569012115,
+          "observed_ms": 1798569017115,
+          "check_durable_ms": 1798569017127
+        },
+        {
+          "slot": 2,
+          "coverage_start_ms": 1798569040849,
+          "observed_ms": 1798569045849,
+          "check_durable_ms": 1798569045860
+        }
+      ],
+      "terminal_ms": 1798569045860,
+      "witness_ms": 1798569045871,
+      "submissions": 1,
+      "first_submission_intent_ms": 1798569049403,
+      "canonical_writes": 1,
+      "finalized_confirmation_ms": 1798569051946,
+      "receipt": {
+        "block": 273,
+        "block_hash": "0xc7ab5481c6ec63e94c08f6b4629542d77745f06b65a0a8829517cb0b735baf34",
+        "log_index": 0,
+        "tx": "0xb511c54c6642eea7a00ba63331b0b04fcca9e5b9f76e00da24fe4ad6548f7a8a"
+      }
+    },
+    {
+      "case": "timing-positive-3",
+      "attempt": "sha512:165fd906242e69b5102b7d5082426d19a9c7ee1550e6ca5d6bf3bdc832d794e73e53a4b50370252d2693db1f479b25090e34671b45a53a4da354b9e9ec776888",
+      "oracle": "fully_recovered",
+      "outcome": "fully_recovered",
+      "t0_ms": 1798568980129,
+      "admitted_ms": 1798568980209,
+      "checks": [
+        {
+          "slot": 0,
+          "coverage_start_ms": 1798568981356,
+          "observed_ms": 1798568986356,
+          "check_durable_ms": 1798568986369
+        },
+        {
+          "slot": 1,
+          "coverage_start_ms": 1798569012234,
+          "observed_ms": 1798569017234,
+          "check_durable_ms": 1798569017245
+        },
+        {
+          "slot": 2,
+          "coverage_start_ms": 1798569040994,
+          "observed_ms": 1798569045994,
+          "check_durable_ms": 1798569046004
+        }
+      ],
+      "terminal_ms": 1798569046004,
+      "witness_ms": 1798569046017,
+      "submissions": 1,
+      "first_submission_intent_ms": 1798569052061,
+      "canonical_writes": 1,
+      "finalized_confirmation_ms": 1798569054590,
+      "receipt": {
+        "block": 284,
+        "block_hash": "0x718f5260f42d62fee07eda6761f68af8b6fc03cf22b4eb2aa1a857456ea6b3c9",
+        "log_index": 0,
+        "tx": "0xad498f174018f467e22c73d248c1f8cb66cb16799a1544f6b415813caf1b4175"
+      }
+    },
+    {
+      "case": "timing-mixed-0",
+      "attempt": "sha512:15b205df7964e10e57685509e9dc27a5fb1b40e79532db0abbfef1552b2c16fc781ce8ac89e0970de0a858bef73d96fc366d07a6a6dbb1d80af85611072a168a",
+      "oracle": "still_at_risk",
+      "outcome": "still_at_risk",
+      "t0_ms": 1798568980129,
+      "admitted_ms": 1798568980217,
+      "checks": [
+        {
+          "slot": 0,
+          "coverage_start_ms": 1798568981318,
+          "observed_ms": 1798568986318,
+          "check_durable_ms": 1798568986335
+        },
+        {
+          "slot": 1,
+          "coverage_start_ms": 1798569012189,
+          "observed_ms": 1798569017189,
+          "check_durable_ms": 1798569017225
+        },
+        {
+          "slot": 2,
+          "coverage_start_ms": 1798569040910,
+          "observed_ms": 1798569045910,
+          "check_durable_ms": 1798569045920
+        }
+      ],
+      "terminal_ms": 1798569045920,
+      "witness_ms": null,
+      "submissions": 0,
+      "first_submission_intent_ms": null,
+      "canonical_writes": 0,
+      "finalized_confirmation_ms": null,
+      "receipt": null
+    },
+    {
+      "case": "timing-mixed-1",
+      "attempt": "sha512:a617741b0ba4aa5f6768d7765052d246a78a925f450cc7a87d914eb19e85fe7cab9a4e81e34d5fad85fb9fb6b94edb0954999c0f93d41a69e529633656910393",
+      "oracle": "still_at_risk",
+      "outcome": "still_at_risk",
+      "t0_ms": 1798568980129,
+      "admitted_ms": 1798568980227,
+      "checks": [
+        {
+          "slot": 0,
+          "coverage_start_ms": 1798568981607,
+          "observed_ms": 1798568986607,
+          "check_durable_ms": 1798568986618
+        },
+        {
+          "slot": 1,
+          "coverage_start_ms": 1798569012478,
+          "observed_ms": 1798569017478,
+          "check_durable_ms": 1798569017488
+        },
+        {
+          "slot": 2,
+          "coverage_start_ms": 1798569041253,
+          "observed_ms": 1798569046253,
+          "check_durable_ms": 1798569046264
+        }
+      ],
+      "terminal_ms": 1798569046264,
+      "witness_ms": null,
+      "submissions": 0,
+      "first_submission_intent_ms": null,
+      "canonical_writes": 0,
+      "finalized_confirmation_ms": null,
+      "receipt": null
+    },
+    {
+      "case": "timing-mixed-2",
+      "attempt": "sha512:6b92ccccd444f6361ef0d2e301a4256be1f653e5e6038b3801fd5c9810f1e8eeb747564852549a269f574bd8d5da13ecaa21d6abb3e7831963e1bda17c9ac206",
+      "oracle": "still_at_risk",
+      "outcome": "still_at_risk",
+      "t0_ms": 1798568980129,
+      "admitted_ms": 1798568980236,
+      "checks": [
+        {
+          "slot": 0,
+          "coverage_start_ms": 1798568981495,
+          "observed_ms": 1798568986495,
+          "check_durable_ms": 1798568986507
+        },
+        {
+          "slot": 1,
+          "coverage_start_ms": 1798569012377,
+          "observed_ms": 1798569017377,
+          "check_durable_ms": 1798569017406
+        },
+        {
+          "slot": 2,
+          "coverage_start_ms": 1798569041195,
+          "observed_ms": 1798569046195,
+          "check_durable_ms": 1798569046206
+        }
+      ],
+      "terminal_ms": 1798569046206,
+      "witness_ms": null,
+      "submissions": 0,
+      "first_submission_intent_ms": null,
+      "canonical_writes": 0,
+      "finalized_confirmation_ms": null,
+      "receipt": null
+    },
+    {
+      "case": "timing-mixed-3",
+      "attempt": "sha512:42c6cbf2e2b3f2fc0a01b07d31bdc0a7b9df1f9e8524248f00a0aec655eadae330afa5181b9055dc42b093eb907914ad6ad26c2d53b88af89652eeae6807117b",
+      "oracle": "still_at_risk",
+      "outcome": "still_at_risk",
+      "t0_ms": 1798568980129,
+      "admitted_ms": 1798568980246,
+      "checks": [
+        {
+          "slot": 0,
+          "coverage_start_ms": 1798568981478,
+          "observed_ms": 1798568986478,
+          "check_durable_ms": 1798568986487
+        },
+        {
+          "slot": 1,
+          "coverage_start_ms": 1798569012344,
+          "observed_ms": 1798569017344,
+          "check_durable_ms": 1798569017355
+        },
+        {
+          "slot": 2,
+          "coverage_start_ms": 1798569041154,
+          "observed_ms": 1798569046154,
+          "check_durable_ms": 1798569046178
+        }
+      ],
+      "terminal_ms": 1798569046178,
+      "witness_ms": null,
+      "submissions": 0,
+      "first_submission_intent_ms": null,
+      "canonical_writes": 0,
+      "finalized_confirmation_ms": null,
+      "receipt": null
+    },
+    {
+      "case": "timing-negative-0",
+      "attempt": "sha512:74dfd27ee6b04a4c4abe4e0f1d4882a9b5d8c7df0bd2077f315c349db0412aacaed65fc9e4960c44c5037d77279a913db981763d9362bfe60ee423854aba9e23",
+      "oracle": "escalated",
+      "outcome": "escalated",
+      "t0_ms": 1798568980129,
+      "admitted_ms": 1798568980255,
+      "checks": [
+        {
+          "slot": 0,
+          "coverage_start_ms": 1798568981571,
+          "observed_ms": 1798568986571,
+          "check_durable_ms": 1798568986585
+        },
+        {
+          "slot": 1,
+          "coverage_start_ms": 1798569012432,
+          "observed_ms": 1798569017432,
+          "check_durable_ms": 1798569017444
+        },
+        {
+          "slot": 2,
+          "coverage_start_ms": 1798569041212,
+          "observed_ms": 1798569046212,
+          "check_durable_ms": 1798569046246
+        }
+      ],
+      "terminal_ms": 1798569046246,
+      "witness_ms": null,
+      "submissions": 0,
+      "first_submission_intent_ms": null,
+      "canonical_writes": 0,
+      "finalized_confirmation_ms": null,
+      "receipt": null
+    },
+    {
+      "case": "timing-negative-1",
+      "attempt": "sha512:2c6c523a016bb94365063dd743fe517cc34e8d8d8d7b8c9e058381a3d8d2dc370b84cd09b5f3b15b581b6330dddacc1af0fe867d38ec7e1f494c6aa23e28b0b1",
+      "oracle": "escalated",
+      "outcome": "escalated",
+      "t0_ms": 1798568980129,
+      "admitted_ms": 1798568980266,
+      "checks": [
+        {
+          "slot": 0,
+          "coverage_start_ms": 1798568981432,
+          "observed_ms": 1798568986432,
+          "check_durable_ms": 1798568986443
+        },
+        {
+          "slot": 1,
+          "coverage_start_ms": 1798569012312,
+          "observed_ms": 1798569017312,
+          "check_durable_ms": 1798569017323
+        },
+        {
+          "slot": 2,
+          "coverage_start_ms": 1798569041106,
+          "observed_ms": 1798569046106,
+          "check_durable_ms": 1798569046130
+        }
+      ],
+      "terminal_ms": 1798569046130,
+      "witness_ms": null,
+      "submissions": 0,
+      "first_submission_intent_ms": null,
+      "canonical_writes": 0,
+      "finalized_confirmation_ms": null,
+      "receipt": null
+    },
+    {
+      "case": "timing-negative-2",
+      "attempt": "sha512:0fc26c0462dc84bf6695f83f25500ad95c9c3c8f5a31b84f77d0a7593cc9c0c3679af716f6b2a04bf60ad44d5223055055dcbcbfd28517e1e3162b4d6a6883cb",
+      "oracle": "escalated",
+      "outcome": "escalated",
+      "t0_ms": 1798568980129,
+      "admitted_ms": 1798568980275,
+      "checks": [
+        {
+          "slot": 0,
+          "coverage_start_ms": 1798568981281,
+          "observed_ms": 1798568986281,
+          "check_durable_ms": 1798568986293
+        },
+        {
+          "slot": 1,
+          "coverage_start_ms": 1798569012156,
+          "observed_ms": 1798569017156,
+          "check_durable_ms": 1798569017169
+        },
+        {
+          "slot": 2,
+          "coverage_start_ms": 1798569040891,
+          "observed_ms": 1798569045891,
+          "check_durable_ms": 1798569045901
+        }
+      ],
+      "terminal_ms": 1798569045901,
+      "witness_ms": null,
+      "submissions": 0,
+      "first_submission_intent_ms": null,
+      "canonical_writes": 0,
+      "finalized_confirmation_ms": null,
+      "receipt": null
+    },
+    {
+      "case": "timing-negative-3",
+      "attempt": "sha512:bbb785bd12c2537c4ae792b28ef79e2b76627c004725d4bb02882d9059916777b8c647bc1c3654aa302e96bacd9b09fcd3c6e34597f843b3d31314b4aa126a14",
+      "oracle": "escalated",
+      "outcome": "escalated",
+      "t0_ms": 1798568980129,
+      "admitted_ms": 1798568980284,
+      "checks": [
+        {
+          "slot": 0,
+          "coverage_start_ms": 1798568981631,
+          "observed_ms": 1798568986631,
+          "check_durable_ms": 1798568986641
+        },
+        {
+          "slot": 1,
+          "coverage_start_ms": 1798569012513,
+          "observed_ms": 1798569017513,
+          "check_durable_ms": 1798569017523
+        },
+        {
+          "slot": 2,
+          "coverage_start_ms": 1798569041291,
+          "observed_ms": 1798569046291,
+          "check_durable_ms": 1798569046306
+        }
+      ],
+      "terminal_ms": 1798569046306,
+      "witness_ms": null,
+      "submissions": 0,
+      "first_submission_intent_ms": null,
+      "canonical_writes": 0,
+      "finalized_confirmation_ms": null,
+      "receipt": null
+    }
+  ]
+}

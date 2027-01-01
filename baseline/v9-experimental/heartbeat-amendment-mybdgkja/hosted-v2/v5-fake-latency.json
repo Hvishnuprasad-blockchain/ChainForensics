@@ -1,0 +1,41 @@
+{
+  "mode": "fake_provider",
+  "python": "3.14.4",
+  "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "workload": "burst of distinct critical groups",
+  "sample_count_per_channel": 40,
+  "queue_capacity_per_channel": 64,
+  "configured_delay_ms": 10.0,
+  "channels": {
+    "telegram": {
+      "success": 40,
+      "failure": 0,
+      "mean_ms": 278.49358320236206,
+      "median_ms": 278.71572971343994,
+      "p95_ms": 471.08960151672363,
+      "maximum_ms": 492.5358295440674,
+      "mean_enqueue_ms": 0.06965994834899902,
+      "mean_queue_ms": 266.9307827949524
+    },
+    "smtp": {
+      "success": 40,
+      "failure": 0,
+      "mean_ms": 285.31394600868225,
+      "median_ms": 286.38947010040283,
+      "p95_ms": 478.87325286865234,
+      "maximum_ms": 500.80084800720215,
+      "mean_enqueue_ms": 0.06965994834899902,
+      "mean_queue_ms": 273.7998366355896
+    },
+    "desktop": {
+      "success": 40,
+      "failure": 0,
+      "mean_ms": 276.71714425086975,
+      "median_ms": 277.1782875061035,
+      "p95_ms": 469.53344345092773,
+      "maximum_ms": 491.3947582244873,
+      "mean_enqueue_ms": 0.06965994834899902,
+      "mean_queue_ms": 265.1606559753418
+    }
+  }
+}

@@ -1,0 +1,14 @@
+Controlled Slice 5 qualification preflight
+Recorded: 2026-12-30T16:26:59.2447963+05:30
+HEAD: 4a042df40af1432ae56ff2a4daa8b4fc7f2fe46b
+Frozen runtime: 7161e50972baba8782f5753d200cbecba07d4cdd
+Previous qualification: e133db4906d36f2264797e49ba86cd03e8107bde
+V8 approval: b5f1e0cdf2150faf646bcc4b5290eb2ee3dadb40
+Ubuntu WSL2 confirmed available. No measured lanes started.
+Windows AC check returned Offline at 2026-12-30T16:26:23.7006288+05:30 and 2026-12-30T16:26:24.7322925+05:30, with BatteryLifePercent 0.32.
+Suspension prevention and the combined resource envelope were not established because the mandatory power check failed.
+Protected diff against v2-V8-approved is empty.
+Prepared 107 checksum-verified protected files for the original baseline
+original independent read-back: 107/107
+Prepared 107 checksum-verified protected files for the corrected baseline
+corrected independent read-back: 107/107

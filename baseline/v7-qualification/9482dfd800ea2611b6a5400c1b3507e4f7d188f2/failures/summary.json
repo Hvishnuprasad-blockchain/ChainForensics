@@ -1,0 +1,45 @@
+{
+  "invalid_or_late": [],
+  "metrics": {
+    "max_ms": "infinite",
+    "median_ms": 7460.323958996014,
+    "n": 138,
+    "p95_ms": "infinite",
+    "timeouts": 9
+  },
+  "missing_or_unrecovered": [
+    "gateway-upstream-0.json:alert_stream",
+    "gateway-upstream-0.json:upstream",
+    "gateway-upstream-0.json:v1_detector",
+    "gateway-upstream-1.json:alert_stream",
+    "gateway-upstream-1.json:upstream",
+    "gateway-upstream-1.json:v1_detector",
+    "gateway-upstream-2.json:alert_stream",
+    "gateway-upstream-2.json:upstream",
+    "gateway-upstream-2.json:v1_detector"
+  ],
+  "passes": false,
+  "per_run": [
+    {
+      "max_ms": "infinite",
+      "median_ms": 6716.44905300127,
+      "n": 46,
+      "p95_ms": "infinite",
+      "timeouts": 3
+    },
+    {
+      "max_ms": "infinite",
+      "median_ms": 7245.271011499426,
+      "n": 46,
+      "p95_ms": "infinite",
+      "timeouts": 3
+    },
+    {
+      "max_ms": "infinite",
+      "median_ms": 8160.4574945013155,
+      "n": 46,
+      "p95_ms": "infinite",
+      "timeouts": 3
+    }
+  ]
+}

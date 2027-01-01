@@ -1,0 +1,9 @@
+started=2026-12-31T05:04:09,938503946+00:00 setup-only dependency recovery from verified cache
+Looking in links: /dev/shm/cf-v9-pinned-test.q9sOiW/wheels
+Processing /dev/shm/cf-v9-pinned-test.q9sOiW/wheels/hypothesis-6.154.0-py3-none-any.whl (from -r dependencies_v2/requirements-test-linux.lock (line 3))
+Processing /dev/shm/cf-v9-pinned-test.q9sOiW/wheels/sortedcontainers-2.4.0-py2.py3-none-any.whl (from -r dependencies_v2/requirements-test-linux.lock (line 5))
+Installing collected packages: sortedcontainers, hypothesis
+
+Successfully installed hypothesis-6.154.0 sortedcontainers-2.4.0
+6.154.0 2.4.0
+ended=2026-12-31T05:14:23,083812513+00:00 exit=1

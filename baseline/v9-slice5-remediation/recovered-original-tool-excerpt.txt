@@ -1,0 +1,16 @@
+Provenance
+Excerpt copied from the original Slice 5 console tool receipts after the raw
+focused-2.log path was reused. This excerpt and the historical reconstructed
+summary are derived evidence. The overwritten original raw log is unavailable.
+
+Original command-session output (session 71892)
+anchor finality n=5 at 1 decision/s and 1 s blocks, median=3.127s p95=3.180s p99=3.180s max=3.180s max_worker_step=0.214s errors=0
+16-way approval fixture: 1 consumed, 15 replay rejections, 0 admission gaps
+TOTAL                              401     37    91%
+1 failed, 103 passed, 1 warning in 37.38s
+Exit code 1
+
+Original log inspection output (before the log path was reused)
+105:>               assert p95 <= 15 and p99 <= 40
+106:E               assert (16.29776300978847 <= 15)
+110:anchor-overhead loopback read-only n=40 per arm median=0.361ms p95=16.298ms p99=18.198ms max=18.198ms errors=0

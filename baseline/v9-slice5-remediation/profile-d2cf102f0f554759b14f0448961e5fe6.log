@@ -1,0 +1,132 @@
+﻿F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________________ test_anchor_background_read_overhead _____________________
+
+live = namespace(node=<web3.main.Web3 object at 0x771be4962a50>, ledger=<web3._utils.datatypes.Contract object at 0x771be493a....AnchorWorker object at 0x771be4740d70>, transport=<cf_v2.tx_firewall.anchor.PolicyTransport object at 0x771be493b230>)
+
+    def test_anchor_background_read_overhead(live):
+        async def run():
+            enrollment = replace(ENROLL, genesis=live.journal.scope['genesis'],
+                                 managed=frozenset(address.lower() for address in live.node.eth.accounts))
+            upstream = LocalUpstream(live.node.provider.endpoint_uri)
+            proxy = MonitorProxy(upstream, enrollment, AbiRegistry('fixture', {}), b'127.0.0.1:18546',
+                                 journal=live.journal)
+            await proxy.start()
+            try:
+                transport = httpx.ASGITransport(app=proxy, client=('127.0.0.1', 10001))
+                async with httpx.AsyncClient(base_url=PROXY, transport=transport, headers=HEADERS) as client:
+                    async def sample():
+                        times = []
+                        for request in range(40):
+                            before = monotonic()
+                            response = await client.post('/', json=envelope('eth_blockNumber', request_id=request))
+                            times.append((monotonic() - before) * 1000)
+                            assert response.json()['id'] == request and 'result' in response.json()
+                        return times
+    
+                    await client.post('/', json=envelope('eth_chainId'))
+                    baseline = await sample()
+                    record(live, 'overhead', critical=True)
+                    started = asyncio.Event()
+    
+                    async def advance():
+                        started.set()
+                        for expected in ('prepared', 'submitted', 'included'):
+                            assert await asyncio.to_thread(live.worker.step) == expected
+    
+                    busy = asyncio.create_task(advance())
+                    await asyncio.wait_for(started.wait(), 2)
+                    active = await sample()
+                    await asyncio.wait_for(busy, 6)
+                    overhead = sorted(with_anchor - direct for with_anchor, direct in zip(active, baseline, strict=True))
+                    p95, p99 = overhead[math.ceil(len(overhead) * .95) - 1], overhead[math.ceil(len(overhead) * .99) - 1]
+                    print(f'anchor-overhead loopback read-only n={len(overhead)} per arm '
+                          f'median={median(overhead):.3f}ms p95={p95:.3f}ms p99={p99:.3f}ms '
+                          f'max={max(overhead):.3f}ms errors=0')
+                    assert p95 <= 15 and p99 <= 40
+            finally:
+                proxy.worker.cancel()
+                await asyncio.gather(proxy.worker, return_exceptions=True)
+                await upstream.session.aclose()
+>       asyncio.run(run())
+
+integration_v2/test_v9_local.py:176: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.14/asyncio/runners.py:204: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/runners.py:127: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/base_events.py:719: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def run():
+        enrollment = replace(ENROLL, genesis=live.journal.scope['genesis'],
+                             managed=frozenset(address.lower() for address in live.node.eth.accounts))
+        upstream = LocalUpstream(live.node.provider.endpoint_uri)
+        proxy = MonitorProxy(upstream, enrollment, AbiRegistry('fixture', {}), b'127.0.0.1:18546',
+                             journal=live.journal)
+        await proxy.start()
+        try:
+            transport = httpx.ASGITransport(app=proxy, client=('127.0.0.1', 10001))
+            async with httpx.AsyncClient(base_url=PROXY, transport=transport, headers=HEADERS) as client:
+                async def sample():
+                    times = []
+                    for request in range(40):
+                        before = monotonic()
+                        response = await client.post('/', json=envelope('eth_blockNumber', request_id=request))
+                        times.append((monotonic() - before) * 1000)
+                        assert response.json()['id'] == request and 'result' in response.json()
+                    return times
+    
+                await client.post('/', json=envelope('eth_chainId'))
+                baseline = await sample()
+                record(live, 'overhead', critical=True)
+                started = asyncio.Event()
+    
+                async def advance():
+                    started.set()
+                    for expected in ('prepared', 'submitted', 'included'):
+                        assert await asyncio.to_thread(live.worker.step) == expected
+    
+                busy = asyncio.create_task(advance())
+                await asyncio.wait_for(started.wait(), 2)
+                active = await sample()
+                await asyncio.wait_for(busy, 6)
+                overhead = sorted(with_anchor - direct for with_anchor, direct in zip(active, baseline, strict=True))
+                p95, p99 = overhead[math.ceil(len(overhead) * .95) - 1], overhead[math.ceil(len(overhead) * .99) - 1]
+                print(f'anchor-overhead loopback read-only n={len(overhead)} per arm '
+                      f'median={median(overhead):.3f}ms p95={p95:.3f}ms p99={p99:.3f}ms '
+                      f'max={max(overhead):.3f}ms errors=0')
+>               assert p95 <= 15 and p99 <= 40
+E               assert (16.91288199799601 <= 15)
+
+integration_v2/test_v9_local.py:171: AssertionError
+----------------------------- Captured stdout call -----------------------------
+anchor-overhead loopback read-only n=40 per arm median=0.311ms p95=16.913ms p99=21.136ms max=21.136ms errors=0
+--------------------------- Captured stdout teardown ---------------------------
+PROFILE diagnostic_idle_control=False worker_rpc_methods={'eth_call': 9, 'eth_chainId': 21, 'eth_gasPrice': 1, 'eth_getBlockByNumber': 12, 'eth_getCode': 3, 'eth_getTransactionByHash': 1, 'eth_getTransactionCount': 6, 'eth_getTransactionReceipt': 1, 'eth_sendRawTransaction': 1}
+PROFILE prepare: n=2 wall_total_ms=40.989 wall_max_ms=22.356 cpu_total_ms=20.421
+PROFILE publish: n=1 wall_total_ms=44.055 wall_max_ms=44.055 cpu_total_ms=19.071
+PROFILE receipt: n=1 wall_total_ms=17.288 wall_max_ms=17.288 cpu_total_ms=11.994
+PROFILE sample: n=3 wall_total_ms=199.873 wall_max_ms=106.212 cpu_total_ms=116.036
+PROFILE sqlite_admission: n=4 wall_total_ms=3.940 wall_max_ms=1.630 cpu_total_ms=3.244
+PROFILE sqlite_body_and_commit: n=4 wall_total_ms=3.421 wall_max_ms=1.582 cpu_total_ms=1.271
+PROFILE step: n=3 wall_total_ms=325.663 wall_max_ms=144.966 cpu_total_ms=183.925
+PROFILE worker_rpc: n=55 wall_total_ms=182.586 wall_max_ms=12.239 cpu_total_ms=69.047
+PROFILE control: median_rpc_ms=11.379
+PROFILE anchoring: median_rpc_ms=11.645
+PROFILE tail: idle_total_ms=13.055 busy_total_ms=34.187 idle_rpc_ms=10.744 busy_rpc_ms=30.576 overlaps=prepare,publish,sqlite_body_and_commit,step,worker_rpc
+PROFILE tail: idle_total_ms=12.613 busy_total_ms=31.362 idle_rpc_ms=10.205 busy_rpc_ms=24.354 overlaps=sample,step,worker_rpc
+PROFILE tail: idle_total_ms=13.778 busy_total_ms=30.690 idle_rpc_ms=11.517 busy_rpc_ms=25.468 overlaps=prepare,sample,step,worker_rpc
+=============================== warnings summary ===============================
+../../../../home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 failed, 1 warning in 5.58s
+Exit code 1

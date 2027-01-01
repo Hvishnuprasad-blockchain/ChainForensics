@@ -1,0 +1,6 @@
+source_commit=9482dfd800ea2611b6a5400c1b3507e4f7d188f2
+candidate_commit=f38c5159131520971188ec28c7e162e3c4c4f0ee
+changed_paths=docs_v2/PROGRESS.md integration_v2/test_v7_local.py scripts_v2/run_all.py
+campaign_inputs_unchanged=true
+source_campaign_rows=480
+source_replay_rows=120

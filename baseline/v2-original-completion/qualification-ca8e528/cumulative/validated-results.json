@@ -1,0 +1,28 @@
+{
+  "candidate": "ca8e52862c284b73913314c7dfb3e9f9c2b37390",
+  "wrapperExit": 127,
+  "lanes": [
+    {
+      "lane": "original",
+      "suiteExit": 0,
+      "tests": "431 passed, 2 skipped",
+      "v1Coverage": 82.85880302149913,
+      "v2Coverage": 87.33863837312113,
+      "manifest": {
+        "before": 107,
+        "after": 107
+      }
+    },
+    {
+      "lane": "corrected",
+      "suiteExit": 0,
+      "tests": "435 passed, 2 skipped",
+      "v1Coverage": 82.78879813302217,
+      "v2Coverage": 87.3209549071618,
+      "manifest": {
+        "before": 107,
+        "after": 107
+      }
+    }
+  ]
+}

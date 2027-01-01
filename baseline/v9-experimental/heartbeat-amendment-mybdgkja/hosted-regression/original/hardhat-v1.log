@@ -1,0 +1,25 @@
+
+Running Solidity tests
+
+
+Running Mocha tests
+
+
+  ForensicLedger
+Gas used for logEvent: 136211
+    [32m✔[39m logs a valid event and reads it back
+    [32m✔[39m rejects duplicate event hashes
+    [32m✔[39m rejects an empty hash
+    [32m✔[39m rejects out-of-range reads
+    [32m✔[39m rejects out-of-range recovery writes
+    [32m✔[39m marks recovery as verified
+    [32m✔[39m rejects recovery verification from a non-owner
+
+
+  7 passing (49ms)
+
+
+7 passing (7 mocha)
+
+
+Exit code = 0

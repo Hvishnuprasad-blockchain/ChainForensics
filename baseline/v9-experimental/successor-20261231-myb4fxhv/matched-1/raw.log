@@ -1,0 +1,142 @@
+started=2026-12-31T05:44:36,727947048+00:00
+Running as unit: run-p12943-i13235.service; invocation ID: 07ba86d2ba7746688203ee56d0f1d960
+candidate=397ea93df5615821d166f1a3427d9141e1d82a9c tree=943f27908a78b92be0c2d74a301efa4c3ab5b68a runtime=2ef9f947523fc5fd1511132c669599d8c089f296 lane=matched-1
+200000 100000
+4294967296
+0
+Cpus_allowed_list:	0-1
+2026-12-31T05:44:40,194529968+00:00
+some avg10=6.01 avg60=6.02 avg300=4.38 total=139121912
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.44 avg60=0.09 avg300=0.02 total=11967788
+full avg10=0.44 avg60=0.09 avg300=0.02 total=11758247
+usage_usec 730766
+user_usec 54285
+system_usec 676480
+nice_usec 0
+nr_periods 34
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+3223552
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+scratch=/dev/shm/cf-v9-final.R1TQs2
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________________ test_matched_experimental[1] _________________________
+
+live = namespace(node=<web3.main.Web3 object at 0x7a4ff6f06510>, ledger=<web3._utils.datatypes.Contract object at 0x7a4ff6dca....AnchorWorker object at 0x7a4ff6df57f0>, transport=<cf_v2.tx_firewall.anchor.PolicyTransport object at 0x7a4ff6dcbcb0>)
+tmp_path = PosixPath('/dev/shm/cf-v9-final.R1TQs2/pytest-of-vishnu_prasad/pytest-0/test_matched_experimental_1_0')
+concurrency = 1
+
+    @pytest.mark.parametrize('concurrency', [1, 8])
+    def test_matched_experimental(live, tmp_path, concurrency):  # noqa: F811
+        preflight = os.environ.get('CF_V9_MATCHED_PREFLIGHT') == '1'
+        if not preflight and not os.environ.get('CF_V9_MATCHED_RECEIPTS'):
+            pytest.skip('Use the registered experimental qualification entry point')
+        out = tmp_path if preflight else Path(os.environ['CF_V9_MATCHED_RECEIPTS'])
+        node = live.node
+        managed = tuple(node.eth.accounts[1:9])
+        signing = tuple(Account.from_key((1001 + index).to_bytes(32, 'big')) for index in range(8))
+        for account in signing:
+            rpc(node, 'hardhat_setBalance', (account.address, hex(10**20)))
+        enrolled = replace(ENROLL, genesis=live.journal.scope['genesis'],
+                           managed=frozenset(account.lower() for account in node.eth.accounts),
+                           senders=frozenset(account.address.lower() for account in signing)
+                           | frozenset(account.lower() for account in node.eth.accounts))
+        warmups, timed, repetitions = (4, 8, 1) if preflight else (50, 400, 5)
+        inputs = tuple(workload(managed, signing, warmups + timed))
+        series = {mode: [] for mode in ARMS}
+        for repeat in range(repetitions):
+            order = ARMS if repeat % 2 == 0 else tuple(reversed(ARMS))
+            for mode in order:
+                state = rpc(node, 'evm_snapshot')
+                try:
+                    receipt = out / f'matched-c{concurrency}-r{repeat + 1}-{mode}.json'
+                    rows, audit = asyncio.run(arm(live, mode, concurrency, warmups, inputs, enrolled,
+                                                  tmp_path / f'{mode}-{repeat}.sqlite', receipt, preflight))
+                    if audit:
+                        with receipt.with_suffix('.audit.json').open('x', encoding='utf-8') as stream:
+                            json.dump(audit, stream)
+                        assert audit['decisions'] == audit['expected_decisions'] and audit['gaps'] == 0, audit
+                        assert audit['canonical_submissions'] == audit['expected_submissions'], audit
+                        if mode == 'anchoring':
+                            assert audit['finalized'] == audit['expected_decisions'], audit
+                    series[mode].extend(rows[warmups:])
+                finally:
+                    assert rpc(node, 'evm_revert', (state,)) is True
+        report = {}
+        for mode, rows in series.items():
+            assert len(rows) == timed * repetitions
+            report[mode] = {
+                'raw_ms': distribution([row['elapsed_ms'] for row in rows]),
+                'errors': sum(not row['ok'] for row in rows),
+                'timed': len(rows),
+            }
+        for measured, baseline in (('monitor', 'direct'), ('simulation', 'monitor'), ('anchoring', 'monitor')):
+            pairs = zip(series[measured], series[baseline], strict=True)
+            report[measured]['additional_ms'] = distribution([a['elapsed_ms']-b['elapsed_ms'] for a, b in pairs])
+        with (out / f'matched-c{concurrency}-summary.json').open('x', encoding='utf-8') as stream:
+            json.dump({'preflight': preflight, 'results': report}, stream, sort_keys=True)
+        print(json.dumps({'preflight': preflight, 'results': report}, sort_keys=True))
+        for result in report.values():
+            assert result['errors'] / result['timed'] <= .001
+        if not preflight:
+            limits = {'monitor': dict(median=10, p95=25, p99=50, maximum=150),
+                      'simulation': dict(median=15, p95=50, p99=125, maximum=300),
+                      'anchoring': dict(p95=15, p99=40)}
+            for mode, gates in limits.items():
+                for metric, limit in gates.items():
+>                   assert report[mode]['additional_ms'][metric] <= limit, (mode, metric, report)
+E                   AssertionError: ('monitor', 'median', {'direct': {'raw_ms': {'median': 13.710048000120878, 'p95': 25.758117999430397, 'p99': 66.801981...ms': {'median': 7.526851999955397, 'p95': 39.87078499994823, 'p99': 82.22601899979054, 'maximum': 288.0964500000118}}})
+E                   assert 53.99112899931424 <= 10
+
+integration_v2/test_v9_experimental_matched.py:253: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{"preflight": false, "results": {"anchoring": {"additional_ms": {"maximum": 288.0964500000118, "median": 7.526851999955397, "p95": 39.87078499994823, "p99": 82.22601899979054}, "errors": 0, "raw_ms": {"maximum": 359.98544100039, "median": 76.74208000025828, "p95": 109.69422000016493, "p99": 151.5197230000922}, "timed": 2000}, "direct": {"errors": 0, "raw_ms": {"maximum": 439.56189900018217, "median": 13.710048000120878, "p95": 25.758117999430397, "p99": 66.80198100002599}, "timed": 2000}, "monitor": {"additional_ms": {"maximum": 662.8111410000201, "median": 53.99112899931424, "p95": 83.25922900075966, "p99": 173.01214800045273}, "errors": 0, "raw_ms": {"maximum": 673.8954909997119, "median": 68.28330950020245, "p95": 96.22659199976624, "p99": 186.88841800030787}, "timed": 2000}, "simulation": {"additional_ms": {"maximum": 282.0073559996672, "median": 3.4902555003100133, "p95": 30.980391000412055, "p99": 83.86212700042961}, "errors": 0, "raw_ms": {"maximum": 348.47301399986463, "median": 72.77433750050477, "p95": 100.24853300001269, "p99": 154.22129199941992}, "timed": 2000}}}
+=============================== warnings summary ===============================
+../../../../home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 failed, 1 warning in 976.38s (0:16:16)
+2026-12-31T06:00:57,939726688+00:00
+some avg10=1.03 avg60=2.20 avg300=2.33 total=167843305
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=12036838
+full avg10=0.00 avg60=0.00 avg300=0.00 total=11827171
+usage_usec 529803216
+user_usec 372940405
+system_usec 156862811
+nice_usec 0
+nr_periods 9810
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+495546368
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+inner_exit=1
+          Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+               Service runtime: 16min 21.217s
+             CPU time consumed: 8min 49.806s
+                   Memory peak: 472.5M (swap: 0B)
+finished=2026-12-31T06:00:58,001651103+00:00
+exit=1

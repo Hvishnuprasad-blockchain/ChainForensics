@@ -1,0 +1,66 @@
+started=2026-12-31T05:14:39,191362010+00:00
+Running as unit: run-p8363-i8633.service; invocation ID: 6fc9e719871f43d8bc878e9e803af143
+candidate=afaf633d09296455a7758b9f7e7c4e21bfaf5f70 tree=ca749fed264007a5ab2afdf5dc9460183a6b32c2 runtime=7161e50972baba8782f5753d200cbecba07d4cdd lane=protected-after
+200000 100000
+4294967296
+0
+Cpus_allowed_list:	0-1
+2026-12-31T05:14:42,312009194+00:00
+some avg10=2.88 avg60=3.02 avg300=3.26 total=80583184
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.05 total=9042560
+full avg10=0.00 avg60=0.00 avg300=0.05 total=8862579
+usage_usec 708792
+user_usec 31602
+system_usec 677190
+nice_usec 0
+nr_periods 31
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+3166208
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+scratch=/dev/shm/cf-v9-final.CIQtmE
+Prepared 107 checksum-verified protected files for the original baseline
+original verified 107/107
+Prepared 107 checksum-verified protected files for the corrected baseline
+corrected verified 107/107
+2026-12-31T05:15:15,592978970+00:00
+some avg10=1.98 avg60=2.49 avg300=3.09 total=81327667
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.04 total=9090929
+full avg10=0.00 avg60=0.00 avg300=0.04 total=8910916
+usage_usec 7076166
+user_usec 1466032
+system_usec 5610134
+nice_usec 0
+nr_periods 364
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+86413312
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+inner_exit=0
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 36.401s
+             CPU time consumed: 7.079s
+                   Memory peak: 82.4M (swap: 0B)
+finished=2026-12-31T05:15:15,640678125+00:00
+exit=0

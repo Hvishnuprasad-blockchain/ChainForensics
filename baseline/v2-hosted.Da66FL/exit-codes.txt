@@ -1,0 +1,8 @@
+v1-python-audit=0
+v2-runtime-audit=0
+v2-test-audit=0
+npm-audit=0
+remote-references=0
+push=0
+hosted-checks=1
+check-identity=1

@@ -1,0 +1,24 @@
+{
+  "baseline_campaigns": "unsupported",
+  "baseline_constituents": 675,
+  "baseline_expected_constituents": 675,
+  "deterministic_replays": 120,
+  "duplicate_threads": 0,
+  "false_campaigns": 0,
+  "false_scenarios": [],
+  "incorrect_groups": 0,
+  "latency": {
+    "max_ms": 41.062555,
+    "median_ms": 5.8489805,
+    "n": 180,
+    "p95_ms": 9.898099,
+    "timeouts": 0
+  },
+  "matched": 180,
+  "misses": [],
+  "negative": 300,
+  "passes": true,
+  "positive": 180,
+  "replay_differences": [],
+  "run_passes": true
+}

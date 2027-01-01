@@ -1,0 +1,28 @@
+Running as unit: run-p27798-i28642.service; invocation ID: d473c59847ae4545b2e90ce432bc4167
+candidate=ca8e52862c284b73913314c7dfb3e9f9c2b37390 tree=de0c6f7aacef9355c8d312c045660f441b39e0d6 lane=security
+Protected diff and authorized V7 amendment verified
+Gitleaks git: raw exit 23, reviewed 9, unresolved 0
+Gitleaks dir: raw exit 23, reviewed 9, unresolved 0
+No broken requirements found.
+usage_usec 57871004
+user_usec 44318642
+system_usec 13552361
+nice_usec 0
+nr_periods 1136
+nr_throttled 4
+throttled_usec 5243
+nr_bursts 0
+burst_usec 0
+516808704
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+inner_exit=0
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 1min 54.064s
+             CPU time consumed: 57.873s
+                   Memory peak: 492.8M (swap: 0B)

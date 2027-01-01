@@ -1,0 +1,361 @@
+run_id,kind,at_ns,position,phase,reason,event_anchor_confirmed_at_injection,detected_at_injection,detected_by_deadline,observation_deadline_ns,first_findings,deadline_findings
+simulation-steady-synchronous-s17,delete,610454,6,ineligible,evidence_not_yet_visible,,,,,,
+simulation-steady-synchronous-s17,modify,60101603,7,ineligible,evidence_not_yet_visible,,,,,,
+simulation-steady-synchronous-s17,delete,122169819,8,ineligible,evidence_not_yet_visible,,,,,,
+simulation-steady-synchronous-s17,delete,126467511,7,post_commit,,True,True,True,382960962,"[""record_missing"", ""chain_head_mismatch"", ""confirmed_head_mismatch""]","[""record_missing""]"
+simulation-steady-synchronous-s17,modify,149916716,7,post_commit,,True,True,True,382960962,"[""record_altered""]","[""record_altered""]"
+simulation-steady-synchronous-s17,modify,197572137,3,post_commit,,True,True,True,382960962,"[""record_altered""]","[""record_altered""]"
+simulation-steady-synchronous-s17,modify,198983682,1,post_commit,,True,True,True,382960962,"[""record_altered""]","[""record_altered""]"
+simulation-steady-synchronous-s17,delete,230497790,4,post_commit,,True,True,True,382960962,"[""record_missing""]","[""record_missing""]"
+simulation-steady-synchronous-s17,modify,292357814,5,post_commit,,True,True,True,382960962,"[""record_altered""]","[""record_altered""]"
+simulation-steady-synchronous-s17,delete,300897194,1,post_commit,,True,True,True,382960962,"[""record_missing""]","[""record_missing""]"
+simulation-steady-synchronous-s17,delete,367037917,5,post_commit,,True,True,True,382960962,"[""record_missing""]","[""record_missing""]"
+simulation-steady-synchronous-s17,modify,382960962,6,post_commit,,True,True,True,382960962,"[""record_altered""]","[""record_altered""]"
+simulation-steady-time_batched-ms10-s17,delete,610454,6,ineligible,evidence_not_yet_visible,,,,,,
+simulation-steady-time_batched-ms10-s17,modify,60101603,7,ineligible,evidence_not_yet_visible,,,,,,
+simulation-steady-time_batched-ms10-s17,delete,122169819,8,ineligible,evidence_not_yet_visible,,,,,,
+simulation-steady-time_batched-ms10-s17,delete,126467511,7,pre_commit,,False,True,True,382960962,"[""chain_head_mismatch""]","[""record_missing""]"
+simulation-steady-time_batched-ms10-s17,modify,149916716,7,post_commit,,True,True,True,382960962,"[""record_altered""]","[""record_altered""]"
+simulation-steady-time_batched-ms10-s17,modify,197572137,3,post_commit,,True,True,True,382960962,"[""record_altered""]","[""record_altered""]"
+simulation-steady-time_batched-ms10-s17,modify,198983682,1,post_commit,,True,True,True,382960962,"[""record_altered""]","[""record_altered""]"
+simulation-steady-time_batched-ms10-s17,delete,230497790,4,post_commit,,True,True,True,382960962,"[""record_missing""]","[""record_missing""]"
+simulation-steady-time_batched-ms10-s17,modify,292357814,5,post_commit,,True,True,True,382960962,"[""record_altered""]","[""record_altered""]"
+simulation-steady-time_batched-ms10-s17,delete,300897194,1,post_commit,,True,True,True,382960962,"[""record_missing""]","[""record_missing""]"
+simulation-steady-time_batched-ms10-s17,delete,367037917,5,post_commit,,True,True,True,382960962,"[""record_missing""]","[""record_missing""]"
+simulation-steady-time_batched-ms10-s17,modify,382960962,6,post_commit,,True,True,True,382960962,"[""record_altered""]","[""record_altered""]"
+simulation-steady-time_batched-ms50-s17,delete,610454,6,ineligible,evidence_not_yet_visible,,,,,,
+simulation-steady-time_batched-ms50-s17,modify,60101603,7,ineligible,evidence_not_yet_visible,,,,,,
+simulation-steady-time_batched-ms50-s17,delete,122169819,8,ineligible,evidence_not_yet_visible,,,,,,
+simulation-steady-time_batched-ms50-s17,delete,126467511,7,pre_commit,,False,True,True,382960962,"[""chain_head_mismatch""]","[""record_missing""]"
+simulation-steady-time_batched-ms50-s17,modify,149916716,7,post_commit,,True,True,True,382960962,"[""record_altered""]","[""record_altered""]"
+simulation-steady-time_batched-ms50-s17,modify,197572137,3,post_commit,,True,True,True,382960962,"[""record_altered""]","[""record_altered""]"
+simulation-steady-time_batched-ms50-s17,modify,198983682,1,post_commit,,True,True,True,382960962,"[""record_altered""]","[""record_altered""]"
+simulation-steady-time_batched-ms50-s17,delete,230497790,4,post_commit,,True,True,True,382960962,"[""record_missing""]","[""record_missing""]"
+simulation-steady-time_batched-ms50-s17,modify,292357814,5,post_commit,,True,True,True,382960962,"[""record_altered""]","[""record_altered""]"
+simulation-steady-time_batched-ms50-s17,delete,300897194,1,post_commit,,True,True,True,382960962,"[""record_missing""]","[""record_missing""]"
+simulation-steady-time_batched-ms50-s17,delete,367037917,5,post_commit,,True,True,True,382960962,"[""record_missing""]","[""record_missing""]"
+simulation-steady-time_batched-ms50-s17,modify,382960962,6,post_commit,,True,True,True,382960962,"[""record_altered""]","[""record_altered""]"
+simulation-steady-size_batched-n1-s17,delete,610454,6,ineligible,evidence_not_yet_visible,,,,,,
+simulation-steady-size_batched-n1-s17,modify,60101603,7,ineligible,evidence_not_yet_visible,,,,,,
+simulation-steady-size_batched-n1-s17,delete,122169819,8,ineligible,evidence_not_yet_visible,,,,,,
+simulation-steady-size_batched-n1-s17,delete,126467511,7,post_commit,,True,True,True,382960962,"[""record_missing"", ""chain_head_mismatch"", ""confirmed_head_mismatch""]","[""record_missing""]"
+simulation-steady-size_batched-n1-s17,modify,149916716,7,post_commit,,True,True,True,382960962,"[""record_altered""]","[""record_altered""]"
+simulation-steady-size_batched-n1-s17,modify,197572137,3,post_commit,,True,True,True,382960962,"[""record_altered""]","[""record_altered""]"
+simulation-steady-size_batched-n1-s17,modify,198983682,1,post_commit,,True,True,True,382960962,"[""record_altered""]","[""record_altered""]"
+simulation-steady-size_batched-n1-s17,delete,230497790,4,post_commit,,True,True,True,382960962,"[""record_missing""]","[""record_missing""]"
+simulation-steady-size_batched-n1-s17,modify,292357814,5,post_commit,,True,True,True,382960962,"[""record_altered""]","[""record_altered""]"
+simulation-steady-size_batched-n1-s17,delete,300897194,1,post_commit,,True,True,True,382960962,"[""record_missing""]","[""record_missing""]"
+simulation-steady-size_batched-n1-s17,delete,367037917,5,post_commit,,True,True,True,382960962,"[""record_missing""]","[""record_missing""]"
+simulation-steady-size_batched-n1-s17,modify,382960962,6,post_commit,,True,True,True,382960962,"[""record_altered""]","[""record_altered""]"
+simulation-steady-size_batched-n5-s17,delete,610454,6,ineligible,evidence_not_yet_visible,,,,,,
+simulation-steady-size_batched-n5-s17,modify,60101603,7,ineligible,evidence_not_yet_visible,,,,,,
+simulation-steady-size_batched-n5-s17,delete,122169819,8,ineligible,evidence_not_yet_visible,,,,,,
+simulation-steady-size_batched-n5-s17,delete,126467511,7,pre_commit,,False,True,True,382960962,"[""chain_head_mismatch""]","[""record_missing""]"
+simulation-steady-size_batched-n5-s17,modify,149916716,7,post_commit,,True,True,True,382960962,"[""record_altered""]","[""record_altered""]"
+simulation-steady-size_batched-n5-s17,modify,197572137,3,post_commit,,True,True,True,382960962,"[""record_altered""]","[""record_altered""]"
+simulation-steady-size_batched-n5-s17,modify,198983682,1,post_commit,,True,True,True,382960962,"[""record_altered""]","[""record_altered""]"
+simulation-steady-size_batched-n5-s17,delete,230497790,4,post_commit,,True,True,True,382960962,"[""record_missing""]","[""record_missing""]"
+simulation-steady-size_batched-n5-s17,modify,292357814,5,post_commit,,True,True,True,382960962,"[""record_altered""]","[""record_altered""]"
+simulation-steady-size_batched-n5-s17,delete,300897194,1,post_commit,,True,True,True,382960962,"[""record_missing""]","[""record_missing""]"
+simulation-steady-size_batched-n5-s17,delete,367037917,5,post_commit,,True,True,True,382960962,"[""record_missing""]","[""record_missing""]"
+simulation-steady-size_batched-n5-s17,modify,382960962,6,post_commit,,True,True,True,382960962,"[""record_altered""]","[""record_altered""]"
+simulation-steady-merkle_batched-n1-s17,delete,610454,6,ineligible,evidence_not_yet_visible,,,,,,
+simulation-steady-merkle_batched-n1-s17,modify,60101603,7,ineligible,evidence_not_yet_visible,,,,,,
+simulation-steady-merkle_batched-n1-s17,delete,122169819,8,ineligible,evidence_not_yet_visible,,,,,,
+simulation-steady-merkle_batched-n1-s17,delete,126467511,7,post_commit,,True,True,True,382960962,"[""record_missing"", ""chain_head_mismatch"", ""confirmed_head_mismatch""]","[""record_missing""]"
+simulation-steady-merkle_batched-n1-s17,modify,149916716,7,post_commit,,True,True,True,382960962,"[""record_altered"", ""batch_root_mismatch""]","[""record_altered"", ""batch_root_mismatch""]"
+simulation-steady-merkle_batched-n1-s17,modify,197572137,3,post_commit,,True,True,True,382960962,"[""record_altered"", ""batch_root_mismatch""]","[""record_altered"", ""batch_root_mismatch""]"
+simulation-steady-merkle_batched-n1-s17,modify,198983682,1,post_commit,,True,True,True,382960962,"[""record_altered"", ""batch_root_mismatch""]","[""record_altered"", ""batch_root_mismatch""]"
+simulation-steady-merkle_batched-n1-s17,delete,230497790,4,post_commit,,True,True,True,382960962,"[""record_missing""]","[""record_missing""]"
+simulation-steady-merkle_batched-n1-s17,modify,292357814,5,post_commit,,True,True,True,382960962,"[""record_altered"", ""batch_root_mismatch""]","[""record_altered"", ""batch_root_mismatch""]"
+simulation-steady-merkle_batched-n1-s17,delete,300897194,1,post_commit,,True,True,True,382960962,"[""record_missing""]","[""record_missing""]"
+simulation-steady-merkle_batched-n1-s17,delete,367037917,5,post_commit,,True,True,True,382960962,"[""record_missing""]","[""record_missing""]"
+simulation-steady-merkle_batched-n1-s17,modify,382960962,6,post_commit,,True,True,True,382960962,"[""record_altered"", ""batch_root_mismatch""]","[""record_altered"", ""batch_root_mismatch""]"
+simulation-steady-merkle_batched-n5-s17,delete,610454,6,ineligible,evidence_not_yet_visible,,,,,,
+simulation-steady-merkle_batched-n5-s17,modify,60101603,7,ineligible,evidence_not_yet_visible,,,,,,
+simulation-steady-merkle_batched-n5-s17,delete,122169819,8,ineligible,evidence_not_yet_visible,,,,,,
+simulation-steady-merkle_batched-n5-s17,delete,126467511,7,pre_commit,,False,True,True,382960962,"[""chain_head_mismatch""]","[""record_missing""]"
+simulation-steady-merkle_batched-n5-s17,modify,149916716,7,post_commit,,True,True,True,382960962,"[""record_altered"", ""batch_root_mismatch""]","[""record_altered"", ""batch_root_mismatch""]"
+simulation-steady-merkle_batched-n5-s17,modify,197572137,3,post_commit,,True,True,True,382960962,"[""record_altered"", ""batch_root_mismatch""]","[""record_altered"", ""batch_root_mismatch""]"
+simulation-steady-merkle_batched-n5-s17,modify,198983682,1,post_commit,,True,True,True,382960962,"[""record_altered"", ""batch_root_mismatch""]","[""record_altered"", ""batch_root_mismatch""]"
+simulation-steady-merkle_batched-n5-s17,delete,230497790,4,post_commit,,True,True,True,382960962,"[""record_missing""]","[""record_missing""]"
+simulation-steady-merkle_batched-n5-s17,modify,292357814,5,post_commit,,True,True,True,382960962,"[""record_altered"", ""batch_root_mismatch""]","[""record_altered"", ""batch_root_mismatch""]"
+simulation-steady-merkle_batched-n5-s17,delete,300897194,1,post_commit,,True,True,True,382960962,"[""record_missing""]","[""record_missing""]"
+simulation-steady-merkle_batched-n5-s17,delete,367037917,5,post_commit,,True,True,True,382960962,"[""record_missing""]","[""record_missing""]"
+simulation-steady-merkle_batched-n5-s17,modify,382960962,6,post_commit,,True,True,True,382960962,"[""record_altered"", ""batch_root_mismatch""]","[""record_altered"", ""batch_root_mismatch""]"
+simulation-steady-async_baseline-ms125-s17,delete,610454,6,ineligible,evidence_not_yet_visible,,,,,,
+simulation-steady-async_baseline-ms125-s17,modify,60101603,7,ineligible,evidence_not_yet_visible,,,,,,
+simulation-steady-async_baseline-ms125-s17,delete,122169819,8,ineligible,evidence_not_yet_visible,,,,,,
+simulation-steady-async_baseline-ms125-s17,delete,126467511,7,pre_commit,,False,True,True,382960962,"[""chain_head_mismatch""]","[""record_missing""]"
+simulation-steady-async_baseline-ms125-s17,modify,149916716,7,pre_commit,,False,True,True,382960962,"[""record_altered""]","[""record_altered""]"
+simulation-steady-async_baseline-ms125-s17,modify,197572137,3,post_commit,,True,True,True,382960962,"[""record_altered""]","[""record_altered""]"
+simulation-steady-async_baseline-ms125-s17,modify,198983682,1,post_commit,,True,True,True,382960962,"[""record_altered""]","[""record_altered""]"
+simulation-steady-async_baseline-ms125-s17,delete,230497790,4,post_commit,,True,True,True,382960962,"[""record_missing""]","[""record_missing""]"
+simulation-steady-async_baseline-ms125-s17,modify,292357814,5,post_commit,,True,True,True,382960962,"[""record_altered""]","[""record_altered""]"
+simulation-steady-async_baseline-ms125-s17,delete,300897194,1,post_commit,,True,True,True,382960962,"[""record_missing""]","[""record_missing""]"
+simulation-steady-async_baseline-ms125-s17,delete,367037917,5,post_commit,,True,True,True,382960962,"[""record_missing""]","[""record_missing""]"
+simulation-steady-async_baseline-ms125-s17,modify,382960962,6,post_commit,,True,True,True,382960962,"[""record_altered""]","[""record_altered""]"
+measured-steady-synchronous-s17,delete,2758658,6,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-synchronous-s17,modify,62249807,7,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-synchronous-s17,delete,124318023,8,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-synchronous-s17,delete,128615715,7,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-synchronous-s17,modify,152064920,7,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-synchronous-s17,modify,199720341,3,pre_commit,,False,True,True,778804166,"[""record_altered""]","[""record_altered""]"
+measured-steady-synchronous-s17,modify,201131886,1,post_commit,,True,True,True,778804166,"[""record_altered""]","[""record_altered""]"
+measured-steady-synchronous-s17,delete,232645994,4,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-synchronous-s17,modify,294506018,5,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-synchronous-s17,delete,303045398,1,post_commit,,True,True,True,778804166,"[""record_missing""]","[""record_missing""]"
+measured-steady-synchronous-s17,delete,369186121,5,pre_commit,,False,True,True,778804166,"[""chain_head_mismatch""]","[""record_missing""]"
+measured-steady-synchronous-s17,modify,385109166,6,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-time_batched-ms10-s17,delete,2622083,6,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-time_batched-ms10-s17,modify,62113232,7,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-time_batched-ms10-s17,delete,124181448,8,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-time_batched-ms10-s17,delete,128479140,7,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-time_batched-ms10-s17,modify,151928345,7,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-time_batched-ms10-s17,modify,199583766,3,pre_commit,,False,True,True,613061112,"[""record_altered""]","[""record_altered""]"
+measured-steady-time_batched-ms10-s17,modify,200995311,1,post_commit,,True,True,True,613061112,"[""record_altered""]","[""record_altered""]"
+measured-steady-time_batched-ms10-s17,delete,232509419,4,pre_commit,,False,True,True,613061112,"[""local_chain_discontinuity""]","[""record_missing""]"
+measured-steady-time_batched-ms10-s17,modify,294369443,5,pre_commit,,False,True,True,613061112,"[""record_altered""]","[""record_altered""]"
+measured-steady-time_batched-ms10-s17,delete,302908823,1,post_commit,,True,True,True,613061112,"[""record_missing""]","[""record_missing""]"
+measured-steady-time_batched-ms10-s17,delete,369049546,5,post_commit,,True,True,True,613061112,"[""record_missing"", ""local_chain_discontinuity"", ""confirmed_head_mismatch""]","[""record_missing""]"
+measured-steady-time_batched-ms10-s17,modify,384972591,6,pre_commit,,False,True,True,613061112,"[""record_altered""]","[""record_altered""]"
+measured-steady-time_batched-ms50-s17,delete,2529832,6,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-time_batched-ms50-s17,modify,62020981,7,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-time_batched-ms50-s17,delete,124089197,8,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-time_batched-ms50-s17,delete,128386889,7,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-time_batched-ms50-s17,modify,151836094,7,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-time_batched-ms50-s17,modify,199491515,3,pre_commit,,False,True,True,817318249,"[""record_altered""]","[""record_altered""]"
+measured-steady-time_batched-ms50-s17,modify,200903060,1,post_commit,,True,True,True,817318249,"[""record_altered""]","[""record_altered""]"
+measured-steady-time_batched-ms50-s17,delete,232417168,4,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-time_batched-ms50-s17,modify,294277192,5,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-time_batched-ms50-s17,delete,302816572,1,post_commit,,True,True,True,817318249,"[""record_missing""]","[""record_missing""]"
+measured-steady-time_batched-ms50-s17,delete,368957295,5,pre_commit,,False,True,True,817318249,"[""local_chain_discontinuity""]","[""record_missing""]"
+measured-steady-time_batched-ms50-s17,modify,384880340,6,pre_commit,,False,True,True,817318249,"[""record_altered""]","[""record_altered""]"
+measured-steady-size_batched-n1-s17,delete,11301431,6,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-size_batched-n1-s17,modify,70792580,7,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-size_batched-n1-s17,delete,132860796,8,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-size_batched-n1-s17,delete,137158488,7,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-size_batched-n1-s17,modify,160607693,7,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-size_batched-n1-s17,modify,208263114,3,pre_commit,,False,True,True,899144712,"[""record_altered""]","[""record_altered""]"
+measured-steady-size_batched-n1-s17,modify,209674659,1,post_commit,,True,True,True,899144712,"[""record_altered""]","[""record_altered""]"
+measured-steady-size_batched-n1-s17,delete,241188767,4,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-size_batched-n1-s17,modify,303048791,5,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-size_batched-n1-s17,delete,311588171,1,post_commit,,True,True,True,899144712,"[""record_missing""]","[""record_missing""]"
+measured-steady-size_batched-n1-s17,delete,377728894,5,pre_commit,,False,True,True,899144712,"[""chain_head_mismatch""]","[""record_missing""]"
+measured-steady-size_batched-n1-s17,modify,393651939,6,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-size_batched-n5-s17,delete,3274209,6,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-size_batched-n5-s17,modify,62765358,7,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-size_batched-n5-s17,delete,124833574,8,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-size_batched-n5-s17,delete,129131266,7,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-size_batched-n5-s17,modify,152580471,7,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-size_batched-n5-s17,modify,200235892,3,pre_commit,,False,True,True,763326842,"[""record_altered""]","[""record_altered""]"
+measured-steady-size_batched-n5-s17,modify,201647437,1,post_commit,,True,True,True,763326842,"[""record_altered""]","[""record_altered""]"
+measured-steady-size_batched-n5-s17,delete,233161545,4,pre_commit,,False,True,True,763326842,"[""local_chain_discontinuity""]","[""record_missing""]"
+measured-steady-size_batched-n5-s17,modify,295021569,5,pre_commit,,False,True,True,763326842,"[""record_altered""]","[""record_altered""]"
+measured-steady-size_batched-n5-s17,delete,303560949,1,post_commit,,True,True,True,763326842,"[""record_missing""]","[""record_missing""]"
+measured-steady-size_batched-n5-s17,delete,369701672,5,pre_commit,,False,True,True,763326842,"[""chain_head_mismatch""]","[""record_missing""]"
+measured-steady-size_batched-n5-s17,modify,385624717,6,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-merkle_batched-n1-s17,delete,2710028,6,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-merkle_batched-n1-s17,modify,62201177,7,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-merkle_batched-n1-s17,delete,124269393,8,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-merkle_batched-n1-s17,delete,128567085,7,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-merkle_batched-n1-s17,modify,152016290,7,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-merkle_batched-n1-s17,modify,199671711,3,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-merkle_batched-n1-s17,modify,201083256,1,post_commit,,True,True,True,1249882898,"[""record_altered"", ""batch_root_mismatch""]","[""record_altered"", ""batch_root_mismatch""]"
+measured-steady-merkle_batched-n1-s17,delete,232597364,4,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-merkle_batched-n1-s17,modify,294457388,5,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-merkle_batched-n1-s17,delete,302996768,1,post_commit,,True,True,True,1249882898,"[""record_missing""]","[""record_missing""]"
+measured-steady-merkle_batched-n1-s17,delete,369137491,5,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-merkle_batched-n1-s17,modify,385060536,6,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-merkle_batched-n5-s17,delete,2982214,6,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-merkle_batched-n5-s17,modify,62473363,7,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-merkle_batched-n5-s17,delete,124541579,8,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-merkle_batched-n5-s17,delete,128839271,7,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-merkle_batched-n5-s17,modify,152288476,7,ineligible,evidence_not_yet_visible,,,,,,
+measured-steady-merkle_batched-n5-s17,modify,199943897,3,pre_commit,,False,True,True,837321175,"[""record_altered""]","[""record_altered"", ""batch_root_mismatch""]"
+measured-steady-merkle_batched-n5-s17,modify,201355442,1,pre_commit,,True,True,True,837321175,"[""record_altered""]","[""record_altered"", ""batch_root_mismatch""]"
+measured-steady-merkle_batched-n5-s17,delete,232869550,4,pre_commit,,False,True,True,837321175,"[""local_chain_discontinuity""]","[""record_missing""]"
+measured-steady-merkle_batched-n5-s17,modify,294729574,5,pre_commit,,False,True,True,837321175,"[""record_altered""]","[""record_altered"", ""batch_root_mismatch""]"
+measured-steady-merkle_batched-n5-s17,delete,303268954,1,pre_commit,,True,True,True,837321175,"[""record_missing""]","[""record_missing""]"
+measured-steady-merkle_batched-n5-s17,delete,369409677,5,pre_commit,,False,True,True,837321175,"[""chain_head_mismatch""]","[""record_missing""]"
+measured-steady-merkle_batched-n5-s17,modify,385332722,6,ineligible,evidence_not_yet_visible,,,,,,
+simulation-bursty-synchronous-s17,delete,3409541,8,ineligible,evidence_not_yet_visible,,,,,,
+simulation-bursty-synchronous-s17,delete,7864490,3,ineligible,evidence_not_yet_visible,,,,,,
+simulation-bursty-synchronous-s17,modify,21445940,7,ineligible,evidence_not_yet_visible,,,,,,
+simulation-bursty-synchronous-s17,delete,48288658,2,post_commit,,True,True,True,242824666,"[""record_missing""]","[""record_missing""]"
+simulation-bursty-synchronous-s17,modify,52407740,5,post_commit,,True,True,True,242824666,"[""record_altered""]","[""record_altered""]"
+simulation-bursty-synchronous-s17,delete,60827884,8,post_commit,,True,True,True,242824666,"[""record_missing"", ""chain_head_mismatch"", ""confirmed_head_mismatch""]","[""record_missing"", ""chain_head_mismatch"", ""confirmed_head_mismatch""]"
+simulation-bursty-synchronous-s17,delete,136393618,5,post_commit,,True,True,True,242824666,"[""record_missing""]","[""record_missing""]"
+simulation-bursty-synchronous-s17,modify,155790860,5,post_commit,,True,True,True,242824666,"[""record_altered""]","[""record_altered""]"
+simulation-bursty-synchronous-s17,modify,216866698,2,post_commit,,True,True,True,242824666,"[""record_altered""]","[""record_altered""]"
+simulation-bursty-synchronous-s17,delete,221795091,2,post_commit,,True,True,True,242824666,"[""record_missing""]","[""record_missing""]"
+simulation-bursty-synchronous-s17,modify,233307410,3,post_commit,,True,True,True,242824666,"[""record_altered""]","[""record_altered""]"
+simulation-bursty-synchronous-s17,modify,242824666,1,post_commit,,True,True,True,242824666,"[""record_altered""]","[""record_altered""]"
+simulation-bursty-time_batched-ms10-s17,delete,3409541,8,ineligible,evidence_not_yet_visible,,,,,,
+simulation-bursty-time_batched-ms10-s17,delete,7864490,3,pre_commit,,False,True,True,242824666,"[""local_chain_discontinuity""]","[""record_missing""]"
+simulation-bursty-time_batched-ms10-s17,modify,21445940,7,ineligible,evidence_not_yet_visible,,,,,,
+simulation-bursty-time_batched-ms10-s17,delete,48288658,2,post_commit,,True,True,True,242824666,"[""record_missing""]","[""record_missing""]"
+simulation-bursty-time_batched-ms10-s17,modify,52407740,5,post_commit,,True,True,True,242824666,"[""record_altered""]","[""record_altered""]"
+simulation-bursty-time_batched-ms10-s17,delete,60827884,8,post_commit,,True,True,True,242824666,"[""record_missing"", ""chain_head_mismatch"", ""confirmed_head_mismatch""]","[""record_missing"", ""chain_head_mismatch"", ""confirmed_head_mismatch""]"
+simulation-bursty-time_batched-ms10-s17,delete,136393618,5,post_commit,,True,True,True,242824666,"[""record_missing""]","[""record_missing""]"
+simulation-bursty-time_batched-ms10-s17,modify,155790860,5,post_commit,,True,True,True,242824666,"[""record_altered""]","[""record_altered""]"
+simulation-bursty-time_batched-ms10-s17,modify,216866698,2,post_commit,,True,True,True,242824666,"[""record_altered""]","[""record_altered""]"
+simulation-bursty-time_batched-ms10-s17,delete,221795091,2,post_commit,,True,True,True,242824666,"[""record_missing""]","[""record_missing""]"
+simulation-bursty-time_batched-ms10-s17,modify,233307410,3,post_commit,,True,True,True,242824666,"[""record_altered""]","[""record_altered""]"
+simulation-bursty-time_batched-ms10-s17,modify,242824666,1,post_commit,,True,True,True,242824666,"[""record_altered""]","[""record_altered""]"
+simulation-bursty-time_batched-ms50-s17,delete,3409541,8,ineligible,evidence_not_yet_visible,,,,,,
+simulation-bursty-time_batched-ms50-s17,delete,7864490,3,pre_commit,,False,True,True,242824666,"[""local_chain_discontinuity""]","[""record_missing""]"
+simulation-bursty-time_batched-ms50-s17,modify,21445940,7,pre_commit,,False,True,True,242824666,"[""record_altered""]","[""record_altered""]"
+simulation-bursty-time_batched-ms50-s17,delete,48288658,2,post_commit,,True,True,True,242824666,"[""record_missing""]","[""record_missing""]"
+simulation-bursty-time_batched-ms50-s17,modify,52407740,5,post_commit,,True,True,True,242824666,"[""record_altered""]","[""record_altered""]"
+simulation-bursty-time_batched-ms50-s17,delete,60827884,8,post_commit,,True,True,True,242824666,"[""record_missing"", ""chain_head_mismatch"", ""confirmed_head_mismatch""]","[""record_missing"", ""chain_head_mismatch"", ""confirmed_head_mismatch""]"
+simulation-bursty-time_batched-ms50-s17,delete,136393618,5,post_commit,,True,True,True,242824666,"[""record_missing""]","[""record_missing""]"
+simulation-bursty-time_batched-ms50-s17,modify,155790860,5,post_commit,,True,True,True,242824666,"[""record_altered""]","[""record_altered""]"
+simulation-bursty-time_batched-ms50-s17,modify,216866698,2,post_commit,,True,True,True,242824666,"[""record_altered""]","[""record_altered""]"
+simulation-bursty-time_batched-ms50-s17,delete,221795091,2,post_commit,,True,True,True,242824666,"[""record_missing""]","[""record_missing""]"
+simulation-bursty-time_batched-ms50-s17,modify,233307410,3,post_commit,,True,True,True,242824666,"[""record_altered""]","[""record_altered""]"
+simulation-bursty-time_batched-ms50-s17,modify,242824666,1,post_commit,,True,True,True,242824666,"[""record_altered""]","[""record_altered""]"
+simulation-bursty-size_batched-n1-s17,delete,3409541,8,ineligible,evidence_not_yet_visible,,,,,,
+simulation-bursty-size_batched-n1-s17,delete,7864490,3,ineligible,evidence_not_yet_visible,,,,,,
+simulation-bursty-size_batched-n1-s17,modify,21445940,7,ineligible,evidence_not_yet_visible,,,,,,
+simulation-bursty-size_batched-n1-s17,delete,48288658,2,post_commit,,True,True,True,242824666,"[""record_missing""]","[""record_missing""]"
+simulation-bursty-size_batched-n1-s17,modify,52407740,5,post_commit,,True,True,True,242824666,"[""record_altered""]","[""record_altered""]"
+simulation-bursty-size_batched-n1-s17,delete,60827884,8,post_commit,,True,True,True,242824666,"[""record_missing"", ""chain_head_mismatch"", ""confirmed_head_mismatch""]","[""record_missing"", ""chain_head_mismatch"", ""confirmed_head_mismatch""]"
+simulation-bursty-size_batched-n1-s17,delete,136393618,5,post_commit,,True,True,True,242824666,"[""record_missing""]","[""record_missing""]"
+simulation-bursty-size_batched-n1-s17,modify,155790860,5,post_commit,,True,True,True,242824666,"[""record_altered""]","[""record_altered""]"
+simulation-bursty-size_batched-n1-s17,modify,216866698,2,post_commit,,True,True,True,242824666,"[""record_altered""]","[""record_altered""]"
+simulation-bursty-size_batched-n1-s17,delete,221795091,2,post_commit,,True,True,True,242824666,"[""record_missing""]","[""record_missing""]"
+simulation-bursty-size_batched-n1-s17,modify,233307410,3,post_commit,,True,True,True,242824666,"[""record_altered""]","[""record_altered""]"
+simulation-bursty-size_batched-n1-s17,modify,242824666,1,post_commit,,True,True,True,242824666,"[""record_altered""]","[""record_altered""]"
+simulation-bursty-size_batched-n5-s17,delete,3409541,8,ineligible,evidence_not_yet_visible,,,,,,
+simulation-bursty-size_batched-n5-s17,delete,7864490,3,pre_commit,,False,True,True,242824666,"[""local_chain_discontinuity""]","[""record_missing""]"
+simulation-bursty-size_batched-n5-s17,modify,21445940,7,ineligible,evidence_not_yet_visible,,,,,,
+simulation-bursty-size_batched-n5-s17,delete,48288658,2,post_commit,,True,True,True,242824666,"[""record_missing""]","[""record_missing""]"
+simulation-bursty-size_batched-n5-s17,modify,52407740,5,post_commit,,True,True,True,242824666,"[""record_altered""]","[""record_altered""]"
+simulation-bursty-size_batched-n5-s17,delete,60827884,8,post_commit,,True,True,True,242824666,"[""record_missing"", ""chain_head_mismatch"", ""confirmed_head_mismatch""]","[""record_missing"", ""chain_head_mismatch"", ""confirmed_head_mismatch""]"
+simulation-bursty-size_batched-n5-s17,delete,136393618,5,post_commit,,True,True,True,242824666,"[""record_missing""]","[""record_missing""]"
+simulation-bursty-size_batched-n5-s17,modify,155790860,5,post_commit,,True,True,True,242824666,"[""record_altered""]","[""record_altered""]"
+simulation-bursty-size_batched-n5-s17,modify,216866698,2,post_commit,,True,True,True,242824666,"[""record_altered""]","[""record_altered""]"
+simulation-bursty-size_batched-n5-s17,delete,221795091,2,post_commit,,True,True,True,242824666,"[""record_missing""]","[""record_missing""]"
+simulation-bursty-size_batched-n5-s17,modify,233307410,3,post_commit,,True,True,True,242824666,"[""record_altered""]","[""record_altered""]"
+simulation-bursty-size_batched-n5-s17,modify,242824666,1,post_commit,,True,True,True,242824666,"[""record_altered""]","[""record_altered""]"
+simulation-bursty-merkle_batched-n1-s17,delete,3409541,8,ineligible,evidence_not_yet_visible,,,,,,
+simulation-bursty-merkle_batched-n1-s17,delete,7864490,3,ineligible,evidence_not_yet_visible,,,,,,
+simulation-bursty-merkle_batched-n1-s17,modify,21445940,7,ineligible,evidence_not_yet_visible,,,,,,
+simulation-bursty-merkle_batched-n1-s17,delete,48288658,2,post_commit,,True,True,True,242824666,"[""record_missing""]","[""record_missing""]"
+simulation-bursty-merkle_batched-n1-s17,modify,52407740,5,post_commit,,True,True,True,242824666,"[""record_altered"", ""batch_root_mismatch""]","[""record_altered"", ""batch_root_mismatch""]"
+simulation-bursty-merkle_batched-n1-s17,delete,60827884,8,pre_commit,,True,True,True,242824666,"[""record_missing"", ""chain_head_mismatch"", ""confirmed_head_mismatch""]","[""record_missing"", ""chain_head_mismatch"", ""confirmed_head_mismatch""]"
+simulation-bursty-merkle_batched-n1-s17,delete,136393618,5,post_commit,,True,True,True,242824666,"[""record_missing""]","[""record_missing""]"
+simulation-bursty-merkle_batched-n1-s17,modify,155790860,5,post_commit,,True,True,True,242824666,"[""record_altered"", ""batch_root_mismatch""]","[""record_altered"", ""batch_root_mismatch""]"
+simulation-bursty-merkle_batched-n1-s17,modify,216866698,2,post_commit,,True,True,True,242824666,"[""record_altered"", ""batch_root_mismatch""]","[""record_altered"", ""batch_root_mismatch""]"
+simulation-bursty-merkle_batched-n1-s17,delete,221795091,2,post_commit,,True,True,True,242824666,"[""record_missing""]","[""record_missing""]"
+simulation-bursty-merkle_batched-n1-s17,modify,233307410,3,post_commit,,True,True,True,242824666,"[""record_altered"", ""batch_root_mismatch""]","[""record_altered"", ""batch_root_mismatch""]"
+simulation-bursty-merkle_batched-n1-s17,modify,242824666,1,post_commit,,True,True,True,242824666,"[""record_altered"", ""batch_root_mismatch""]","[""record_altered"", ""batch_root_mismatch""]"
+simulation-bursty-merkle_batched-n5-s17,delete,3409541,8,ineligible,evidence_not_yet_visible,,,,,,
+simulation-bursty-merkle_batched-n5-s17,delete,7864490,3,pre_commit,,False,True,True,242824666,"[""local_chain_discontinuity""]","[""record_missing""]"
+simulation-bursty-merkle_batched-n5-s17,modify,21445940,7,ineligible,evidence_not_yet_visible,,,,,,
+simulation-bursty-merkle_batched-n5-s17,delete,48288658,2,post_commit,,True,True,True,242824666,"[""record_missing""]","[""record_missing""]"
+simulation-bursty-merkle_batched-n5-s17,modify,52407740,5,post_commit,,True,True,True,242824666,"[""record_altered"", ""batch_root_mismatch""]","[""record_altered"", ""batch_root_mismatch""]"
+simulation-bursty-merkle_batched-n5-s17,delete,60827884,8,post_commit,,True,True,True,242824666,"[""record_missing"", ""chain_head_mismatch"", ""confirmed_head_mismatch""]","[""record_missing"", ""chain_head_mismatch"", ""confirmed_head_mismatch""]"
+simulation-bursty-merkle_batched-n5-s17,delete,136393618,5,post_commit,,True,True,True,242824666,"[""record_missing""]","[""record_missing""]"
+simulation-bursty-merkle_batched-n5-s17,modify,155790860,5,post_commit,,True,True,True,242824666,"[""record_altered"", ""batch_root_mismatch""]","[""record_altered"", ""batch_root_mismatch""]"
+simulation-bursty-merkle_batched-n5-s17,modify,216866698,2,post_commit,,True,True,True,242824666,"[""record_altered"", ""batch_root_mismatch""]","[""record_altered"", ""batch_root_mismatch""]"
+simulation-bursty-merkle_batched-n5-s17,delete,221795091,2,post_commit,,True,True,True,242824666,"[""record_missing""]","[""record_missing""]"
+simulation-bursty-merkle_batched-n5-s17,modify,233307410,3,post_commit,,True,True,True,242824666,"[""record_altered"", ""batch_root_mismatch""]","[""record_altered"", ""batch_root_mismatch""]"
+simulation-bursty-merkle_batched-n5-s17,modify,242824666,1,post_commit,,True,True,True,242824666,"[""record_altered"", ""batch_root_mismatch""]","[""record_altered"", ""batch_root_mismatch""]"
+simulation-bursty-async_baseline-ms125-s17,delete,3409541,8,ineligible,evidence_not_yet_visible,,,,,,
+simulation-bursty-async_baseline-ms125-s17,delete,7864490,3,pre_commit,,False,True,True,242824666,"[""local_chain_discontinuity""]","[""record_missing""]"
+simulation-bursty-async_baseline-ms125-s17,modify,21445940,7,pre_commit,,False,True,True,242824666,"[""record_altered""]","[""record_altered""]"
+simulation-bursty-async_baseline-ms125-s17,delete,48288658,2,post_commit,,True,True,True,242824666,"[""record_missing""]","[""record_missing""]"
+simulation-bursty-async_baseline-ms125-s17,modify,52407740,5,post_commit,,True,True,True,242824666,"[""record_altered""]","[""record_altered""]"
+simulation-bursty-async_baseline-ms125-s17,delete,60827884,8,post_commit,,True,True,True,242824666,"[""record_missing"", ""chain_head_mismatch"", ""confirmed_head_mismatch""]","[""record_missing"", ""chain_head_mismatch"", ""confirmed_head_mismatch""]"
+simulation-bursty-async_baseline-ms125-s17,delete,136393618,5,post_commit,,True,True,True,242824666,"[""record_missing""]","[""record_missing""]"
+simulation-bursty-async_baseline-ms125-s17,modify,155790860,5,post_commit,,True,True,True,242824666,"[""record_altered""]","[""record_altered""]"
+simulation-bursty-async_baseline-ms125-s17,modify,216866698,2,post_commit,,True,True,True,242824666,"[""record_altered""]","[""record_altered""]"
+simulation-bursty-async_baseline-ms125-s17,delete,221795091,2,post_commit,,True,True,True,242824666,"[""record_missing""]","[""record_missing""]"
+simulation-bursty-async_baseline-ms125-s17,modify,233307410,3,post_commit,,True,True,True,242824666,"[""record_altered""]","[""record_altered""]"
+simulation-bursty-async_baseline-ms125-s17,modify,242824666,1,post_commit,,True,True,True,242824666,"[""record_altered""]","[""record_altered""]"
+measured-bursty-synchronous-s17,delete,5355248,8,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-synchronous-s17,delete,9810197,3,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-synchronous-s17,modify,23391647,7,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-synchronous-s17,delete,50234365,2,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-synchronous-s17,modify,54353447,5,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-synchronous-s17,delete,62773591,8,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-synchronous-s17,delete,138339325,5,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-synchronous-s17,modify,157736567,5,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-synchronous-s17,modify,218812405,2,post_commit,,True,True,True,633351611,"[""record_altered""]","[""record_altered""]"
+measured-bursty-synchronous-s17,delete,223740798,2,post_commit,,True,True,True,633351611,"[""record_missing""]","[""record_missing""]"
+measured-bursty-synchronous-s17,modify,235253117,3,post_commit,,True,True,True,633351611,"[""record_altered""]","[""record_altered""]"
+measured-bursty-synchronous-s17,modify,244770373,1,post_commit,,True,True,True,633351611,"[""record_altered""]","[""record_altered""]"
+measured-bursty-time_batched-ms10-s17,delete,5358424,8,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-time_batched-ms10-s17,delete,9813373,3,pre_commit,,False,True,True,589284581,"[""chain_head_mismatch""]","[""record_missing""]"
+measured-bursty-time_batched-ms10-s17,modify,23394823,7,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-time_batched-ms10-s17,delete,50237541,2,pre_commit,,False,True,True,589284581,"[""local_chain_discontinuity""]","[""record_missing""]"
+measured-bursty-time_batched-ms10-s17,modify,54356623,5,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-time_batched-ms10-s17,delete,62776767,8,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-time_batched-ms10-s17,delete,138342501,5,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-time_batched-ms10-s17,modify,157739743,5,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-time_batched-ms10-s17,modify,218815581,2,post_commit,,True,True,True,589284581,"[""record_altered""]","[""record_altered""]"
+measured-bursty-time_batched-ms10-s17,delete,223743974,2,post_commit,,True,True,True,589284581,"[""record_missing""]","[""record_missing""]"
+measured-bursty-time_batched-ms10-s17,modify,235256293,3,post_commit,,True,True,True,589284581,"[""record_altered""]","[""record_altered""]"
+measured-bursty-time_batched-ms10-s17,modify,244773549,1,post_commit,,True,True,True,589284581,"[""record_altered""]","[""record_altered""]"
+measured-bursty-time_batched-ms50-s17,delete,5338345,8,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-time_batched-ms50-s17,delete,9793294,3,pre_commit,,False,True,True,643169854,"[""local_chain_discontinuity""]","[""record_missing""]"
+measured-bursty-time_batched-ms50-s17,modify,23374744,7,pre_commit,,False,True,True,643169854,"[""record_altered""]","[""record_altered""]"
+measured-bursty-time_batched-ms50-s17,delete,50217462,2,pre_commit,,False,True,True,643169854,"[""local_chain_discontinuity""]","[""record_missing""]"
+measured-bursty-time_batched-ms50-s17,modify,54336544,5,pre_commit,,False,True,True,643169854,"[""record_altered""]","[""record_altered""]"
+measured-bursty-time_batched-ms50-s17,delete,62756688,8,pre_commit,,False,True,True,643169854,"[""chain_head_mismatch""]","[""record_missing"", ""chain_head_mismatch"", ""confirmed_head_mismatch""]"
+measured-bursty-time_batched-ms50-s17,delete,138322422,5,pre_commit,,False,True,True,643169854,"[""local_chain_discontinuity""]","[""record_missing""]"
+measured-bursty-time_batched-ms50-s17,modify,157719664,5,pre_commit,,False,True,True,643169854,"[""record_altered""]","[""record_altered""]"
+measured-bursty-time_batched-ms50-s17,modify,218795502,2,post_commit,,True,True,True,643169854,"[""record_altered""]","[""record_altered""]"
+measured-bursty-time_batched-ms50-s17,delete,223723895,2,post_commit,,True,True,True,643169854,"[""record_missing""]","[""record_missing""]"
+measured-bursty-time_batched-ms50-s17,modify,235236214,3,post_commit,,True,True,True,643169854,"[""record_altered""]","[""record_altered""]"
+measured-bursty-time_batched-ms50-s17,modify,244753470,1,post_commit,,True,True,True,643169854,"[""record_altered""]","[""record_altered""]"
+measured-bursty-size_batched-n1-s17,delete,5366779,8,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-size_batched-n1-s17,delete,9821728,3,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-size_batched-n1-s17,modify,23403178,7,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-size_batched-n1-s17,delete,50245896,2,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-size_batched-n1-s17,modify,54364978,5,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-size_batched-n1-s17,delete,62785122,8,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-size_batched-n1-s17,delete,138350856,5,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-size_batched-n1-s17,modify,157748098,5,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-size_batched-n1-s17,modify,218823936,2,post_commit,,True,True,True,587511757,"[""record_altered""]","[""record_altered""]"
+measured-bursty-size_batched-n1-s17,delete,223752329,2,post_commit,,True,True,True,587511757,"[""record_missing""]","[""record_missing""]"
+measured-bursty-size_batched-n1-s17,modify,235264648,3,post_commit,,True,True,True,587511757,"[""record_altered""]","[""record_altered""]"
+measured-bursty-size_batched-n1-s17,modify,244781904,1,post_commit,,True,True,True,587511757,"[""record_altered""]","[""record_altered""]"
+measured-bursty-size_batched-n5-s17,delete,5506389,8,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-size_batched-n5-s17,delete,9961338,3,pre_commit,,False,True,True,566883966,"[""chain_head_mismatch""]","[""record_missing""]"
+measured-bursty-size_batched-n5-s17,modify,23542788,7,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-size_batched-n5-s17,delete,50385506,2,pre_commit,,False,True,True,566883966,"[""local_chain_discontinuity""]","[""record_missing""]"
+measured-bursty-size_batched-n5-s17,modify,54504588,5,pre_commit,,False,True,True,566883966,"[""record_altered""]","[""record_altered""]"
+measured-bursty-size_batched-n5-s17,delete,62924732,8,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-size_batched-n5-s17,delete,138490466,5,pre_commit,,False,True,True,566883966,"[""chain_head_mismatch""]","[""record_missing""]"
+measured-bursty-size_batched-n5-s17,modify,157887708,5,pre_commit,,False,True,True,566883966,"[""record_altered""]","[""record_altered""]"
+measured-bursty-size_batched-n5-s17,modify,218963546,2,post_commit,,True,True,True,566883966,"[""record_altered""]","[""record_altered""]"
+measured-bursty-size_batched-n5-s17,delete,223891939,2,post_commit,,True,True,True,566883966,"[""record_missing""]","[""record_missing""]"
+measured-bursty-size_batched-n5-s17,modify,235404258,3,post_commit,,True,True,True,566883966,"[""record_altered""]","[""record_altered""]"
+measured-bursty-size_batched-n5-s17,modify,244921514,1,post_commit,,True,True,True,566883966,"[""record_altered""]","[""record_altered""]"
+measured-bursty-merkle_batched-n1-s17,delete,5548999,8,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-merkle_batched-n1-s17,delete,10003948,3,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-merkle_batched-n1-s17,modify,23585398,7,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-merkle_batched-n1-s17,delete,50428116,2,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-merkle_batched-n1-s17,modify,54547198,5,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-merkle_batched-n1-s17,delete,62967342,8,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-merkle_batched-n1-s17,delete,138533076,5,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-merkle_batched-n1-s17,modify,157930318,5,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-merkle_batched-n1-s17,modify,219006156,2,pre_commit,,True,True,True,1104559292,"[""record_altered""]","[""record_altered"", ""batch_root_mismatch""]"
+measured-bursty-merkle_batched-n1-s17,delete,223934549,2,pre_commit,,True,True,True,1104559292,"[""record_missing"", ""chain_head_mismatch"", ""confirmed_head_mismatch""]","[""record_missing""]"
+measured-bursty-merkle_batched-n1-s17,modify,235446868,3,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-merkle_batched-n1-s17,modify,244964124,1,post_commit,,True,True,True,1104559292,"[""record_altered"", ""batch_root_mismatch""]","[""record_altered"", ""batch_root_mismatch""]"
+measured-bursty-merkle_batched-n5-s17,delete,5482184,8,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-merkle_batched-n5-s17,delete,9937133,3,pre_commit,,False,True,True,693785511,"[""chain_head_mismatch""]","[""record_missing""]"
+measured-bursty-merkle_batched-n5-s17,modify,23518583,7,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-merkle_batched-n5-s17,delete,50361301,2,pre_commit,,False,True,True,693785511,"[""local_chain_discontinuity""]","[""record_missing""]"
+measured-bursty-merkle_batched-n5-s17,modify,54480383,5,pre_commit,,False,True,True,693785511,"[""record_altered""]","[""record_altered"", ""batch_root_mismatch""]"
+measured-bursty-merkle_batched-n5-s17,delete,62900527,8,ineligible,evidence_not_yet_visible,,,,,,
+measured-bursty-merkle_batched-n5-s17,delete,138466261,5,pre_commit,,False,True,True,693785511,"[""chain_head_mismatch""]","[""record_missing""]"
+measured-bursty-merkle_batched-n5-s17,modify,157863503,5,pre_commit,,False,True,True,693785511,"[""record_altered""]","[""record_altered"", ""batch_root_mismatch""]"
+measured-bursty-merkle_batched-n5-s17,modify,218939341,2,pre_commit,,True,True,True,693785511,"[""record_altered""]","[""record_altered"", ""batch_root_mismatch""]"
+measured-bursty-merkle_batched-n5-s17,delete,223867734,2,pre_commit,,True,True,True,693785511,"[""record_missing""]","[""record_missing""]"
+measured-bursty-merkle_batched-n5-s17,modify,235380053,3,pre_commit,,True,True,True,693785511,"[""record_altered""]","[""record_altered"", ""batch_root_mismatch""]"
+measured-bursty-merkle_batched-n5-s17,modify,244897309,1,pre_commit,,True,True,True,693785511,"[""record_altered""]","[""record_altered"", ""batch_root_mismatch""]"

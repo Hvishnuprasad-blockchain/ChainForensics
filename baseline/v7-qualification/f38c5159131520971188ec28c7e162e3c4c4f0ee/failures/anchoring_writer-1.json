@@ -1,0 +1,1 @@
+{"ack_monotonic": 52643.951294133, "component": "anchoring_writer", "detected_monotonic": 52643.44975895, "endpoint": "loopback_ack", "kill_monotonic": 52635.269310716, "latency_ms": 8681.983417001902, "recovered": true, "trial": 1}

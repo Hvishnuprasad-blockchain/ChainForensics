@@ -1,0 +1,39 @@
+﻿........................................................................ [ 84%]
+.............                                                            [100%]
+=============================== warnings summary ===============================
+../../../../home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+________________ test_sixteen_parallel_redemptions_and_restart _________________
+----------------------------- Captured stdout call -----------------------------
+16-way approval fixture: 1 consumed, 14 replay rejections, 1 admission gaps
+______________ test_launcher_explicit_enrollment_and_default_off _______________
+----------------------------- Captured stderr call -----------------------------
+Enforce unavailable: V9 authorization, policy execution and anchoring are incomplete.
+_________________________ test_rate_budget_and_failure _________________________
+------------------------------ Captured log call -------------------------------
+ERROR    cf_v2.gateway.evidence:evidence.py:45 gw_evidence_unavailable
+_________________________ test_heuristic_benign_corpus _________________________
+----------------------------- Captured stdout call -----------------------------
+Benign heuristic matches: 0/16
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.4-final-0 ________________
+
+Name                            Stmts   Miss  Cover   Missing
+-------------------------------------------------------------
+cf_v2/tx_firewall/api.py          167     25    85%   54, 105, 109, 115, 120-121, 126, 128, 130, 136, 140, 145, 150, 162, 165, 170-172, 182, 186, 191, 197, 204, 208, 216
+cf_v2/tx_firewall/approval.py     291     24    92%   39, 50, 56, 77, 79, 91-95, 106, 108, 110, 160, 178, 204, 230, 234, 253, 258, 260, 263, 279, 359, 374
+cf_v2/tx_firewall/policy.py        92      4    96%   35, 58, 64, 116
+-------------------------------------------------------------
+TOTAL                             550     53    90%
+============================= slowest 5 durations ==============================
+4.45s call     tests_v2/test_gateway.py::test_streams_real_loopback
+2.96s call     tests_v2/test_v9_approval.py::test_sixteen_parallel_redemptions_and_restart
+0.64s call     tests_v2/test_gateway.py::test_v5_alert_snapshot_through_protected_gateway
+0.59s call     tests_v2/test_hashing_rule.py::test_v2_hashing_rule
+0.35s call     tests_v2/test_gateway.py::test_routes_mandatory_policy_and_evidence[monitor]
+85 passed, 1 warning in 17.32s
+Exit code 0

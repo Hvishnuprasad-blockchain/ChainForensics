@@ -1,0 +1,33 @@
+Running as unit: run-p27919-i28763.service; invocation ID: e8cb2eea62354bdc9d0262db7f741606
+candidate=ca8e52862c284b73913314c7dfb3e9f9c2b37390 tree=de0c6f7aacef9355c8d312c045660f441b39e0d6 lane=diagnostic
+{"concurrency": 1, "warmups": 50, "timed_per_arm": 400, "runs": 1, "qualification": false, "monitor": {"added_ms": {"median": 48.4218095025426, "p95": 55.34375800198177, "p99": 76.89394099725178, "maximum": 101.38924499915447}, "raw_ms": {"median": 59.61380500048108, "p95": 66.58166299894219, "p99": 88.47353199962527, "maximum": 111.35061899767607}, "errors": 0, "added_by_method_ms": {"eth_blockNumber": {"median": 48.63820299942745, "p95": 54.22754800019902, "p99": 99.69159299726016, "maximum": 101.38924499915447}, "eth_sendTransaction": {"median": 48.228446999928565, "p95": 52.90906600203016, "p99": 55.37718100094935, "maximum": 67.1761539997533}, "eth_sendRawTransaction": {"median": 48.23937749824836, "p95": 57.71890800315305, "p99": 73.43020099870046, "maximum": 76.89394099725178}}}, "anchoring": {"added_ms": {"median": 7.568290997369331, "p95": 29.38079299929086, "p99": 45.7875280008011, "maximum": 129.17186800041236}, "raw_ms": {"median": 67.0303380011319, "p95": 87.91703099996084, "p99": 105.24310099935974, "maximum": 190.42627599992556}, "errors": 0, "added_by_method_ms": {"eth_blockNumber": {"median": 9.350655500384164, "p95": 32.36957900298876, "p99": 59.10213300012401, "maximum": 82.8857880042051}, "eth_sendTransaction": {"median": 4.335104500569287, "p95": 23.39554100035457, "p99": 33.80406500218669, "maximum": 129.17186800041236}, "eth_sendRawTransaction": {"median": 8.83982849882159, "p95": 25.117002998740645, "p99": 35.43748000083724, "maximum": 45.7875280008011}}}}
+.
+=============================== warnings summary ===============================
+../../../../home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/vishnu_prasad/chainforensics-v1-baseline/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 144.67s (0:02:24)
+usage_usec 97797023
+user_usec 67664091
+system_usec 30132931
+nice_usec 0
+nr_periods 2293
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+285478912
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+inner_exit=0
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3min 49.273s
+             CPU time consumed: 1min 37.800s
+                   Memory peak: 272.2M (swap: 0B)

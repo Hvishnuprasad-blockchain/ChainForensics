@@ -1,0 +1,74 @@
+[
+  {
+    "RuleID": "generic-api-key",
+    "File": "/home/vishnu_prasad/chainforensics-v0-gate.9ShnPn/scan/docs/SETUP.md",
+    "StartLine": 148,
+    "EndLine": 148,
+    "Commit": "",
+    "Fingerprint": "/home/vishnu_prasad/chainforensics-v0-gate.9ShnPn/scan/docs/SETUP.md:generic-api-key:148"
+  },
+  {
+    "RuleID": "curl-auth-header",
+    "File": "/home/vishnu_prasad/chainforensics-v0-gate.9ShnPn/scan/docs/API_REFERENCE.md",
+    "StartLine": 300,
+    "EndLine": 304,
+    "Commit": "",
+    "Fingerprint": "/home/vishnu_prasad/chainforensics-v0-gate.9ShnPn/scan/docs/API_REFERENCE.md:curl-auth-header:300"
+  },
+  {
+    "RuleID": "curl-auth-header",
+    "File": "/home/vishnu_prasad/chainforensics-v0-gate.9ShnPn/scan/docs/API_REFERENCE.md",
+    "StartLine": 317,
+    "EndLine": 317,
+    "Commit": "",
+    "Fingerprint": "/home/vishnu_prasad/chainforensics-v0-gate.9ShnPn/scan/docs/API_REFERENCE.md:curl-auth-header:317"
+  },
+  {
+    "RuleID": "curl-auth-header",
+    "File": "/home/vishnu_prasad/chainforensics-v0-gate.9ShnPn/scan/docs/API_REFERENCE.md",
+    "StartLine": 320,
+    "EndLine": 320,
+    "Commit": "",
+    "Fingerprint": "/home/vishnu_prasad/chainforensics-v0-gate.9ShnPn/scan/docs/API_REFERENCE.md:curl-auth-header:320"
+  },
+  {
+    "RuleID": "curl-auth-header",
+    "File": "/home/vishnu_prasad/chainforensics-v0-gate.9ShnPn/scan/docs/API_REFERENCE.md",
+    "StartLine": 324,
+    "EndLine": 324,
+    "Commit": "",
+    "Fingerprint": "/home/vishnu_prasad/chainforensics-v0-gate.9ShnPn/scan/docs/API_REFERENCE.md:curl-auth-header:324"
+  },
+  {
+    "RuleID": "curl-auth-header",
+    "File": "/home/vishnu_prasad/chainforensics-v0-gate.9ShnPn/scan/docs/API_REFERENCE.md",
+    "StartLine": 327,
+    "EndLine": 327,
+    "Commit": "",
+    "Fingerprint": "/home/vishnu_prasad/chainforensics-v0-gate.9ShnPn/scan/docs/API_REFERENCE.md:curl-auth-header:327"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "/home/vishnu_prasad/chainforensics-v0-gate.9ShnPn/scan/tests/test_sprint2_blockchain.py",
+    "StartLine": 105,
+    "EndLine": 105,
+    "Commit": "",
+    "Fingerprint": "/home/vishnu_prasad/chainforensics-v0-gate.9ShnPn/scan/tests/test_sprint2_blockchain.py:generic-api-key:105"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "/home/vishnu_prasad/chainforensics-v0-gate.9ShnPn/scan/tests/test_sprint2_blockchain.py",
+    "StartLine": 144,
+    "EndLine": 144,
+    "Commit": "",
+    "Fingerprint": "/home/vishnu_prasad/chainforensics-v0-gate.9ShnPn/scan/tests/test_sprint2_blockchain.py:generic-api-key:144"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "/home/vishnu_prasad/chainforensics-v0-gate.9ShnPn/scan/tests/test_sprint2_blockchain.py",
+    "StartLine": 163,
+    "EndLine": 163,
+    "Commit": "",
+    "Fingerprint": "/home/vishnu_prasad/chainforensics-v0-gate.9ShnPn/scan/tests/test_sprint2_blockchain.py:generic-api-key:163"
+  }
+]

@@ -1,0 +1,2 @@
+# Preserve the original bytes of receipts emitted by Windows and WSL.
+* -text

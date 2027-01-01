@@ -1,0 +1,204 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/runner/work/ChainForensics/ChainForensics
+configfile: pytest.ini
+plugins: anyio-4.16.0, cov-7.1.0, hypothesis-6.154.0
+collected 83 items
+
+tests_v2/test_v2_integrity.py .......................................... [ 50%]
+.......................                                                  [ 78%]
+tests_v2/test_v2_integrity_properties.py ................                [ 97%]
+tests_v2/test_hashing_rule.py ..                                         [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.4-final-0 ________________
+
+Name                     Stmts   Miss  Cover
+--------------------------------------------
+cf_v2/canonical.py          95      6    94%
+cf_v2/hash_chain.py        104      9    91%
+cf_v2/hash_provider.py      81      3    96%
+cf_v2/legacy_sha256.py      15      2    87%
+cf_v2/merkle.py             78      1    99%
+cf_v2/verification.py       34      2    94%
+--------------------------------------------
+TOTAL                      407     23    94%
+Coverage JSON written to file /home/runner/work/_temp/v2-results/coverage.json
+Required test coverage of 85% reached. Total coverage: 94.35%
+============================ Hypothesis Statistics =============================
+tests_v2/test_v2_integrity_properties.py::test_canonical_serialization_is_deterministic:
+
+  - during generate phase (0.65 seconds):
+    - Typical runtimes: ~ 0-12 ms, of which ~ 0-9 ms in data generation
+    - 100 passing examples, 0 failing examples, 11 invalid examples
+    - Events:
+      * 26.13%, Retried draw from text(max_size=12).filter(not_yet_in_unique_list) to satisfy filter
+      * 7.21%, Draw for recursive(one_of(none(), booleans(), integers(), floats(allow_nan=False, allow_infinity=False), text(alphabet=characters(exclude_categories=('Cs',)), max_size=12)), lambda children: st.lists(children, max_size=4) | st.dictionaries(KEYS, children, max_size=4), min_leaves=None, max_leaves=20) exceeded max_leaves=20 and had to be retried
+
+  - Stopped because settings.max_examples=100
+
+
+tests_v2/test_v2_integrity_properties.py::test_single_byte_tampering_fails[sha512]:
+
+  - during generate phase (0.06 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 100 passing examples, 0 failing examples, 0 invalid examples
+
+  - Stopped because settings.max_examples=100
+
+
+tests_v2/test_v2_integrity_properties.py::test_chain_detects_edit_deletion_insertion_and_reordering[sha512]:
+
+  - during generate phase (1.05 seconds):
+    - Typical runtimes: ~ 1-16 ms, of which ~ 0-7 ms in data generation
+    - 100 passing examples, 0 failing examples, 7 invalid examples
+    - Events:
+      * 26.17%, Retried draw from text(max_size=12).filter(not_yet_in_unique_list) to satisfy filter
+      * 3.74%, Draw for recursive(one_of(none(), booleans(), integers(), floats(allow_nan=False, allow_infinity=False), text(alphabet=characters(exclude_categories=('Cs',)), max_size=12)), lambda children: st.lists(children, max_size=4) | st.dictionaries(KEYS, children, max_size=4), min_leaves=None, max_leaves=20) exceeded max_leaves=20 and had to be retried
+
+  - Stopped because settings.max_examples=100
+
+
+tests_v2/test_v2_integrity_properties.py::test_merkle_rejects_wrong_leaf_and_internal_node[sha512]:
+
+  - during generate phase (0.49 seconds):
+    - Typical runtimes: ~ 0-7 ms, of which ~ 0-5 ms in data generation
+    - 100 passing examples, 0 failing examples, 13 invalid examples
+    - Events:
+      * 6.19%, Retried draw from text(max_size=12).filter(not_yet_in_unique_list) to satisfy filter
+      * 5.31%, Draw for recursive(one_of(none(), booleans(), integers(), floats(allow_nan=False, allow_infinity=False), text(alphabet=characters(exclude_categories=('Cs',)), max_size=12)), lambda children: st.lists(children, max_size=4) | st.dictionaries(KEYS, children, max_size=4), min_leaves=None, max_leaves=20) exceeded max_leaves=20 and had to be retried
+
+  - Stopped because settings.max_examples=100
+
+
+tests_v2/test_v2_integrity_properties.py::test_single_byte_tampering_fails[sha256]:
+
+  - during generate phase (0.06 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 100 passing examples, 0 failing examples, 0 invalid examples
+
+  - Stopped because settings.max_examples=100
+
+
+tests_v2/test_v2_integrity_properties.py::test_chain_detects_edit_deletion_insertion_and_reordering[sha256]:
+
+  - during generate phase (0.91 seconds):
+    - Typical runtimes: ~ 1-17 ms, of which ~ 0-6 ms in data generation
+    - 100 passing examples, 0 failing examples, 13 invalid examples
+    - Events:
+      * 11.50%, Retried draw from text(max_size=12).filter(not_yet_in_unique_list) to satisfy filter
+      * 0.88%, Draw for recursive(one_of(none(), booleans(), integers(), floats(allow_nan=False, allow_infinity=False), text(alphabet=characters(exclude_categories=('Cs',)), max_size=12)), lambda children: st.lists(children, max_size=4) | st.dictionaries(KEYS, children, max_size=4), min_leaves=None, max_leaves=20) exceeded max_leaves=20 and had to be retried
+
+  - Stopped because settings.max_examples=100
+
+
+tests_v2/test_v2_integrity_properties.py::test_merkle_rejects_wrong_leaf_and_internal_node[sha256]:
+
+  - during generate phase (0.47 seconds):
+    - Typical runtimes: ~ 0-8 ms, of which ~ 0-6 ms in data generation
+    - 100 passing examples, 0 failing examples, 14 invalid examples
+    - Events:
+      * 22.81%, Retried draw from text(max_size=12).filter(not_yet_in_unique_list) to satisfy filter
+      * 6.14%, Draw for recursive(one_of(none(), booleans(), integers(), floats(allow_nan=False, allow_infinity=False), text(alphabet=characters(exclude_categories=('Cs',)), max_size=12)), lambda children: st.lists(children, max_size=4) | st.dictionaries(KEYS, children, max_size=4), min_leaves=None, max_leaves=20) exceeded max_leaves=20 and had to be retried
+
+  - Stopped because settings.max_examples=100
+
+
+tests_v2/test_v2_integrity_properties.py::test_single_byte_tampering_fails[sha3_256]:
+
+  - during generate phase (0.06 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 100 passing examples, 0 failing examples, 0 invalid examples
+
+  - Stopped because settings.max_examples=100
+
+
+tests_v2/test_v2_integrity_properties.py::test_chain_detects_edit_deletion_insertion_and_reordering[sha3_256]:
+
+  - during generate phase (0.93 seconds):
+    - Typical runtimes: ~ 1-19 ms, of which ~ 0-7 ms in data generation
+    - 100 passing examples, 0 failing examples, 11 invalid examples
+    - Events:
+      * 10.81%, Retried draw from text(max_size=12).filter(not_yet_in_unique_list) to satisfy filter
+      * 2.70%, Draw for recursive(one_of(none(), booleans(), integers(), floats(allow_nan=False, allow_infinity=False), text(alphabet=characters(exclude_categories=('Cs',)), max_size=12)), lambda children: st.lists(children, max_size=4) | st.dictionaries(KEYS, children, max_size=4), min_leaves=None, max_leaves=20) exceeded max_leaves=20 and had to be retried
+
+  - Stopped because settings.max_examples=100
+
+
+tests_v2/test_v2_integrity_properties.py::test_merkle_rejects_wrong_leaf_and_internal_node[sha3_256]:
+
+  - during generate phase (0.60 seconds):
+    - Typical runtimes: ~ 0-11 ms, of which ~ 0-10 ms in data generation
+    - 100 passing examples, 0 failing examples, 11 invalid examples
+    - Events:
+      * 5.41%, Retried draw from text(max_size=12).filter(not_yet_in_unique_list) to satisfy filter
+
+  - Stopped because settings.max_examples=100
+
+
+tests_v2/test_v2_integrity_properties.py::test_single_byte_tampering_fails[keccak256]:
+
+  - during generate phase (0.07 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 100 passing examples, 0 failing examples, 0 invalid examples
+
+  - Stopped because settings.max_examples=100
+
+
+tests_v2/test_v2_integrity_properties.py::test_chain_detects_edit_deletion_insertion_and_reordering[keccak256]:
+
+  - during generate phase (1.03 seconds):
+    - Typical runtimes: ~ 1-18 ms, of which ~ 0-7 ms in data generation
+    - 100 passing examples, 0 failing examples, 10 invalid examples
+    - Events:
+      * 15.45%, Retried draw from text(max_size=12).filter(not_yet_in_unique_list) to satisfy filter
+      * 1.82%, Draw for recursive(one_of(none(), booleans(), integers(), floats(allow_nan=False, allow_infinity=False), text(alphabet=characters(exclude_categories=('Cs',)), max_size=12)), lambda children: st.lists(children, max_size=4) | st.dictionaries(KEYS, children, max_size=4), min_leaves=None, max_leaves=20) exceeded max_leaves=20 and had to be retried
+
+  - Stopped because settings.max_examples=100
+
+
+tests_v2/test_v2_integrity_properties.py::test_merkle_rejects_wrong_leaf_and_internal_node[keccak256]:
+
+  - during generate phase (0.40 seconds):
+    - Typical runtimes: ~ 0-6 ms, of which ~ 0-5 ms in data generation
+    - 100 passing examples, 0 failing examples, 10 invalid examples
+    - Events:
+      * 9.09%, Retried draw from text(max_size=12).filter(not_yet_in_unique_list) to satisfy filter
+
+  - Stopped because settings.max_examples=100
+
+
+tests_v2/test_v2_integrity_properties.py::test_single_byte_tampering_fails[sha512_256]:
+
+  - during generate phase (0.06 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 100 passing examples, 0 failing examples, 0 invalid examples
+
+  - Stopped because settings.max_examples=100
+
+
+tests_v2/test_v2_integrity_properties.py::test_chain_detects_edit_deletion_insertion_and_reordering[sha512_256]:
+
+  - during generate phase (1.32 seconds):
+    - Typical runtimes: ~ 1-19 ms, of which ~ 0-8 ms in data generation
+    - 100 passing examples, 0 failing examples, 9 invalid examples
+    - Events:
+      * 17.43%, Retried draw from text(max_size=12).filter(not_yet_in_unique_list) to satisfy filter
+      * 0.92%, Draw for recursive(one_of(none(), booleans(), integers(), floats(allow_nan=False, allow_infinity=False), text(alphabet=characters(exclude_categories=('Cs',)), max_size=12)), lambda children: st.lists(children, max_size=4) | st.dictionaries(KEYS, children, max_size=4), min_leaves=None, max_leaves=20) exceeded max_leaves=20 and had to be retried
+
+  - Stopped because settings.max_examples=100
+
+
+tests_v2/test_v2_integrity_properties.py::test_merkle_rejects_wrong_leaf_and_internal_node[sha512_256]:
+
+  - during generate phase (0.45 seconds):
+    - Typical runtimes: ~ 0-8 ms, of which ~ 0-5 ms in data generation
+    - 100 passing examples, 0 failing examples, 14 invalid examples
+    - Events:
+      * 19.30%, Retried draw from text(max_size=12).filter(not_yet_in_unique_list) to satisfy filter
+      * 2.63%, Draw for recursive(one_of(none(), booleans(), integers(), floats(allow_nan=False, allow_infinity=False), text(alphabet=characters(exclude_categories=('Cs',)), max_size=12)), lambda children: st.lists(children, max_size=4) | st.dictionaries(KEYS, children, max_size=4), min_leaves=None, max_leaves=20) exceeded max_leaves=20 and had to be retried
+
+  - Stopped because settings.max_examples=100
+
+
+============================== 83 passed in 9.16s ==============================

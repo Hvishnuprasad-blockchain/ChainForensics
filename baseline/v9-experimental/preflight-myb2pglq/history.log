@@ -1,0 +1,4 @@
+[90m4:39AM[0m [32mINF[0m [1mUnknown SCM platform. Use --platform to include links in findings.[0m [36mhost=[0m
+[90m4:39AM[0m [32mINF[0m [1m98 commits scanned.[0m
+[90m4:39AM[0m [32mINF[0m [1mscanned ~183725599 bytes (183.73 MB) in 34.1s[0m
+[90m4:39AM[0m [33mWRN[0m [1mleaks found: 9[0m

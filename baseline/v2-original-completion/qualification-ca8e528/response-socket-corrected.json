@@ -1,0 +1,1 @@
+{"protocol": "LoopbackHTTPProtocol", "transport": "_SelectorSocketTransport", "tcp_nodelay": 1, "tcp_cork": 0}

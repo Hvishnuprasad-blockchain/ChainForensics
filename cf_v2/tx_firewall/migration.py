@@ -2,8 +2,11 @@
 
 from contextlib import closing
 
-from cf_v2.canonical import canonical_bytes
+from cf_v2.canonical import canonical_bytes, parse_json
 from cf_v2.tx_firewall.journal import JournalUnavailable
+
+BACKLOG_COUNT_LIMIT = 4096
+BACKLOG_AGE_LIMIT_NS = 60_000_000_000
 
 _SCHEMA = (
     "CREATE TABLE IF NOT EXISTS v9_anchor_config (singleton INTEGER PRIMARY KEY CHECK(singleton=1), "
@@ -40,6 +43,24 @@ def submission_held(db):
     row = db.execute("SELECT state FROM v9_anchor_audit WHERE state IN ('enforce_hold','enforce_release') "
                      'ORDER BY sequence DESC LIMIT 1').fetchone()
     return row == ('enforce_hold',)
+
+
+def _oldest_pending_age(db, journal):
+    row = db.execute("SELECT d.payload FROM v9_decisions d JOIN v9_anchor_outbox o USING(position) "
+                     "WHERE o.state!='finalized' ORDER BY d.position LIMIT 1").fetchone()
+    return max(0, journal.clock() - int(parse_json(row[0])['timestamp_ns'])) if row else 0
+
+
+def submission_limits(journal):
+    """Read only the hold and backlog predicates in one SQLite snapshot."""
+    with closing(journal._connect()) as db:
+        db.execute('BEGIN')
+        hold, = db.execute('SELECT hold FROM v9_anchor_config').fetchone()
+        if hold or submission_held(db):
+            return True, False
+        limit_reached = db.execute("SELECT 1 FROM v9_anchor_outbox WHERE state!='finalized' LIMIT 1 OFFSET ?",
+                                   (BACKLOG_COUNT_LIMIT - 1,)).fetchone() is not None
+        return False, limit_reached or _oldest_pending_age(db, journal) >= BACKLOG_AGE_LIMIT_NS
 
 
 def migrate(journal, binding, *, restored=False):
@@ -88,11 +109,7 @@ def status(journal):
         db.execute("BEGIN")
         hold = db.execute("SELECT hold FROM v9_anchor_config").fetchone()[0]
         counts = dict(db.execute("SELECT state, COUNT(*) FROM v9_anchor_outbox GROUP BY state"))
-        row = db.execute("SELECT d.payload FROM v9_decisions d JOIN v9_anchor_outbox o USING(position) "
-                         "WHERE o.state!='finalized' ORDER BY d.position LIMIT 1").fetchone()
-    from cf_v2.canonical import parse_json
-
-    age = max(0, journal.clock() - int(parse_json(row[0])['timestamp_ns'])) if row else 0
+        age = _oldest_pending_age(db, journal)
     pending = sum(count for state, count in counts.items() if state != 'finalized')
     return {'hold': hold, 'states': counts, 'pending': pending, 'oldest_pending_ns': age,
-            'enforce_backlog_hold': pending >= 4096 or age >= 60_000_000_000}
+            'enforce_backlog_hold': pending >= BACKLOG_COUNT_LIMIT or age >= BACKLOG_AGE_LIMIT_NS}

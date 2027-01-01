@@ -21,7 +21,7 @@ from cf_v2.ledger_client import _digest, digest_ref
 from cf_v2.tx_firewall.abi_registry import runtime_digest
 from cf_v2.tx_firewall.decoder import binary, fixed_hex, quantity
 from cf_v2.tx_firewall.journal import JournalUnavailable
-from cf_v2.tx_firewall.migration import audit, migrate, status, submission_held
+from cf_v2.tx_firewall.migration import audit, migrate, status, submission_held, submission_limits
 
 RPC_FAILURE = (RequestException, Web3Exception, OSError)
 CONFIRMATIONS = 3
@@ -408,13 +408,10 @@ class AnchorWorker:
 
     def submission_held(self):
         """Latch the backlog hold while the anchor worker continues to reconcile it."""
-        health = self.health()
-        if health['hold']:
+        held, backlog = submission_limits(self.journal)
+        if held:
             return True
-        with closing(self.journal._connect()) as db:
-            if submission_held(db):
-                return True
-        if health['enforce_backlog_hold']:
+        if backlog:
             with self.journal._write() as db:
                 if not submission_held(db):
                     audit(db, self.journal, None, 'enforce_hold', 'ENFORCE_BACKLOG_HOLD')

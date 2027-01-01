@@ -261,6 +261,29 @@ def test_enforce_backlog_hold_drains_and_requires_canonical_release(worker):
     assert not worker.worker.submission_held()
 
 
+def test_submission_hold_counts_pending_only_in_one_read(worker, monkeypatch):
+    from cf_v2.tx_firewall import migration
+
+    monkeypatch.setattr(migration, 'BACKLOG_COUNT_LIMIT', 2)
+    record(worker, 'first')
+    connect = worker.journal._connect
+    opened = []
+
+    def counted(*args, **kwargs):
+        opened.append(True)
+        return connect(*args, **kwargs)
+
+    monkeypatch.setattr(worker.journal, '_connect', counted)
+    assert not worker.worker.submission_held()
+    assert len(opened) == 1
+    record(worker, 'second')
+    assert worker.worker.submission_held()
+    with worker.journal._write() as db:
+        db.execute("UPDATE v9_anchor_outbox SET state='finalized' WHERE position=1")
+    assert not worker.worker.health()['enforce_backlog_hold']
+    assert worker.worker.submission_held()
+
+
 @pytest.mark.parametrize('endpoint', [
     'http://localhost:8545', 'http://192.0.2.1:8545', 'http://127.0.0.1:8545/?x=1',
     'https://127.0.0.1:8545', 'http://127.0.0.1:8545/path',

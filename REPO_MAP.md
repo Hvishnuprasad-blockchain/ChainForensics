@@ -501,3 +501,5 @@ V8's controlled experimental milestone approval is recorded at `v2-V8-approved`.
 | `integration_v2/test_v9_original_diagnostic.py` | Bounded matched-latency diagnostic using the approved workloads |
 | `docs_v2/V2_ORIGINAL_COMPLETION.md` | Working requirement inventory, local operating scope and resumable checkpoint |
 | `baseline/v2-original-completion/` | Preflight, local gate and diagnostic receipts |
+| `baseline/v2-original-completion/verify-checkpoint.sh` | Reconstruct both protected baselines and run the redacted security scans on a frozen commit |
+| `baseline/v2-original-completion/verify-node-install.sh` | Verify a clean locked npm installation in an isolated Ubuntu directory |

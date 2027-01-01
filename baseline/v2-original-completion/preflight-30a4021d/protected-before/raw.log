@@ -1,0 +1,9 @@
+started=2027-01-01T06:42:56,865523134+00:00
+Running as unit: run-p21186-i21927.service
+          Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+               Service runtime: 143ms
+             CPU time consumed: 60ms
+                   Memory peak: 4.6M (swap: 0B)
+finished=2027-01-01T06:42:57,099180178+00:00
+exit=1

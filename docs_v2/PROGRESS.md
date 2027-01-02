@@ -528,3 +528,7 @@ Implementation `fd38624` passed 442 focused checks at 88.53% V9 coverage. The ex
 - Done. `0e4769c` reads enforce anchor admission predicates in one SQLite snapshot. All 52 affected checks passed.
 - Next. Resume only when evidence supports a further correction to the residual tails.
 - Blockers. One corrected readiness repetition still missed enforce p95 and p99, anchoring p95 and p99, and monitor median. [Corrected readiness](V2_ORIGINAL_COMPLETION.md#targeted-enforce-admission-correction)
+
+- Done. The owner approved Sprint V9 as a controlled functional release at exact hosted candidate `ab55ea3`. The release tag is `v2-V9-controlled-functional-approved`.
+- Next. Track the original performance and scalability gates as future stabilization work.
+- Blockers for original qualification. Matched latency, full concurrency-1, concurrency-8 and genuine V8 operational validation remain open. The original count remains 12 of 17 groups. [Controlled functional approval](V9_CONTROLLED_FUNCTIONAL_APPROVAL.md)

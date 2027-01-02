@@ -1,0 +1,9 @@
+# CHAINFORENSICS V2 — SPRINT V9 CONTROLLED FUNCTIONAL RELEASE APPROVED
+
+The project owner authorized the Sprint V9 controlled functional release on January 2, 2027. The selected candidate is `ab55ea366aa6ec9864626e6ba63b9369646da3ed`. Qualification record commit `6c87a03dc31ea4d927ef3021928ba54293bf9fe3` records the mandatory passing gates. The annotated tag `v2-V9-controlled-functional-approved` identifies the exact tested candidate. The tag annotation identifies the qualification and approval commits.
+
+The release includes the transaction firewall, active prevention and enforce mode, signed authorization and replay protection, controlled guardian and wallet actions, timed blocking, durable journaling, PolicyLedger anchoring, restart recovery and dispatch reconciliation. The exact candidate passed all seven hosted checks on draft PR #10 and 450 focused tests at 88.39% V9 coverage. Both cumulative lanes and security audits passed on verified inputs, and both protected manifests verified 107/107.
+
+The owner accepts the documented performance and scalability limitations for this controlled release. Original matched monitor, enforce and anchoring limits remain unmet. Original concurrency-1 qualification remains incomplete, concurrency-8 remains pending, and the historical unattributed durable decision loss remains recorded. Genuine V8 external validation requires a provenance-qualified incident cohort and independent ground truth. Production readiness remains unestablished and production execution remains disabled. The original requirement count stays at **12 closed and 5 open**.
+
+[Draft PR #10](https://github.com/Hvishnuprasad-blockchain/ChainForensics/pull/10) · [Qualification record](V9_CONTROLLED_FUNCTIONAL_QUALIFICATION.md) · [Original requirements and stabilization backlog](V2_ORIGINAL_COMPLETION.md)

@@ -519,4 +519,6 @@ V8's controlled experimental milestone approval is recorded at `v2-V8-approved`.
 | `baseline/v2-original-completion/enforce-matched-readiness/` | Enforce workload preflight and matched boundary measurements |
 | `baseline/v2-original-completion/trace-final-components.py` | One matched-size observation of enforcement and anchor stage costs |
 | `baseline/v2-original-completion/final-components-78f324d/` | Component timing, affected regression and corrected readiness receipts |
+| `docs_v2/V9_CONTROLLED_FUNCTIONAL_QUALIFICATION.md` | Candidate selection and verified controlled functional release gates |
+| `docs_v2/V9_CONTROLLED_FUNCTIONAL_APPROVAL.md` | Owner decision, release tag and accepted original requirement limitations |
 | `baseline/v2-original-completion/qualification-ab55ea3/` | Exact-candidate cumulative equivalence, focused, hosted and matched receipts |

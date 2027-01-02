@@ -34,6 +34,12 @@ The local `EnforceProxy.reconcile_dispatch(correlation, transaction=None)` opera
 
 ## Successor gate
 
+### Owner-approved controlled functional release
+
+The owner approved `ab55ea366aa6ec9864626e6ba63b9369646da3ed` for the Sprint V9 controlled functional release. Qualification commit `6c87a03dc31ea4d927ef3021928ba54293bf9fe3` records the passing controlled gates. The tag `v2-V9-controlled-functional-approved` identifies the exact hosted candidate. The original matrix remains at 12 of 17 groups closed. [Qualification](V9_CONTROLLED_FUNCTIONAL_QUALIFICATION.md) · [Approval](V9_CONTROLLED_FUNCTIONAL_APPROVAL.md)
+
+Future stabilization retains the original monitor, enforce and anchoring latency limits, the full concurrency-1 gate, concurrency-8, and investigation of the historical unattributed decision loss. Genuine V8 validation remains deferred pending the qualified incident cohort and independent ground truth. Production readiness remains unestablished and production execution remains disabled.
+
 ### Targeted enforce admission correction
 
 The component trace on `78f324d` measured each enforce anchor admission check at 16.086 ms median and 27.175 ms p95, with two calls per eligible submission. The three latest-head reads each took roughly 15 ms median. Anchor worker steps measured 60.741 ms median across ledger sampling, submission and receipt verification. The trace did not establish that changing those checks would preserve their guarantees. Runtime commit `0e4769c` replaces the full-health query and second connection in enforce anchor admission with one SQLite read snapshot. It retains the existing age and count thresholds, durable hold latch, authorization, and dispatch evidence. All 52 affected checks passed. [Component timings](../baseline/v2-original-completion/final-components-78f324d/component-summary.json) · [Regression](../baseline/v2-original-completion/final-components-78f324d/affected-regression.log)

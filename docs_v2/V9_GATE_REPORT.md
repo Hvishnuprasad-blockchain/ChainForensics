@@ -1,5 +1,7 @@
 # V9 controlled experimental qualification gate
 
+The subsequent Sprint V9 controlled functional release has its own qualification record and approval. The original matched and external validation gates remain in the completion matrix. [Controlled functional qualification](V9_CONTROLLED_FUNCTIONAL_QUALIFICATION.md) · [Owner approval](V9_CONTROLLED_FUNCTIONAL_APPROVAL.md) · [Original requirements](V2_ORIGINAL_COMPLETION.md)
+
 ## Final owner approval
 
 **CHAINFORENSICS V2 CONTROLLED EXPERIMENTAL MILESTONE — APPROVED AND COMPLETE.**
